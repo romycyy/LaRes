@@ -1,4 +1,4 @@
-"""R-143 and R-144 (archive only): two audits of R-142's rotated confirmation cells. No Isaac import, no simulation.
+"""R-143, R-144, R-146 and R-147 (archive only): audits of archived rotated-reset cells. No Isaac import, no simulation.
 
 Both read the twelve rotation-only x1.5 manifests of ``capture_orientation`` (frozen JOINT and the five TIME and five
 ORIENT endpoints, paired case for case), and both fix what they condition on before any endpoint outcome is opened.
@@ -13,8 +13,19 @@ total-rotation strata, each split at its median long-axis inclination), written 
 vectors alone. Registered: per block, the equal-weight mean over strata of (ORIENT minus TIME in the upper inclination
 half) minus (the same in the lower half); five block values, t interval with 4 df.
 
+``capture_bound_occupancy`` (R-146). Per case and ORIENT endpoint, the fraction of the six synergy activations
+``c_k . [1, e1, e2]`` at the module's +/-1 limiter, from frozen coefficients and reconstructed reset features; no outcome
+enters the registered measure (steepest minus third inclination quartile, one value per endpoint, t with 4 df). The
+final action clamp and delivered authority are not in the archive and are not measured.
+
+``steep_ppo_feasibility`` (R-147). On R-137's rotation-only cells, archived PPO minus frozen JOINT sustained success in
+the cases whose reconstructed inclination exceeds D-099's upper quartile edge; the cohort is written to ``cohort.json``
+from placement vectors alone. Case-level paired t interval (primary), manifest means (sensitivity).
+
     python scripts/run_shadowhand_spin_stages.py --study capture_slow_turnover
     python scripts/run_shadowhand_spin_stages.py --study capture_inclination_benefit
+    python scripts/run_shadowhand_spin_stages.py --study capture_bound_occupancy
+    python scripts/run_shadowhand_spin_stages.py --study steep_ppo_feasibility
 """
 
 from __future__ import annotations
@@ -28,11 +39,12 @@ import numpy as np
 from lares.envs.isaac_pen_spin import cases
 from lares.envs.isaac_pen_spin import recovery_tail_audit as ta
 from lares.envs.isaac_pen_spin import visual_report as vr
+from lares.envs.isaac_pen_spin import capture_module as cm
 from lares.envs.isaac_pen_spin.capture_module import LABEL_CFG
 from lares.eval.manifest import EvaluationManifest
 from lares.eval.stats import t_summary
 
-STUDIES = ("capture_slow_turnover", "capture_inclination_benefit")
+STUDIES = ("capture_slow_turnover", "capture_inclination_benefit", "capture_bound_occupancy", "steep_ppo_feasibility")
 ARMS = ("time", "orient")
 ROOT_POLICY = "joint"
 COHORT_LABEL = "persistent_slow"
@@ -162,7 +174,7 @@ def geometry(cells: list) -> dict:
             raise KeyError(f"{c['manifest_path']}: cases and placements do not match")
         vecs.append(cases.scale_placements(v, c.get("condition")))
     g = vr.reconstruct(np.concatenate(vecs))
-    return {"rotation": g["rotation"], "inclination": g["inclination"]}
+    return {"rotation": g["rotation"], "inclination": g["inclination"], "axis": g["axis"]}
 
 
 def strata_of(rotation, inclin, strata: int) -> tuple:
@@ -231,6 +243,123 @@ def inclination_benefit(cfg: dict, out_dir: str) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+#  R-146: the ORIENT module's own limiter by inclination (frozen coefficients and reconstructed features only)
+# ---------------------------------------------------------------------------------------------------------------------
+
+
+def activations(x, e) -> np.ndarray:
+    """``(cases, 6)`` unclipped ORIENT synergy activations ``c_k . [1, e1, e2]`` for one endpoint."""
+    phi = cm.features("orient", e, np.zeros(len(e)))
+    return (cm.coefficients(x)[None, :, :] * phi[:, None, :]).sum(axis=-1)
+
+
+def occupancy(act) -> np.ndarray:
+    """Per case, the fraction of the six activations at the +/-1 limiter."""
+    return (np.abs(np.asarray(act)) >= 1.0).mean(axis=1)
+
+
+def bound_occupancy(cfg: dict, out_dir: str) -> dict:
+    dirs = manifest_dirs(cfg)
+    joint = load_policy(dirs, ROOT_POLICY)                                                  # manifests and condition only
+    geo = geometry(joint)
+    e = cm.reset_features(geo["axis"])
+    raw = np.abs(geo["axis"][:, 1:3]) / cm.E_SCALE
+    q = vr.rank_bins(geo["inclination"], 4)
+    ends = cm.finalists(str(cfg["source_log_dir"]))
+    names = endpoints(cfg)["orient"]
+    per, contrast = {}, []
+    for p in names:
+        entry = ends.get(p)
+        if entry is None or cm.x_record(entry["x"], entry["arm"], entry["amplitude"])["sha256"] != entry["sha256"]:
+            raise KeyError(f"{p}: missing or does not match its hash")
+        act = activations(entry["x"], e)
+        occ = occupancy(act)
+        by_q = [float(occ[q == j].mean()) for j in range(4)]
+        contrast.append(by_q[3] - by_q[2])
+        per[p] = {"occupancy_by_inclination_quartile": by_q, "mean_abs_activation_by_quartile": [float(np.abs(act[q == j]).mean()) for j in range(4)],
+                  "occupancy_by_synergy_steepest": {n: float((np.abs(act[q == 3][:, k]) >= 1.0).mean()) for k, (n, _) in enumerate(cm.SYNERGIES)},
+                  "cases_with_any_limited_by_quartile": [float((occ[q == j] > 0).mean()) for j in range(4)],
+                  "fixed_cases": [{"quartile": int(j + 1), "inclination_rad": float(geo["inclination"][i]), "e": [float(v) for v in e[i]],
+                                   "activations_unclipped": [float(v) for v in act[i]]} for j in (2, 3) for i in np.flatnonzero(q == j)[:3]]}
+    head = block_interval(contrast, float(cfg["threshold"]))
+    summary = {"gate_statistics": head["mean"], "gate_statistics_ci95": head["ci95"], "verdict": head["verdict"], "primary": head,
+               "cases": int(len(q)), "endpoints": per,
+               "feature_clipped_fraction_by_quartile": [float((raw[q == j] > 1.0).any(axis=1).mean()) for j in range(4)],
+               "inclination_quartile_edges_rad": [float(v) for v in np.quantile(geo["inclination"], [0.25, 0.5, 0.75])],
+               "mean_occupancy_by_quartile": [float(np.mean([per[p]["occupancy_by_inclination_quartile"][j] for p in names])) for j in range(4)],
+               "unmeasured": "truncation at the final action clamp and delivered capture authority: the cells' .extra.npz is the inner recovery "
+                             "module's telemetry and JOINT's per-step action is not archived",
+               "note": "deterministic arithmetic on frozen coefficients; the interval is over five endpoints, not over cases or steps"}
+    hashes = flat(joint, "task_hash")                                                       # descriptive only, after the registered measure
+    ep = load_endpoints(dirs, cfg, hashes)
+    steep = q == 3
+    desc = {}
+    for p in names:
+        lim = occupancy(activations(ends[p]["x"], e)) > 0
+        desc[p] = {"steepest_cases_limited": int((steep & lim).sum()), "steepest_cases_unlimited": int((steep & ~lim).sum()),
+                   "success_limited": float(ep[p]["success"][steep & lim].mean()) if (steep & lim).any() else None,
+                   "success_unlimited": float(ep[p]["success"][steep & ~lim].mean()) if (steep & ~lim).any() else None}
+    summary["descriptive_success_in_steepest_quartile"] = desc
+    return summary
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+#  R-147: archived PPO against frozen JOINT on the steepest rotated cases (R-137)
+# ---------------------------------------------------------------------------------------------------------------------
+
+
+def paired_interval(d, groups) -> dict:
+    """Case-level paired t interval and the interval over group (manifest) means."""
+    d, g = np.asarray(d, dtype=float), np.asarray(groups)
+    ts, cl = t_summary(d), t_summary([float(d[g == k].mean()) for k in sorted(set(groups)) if (g == k).any()])
+    return {"mean": ts["mean"], "ci95": [ts["low"], ts["high"]], "cases": int(len(d)),
+            "manifest_clustered_ci95": [cl["low"], cl["high"]], "manifests": int(cl["n"])}
+
+
+def steep_ppo(cfg: dict, out_dir: str) -> dict:
+    pattern = str(cfg["cells"])
+    load = lambda policy: [read_cell(c) for c in sorted(glob.glob(pattern.format(policy=policy)))]      # noqa: E731
+    joint = load(ROOT_POLICY)
+    if len(joint) != int(cfg["manifests"]):
+        raise KeyError(f"expected {cfg['manifests']} archived JOINT cells, found {len(joint)}")
+    geo = geometry(joint)                                                                   # placements only
+    hashes = flat(joint, "task_hash")
+    man = [os.path.basename(c["manifest_path"]) for c in joint for _ in c["episodes"]]
+    cut = float(cfg["inclination_cutoff_rad"])
+    mask = geo["inclination"] > cut
+    with open(os.path.join(out_dir, "cohort.json"), "w", encoding="utf-8") as f:           # before any outcome is read
+        json.dump({"rule": f"R-137 rotation-only cases with reconstructed long-axis inclination above {cut} rad (D-099's upper quartile edge)",
+                   "cases": int(mask.sum()), "of": int(len(mask)), "by_manifest": {m: int(sum(k for mm, k in zip(man, mask) if mm == m)) for m in sorted(set(man))},
+                   "members": [{"manifest": m, "task_hash": h, "inclination_rad": float(i)} for m, h, i, k in zip(man, hashes, geo["inclination"], mask) if k]}, f, indent=1)
+    if int(mask.sum()) < int(cfg["min_cohort"]):
+        raise KeyError(f"cohort of {int(mask.sum())} cases is below the declared minimum {cfg['min_cohort']}")
+    ppo = load("ppo")
+    if flat(ppo, "task_hash") != hashes:
+        raise KeyError("PPO and JOINT cells are not paired case for case")
+    val = lambda cells, key: np.array([float(r[key]) if r[key] is not None else np.nan for r in flat(cells)])     # noqa: E731
+    sj, sp = val(joint, "sustained"), val(ppo, "sustained")
+    head = paired_interval((sp - sj)[mask], [m for m, k in zip(man, mask) if k])
+    thr = float(cfg["threshold"])
+    low, high = head["ci95"]
+    verdict = "supported" if low >= thr else ("refuted" if high < thr else "inconclusive")
+    q = vr.rank_bins(geo["inclination"], 4)
+    desc = {}
+    for name, cells, s in (("ppo", ppo, sp), ("joint", joint, sj)):
+        length, hits = val(cells, "length"), val(cells, "hit_steps")
+        desc[name] = {"cohort_success": float(s[mask].mean()), "success_by_inclination_quartile": [float(s[q == j].mean()) for j in range(4)],
+                      "cohort_retained_60_steps": float((length[mask] >= 60).mean()), "cohort_completed": float(val(cells, "completed")[mask].mean()),
+                      "cohort_hit_fraction": float((hits[mask] / np.maximum(1.0, length[mask])).mean()),
+                      "cohort_mean_abs_spin": float(np.nanmean(val(cells, "mean_abs_spin")[mask])), "success_all": float(s.mean())}
+    return {"paired_success_difference": head["mean"], "paired_success_difference_ci95": head["ci95"], "verdict": verdict, "threshold": thr,
+            "primary": head, "cohort_cases": int(mask.sum()), "cases": int(len(mask)), "cutoff_rad": cut,
+            "includes_zero": bool(low <= 0.0 <= high), "policies": desc,
+            "quartile_edges_rad_this_archive": [float(v) for v in np.quantile(geo["inclination"], [0.25, 0.5, 0.75])],
+            "pairs": {"both": int(((sp == 1) & (sj == 1) & mask).sum()), "ppo_only": int(((sp == 1) & (sj == 0) & mask).sum()),
+                      "joint_only": int(((sp == 0) & (sj == 1) & mask).sum()), "neither": int(((sp == 0) & (sj == 0) & mask).sum())},
+            "caveat": "PPO succeeding where JOINT fails does not show that a PPO prefix hands off to frozen JOINT (D-045: expert takeover broke the learner's grasp)"}
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 
 
 def build_manifests(protocol_cfg: dict) -> list[str]:
@@ -247,10 +376,10 @@ def run(protocol_cfg: dict, config_path: str, out_dir: str) -> dict:
     if study not in STUDIES:
         raise SystemExit(f"capture_archive_audit serves {STUDIES}, not {study!r}")
     os.makedirs(out_dir, exist_ok=True)
-    summary = {"study": study, "simulation": "none", "source": str(cfg["source_log_dir"]),
-               "estimator": "five training-block values, mean and t interval with 4 df"}
+    summary = {"study": study, "simulation": "none", "source": str(cfg["source_log_dir"])}
     try:
-        summary.update(slow_turnover(cfg, out_dir) if study == "capture_slow_turnover" else inclination_benefit(cfg, out_dir))
+        summary.update({"capture_slow_turnover": slow_turnover, "capture_inclination_benefit": inclination_benefit,
+                        "capture_bound_occupancy": bound_occupancy, "steep_ppo_feasibility": steep_ppo}[study](cfg, out_dir))
     except (FileNotFoundError, KeyError) as e:
         summary.update(verdict="inconclusive", missing=str(e))
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as f:
@@ -258,5 +387,5 @@ def run(protocol_cfg: dict, config_path: str, out_dir: str) -> dict:
     return summary
 
 
-__all__ = ["STUDIES", "block_interval", "build_manifests", "cohort_contrast", "cohort_mask", "endpoints", "geometry", "interaction",
+__all__ = ["STUDIES", "activations", "block_interval", "bound_occupancy", "occupancy", "paired_interval", "steep_ppo", "build_manifests", "cohort_contrast", "cohort_mask", "endpoints", "geometry", "interaction",
            "inclination_benefit", "make_controller", "run", "slow_turnover", "strata_of", "transitions"]

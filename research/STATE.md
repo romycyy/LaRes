@@ -1,6 +1,6 @@
 # Research state
 
-_Generated 2026-12-01T10:05:11 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
+_Generated 2026-12-01T10:16:12 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
 
 ## Direction
 
@@ -11,7 +11,7 @@ Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Mak
 | escalated | 0 |
 | analysed | 0 |
 | running | 0 |
-| approved | 0 |
+| approved | 3 |
 | proposed | 0 |
 | deferred | 30 |
 | decided | 99 |
@@ -19,7 +19,12 @@ Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Mak
 
 ## Needs attention
 
-- Nothing open. Next: `python scripts/research.py propose` (uses the direction above), then `triage`.
+- **R-146** [approved] Frozen capture-limiter occupancy audit
+  - `python scripts/research.py start R-146` then run its command
+- **R-147** [approved] 2. Test whether archived PPO escapes the steep-reset failure region
+  - `python scripts/research.py start R-147` then run its command
+- **R-148** [approved] Falsify signed-axis capture alignment on the frozen ORIENT endpoints
+  - `python scripts/research.py start R-148` then run its command
 
 ## Deferred (right idea, not now; `triage R-xxx` re-opens one)
 
@@ -74,11 +79,11 @@ Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Mak
 
 ## Last 5 triage rounds (full log: `research/triage.jsonl`)
 
-- R-144 round 3 · advisor approve / implementer approve → agreed (approved)
-- R-143 round 3 · advisor approve / implementer approve → agreed (approved)
-- R-144 round 2 · advisor revise / implementer revise → agreed (proposed)
-- R-143 round 2 · advisor revise / implementer revise → agreed (proposed)
-- R-145 round 2 · advisor reject / implementer reject → agreed (rejected)
+- R-148 round 3 · advisor approve / implementer approve → agreed (approved)
+- R-147 round 3 · advisor approve / implementer approve → agreed (approved)
+- R-146 round 3 · advisor approve / implementer approve → agreed (approved)
+- R-148 round 2 · advisor revise / implementer revise → agreed (proposed)
+- R-147 round 2 · advisor revise / implementer revise → agreed (proposed)
 
 ## Standing constraints
 

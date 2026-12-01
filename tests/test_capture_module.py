@@ -14,6 +14,15 @@ from lares.envs.isaac_pen_spin import cases  # noqa: E402
 from lares.envs.isaac_pen_spin import visual_report as vr  # noqa: E402
 
 
+def ref_action(ref, t):
+    """The fake root's action at call ``t`` (its stream is sequential, so replay it up to ``t``)."""
+    fresh = FakeJoint(ref.n, 9)
+    out = None
+    for _ in range(t + 1):
+        out = fresh(None, 0, None)
+    return out.numpy()
+
+
 class FakeJoint:
     """Stands in for the frozen root: a fixed action per call, the attributes the wrapper forwards."""
 
@@ -127,6 +136,29 @@ class TestController(unittest.TestCase):
             for t in range(65):
                 self.assertTrue(torch.equal(ctrl(obs, t, None), ref(None, t, None)))
 
+    def test_feature_scale_one_is_exact_and_others_follow_the_specification(self):
+        n, x = 5, np.random.default_rng(7).uniform(0, 1, cm.DIM)
+        vecs = np.random.default_rng(8).uniform(-1.5, 1.5, (n, 29))
+        obs, e = _obs(vecs), cm.reset_features(vr.reconstruct(vecs)["axis"])
+
+        def actions(*extra):
+            ctrl = cm.CaptureController("c", FakeJoint(n, 9), "orient", x, 0.5, *extra)
+            ctrl.reset(None)
+            return [ctrl(obs, t, None) for t in range(65)], ctrl
+
+        plain, _ = actions()
+        factual, ctrl = actions(1.0)
+        self.assertTrue(all(torch.equal(a, b) for a, b in zip(plain, factual)))          # R-148: +1 is the original, bit for bit
+        self.assertEqual(ctrl.params["capture_feature_scale"], 1.0)
+        for scale in (-1.0, 0.0):
+            got, ref = actions(scale)[0], FakeJoint(n, 9)
+            for t in (0, 20, 45, 59, 60):
+                want = np.clip(ref_action(ref, t) + cm.correction(x, "orient", scale * e, np.full(n, t), 0.5), -1, 1)
+                np.testing.assert_allclose(got[t].numpy(), want, atol=1e-7)
+        self.assertFalse(torch.equal(actions(-1.0)[0][0], plain[0]))
+        with self.assertRaises(ValueError):
+            cm.CaptureController("c", FakeJoint(n), "time", x, 0.5, -1.0)
+
     def test_per_environment_coordinates_and_reset(self):
         rng = np.random.default_rng(4)
         err, ctrl = self._run("orient", rng.uniform(0, 1, (6, cm.DIM)))
@@ -175,6 +207,48 @@ class TestRules(unittest.TestCase):
         self.assertEqual(cm.condition(cfg, "nominal"), {})
         with self.assertRaises(SystemExit):
             cm.blocks({"optimizer_seeds": [1, 2], "placement_seeds": [2, 3]})
+
+
+class TestSignStudy(unittest.TestCase):
+    CFG = {"optimizer_seeds": [1, 2, 3], "placement_seeds": [4, 5, 6], "sign_threshold": 0.04, "sign_seeds": [10, 11]}
+
+    def test_policies_and_registration(self):
+        self.assertEqual(cm.sign_policies(self.CFG)[:4], ["joint", "b0_orient.factual", "b0_orient.reversed", "b0_orient.zero"])
+        self.assertEqual(len(cm.sign_policies(self.CFG)), 1 + 3 * 3)
+        self.assertEqual(cm.VARIANTS, {"factual": 1.0, "reversed": -1.0, "zero": 0.0})
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        sys.path.insert(0, os.path.join(root, "scripts"))
+        import run_shadowhand_spin_stages as rs
+        from lares.envs.isaac_pen_spin import symbolic_reward as sr
+        from lares.utils.cli import load_yaml
+
+        self.assertEqual(rs.PEN_SPIN_STUDIES[cm.SIGN_STUDY], "capture_module")
+        blocks = load_yaml(os.path.join(root, "config", "shadowhand_spin_stages.yaml"))["research_protocols"]
+        src, sign = blocks[cm.STUDY], blocks[cm.SIGN_STUDY]
+        for key in ("amplitude", "rotation_scale", "joint_sha256", "confirmation_cases", "confirmation_manifest_template", "optimizer_seeds"):
+            self.assertEqual(sign[key], src[key])                                         # inherited, not restated
+        self.assertEqual(sign["endpoint_source"], src["log_dir"])
+        self.assertNotEqual(sign["log_dir"], src["log_dir"])
+        spent = set(src["rotation_confirmation_seeds"]) | set(src["nominal_confirmation_seeds"]) | set(src["optimizer_seeds"]) | set(src["placement_seeds"])
+        self.assertFalse(spent & set(sign["sign_seeds"]))
+        self.assertEqual(sr.config_sha256(src), "62c0669fd57e6cf556887459e899331e89363ec8735fb18bbfd359dd9d2efcdb")   # R-142's block is unchanged
+
+    def test_analysis_separates_reading_from_intercept(self):
+        rng = np.random.default_rng(0)
+        rate = {"joint": 0.50, "factual": 0.62, "reversed": 0.44, "zero": 0.56}
+        rows = {}
+        for m in range(8):
+            u = rng.random(256)                                                           # shared cases: common random numbers
+            row = lambda p: [{"sustained": bool(x < p), "completed": True} for x in u]   # noqa: E731
+            rows[f"s{m}"] = {"joint": row(rate["joint"]), **{f"b{k}_orient.{v}": row(rate[v] + 0.01 * k) for k in range(3) for v in cm.VARIANTS}}
+        out = cm.analyse_sign(rows, self.CFG)
+        self.assertAlmostEqual(out["paired_success_difference"], 0.18, delta=0.03)
+        self.assertEqual(out["primary"]["verdict"], "supported")
+        self.assertAlmostEqual(out["secondary"]["factual_minus_zero"]["mean"], 0.06, delta=0.03)
+        self.assertAlmostEqual(out["secondary"]["zero_minus_joint"]["mean"], 0.07, delta=0.03)
+        self.assertEqual(out["primary"]["df"], 2)
+        self.assertEqual(set(out["endpoints"]["b1_orient"]), {"factual_minus_reversed", "factual_minus_zero", "zero_minus_joint", "factual_minus_joint"})
+        self.assertEqual(out["policies"]["joint"]["cases"], 8 * 256)
 
 
 if __name__ == "__main__":

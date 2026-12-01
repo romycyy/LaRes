@@ -41,6 +41,8 @@ from lares.envs.isaac_pen_spin import cases  # noqa: E402
 from lares.utils.hashing import sha256_text  # noqa: E402
 
 STUDY = "capture_orientation"
+SIGN_STUDY = "capture_axis_sign"                              # R-148: frozen ORIENT endpoints with their reset features scaled
+VARIANTS = {"factual": 1.0, "reversed": -1.0, "zero": 0.0}   # the multiplier on the two transverse reset features
 ARMS = ("time", "orient")
 JOINT = "joint"
 CONDITIONS = ("rotation", "nominal")
@@ -139,16 +141,20 @@ class CaptureController:
     """Frozen JOINT plus the capture correction, behind the runner's controller interface and ``rm._rollout``'s
     training interface (``set_x`` takes one coordinate row or one per environment)."""
 
-    def __init__(self, name: str, inner, arm: str, x, amplitude: float):
+    def __init__(self, name: str, inner, arm: str, x, amplitude: float, feature_scale: float = 1.0):
         if arm not in ARMS:
             raise ValueError(f"unknown arm {arm!r}")
+        if float(feature_scale) != 1.0 and arm != "orient":
+            raise ValueError("only the orient arm reads reset features")
         self.inner, self.name, self.arm, self.amplitude = inner, name, arm, float(amplitude)
+        self.feature_scale = float(feature_scale)            # R-148: 1 factual (exact), -1 reversed, 0 intercepts only
         self._x = np.asarray(x, dtype=np.float64)
         self._stats = None
 
     @property
     def params(self):
-        out = {**self.inner.params, "capture": x_record(self._x, self.arm, self.amplitude) if self._x.ndim == 1 else {"arm": self.arm}}
+        out = {**self.inner.params, "capture": x_record(self._x, self.arm, self.amplitude) if self._x.ndim == 1 else {"arm": self.arm},
+               "capture_feature_scale": self.feature_scale}
         if self._stats is not None and self._stats["values"]:
             n = self._stats["values"]
             out["capture_activity"] = {"env_steps_in_window": int(n), "mean_abs_commanded": float(self._stats["commanded"] / n),
@@ -205,7 +211,7 @@ class CaptureController:
         a = self.inner(obs, t, ctx)
         first = self.step == 0
         if bool(first.any()):                                 # the reset orientation, held for the episode
-            self.e = torch.where(first.unsqueeze(1), self._reset_features(obs), self.e)
+            self.e = torch.where(first.unsqueeze(1), self._reset_features(obs) * self.feature_scale, self.e)
         s = self.step.to(self.dtype)
         env = ((CAPTURE_STEPS - s) / (CAPTURE_STEPS - HOLD_STEPS)).clamp(0.0, 1.0)
         one = torch.ones_like(s)
@@ -238,10 +244,10 @@ def joint_x(cfg: dict) -> np.ndarray:
     return np.asarray(entry["x"], dtype=float)
 
 
-def build(cfg: dict, name: str, arm: str, x) -> CaptureController:
+def build(cfg: dict, name: str, arm: str, x, feature_scale: float = 1.0) -> CaptureController:
     from lares.envs.isaac_pen_spin import recovery_module as rm
 
-    return CaptureController(name, rm.build(cfg, f"{name}:joint", joint_x(cfg)), arm, x, float(cfg["amplitude"]))
+    return CaptureController(name, rm.build(cfg, f"{name}:joint", joint_x(cfg)), arm, x, float(cfg["amplitude"]), feature_scale)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -280,8 +286,8 @@ def manifest_for(cfg: dict, seed) -> str:
 def build_manifests(protocol_cfg: dict) -> list[str]:
     from lares.eval.manifest import EvaluationManifest, assert_disjoint
 
-    mine = {manifest_for(protocol_cfg, s): cases.build_manifest(3, int(s), int(protocol_cfg["confirmation_cases"]), label="capture")
-            for s in sorted({s for c in CONDITIONS for s in seeds_for(protocol_cfg, c)})}
+    seeds = sign_seeds(protocol_cfg) if protocol_cfg.get("study") == SIGN_STUDY else sorted({s for c in CONDITIONS for s in seeds_for(protocol_cfg, c)})
+    mine = {manifest_for(protocol_cfg, s): cases.build_manifest(3, int(s), int(protocol_cfg["confirmation_cases"]), label="capture") for s in seeds}
     paths = sorted(glob.glob("config/manifests/pen_spin_stage3_*.yaml") + glob.glob("config/manifests/shadowhand_spin_*.yaml"))
     assert_disjoint(list(mine.values()) + [EvaluationManifest.load(p) for p in paths if p not in mine])
     return [p for p, m in mine.items() if cases.freeze_manifest(p, m)]
@@ -318,6 +324,12 @@ def make_controller(name: str, protocol_cfg: dict, out_dir: str | None = None):
     from lares.envs.isaac_pen_spin.frozen_robustness import Conditioned
 
     policy, _, cond = name.partition("@")
+    if "." in policy:                                        # R-148: ``b<k>_orient.<variant>@rotation``
+        base, _, variant = policy.partition(".")
+        if protocol_cfg.get("study") != SIGN_STUDY or policy not in sign_policies(protocol_cfg) or cond != "rotation":
+            raise ValueError(f"unknown cell {name!r}")
+        entry = sign_endpoints(protocol_cfg)[base]
+        return Conditioned(build(protocol_cfg, name, "orient", entry["x"], VARIANTS[variant]), name, condition(protocol_cfg, cond))
     if cond not in CONDITIONS or policy not in policies(protocol_cfg):
         raise ValueError(f"unknown cell {name!r}")
     if policy == JOINT:                                      # the root itself: no wrapper at all
@@ -326,6 +338,140 @@ def make_controller(name: str, protocol_cfg: dict, out_dir: str | None = None):
     if x_record(entry["x"], entry["arm"], entry["amplitude"])["sha256"] != entry["sha256"] or float(entry["amplitude"]) != float(protocol_cfg["amplitude"]):
         raise SystemExit("a stored capture endpoint does not match its hash")
     return Conditioned(build(protocol_cfg, name, entry["arm"], entry["x"]), name, condition(protocol_cfg, cond))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+#  R-148: the frozen ORIENT endpoints with their reset features reversed or zeroed (no training)
+# ---------------------------------------------------------------------------------------------------------------------
+
+
+def sign_seeds(cfg: dict) -> list[int]:
+    return [int(s) for s in cfg["sign_seeds"]]
+
+
+def sign_bases(cfg: dict) -> list[str]:
+    return [endpoint(k, "orient") for k in range(len(cfg["optimizer_seeds"]))]
+
+
+def sign_policies(cfg: dict) -> list[str]:
+    return [JOINT] + [f"{b}.{v}" for b in sign_bases(cfg) for v in VARIANTS]
+
+
+def sign_endpoints(cfg: dict) -> dict:
+    """R-142's frozen ORIENT endpoints, refused if a stored coordinate vector does not match its hash."""
+    ends = finalists(str(cfg["endpoint_source"]))
+    out = {}
+    for b in sign_bases(cfg):
+        e = ends.get(b)
+        if e is None or e["arm"] != "orient" or float(e["amplitude"]) != float(cfg["amplitude"]) \
+                or x_record(e["x"], e["arm"], e["amplitude"])["sha256"] != e["sha256"]:
+            raise SystemExit(f"{b}: not a frozen R-142 ORIENT endpoint")
+        out[b] = e
+    return out
+
+
+def analyse_sign(rows: dict, cfg: dict, geo: dict | None = None) -> dict:
+    """``rows[manifest][policy]`` -> factual minus reversed (registered), factual minus zero and zero minus JOINT
+    (Holm over two), each a two-level interval over endpoints x manifests; every endpoint's own contrasts."""
+    from lares.envs.isaac_pen_spin import symbolic_reward as sr
+    from lares.envs.isaac_pen_spin import training_replication as tr
+    from lares.envs.isaac_pen_spin.reset_mixture import diff_matrix
+    from lares.eval.stats import t_summary
+
+    bases = sign_bases(cfg)
+    name = lambda v: [f"{b}.{v}" for b in bases]            # noqa: E731
+    thr = float(cfg["sign_threshold"])
+
+    def level(a, b, t=0.0):
+        out = tr.two_level(diff_matrix(rows, a, b), t)
+        out["p_value"] = _p_value(out)
+        out["direction_established"] = bool(out["low"] is not None and (out["low"] > 0 or out["high"] < 0))
+        return out
+
+    head = level(name("factual"), name("reversed"), thr)
+    head["verdict"] = magnitude_verdict(head["low"], head["high"], thr)
+    secondary = {"factual_minus_zero": level(name("factual"), name("zero")), "zero_minus_joint": level(name("zero"), [JOINT] * len(bases))}
+    h = sr.holm({k: (1.0 if v["p_value"] is None else v["p_value"]) for k, v in secondary.items()})
+    for k, v in secondary.items():
+        v["holm"] = h[k]
+        v["established"] = bool(h[k]["rejects"])
+    flat = lambda p, key: np.array([float(r[key]) for m in rows.values() for r in m[p]])         # noqa: E731
+    table = {p: {"success": float(flat(p, "sustained").mean()), "drops": int((1.0 - flat(p, "completed")).sum()), "cases": int(len(flat(p, "sustained")))}
+             for p in sign_policies(cfg)}
+    per = {}
+    for b in bases:
+        f, r, z, j = (flat(q, "sustained") for q in (f"{b}.factual", f"{b}.reversed", f"{b}.zero", JOINT))
+        per[b] = {k: {"mean": ts["mean"], "ci95": [ts["low"], ts["high"]]} for k, ts in
+                  (("factual_minus_reversed", t_summary(f - r)), ("factual_minus_zero", t_summary(f - z)),
+                   ("zero_minus_joint", t_summary(z - j)), ("factual_minus_joint", t_summary(f - j)))}
+    out = {"paired_success_difference": head["mean"], "paired_success_difference_ci95": [head["low"], head["high"]], "primary": head,
+           "secondary": secondary, "factual_minus_joint": level(name("factual"), [JOINT] * len(bases)),
+           "policies": table, "endpoints": per,
+           "variants": {v: float(np.mean([table[f"{b}.{v}"]["success"] for b in bases])) for v in VARIANTS}, "joint": table[JOINT]["success"],
+           "precision_note": "five frozen endpoints x eight shared manifests: endpoint-level intervals have 4 degrees of freedom; JOINT's cell is shared by the endpoints"}
+    if geo is not None:
+        from lares.envs.isaac_pen_spin import visual_report as vr
+
+        for key in ("inclination", "rotation"):
+            q = vr.rank_bins(geo[key], 4)
+            out[f"by_{key}_quartile"] = {JOINT: [float(flat(JOINT, "sustained")[q == i].mean()) for i in range(4)],
+                                         **{v: [float(np.mean([flat(f"{b}.{v}", "sustained")[q == i].mean() for b in bases])) for i in range(4)] for v in VARIANTS},
+                                         "edges_rad": [float(x) for x in np.quantile(geo[key], [0.25, 0.5, 0.75])]}
+    return out
+
+
+def run_sign(cfg: dict, config_path: str, out_dir: str) -> dict:
+    from lares.envs.isaac_pen_spin import recovery_authority as ra
+    from lares.envs.isaac_pen_spin import recovery_module as rm
+    from lares.envs.isaac_pen_spin import symbolic_reward as sr
+    from lares.envs.isaac_pen_spin import visual_report as vr
+    from lares.envs.isaac_pen_spin.protocols import freeze_json, load_cell, study_cell
+    from lares.eval.manifest import EvaluationManifest
+
+    os.makedirs(out_dir, exist_ok=True)
+    descriptor = sr.check_reference(cfg)
+    ra.finalist_theta(cfg)
+    ra.normalization(cfg)
+    joint_x(cfg)
+    ends = sign_endpoints(cfg)
+    cfg_sha = sr.config_sha256(cfg)
+    mpaths = {s: cases.require_frozen(manifest_for(cfg, s)) for s in sign_seeds(cfg)}
+    cells = len(sign_policies(cfg)) * len(mpaths)
+    freeze_json(os.path.join(out_dir, "frozen_config.json"),
+                {"config_sha256": cfg_sha, "config": sr.frozen_config(cfg), "reference": descriptor, "policies": sign_policies(cfg), "variants": VARIANTS,
+                 "endpoints": {b: e["sha256"] for b, e in ends.items()}, "manifests": {str(s): p for s, p in mpaths.items()},
+                 "cells": cells, "scored_episodes": cells * int(cfg["confirmation_cases"])}, "frozen configuration")
+    if 2 * cells * int(cfg["confirmation_cases"]) > int(cfg["sign_start_ceiling"]):
+        raise SystemExit("the declared cells exceed the episode-start ceiling")
+    t_start, rows, vecs = time.time(), {}, []
+    cond = condition(cfg, "rotation")
+    for s, mpath in mpaths.items():
+        sub = os.path.join(out_dir, "cells", f"s{s}")
+        os.makedirs(sub, exist_ok=True)
+        rows[f"s{s}"] = {}
+        vecs.append(cases.scale_placements(cases.resolve_placements(EvaluationManifest.load(mpath)), cond))
+        for p in sign_policies(cfg):
+            if (time.time() - t_start) / 60.0 > float(cfg["sign_max_minutes"]):
+                raise SystemExit("the wall-clock ceiling was reached; rerun the driver to resume at the missing cell")
+            cell = os.path.join(sub, f"{p}_cell.json")
+            study_cell(cfg, config_path, mpath, f"{p}@rotation", cell, record_obs=False)
+            saved = rm._load(cell)
+            ok = saved["condition"] == cond and saved["controller_params"]["module"]["sha256"] == cfg["joint_sha256"]
+            if p != JOINT:
+                base, _, variant = p.partition(".")
+                ok = ok and saved["controller_params"]["capture"]["sha256"] == ends[base]["sha256"] \
+                    and float(saved["controller_params"]["capture_feature_scale"]) == VARIANTS[variant]
+            if not ok:
+                raise SystemExit(f"{cell}: not the frozen policy under its condition")
+            rows[f"s{s}"][p] = load_cell(cell)[1]
+    g = vr.reconstruct(np.concatenate(vecs))
+    summary = {"study": SIGN_STUDY, "config_sha256": cfg_sha, **analyse_sign(rows, cfg, {"inclination": g["inclination"], "rotation": g["rotation"]}),
+               "accounting": {"cells": cells, "scored_episodes": cells * int(cfg["confirmation_cases"]), "training": "none", "llm_calls": 0,
+                              "driver_wall_minutes_this_launch": (time.time() - t_start) / 60.0, "max_minutes": float(cfg["sign_max_minutes"])},
+               "limitation": "frozen endpoints of one study; one rotation scale (1.5); reversing a feature is out of the training distribution, "
+                             "so factual minus reversed bounds the response to orientation from above; factual minus zero is the reading's contribution"}
+    rm._dump(os.path.join(out_dir, "summary.json"), summary)
+    return summary
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -447,6 +593,8 @@ def run(protocol_cfg: dict, config_path: str, out_dir: str) -> dict:
     from lares.envs.isaac_pen_spin.protocols import freeze_json, load_cell, study_cell
 
     cfg = protocol_cfg
+    if cfg.get("study") == SIGN_STUDY:
+        return run_sign(cfg, config_path, out_dir)
     if os.path.normpath(out_dir) != os.path.normpath(str(cfg["log_dir"])):
         raise SystemExit("evaluation cells read the endpoints from the protocol's own log_dir; do not override it")
     os.makedirs(out_dir, exist_ok=True)

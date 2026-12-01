@@ -2015,7 +2015,7 @@ research_protocols:
   # with rotation draws x1.5), terminal means frozen with no selection, then ROOT and the ten endpoints on 12 fresh
   # manifests under rotation-only x1.5 and 24 under nominal resets. Everything below is frozen before any outcome.
   #   python scripts/run_shadowhand_spin_stages.py --study capture_orientation
-  capture_orientation:
+  capture_orientation: &capture_orientation_block
     log_dir: "logs/pen_spin/r142_capture_orientation"
     incumbent_asset: "config/pen_spin/d058_fixed_stroke_incumbent"
     reference_descriptor: "config/pen_spin/symbolic_reward_reference/reference.json"
@@ -2082,3 +2082,40 @@ research_protocols:
     blocks: 5
     rotation_strata: 3
     threshold: 0.04
+  # R-146 (archive only; no Isaac, no simulation): how many of an R-142 ORIENT endpoint's six synergy activations sit at
+  # the module's +/-1 limiter, steepest inclination quartile minus the third, from frozen coefficients and reconstructed
+  # reset features (capture_archive_audit.py). The final action clamp and delivered authority are not measured.
+  #   python scripts/run_shadowhand_spin_stages.py --study capture_bound_occupancy
+  capture_bound_occupancy:
+    log_dir: "logs/pen_spin/r146_capture_bound_occupancy"
+    pool_seed: 0
+    source_log_dir: "logs/pen_spin/r142_capture_orientation"
+    manifests: 12
+    blocks: 5
+    threshold: 0.15
+  # R-147 (archive only; no Isaac, no simulation): archived PPO minus frozen JOINT on R-137's rotation-only cases whose
+  # reconstructed inclination exceeds D-099's upper quartile edge (capture_archive_audit.py). The cohort is written from
+  # placement vectors alone before any outcome is read.
+  #   python scripts/run_shadowhand_spin_stages.py --study steep_ppo_feasibility
+  steep_ppo_feasibility:
+    log_dir: "logs/pen_spin/r147_steep_ppo"
+    pool_seed: 0
+    source_log_dir: "logs/pen_spin/r137_tilt_reset"
+    cells: "logs/pen_spin/r137_tilt_reset/cells/s*/{policy}@tilt_only_cell.json"
+    manifests: 4
+    inclination_cutoff_rad: 0.8827
+    min_cohort: 60
+    threshold: 0.15
+  # R-148 (no training, no LLM): R-142's five frozen ORIENT endpoints on eight fresh rotation-only x1.5 manifests with
+  # their two transverse reset features as trained (factual), sign-reversed, or zeroed (intercepts only), plus frozen
+  # JOINT (capture_module.py, run_sign). Every constant is inherited from the capture_orientation block.
+  #   python scripts/run_shadowhand_spin_stages.py --study capture_axis_sign
+  capture_axis_sign:
+    <<: *capture_orientation_block
+    log_dir: "logs/pen_spin/r148_capture_axis_sign"
+    endpoint_source: "logs/pen_spin/r142_capture_orientation"
+    pool_seed: 5420
+    sign_seeds: [5420, 5421, 5422, 5423, 5424, 5425, 5426, 5427]
+    sign_threshold: 0.04
+    sign_start_ceiling: 60000
+    sign_max_minutes: 120

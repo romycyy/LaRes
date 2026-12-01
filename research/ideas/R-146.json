@@ -1,0 +1,173 @@
+{
+  "id": "R-146",
+  "title": "Frozen capture-limiter occupancy audit",
+  "hypothesis": "Steep reset-axis features drive more of ORIENT's six frozen synergy activations into their module limiter than third-quartile features.",
+  "prediction": {
+    "metric": "gate_statistics",
+    "direction": "increase",
+    "threshold": 0.15,
+    "against": "the third physical-inclination quartile of the same five R-142 ORIENT endpoints (D-099's fixed boundaries)",
+    "rationale": "Per case, the fraction of an endpoint's six synergy activations clip(c_k . [1, e1, e2], -1, 1) that sit at the +/-1 limiter, computed from frozen coefficients and reconstructed reset features; steepest quartile mean minus third quartile mean, one contrast per endpoint, t interval over the five contrasts with 4 df. Deterministic archive arithmetic within an endpoint, not per-step or per-case replication. It says nothing about delivered authority."
+  },
+  "protocol": {
+    "script": "scripts/run_shadowhand_spin_stages.py",
+    "config": "config/shadowhand_spin_stages.yaml",
+    "command": "gpu run python scripts/run_shadowhand_spin_stages.py --study capture_bound_occupancy",
+    "seeds": [],
+    "manifests": [],
+    "episodes": 0,
+    "llm_calls": 0,
+    "code_changes": [
+      "lares/envs/isaac_pen_spin/capture_archive_audit.py: a third archive-only study, capture_bound_occupancy. Inputs: logs/pen_spin/r142_capture_orientation/finalists.json (the five ORIENT endpoints' frozen coordinates, hash-checked with capture_module.x_record) and the 12 rotated confirmation manifests' placement vectors; no outcome is read by the registered measure.",
+      "Per case: reset geometry through visual_report.reconstruct under the cells' recorded condition, features through capture_module.reset_features, activations through capture_module.coefficients; occupancy = fraction of the six activations with |c_k . phi| >= 1. Quartiles of inclination with D-099's rule (visual_report.rank_bins over the 1,536 pooled cases). Registered: steepest minus third quartile mean occupancy per endpoint, five values, t with 4 df, threshold +0.15.",
+      "Reported separately: the fraction of cases whose reset feature itself is clipped (possible only above 67.5 degrees of inclination), occupancy in all four quartiles per endpoint, mean |activation|, and per-synergy occupancy. Descriptive only: sustained success of each endpoint in the steepest quartile split by whether any activation is at the limiter.",
+      "Explicitly unmeasured: truncation at the final action clamp and delivered capture authority. The cells' .extra.npz is the inner recovery module's telemetry, not capture telemetry, and JOINT's per-step action is not archived; only R-142's cell-level executed/commanded ratio (0.80 to 0.96) exists and is quoted, not recomputed.",
+      "config block capture_bound_occupancy, registry entry, tests in tests/test_capture_archive_audit.py; a section in scripts/capture_audit_report.py with an occupancy bar chart and reconstructed activation values for fixed-order cases (the first three cases of the first manifest in each of the two upper quartiles), labelled as reconstructions. Neither outcome opens V2 or authorises training."
+    ],
+    "needs_gpu": false,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "An upper interval bound below +0.15 refutes the predicted magnitude; an interval including zero establishes no directional difference.",
+  "cost_estimate": {
+    "episodes": 0,
+    "llm_calls": 0,
+    "wall_time_minutes": 15
+  },
+  "open_question_refs": [
+    2
+  ],
+  "briefing_sha256": "8390e0941569d9577395d9188681ee9d88c1b4c16c67c08cd24f586eb5826868",
+  "proposal_call_id": "call_00352",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-01T10:16:07",
+    "advisor_call_id": "call_00357",
+    "round": 3,
+    "note": "Steep reset-axis features may push frozen ORIENT synergies into their limiter more often, testing a parameterization constraint that D-099 did not measure. I accept the implementer's registered-runner correction and distinction between capture-limiter occupancy and unavailable delivered-command trun"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:16:07",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 3: both say approve"
+    }
+  ],
+  "created_at": "2026-12-01T10:09:30",
+  "direction": "Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Make the first deliverable a reproducible visual report: matched nominal and rotated-reset rollouts, failures, and synchronized telemetry. Audit the distinction between reset quaternion rotation and physical pen-axis inclination. Next test a bounded orientation-conditioned capture module with authority during the first 60 control steps, leaving the trained rolling residual and later re-capture module frozen. Use shared-placement ARS and full-episode outcomes. Compare with an equally budgeted time-only capture control. If this family cannot reach a successful hand-off state, test a locally trained capture option or optimized short prefixes whose value is measured by completing the episode with frozen JOINT. Defer new LLM structure comparisons until ranking reliability is established. Preserve the benchmark, all frozen assets, the final-test lock, and the existing advisor/implementer agreement process. Impose no new global budget ceiling; each protocol must declare finite costs. Produce visual artifacts after each decided study, including negative results.",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This archive-only audit distinguishes disproportionate capture-output truncation from the inclination-dependent failures already observed, at 0 simulator episodes and 0 LLM calls. Its weakest point is that truncation cannot establish lost delivered authority or predict benefit from relaxing bounds; the protocol correctly preserves those limits. The predicted gate_statistics increase of 0.15 against the third inclination quartile is falsified at that magnitude if its upper confidence bound is below 0.15; an interval including zero establishes no difference.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00353",
+          "briefing_sha256": "6a84475acd66fa01d03dc936df37048b29e4e18f5d43664d748c0f0ababfa8bf",
+          "at": "2026-12-01T10:10:46"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Worth doing, but two things in the protocol are wrong. (1) The command invents flags on the report-page script; register it like R-143/R-144: script scripts/run_shadowhand_spin_stages.py, config config/shadowhand_spin_stages.yaml, command 'gpu run python scripts/run_shadowhand_spin_stages.py --study capture_bound_occupancy', code in capture_archive_audit.py. (2) What the archive holds: I checked the cells. The .extra.npz of an R-142 cell is the inner recovery module's telemetry (proposed, executed, saturated_fraction per joint), not the capture module's per-step command, and JOINT's per-step action is not archived, so truncation at the final action clamp (a + correction clipped to [-1, 1]) cannot be measured per case; only the cell-level executed/commanded ratio exists and it is already recorded (0.80 to 0.96, the same under rotation and nominal). What is exactly computable, with no simulation, is the module's own limiter: for ORIENT the activation of synergy k is clip(c_k . [1, e1, e2], -1, 1) with e held for the episode, so from finalists.json and each case's reset features (reset_features of the reconstructed axis) I can compute, per case, how many of the six synergy activations sit at the +/-1 clip and whether the feature itself is clipped (|axis component| / sin 67.5deg > 1, which starts only above 67.5 degrees of inclination). Register that as the measure: fraction of the six activations at the limiter, steepest quartile minus third quartile (D-099's edges), one value per endpoint, five endpoints, t interval with 4 df, threshold +0.15. State that it is deterministic arithmetic on frozen coefficients (no sampling noise within an endpoint), that it says nothing about delivered authority, and that the final-clamp truncation is unmeasured in this archive.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:11:20"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "This remains a useful zero-episode diagnostic of whether the capture parameterization saturates disproportionately on steep resets. I accept both implementer objections: reuse the registered study runner, and measure frozen synergy-limiter occupancy rather than unavailable per-step delivered-command truncation. Its weakest point is causal interpretation: activation saturation cannot establish lost delivered authority, explain failure, or justify relaxing bounds by itself.",
+          "suggested_changes": [
+            "Register the study through scripts/run_shadowhand_spin_stages.py and config/shadowhand_spin_stages.yaml, extending the existing capture_archive_audit.py implementation; use command 'gpu run python scripts/run_shadowhand_spin_stages.py --study capture_bound_occupancy'.",
+            "Retitle the study as a frozen capture-limiter occupancy audit. Replace the hypothesis with: 'Steep reset-axis features drive more of ORIENT's six frozen synergy activations into their module limiter than third-quartile features.'",
+            "Define the prediction as gate_statistics increasing by at least 0.15 for the steepest physical-inclination quartile against the third quartile of the same five R-142 ORIENT endpoints, using D-099's fixed boundaries. Compute each case's fraction of six activations at the +/-1 limiter from frozen coefficients and reconstructed reset features; report feature clipping separately.",
+            "Compute one steepest-minus-third-quartile contrast per endpoint and a t interval over the five contrasts with 4 degrees of freedom. State that these are deterministic archive calculations within each endpoint, not independent per-step or per-case replications. Set falsified_by to an upper interval bound below 0.15; an interval including zero establishes no directional difference.",
+            "Explicitly mark final-action-clamp truncation and delivered capture authority as unmeasured; do not relabel the archived recovery telemetry as capture telemetry. Produce the HTML report, endpoint estimates, occupancy plots and fixed-case reconstructed activation traces, including negative results and clear reconstruction labels. Neither outcome opens V2 or authorizes training.",
+            "Retain the finite estimate of 0 simulator episodes, 0 LLM calls and 15 minutes, with no new seeds, replay rollouts or final-test access; preserve all frozen assets."
+          ],
+          "priority": 1,
+          "call_id": "call_00354",
+          "briefing_sha256": "27efccedfca4ee0e1f7a7d23445df0b6e46d1955568613300f44e175ad084979",
+          "at": "2026-12-01T10:11:59"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed revise; I will apply the listed changes as written.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:14:01"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "Steep reset-axis features may push frozen ORIENT synergies into their limiter more often, testing a parameterization constraint that D-099 did not measure. I accept the implementer's registered-runner correction and distinction between capture-limiter occupancy and unavailable delivered-command truncation; both agreed revisions are now present. The prediction remains gate_statistics increasing by at least 0.15 in the steepest versus third physical-inclination quartile of the same five endpoints, using five endpoint contrasts and a t interval with 4 df; an upper bound below 0.15 falsifies the magnitude, while an interval including zero establishes no directional difference. Occupancy cannot establish lost delivered authority or justify relaxing bounds, but the finite cost of 0 simulator episodes, 0 LLM calls and 15 minutes makes this a worthwhile archive-only diagnostic.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00357",
+          "briefing_sha256": "8f25c7f3c28553590f12a8f81c54cfd32c412c47c9dd33404724c857a0d0e202",
+          "at": "2026-12-01T10:15:14"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol is runnable, its measure and interval are frozen, its limits are stated and nothing downstream is authorised.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:16:07"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 3
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-01T10:14:44",
+      "round": 2,
+      "patch": {
+        "title": "Frozen capture-limiter occupancy audit",
+        "hypothesis": "Steep reset-axis features drive more of ORIENT's six frozen synergy activations into their module limiter than third-quartile features.",
+        "prediction": {
+          "metric": "gate_statistics",
+          "direction": "increase",
+          "threshold": 0.15,
+          "against": "the third physical-inclination quartile of the same five R-142 ORIENT endpoints (D-099's fixed boundaries)",
+          "rationale": "Per case, the fraction of an endpoint's six synergy activations clip(c_k . [1, e1, e2], -1, 1) that sit at the +/-1 limiter, computed from frozen coefficients and reconstructed reset features; steepest quartile mean minus third quartile mean, one contrast per endpoint, t interval over the five contrasts with 4 df. Deterministic archive arithmetic within an endpoint, not per-step or per-case replication. It says nothing about delivered authority."
+        },
+        "falsified_by": "An upper interval bound below +0.15 refutes the predicted magnitude; an interval including zero establishes no directional difference.",
+        "protocol": {
+          "script": "scripts/run_shadowhand_spin_stages.py",
+          "config": "config/shadowhand_spin_stages.yaml",
+          "command": "gpu run python scripts/run_shadowhand_spin_stages.py --study capture_bound_occupancy",
+          "seeds": [],
+          "manifests": [],
+          "episodes": 0,
+          "llm_calls": 0,
+          "needs_gpu": false,
+          "needs_llm": false,
+          "code_changes": [
+            "lares/envs/isaac_pen_spin/capture_archive_audit.py: a third archive-only study, capture_bound_occupancy. Inputs: logs/pen_spin/r142_capture_orientation/finalists.json (the five ORIENT endpoints' frozen coordinates, hash-checked with capture_module.x_record) and the 12 rotated confirmation manifests' placement vectors; no outcome is read by the registered measure.",
+            "Per case: reset geometry through visual_report.reconstruct under the cells' recorded condition, features through capture_module.reset_features, activations through capture_module.coefficients; occupancy = fraction of the six activations with |c_k . phi| >= 1. Quartiles of inclination with D-099's rule (visual_report.rank_bins over the 1,536 pooled cases). Registered: steepest minus third quartile mean occupancy per endpoint, five values, t with 4 df, threshold +0.15.",
+            "Reported separately: the fraction of cases whose reset feature itself is clipped (possible only above 67.5 degrees of inclination), occupancy in all four quartiles per endpoint, mean |activation|, and per-synergy occupancy. Descriptive only: sustained success of each endpoint in the steepest quartile split by whether any activation is at the limiter.",
+            "Explicitly unmeasured: truncation at the final action clamp and delivered capture authority. The cells' .extra.npz is the inner recovery module's telemetry, not capture telemetry, and JOINT's per-step action is not archived; only R-142's cell-level executed/commanded ratio (0.80 to 0.96) exists and is quoted, not recomputed.",
+            "config block capture_bound_occupancy, registry entry, tests in tests/test_capture_archive_audit.py; a section in scripts/capture_audit_report.py with an occupancy bar chart and reconstructed activation values for fixed-order cases (the first three cases of the first manifest in each of the two upper quartiles), labelled as reconstructions. Neither outcome opens V2 or authorises training."
+          ]
+        }
+      },
+      "note": "Agreed revision applied as listed by the advisor in round 2."
+    }
+  ]
+}

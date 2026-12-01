@@ -65,11 +65,36 @@ class TestAudit(unittest.TestCase):
 
         for name in ca.STUDIES:
             self.assertEqual(rs.PEN_SPIN_STUDIES[name], "capture_archive_audit")
+            self.assertIn("source_log_dir", PROTOCOLS[name])
+        for name in ca.STUDIES[:3]:
             self.assertEqual(PROTOCOLS[name]["source_log_dir"], PROTOCOLS["capture_orientation"]["log_dir"])
             self.assertEqual(PROTOCOLS[name]["manifests"], len(PROTOCOLS["capture_orientation"]["rotation_confirmation_seeds"]))
+        self.assertEqual(PROTOCOLS["steep_ppo_feasibility"]["source_log_dir"], PROTOCOLS["tilt_reset_robustness"]["log_dir"])
         self.assertEqual(ca.build_manifests({}), [])
         with self.assertRaises(SystemExit):
             ca.make_controller("x", {})
+
+    def test_limiter_occupancy_counts_activations_at_the_bound(self):
+        from lares.envs.isaac_pen_spin import capture_module as cm
+
+        coef = np.zeros((cm.K, cm.F))
+        coef[0] = [0.0, 1.0, 1.0]                 # reaches 1 only when e1 + e2 >= 1
+        coef[1] = [1.0, 0.0, 0.0]                 # a constant at the limiter everywhere
+        x = (coef.reshape(-1) + 1.0) / 2.0
+        act = ca.activations(x, np.array([[0.0, 0.0], [0.6, 0.6], [-1.0, -1.0]]))
+        self.assertEqual(act.shape, (3, cm.K))
+        np.testing.assert_allclose(act[:, 0], [0.0, 1.2, -2.0])
+        np.testing.assert_allclose(ca.occupancy(act), [1 / 6, 2 / 6, 2 / 6])
+        # the unclipped activation, clipped, is what the controller's own correction uses
+        got = cm.correction(x, "orient", np.array([[0.6, 0.6]]), np.array([0.0]), 0.5)
+        np.testing.assert_allclose(got, 0.5 * (np.clip(act[1], -1, 1) @ cm.synergy_matrix())[None, :])
+
+    def test_paired_interval_reports_cases_and_manifest_means(self):
+        d = np.array([1, 1, 0, 0, 1, 0, 1, 1.0])
+        got = ca.paired_interval(d, ["a", "a", "a", "a", "b", "b", "b", "b"])
+        self.assertAlmostEqual(got["mean"], 0.625)
+        self.assertEqual((got["cases"], got["manifests"]), (8, 2))
+        self.assertLess(got["manifest_clustered_ci95"][0], got["ci95"][0])
 
     def test_a_missing_archive_is_inconclusive(self):
         import tempfile

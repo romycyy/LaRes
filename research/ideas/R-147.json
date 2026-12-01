@@ -1,0 +1,171 @@
+{
+  "id": "R-147",
+  "title": "2. Test whether archived PPO escapes the steep-reset failure region",
+  "hypothesis": "PPO's state-dependent acquisition preserves successful rolling at steep physical inclinations where JOINT's acquisition fails, indicating a controller-specific rather than universal task limitation.",
+  "prediction": {
+    "metric": "paired_success_difference",
+    "direction": "increase",
+    "threshold": 0.15,
+    "against": "R-137 frozen JOINT on the matched rotation-only 1.5x cases with reconstructed inclination above 0.8827 rad",
+    "rationale": "Archived PPO minus frozen JOINT on identical cases, sustained success by cases.sustained as archived. A 0.15 advantage in the steepest region would give a feasibility reference for a user-authorised steep-capture study; it does not show that a PPO prefix hands off to frozen JOINT."
+  },
+  "protocol": {
+    "script": "scripts/run_shadowhand_spin_stages.py",
+    "config": "config/shadowhand_spin_stages.yaml",
+    "command": "gpu run python scripts/run_shadowhand_spin_stages.py --config config/shadowhand_spin_stages.yaml --study steep_ppo_feasibility",
+    "seeds": [],
+    "manifests": [],
+    "episodes": 0,
+    "llm_calls": 0,
+    "code_changes": [
+      "lares/envs/isaac_pen_spin/capture_archive_audit.py: a fourth archive-only study, steep_ppo_feasibility, reading the R-137 archive on the box (logs/pen_spin/r137_tilt_reset: the ppo and joint cells under the rotation-only condition on its four manifests, paired by task hash). Missing or unpaired cells give inconclusive; nothing is rerun and R-141's replays are not pooled.",
+      "Cohort fixed before outcomes: cases whose reconstructed long-axis inclination (visual_report.reconstruct on the scaled placement vectors) exceeds 0.8827 rad, D-099's upper quartile edge; written to cohort.json with counts per manifest. Fewer than 60 matched cases gives inconclusive without changing the cutoff.",
+      "Registered: PPO minus JOINT sustained success in the cohort, case-level paired t interval (primary), manifest-clustered t interval on four manifest means (sensitivity, 3 df), threshold +0.15.",
+      "Descriptive: PPO and JOINT sustained success in all four inclination quartiles (R-137's own quartiles and D-099's edges), first-60-step retention (episode length at least 60), mean per-step hit fraction, mean |axial rate| in the final second. Prior exposure registered: the implementer knows R-137's aggregates (PPO 0.893, JOINT 0.553 on rotation-only resets) and JOINT's inclination quartiles from D-096, not PPO by inclination.",
+      "config block steep_ppo_feasibility, registry entry, tests; a section in scripts/capture_audit_report.py (quartile bar chart, cohort table, links to the existing R-141 videos of the fixed cases where they fall in the cohort). No V2, teacher or hand-off claim follows."
+    ],
+    "needs_gpu": false,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "A primary (case-level paired t) upper interval bound below +0.15 refutes the predicted magnitude; an interval including zero supplies no evidence of an advantage; an interval spanning +0.15 leaves the magnitude inconclusive. No across-manifest reliability is claimed if the manifest-clustered sensitivity interval includes zero.",
+  "cost_estimate": {
+    "episodes": 0,
+    "llm_calls": 0,
+    "wall_time_minutes": 20
+  },
+  "open_question_refs": [
+    2
+  ],
+  "briefing_sha256": "8390e0941569d9577395d9188681ee9d88c1b4c16c67c08cd24f586eb5826868",
+  "proposal_call_id": "call_00352",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-01T10:16:09",
+    "advisor_call_id": "call_00358",
+    "round": 3,
+    "note": "This archive comparison tests whether PPO's state-dependent acquisition preserves feasibility in the steep-inclination region that the aggregate PPO results and capture-family audits did not settle. I accept the implementer's sustained-success endpoint, outcome-blind inclination cutoff, minimum 60 m"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:16:09",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 3: both say approve"
+    }
+  ],
+  "created_at": "2026-12-01T10:09:30",
+  "direction": "Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Make the first deliverable a reproducible visual report: matched nominal and rotated-reset rollouts, failures, and synchronized telemetry. Audit the distinction between reset quaternion rotation and physical pen-axis inclination. Next test a bounded orientation-conditioned capture module with authority during the first 60 control steps, leaving the trained rolling residual and later re-capture module frozen. Use shared-placement ARS and full-episode outcomes. Compare with an equally budgeted time-only capture control. If this family cannot reach a successful hand-off state, test a locally trained capture option or optimized short prefixes whose value is measured by completing the episode with frozen JOINT. Defer new LLM structure comparisons until ranking reliability is established. Preserve the benchmark, all frozen assets, the final-test lock, and the existing advisor/implementer agreement process. Impose no new global budget ceiling; each protocol must declare finite costs. Produce visual artifacts after each decided study, including negative results.",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This tests whether PPO's previously observed aggregate robustness extends into the specific steep-inclination region left unresolved by D-099, using existing matched outcomes for 0 simulator episodes and 0 LLM calls. Its weakest point is that PPO success cannot establish a successful PPO-prefix hand-off to frozen JOINT, which the protocol explicitly disclaims. The predicted paired_success_difference increase of 0.15 against matched R-137 JOINT is falsified at that magnitude if the upper paired interval bound is below 0.15; an interval including zero supplies no evidence of an advantage.",
+          "suggested_changes": [],
+          "priority": 2,
+          "call_id": "call_00353",
+          "briefing_sha256": "6a84475acd66fa01d03dc936df37048b29e4e18f5d43664d748c0f0ababfa8bf",
+          "at": "2026-12-01T10:10:46"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Approve the question (is the steep region feasible for any controller we have), revise three points. (1) Runnable command and module as above: 'gpu run python scripts/run_shadowhand_spin_stages.py --study steep_ppo_feasibility' in capture_archive_audit.py; the R-137 cells exist only on the box, so it must run there. (2) Outcome: the registered success rule everywhere in this project is sustained success (cases.sustained); 'full-360-step mean task success' is a different, softer quantity that no earlier decision used and that would flatter a controller that rolls and then drops. Use sustained success for the registered contrast and report the per-step hit fraction only as a description. (3) Cohort and interval: fix the cohort as R-137 rotation-only cases with reconstructed inclination above D-099's upper quartile edge (0.8827 rad) from placement vectors before outcomes; that is roughly 130 of 512 cases on four manifests, so a manifest-clustered interval has 3 df and will be wide; register the case-level paired t interval as primary (PPO and JOINT ran the identical cases) with the manifest-level one as a sensitivity check, and require at least 60 cohort cases. Prior exposure: I know the R-137 aggregates (PPO 0.893, JOINT 0.553 on rotation-only resets) and JOINT's inclination quartiles from D-096; I have not seen PPO by inclination. Also report PPO and JOINT by all four inclination quartiles and the first-60-step retention.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:11:22"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "This archive-only comparison would test whether PPO supplies a steep-reset feasibility reference, but cannot establish that a PPO prefix hands off successfully to frozen JOINT. I accept the corrected runner, archived cases.sustained endpoint, outcome-blind 0.8827-rad cutoff and minimum cohort size: these preserve the existing measurement rather than introduce a softer success definition. I also accept case-level paired inference for this archived placement comparison, with the four-manifest sensitivity interval reported prominently; disagreement between intervals would limit generalization beyond these cases.",
+          "suggested_changes": [
+            "Use `gpu run python scripts/run_shadowhand_spin_stages.py --config config/shadowhand_spin_stages.yaml --study steep_ppo_feasibility`, extending the existing capture_archive_audit.py implementation rather than adding another runner.",
+            "Register paired_success_difference, direction increase, threshold 0.15, comparing archived PPO against matched R-137 frozen JOINT using cases.sustained with its existing definition; report per-step success fractions only descriptively.",
+            "Before inspecting cohort outcomes, select R-137 rotation-only 1.5x cases with reconstructed physical inclination above 0.8827 rad. Require at least 60 matched cases; otherwise report inconclusive without changing the cutoff. Report counts by manifest and disclose the stated prior aggregate exposure.",
+            "Register the case-level paired t interval as primary and the manifest-clustered interval as sensitivity. Set falsified_by to a primary upper interval bound below 0.15; an interval including zero supplies no evidence of an advantage, and an interval spanning 0.15 leaves the predicted magnitude inconclusive. Do not claim across-manifest reliability if the sensitivity interval includes zero.",
+            "Retain all-quartile comparisons, first-60-step retention and subsequent rolling descriptions, plus fixed-order visual cases and synchronized archived telemetry including failures. Do not pool R-141 replays as independent observations or authorize V2, a teacher, or a hand-off claim from this result.",
+            "Retain the finite cost of 0 simulator episodes, 0 LLM calls and approximately 20 minutes on the remote box, with no seed allocation. Missing archive data must be reported rather than triggering replacement rollouts; preserve the final-test lock."
+          ],
+          "priority": 1,
+          "call_id": "call_00355",
+          "briefing_sha256": "e7548a79fb9be96001ee54ab330181a9e425378eb980c20154c9f3b53bf509a4",
+          "at": "2026-12-01T10:12:59"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed revise; I will apply the listed changes as written.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:14:03"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This archive comparison tests whether PPO's state-dependent acquisition preserves feasibility in the steep-inclination region that the aggregate PPO results and capture-family audits did not settle. I accept the implementer's sustained-success endpoint, outcome-blind inclination cutoff, minimum 60 matched cases, and case-level primary interval with four-manifest sensitivity; those revisions are now incorporated. The registered paired_success_difference prediction is an increase of at least 0.15 for PPO against matched R-137 JOINT: an upper interval bound below 0.15 refutes that magnitude, and an interval including zero supplies no evidence of advantage. At 0 simulator episodes, 0 LLM calls and approximately 20 minutes, this is a worthwhile next spend, but it cannot establish PPO-prefix hand-off to JOINT or across-manifest reliability when the sensitivity interval includes zero.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00358",
+          "briefing_sha256": "7050b807945fa910acd710c0796b7a3cf1cdb3b70525385f1accdf5e8f42092f",
+          "at": "2026-12-01T10:15:36"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol is runnable, its measure and interval are frozen, its limits are stated and nothing downstream is authorised.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:16:09"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 3
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-01T10:14:46",
+      "round": 2,
+      "patch": {
+        "prediction": {
+          "metric": "paired_success_difference",
+          "direction": "increase",
+          "threshold": 0.15,
+          "against": "R-137 frozen JOINT on the matched rotation-only 1.5x cases with reconstructed inclination above 0.8827 rad",
+          "rationale": "Archived PPO minus frozen JOINT on identical cases, sustained success by cases.sustained as archived. A 0.15 advantage in the steepest region would give a feasibility reference for a user-authorised steep-capture study; it does not show that a PPO prefix hands off to frozen JOINT."
+        },
+        "falsified_by": "A primary (case-level paired t) upper interval bound below +0.15 refutes the predicted magnitude; an interval including zero supplies no evidence of an advantage; an interval spanning +0.15 leaves the magnitude inconclusive. No across-manifest reliability is claimed if the manifest-clustered sensitivity interval includes zero.",
+        "protocol": {
+          "script": "scripts/run_shadowhand_spin_stages.py",
+          "config": "config/shadowhand_spin_stages.yaml",
+          "command": "gpu run python scripts/run_shadowhand_spin_stages.py --config config/shadowhand_spin_stages.yaml --study steep_ppo_feasibility",
+          "seeds": [],
+          "manifests": [],
+          "episodes": 0,
+          "llm_calls": 0,
+          "needs_gpu": false,
+          "needs_llm": false,
+          "code_changes": [
+            "lares/envs/isaac_pen_spin/capture_archive_audit.py: a fourth archive-only study, steep_ppo_feasibility, reading the R-137 archive on the box (logs/pen_spin/r137_tilt_reset: the ppo and joint cells under the rotation-only condition on its four manifests, paired by task hash). Missing or unpaired cells give inconclusive; nothing is rerun and R-141's replays are not pooled.",
+            "Cohort fixed before outcomes: cases whose reconstructed long-axis inclination (visual_report.reconstruct on the scaled placement vectors) exceeds 0.8827 rad, D-099's upper quartile edge; written to cohort.json with counts per manifest. Fewer than 60 matched cases gives inconclusive without changing the cutoff.",
+            "Registered: PPO minus JOINT sustained success in the cohort, case-level paired t interval (primary), manifest-clustered t interval on four manifest means (sensitivity, 3 df), threshold +0.15.",
+            "Descriptive: PPO and JOINT sustained success in all four inclination quartiles (R-137's own quartiles and D-099's edges), first-60-step retention (episode length at least 60), mean per-step hit fraction, mean |axial rate| in the final second. Prior exposure registered: the implementer knows R-137's aggregates (PPO 0.893, JOINT 0.553 on rotation-only resets) and JOINT's inclination quartiles from D-096, not PPO by inclination.",
+            "config block steep_ppo_feasibility, registry entry, tests; a section in scripts/capture_audit_report.py (quartile bar chart, cohort table, links to the existing R-141 videos of the fixed cases where they fall in the cohort). No V2, teacher or hand-off claim follows."
+          ]
+        }
+      },
+      "note": "Agreed revision applied as listed by the advisor in round 2."
+    }
+  ]
+}

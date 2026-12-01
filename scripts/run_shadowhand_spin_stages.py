@@ -85,6 +85,9 @@ PEN_SPIN_STUDIES = {
     "v0_visual_report": "visual_report",                           # R-141 (cells of the replay-verified visual report; driver: scripts/isaac/v0_visual_report.py)
     "capture_slow_turnover": "capture_archive_audit",              # R-143 (archive-only: ORIENT minus TIME inside the JOINT-persistent-slow cohort)
     "capture_inclination_benefit": "capture_archive_audit",        # R-144 (archive-only: ORIENT minus TIME by reconstructed inclination)
+    "capture_bound_occupancy": "capture_archive_audit",            # R-146 (archive-only: ORIENT synergy activations at the module limiter by inclination)
+    "steep_ppo_feasibility": "capture_archive_audit",              # R-147 (archive-only: PPO minus JOINT on R-137's steepest rotated cases)
+    "capture_axis_sign": "capture_module",                         # R-148 (frozen ORIENT endpoints with reset features reversed / zeroed)
 }
 
 

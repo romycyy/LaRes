@@ -1,0 +1,192 @@
+{
+  "id": "R-148",
+  "title": "Falsify signed-axis capture alignment on the frozen ORIENT endpoints",
+  "hypothesis": "ORIENT benefits from correctly aligning its signed transverse-axis correction with each reset, rather than merely exploiting additional fitted coefficients.",
+  "prediction": {
+    "metric": "paired_success_difference",
+    "direction": "increase",
+    "threshold": 0.04,
+    "against": "The same five frozen R-142 ORIENT endpoints with only their transverse reset-axis inputs sign-reversed",
+    "rationale": "Factual minus sign-reversed conditioning isolates geometric alignment while preserving each endpoint's coefficients, time-only intercept, correction bound, and authority window. A four-percentage-point full-episode success advantage would support retaining signed-axis alignment as an essential mechanism; this is not another endpoint-nomination exercise."
+  },
+  "protocol": {
+    "script": "scripts/run_shadowhand_spin_stages.py",
+    "config": "config/shadowhand_spin_stages.yaml",
+    "command": "gpu run 'source ~/IsaacLab/source_env.sh && mkdir -p logs/pen_spin/r148_capture_axis_sign && nohup python -u scripts/run_shadowhand_spin_stages.py --study capture_axis_sign > logs/pen_spin/r148_capture_axis_sign/driver.log 2>&1'",
+    "seeds": [
+      5420,
+      5421,
+      5422,
+      5423,
+      5424,
+      5425,
+      5426,
+      5427
+    ],
+    "manifests": [],
+    "episodes": 16384,
+    "llm_calls": 0,
+    "code_changes": [
+      "lares/envs/isaac_pen_spin/capture_module.py: CaptureController takes feature_scale (default 1.0), a multiplier on the two transverse reset features only; build() passes it through. With 1.0 the code path multiplies by exactly 1.0 and the unit test asserts bit-identical actions to the controller without the argument. Nothing else changes: physical resets, coefficients, intercepts, envelope, amplitude, final bounds, JOINT's residual and re-capture.",
+      "A second registry name on the same module, --study capture_axis_sign (config block capture_axis_sign, which names the capture_orientation block as its source and inherits its frozen constants): policies joint, and b{k}_orient under conditions factual (+1), reversed (-1) and zero (0), k = 0..4; cells '<endpoint>.<variant>@rotation'. Endpoints are read from logs/pen_spin/r142_capture_orientation/finalists.json and refused if a stored hash does not match. Rotation-only x1.5 resets, 360-step contract, one rollout per fresh process, 128 cases per manifest.",
+      "Manifests: config/manifests/pen_spin_stage3_capture_s{seed}.yaml for seeds 5420-5427, built by the study's build_manifests through cases.freeze_manifest_set and checked placement-disjoint from every committed pen_spin_stage3_* and shadowhand_spin_* manifest and the live ledger before any rollout; no manifest is committed and no seed consumed before both sides approve. 128 cells, 16,384 scored episodes, no smoke or replay episodes, about 50 GPU minutes, ceiling 60,000 episode starts and 120 minutes.",
+      "Inference, frozen: per endpoint and manifest the mean paired difference on shared cases. Primary: factual minus reversed, training_replication.two_level over 5 endpoints x 8 manifests (4 df), threshold +0.04. Secondaries, Holm over two: factual minus zero-feature, and zero-feature minus JOINT (JOINT's cell is shared by the five endpoints and is not treated as five independent outcomes: the two-level manifest component carries it). Every endpoint's three contrasts are reported with drop counts.",
+      "Report: summary.json plus a section in scripts/capture_audit_report.py with per-endpoint bars and success by inclination quartile for the three variants; total reset rotation and physical inclination are recorded separately. Scored cells are unrendered: plots only, no animation. No training, endpoint selection, installation or automatic follow-up."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "An upper interval bound of factual minus sign-reversed below +0.04 refutes the predicted magnitude; an interval including zero supplies no evidence of a directional advantage. A positive factual-minus-reversed result alone does not establish benefit over the learned intercept; that attribution requires factual minus zero-feature.",
+  "cost_estimate": {
+    "episodes": 16384,
+    "llm_calls": 0,
+    "gpu_minutes": 50
+  },
+  "open_question_refs": [
+    2
+  ],
+  "briefing_sha256": "8390e0941569d9577395d9188681ee9d88c1b4c16c67c08cd24f586eb5826868",
+  "proposal_call_id": "call_00352",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-01T10:16:11",
+    "advisor_call_id": "call_00359",
+    "round": 3,
+    "note": "Intervening on reset-axis inputs while freezing coefficients isolates geometric alignment, which D-097's independently trained ORIENT-versus-TIME comparison did not settle. I accept the implementer's added zero-feature and shared JOINT controls: reversal could itself be harmful, so factual-minus-zer"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:16:11",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 3: both say approve"
+    }
+  ],
+  "created_at": "2026-12-01T10:09:30",
+  "direction": "Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Make the first deliverable a reproducible visual report: matched nominal and rotated-reset rollouts, failures, and synchronized telemetry. Audit the distinction between reset quaternion rotation and physical pen-axis inclination. Next test a bounded orientation-conditioned capture module with authority during the first 60 control steps, leaving the trained rolling residual and later re-capture module frozen. Use shared-placement ARS and full-episode outcomes. Compare with an equally budgeted time-only capture control. If this family cannot reach a successful hand-off state, test a locally trained capture option or optimized short prefixes whose value is measured by completing the episode with frozen JOINT. Defer new LLM structure comparisons until ranking reliability is established. Preserve the benchmark, all frozen assets, the final-test lock, and the existing advisor/implementer agreement process. Impose no new global budget ceiling; each protocol must declare finite costs. Produce visual artifacts after each decided study, including negative results.",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "The frozen-endpoint sign intervention tests whether the learned conditioning alignment matters, a mechanism not isolated by D-097's ORIENT-versus-TIME comparison. Its finite 10240-episode, 0-LLM-call cost is defensible because it preserves coefficients and physical cases across both conditions, but the separate user-approval requirement contradicts the current agreement process. The predicted paired_success_difference increase of 0.04 against sign-reversed conditioning is falsified at that magnitude if its upper paired interval bound is below 0.04; an interval including zero establishes no alignment advantage.",
+          "suggested_changes": [
+            "Remove 'User approval required' from the title and remove the explicit new-user-GPU-approval requirement, --require-user-approval flag, and user approval-record argument.",
+            "Use the existing advisor/implementer mutual-approval gate instead; do not commit manifests or consume seeds before both approve the revised protocol. Retain seeds 5420-5427, the existing script and config, all five endpoints, the 10240-episode cost, and the scored-episode visual artifacts."
+          ],
+          "priority": 3,
+          "call_id": "call_00353",
+          "briefing_sha256": "6a84475acd66fa01d03dc936df37048b29e4e18f5d43664d748c0f0ababfa8bf",
+          "at": "2026-12-01T10:10:46"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "I agree the separate approval gate should go, for a specific reason: this is evaluation of the frozen V1 endpoints only, with no training, and the user's standing instruction approves GPU evaluation for V1 at whatever finite cost an agreed triage declares; 10,240 scored episodes is about half an hour. I disagree that the protocol is otherwise ready. (1) Command: the flags do not exist. Register 'gpu run' under Isaac's environment with nohup of 'python -u scripts/run_shadowhand_spin_stages.py --study capture_axis_sign', a new module capture_sign.py that reuses capture_module.build and gives CaptureController one extra argument, a per-controller multiplier on the two reset features (+1 factual, -1 reversed); +1 must return bit-identical actions to the existing controller (unit test, and a smoke cell compared against the factual cell is unnecessary because the same code path is used). Manifests through the existing template config/manifests/pen_spin_stage3_capture_s{seed}.yaml for seeds 5420-5427, built and checked disjoint from every pen_spin_stage3_* and shadowhand_spin_* manifest before any rollout. (2) Add a third condition, features set to zero (multiplier 0: the endpoint's intercepts only), and frozen JOINT on the same manifests. Without it a factual-minus-reversed gap cannot be read: reversing the features sends the hand the opposite orientation response, which could be actively harmful, so the gap overstates what orientation reading contributes. Factual minus zero is the contribution of reading the axis; zero minus JOINT is the contribution of the learned constant posture. Cost becomes 5 endpoints x 3 conditions x 8 manifests + 8 JOINT cells = 128 cells, 16,384 scored episodes, about 50 minutes, one rollout per fresh process. (3) Inference: per endpoint the paired difference over 1,024 shared cases; registered primary factual minus reversed, five endpoint values, two-level interval (training_replication.two_level over endpoints x manifests, 4 df), threshold +0.04; factual minus zero and zero minus JOINT as two Holm-adjusted secondaries. (4) 'Trace animations' cannot come from scored cells, which are unrendered; plots only. No training, selection or installation follows.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:11:24"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "Frozen-endpoint interventions would isolate signed-axis alignment from fitted constant posture, which D-097's independently trained ORIENT-versus-TIME comparison did not settle. I accept the zero-feature and JOINT controls: reversal could itself be harmful, so the additional controls justify increasing the finite cost to 16,384 episodes and zero LLM calls. I also accept the corrected runner registration, unit-test equivalence check without simulator smoke episodes, shared-dependence inference, and synchronized plots instead of scored animations. No revisions have been applied, so the obsolete user gate and incomplete protocol still prevent approval.",
+          "suggested_changes": [
+            "Remove the user-approval wording, --require-user-approval, and approval-record argument; retain the advisor/implementer mutual-approval gate, with no manifest commitment or seed consumption before both approve.",
+            "Reuse scripts/run_shadowhand_spin_stages.py and config/shadowhand_spin_stages.yaml, registering --study capture_axis_sign under the sourced Isaac environment through gpu run. Extend the existing capture implementation rather than adding capture_sign.py; unit-test that multiplier +1 produces bit-identical actions to the original implementation without additional simulator episodes.",
+            "Evaluate all five frozen ORIENT endpoints with transverse-feature multipliers +1, -1, and 0, plus frozen JOINT once per manifest. Preserve physical resets, coefficients, time features, intercepts, bounds, steps 0-59 authority, rolling residual, later re-capture, and the 360-step evaluation contract; permit no training, endpoint selection, installation, or automatic follow-up.",
+            "Use seeds 5420-5427 with 128 shared cases each through config/manifests/pen_spin_stage3_capture_s{seed}.yaml, checking seed availability and placement disjointness before rollout. Declare 128 cells, 16,384 scored episodes, zero LLM calls, and approximately 50 GPU minutes, with no additional replay or smoke episodes and no final-test access.",
+            "Retain the primary prediction: paired_success_difference, direction increase, threshold 0.04, comparing factual conditioning against transverse-sign-reversed conditioning across all five frozen endpoints. Predeclare training_replication.two_level inference over endpoints and shared manifests with 4 degrees of freedom, report every endpoint effect, and add factual-minus-zero and zero-minus-JOINT as two Holm-adjusted secondary contrasts without treating repeated JOINT outcomes as independent.",
+            "State falsified_by explicitly: an upper paired interval bound below 0.04 refutes the predicted magnitude; an interval including zero supplies no evidence of a directional advantage. A positive factual-minus-reversed result alone cannot establish benefit over the learned intercept; that attribution requires the factual-minus-zero comparison.",
+            "Replace scored trace animations with synchronized telemetry plots from the scored episodes, including failures and negative results, using the existing reporting utilities. Record reset quaternion rotation separately from physical pen-axis inclination."
+          ],
+          "priority": 1,
+          "call_id": "call_00356",
+          "briefing_sha256": "ad883b9d8aaffc48396e3813697f4e728ae25f9db20646bc66f0989b463489b0",
+          "at": "2026-12-01T10:13:54"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed revise; I will apply the listed changes as written.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:14:05"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "Intervening on reset-axis inputs while freezing coefficients isolates geometric alignment, which D-097's independently trained ORIENT-versus-TIME comparison did not settle. I accept the implementer's added zero-feature and shared JOINT controls: reversal could itself be harmful, so factual-minus-zero is necessary to attribute benefit beyond fitted intercepts. The applied revisions justify 16,384 scored episodes, zero LLM calls, and ceilings of 60,000 episode starts and 120 GPU minutes without training, selection, or installation. Retain the prediction of paired_success_difference increasing by at least 0.04 against sign-reversed conditioning; falsified_by an upper paired interval bound below 0.04, with an interval including zero providing no directional evidence.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00359",
+          "briefing_sha256": "4cdef5708626417aa83229509bd21aed97b70a9aac6aa0169b8c8abcc1b8e266",
+          "at": "2026-12-01T10:16:01"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol is runnable, its measure and interval are frozen, its limits are stated and nothing downstream is authorised.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:16:11"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 3
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-01T10:14:48",
+      "round": 2,
+      "patch": {
+        "title": "Falsify signed-axis capture alignment on the frozen ORIENT endpoints",
+        "falsified_by": "An upper interval bound of factual minus sign-reversed below +0.04 refutes the predicted magnitude; an interval including zero supplies no evidence of a directional advantage. A positive factual-minus-reversed result alone does not establish benefit over the learned intercept; that attribution requires factual minus zero-feature.",
+        "protocol": {
+          "script": "scripts/run_shadowhand_spin_stages.py",
+          "config": "config/shadowhand_spin_stages.yaml",
+          "command": "gpu run 'source ~/IsaacLab/source_env.sh && mkdir -p logs/pen_spin/r148_capture_axis_sign && nohup python -u scripts/run_shadowhand_spin_stages.py --study capture_axis_sign > logs/pen_spin/r148_capture_axis_sign/driver.log 2>&1'",
+          "seeds": [
+            5420,
+            5421,
+            5422,
+            5423,
+            5424,
+            5425,
+            5426,
+            5427
+          ],
+          "manifests": [],
+          "episodes": 16384,
+          "llm_calls": 0,
+          "needs_gpu": true,
+          "needs_llm": false,
+          "code_changes": [
+            "lares/envs/isaac_pen_spin/capture_module.py: CaptureController takes feature_scale (default 1.0), a multiplier on the two transverse reset features only; build() passes it through. With 1.0 the code path multiplies by exactly 1.0 and the unit test asserts bit-identical actions to the controller without the argument. Nothing else changes: physical resets, coefficients, intercepts, envelope, amplitude, final bounds, JOINT's residual and re-capture.",
+            "A second registry name on the same module, --study capture_axis_sign (config block capture_axis_sign, which names the capture_orientation block as its source and inherits its frozen constants): policies joint, and b{k}_orient under conditions factual (+1), reversed (-1) and zero (0), k = 0..4; cells '<endpoint>.<variant>@rotation'. Endpoints are read from logs/pen_spin/r142_capture_orientation/finalists.json and refused if a stored hash does not match. Rotation-only x1.5 resets, 360-step contract, one rollout per fresh process, 128 cases per manifest.",
+            "Manifests: config/manifests/pen_spin_stage3_capture_s{seed}.yaml for seeds 5420-5427, built by the study's build_manifests through cases.freeze_manifest_set and checked placement-disjoint from every committed pen_spin_stage3_* and shadowhand_spin_* manifest and the live ledger before any rollout; no manifest is committed and no seed consumed before both sides approve. 128 cells, 16,384 scored episodes, no smoke or replay episodes, about 50 GPU minutes, ceiling 60,000 episode starts and 120 minutes.",
+            "Inference, frozen: per endpoint and manifest the mean paired difference on shared cases. Primary: factual minus reversed, training_replication.two_level over 5 endpoints x 8 manifests (4 df), threshold +0.04. Secondaries, Holm over two: factual minus zero-feature, and zero-feature minus JOINT (JOINT's cell is shared by the five endpoints and is not treated as five independent outcomes: the two-level manifest component carries it). Every endpoint's three contrasts are reported with drop counts.",
+            "Report: summary.json plus a section in scripts/capture_audit_report.py with per-endpoint bars and success by inclination quartile for the three variants; total reset rotation and physical inclination are recorded separately. Scored cells are unrendered: plots only, no animation. No training, endpoint selection, installation or automatic follow-up."
+          ]
+        },
+        "cost_estimate": {
+          "episodes": 16384,
+          "llm_calls": 0,
+          "gpu_minutes": 50
+        }
+      },
+      "note": "Agreed revision applied as listed by the advisor in round 2."
+    }
+  ]
+}
