@@ -1,0 +1,71 @@
+{
+ "study": "steep_ppo_feasibility",
+ "simulation": "none",
+ "source": "logs/pen_spin/r137_tilt_reset",
+ "paired_success_difference": 0.4338235294117647,
+ "paired_success_difference_ci95": [
+  0.3312334784453488,
+  0.5364135803781807
+ ],
+ "verdict": "supported",
+ "threshold": 0.15,
+ "primary": {
+  "mean": 0.4338235294117647,
+  "ci95": [
+   0.3312334784453488,
+   0.5364135803781807
+  ],
+  "cases": 136,
+  "manifest_clustered_ci95": [
+   0.3619634915151047,
+   0.4987043802847781
+  ],
+  "manifests": 4
+ },
+ "cohort_cases": 136,
+ "cases": 512,
+ "cutoff_rad": 0.8827,
+ "includes_zero": false,
+ "policies": {
+  "ppo": {
+   "cohort_success": 0.6102941176470589,
+   "success_by_inclination_quartile": [
+    1.0,
+    1.0,
+    0.9609375,
+    0.609375
+   ],
+   "cohort_retained_60_steps": 0.7352941176470589,
+   "cohort_completed": 0.6544117647058824,
+   "cohort_hit_fraction": 0.7022205797251866,
+   "cohort_mean_abs_spin": 13.918182801674394,
+   "success_all": 0.892578125
+  },
+  "joint": {
+   "cohort_success": 0.17647058823529413,
+   "success_by_inclination_quartile": [
+    0.921875,
+    0.71875,
+    0.3984375,
+    0.171875
+   ],
+   "cohort_retained_60_steps": 0.75,
+   "cohort_completed": 0.7132352941176471,
+   "cohort_hit_fraction": 0.3518721420901369,
+   "cohort_mean_abs_spin": 7.753812774577561,
+   "success_all": 0.552734375
+  }
+ },
+ "quartile_edges_rad_this_archive": [
+  0.300402044877015,
+  0.6051511461728694,
+  0.8928761501827344
+ ],
+ "pairs": {
+  "both": 16,
+  "ppo_only": 67,
+  "joint_only": 8,
+  "neither": 45
+ },
+ "caveat": "PPO succeeding where JOINT fails does not show that a PPO prefix hands off to frozen JOINT (D-045: expert takeover broke the learner's grasp)"
+}

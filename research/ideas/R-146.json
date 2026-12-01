@@ -27,7 +27,7 @@
     "needs_gpu": false,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "An upper interval bound below +0.15 refutes the predicted magnitude; an interval including zero establishes no directional difference.",
   "cost_estimate": {
@@ -47,17 +47,171 @@
     "round": 3,
     "note": "Steep reset-axis features may push frozen ORIENT synergies into their limiter more often, testing a parameterization constraint that D-099 did not measure. I accept the implementer's registered-runner correction and distinction between capture-limiter occupancy and unavailable delivered-command trun"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-01T10:19:41",
+    "git_sha": "61f4f167caf9e79d2b5767f5e692fc279a66bbe5",
+    "dirty_worktree": false,
+    "log_dir": "logs/pen_spin/r146_capture_bound_occupancy",
+    "finished_at": "2026-12-01T10:20:46"
+  },
+  "result": {
+    "metrics": {
+      "gate_statistics": 0.0388888888888889,
+      "gate_statistics_ci95_low": 0.015159414436890218,
+      "gate_statistics_ci95_high": 0.06261836334088759,
+      "endpoint0_steepest_minus_third": 0.009982638888888881,
+      "endpoint1_steepest_minus_third": 0.05164930555555555,
+      "endpoint2_steepest_minus_third": 0.049913194444444475,
+      "endpoint3_steepest_minus_third": 0.028645833333333343,
+      "endpoint4_steepest_minus_third": 0.05425347222222224,
+      "mean_occupancy_inclination_q1": 0.0454861111111111,
+      "mean_occupancy_inclination_q2": 0.0931423611111111,
+      "mean_occupancy_inclination_q3": 0.1493923611111111,
+      "mean_occupancy_inclination_q4": 0.18828125,
+      "feature_clipped_fraction_q1": 0.0,
+      "feature_clipped_fraction_q2": 0.0,
+      "feature_clipped_fraction_q3": 0.0,
+      "feature_clipped_fraction_q4": 0.0
+    },
+    "controls": {
+      "simulation": "none",
+      "cases": 1536,
+      "endpoints": 5,
+      "inclination_quartile_edges_rad": [
+        0.28962310484821796,
+        0.5816477300892179,
+        0.8826924999205907
+      ],
+      "occupancy_by_quartile_per_endpoint": {
+        "b0_orient": [
+          0.05381944444444444,
+          0.07812499999999999,
+          0.07161458333333333,
+          0.08159722222222221
+        ],
+        "b1_orient": [
+          0.05512152777777777,
+          0.07899305555555555,
+          0.0837673611111111,
+          0.13541666666666666
+        ],
+        "b2_orient": [
+          0.11848958333333333,
+          0.20355902777777776,
+          0.29166666666666663,
+          0.3415798611111111
+        ],
+        "b3_orient": [
+          0.0,
+          0.04644097222222222,
+          0.125,
+          0.15364583333333334
+        ],
+        "b4_orient": [
+          0.0,
+          0.05859375,
+          0.17491319444444442,
+          0.22916666666666666
+        ]
+      },
+      "cases_with_any_limited_by_quartile_per_endpoint": {
+        "b0_orient": [
+          0.3229166666666667,
+          0.46875,
+          0.4296875,
+          0.4401041666666667
+        ],
+        "b1_orient": [
+          0.3307291666666667,
+          0.4739583333333333,
+          0.484375,
+          0.5520833333333334
+        ],
+        "b2_orient": [
+          0.6901041666666666,
+          0.8932291666666666,
+          0.9505208333333334,
+          0.9973958333333334
+        ],
+        "b3_orient": [
+          0.0,
+          0.23697916666666666,
+          0.4947916666666667,
+          0.5390625
+        ],
+        "b4_orient": [
+          0.0,
+          0.3515625,
+          0.9192708333333334,
+          0.9895833333333334
+        ]
+      },
+      "r142_executed_over_commanded_range": [
+        0.8,
+        0.96
+      ],
+      "final_clamp_truncation": "unmeasured"
+    },
+    "artifacts": [
+      "logs/pen_spin/r146_capture_bound_occupancy/summary.json"
+    ],
+    "notes": "Registered: per endpoint, the mean fraction of the six ORIENT synergy activations at the module's +/-1 limiter in the steepest inclination quartile minus the third; five endpoints, t with 4 df: +0.039 [+0.015, +0.063] against +0.15; endpoint values +0.010, +0.052, +0.050, +0.029, +0.054. The upper bound is far below +0.15: refuted. Occupancy does rise with inclination (mean over endpoints 0.045 / 0.093 / 0.149 / 0.188 by quartile) but by a few points per quartile, with no jump at the steepest. The reset features themselves are never clipped in this archive (0 of 1,536 cases; clipping starts above 67.5 degrees per component). Endpoints differ a great deal in how much they use the limiter: b2 and b4 have at least one activation at the limiter in 99% of steepest-quartile cases, b0 / b1 / b3 in 44 to 55%; b2 is also the best endpoint, so sitting at the limiter is not in itself a handicap. Descriptive and confounded with inclination inside the quartile: in the steepest quartile, cases with any limited activation succeed less often than cases with none (b0 0.14 vs 0.27, b1 0.07 vs 0.37, b3 0.09 vs 0.24). Unmeasured, as registered: truncation at the final action clamp and delivered capture authority (the cells' .extra.npz is the inner recovery module's telemetry; JOINT's per-step action is not archived); R-142's cell-level executed/commanded ratio was 0.80 to 0.96 and the same under rotated and nominal resets. Deterministic arithmetic on frozen coefficients; the interval is over endpoints only. No simulation."
+  },
+  "prediction_outcome": {
+    "metric": "gate_statistics",
+    "before": null,
+    "after": 0.0388888888888889,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "refuted",
+      "confidence": 0.92,
+      "reasoning": "Stated before the advisor's analysis. The registered contrast is +0.039 [+0.015, +0.063] against +0.15: the whole interval is below the threshold, so the predicted excess of limiter occupancy at the steepest inclinations is refuted. Occupancy rises gently with inclination and the features are never clipped. The module's own limiter is therefore not what stops the capture family at steep resets. This does not rule out truncation at the final action clamp, which the archive cannot measure, though R-142's cell-level executed/commanded ratio (0.80 to 0.96, equal under rotation and nominal) gives no hint of it.",
+      "cited_artifacts": [],
+      "next_experiment": "No authority-allocation diagnostic is warranted on this evidence. The steep-reset limit of the capture family is more likely what it can command (a linear map to six synergies for one second) than how hard it is clipped.",
+      "recorded_at": "2026-12-01T10:20:48",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "refuted",
+      "confidence": 0.99,
+      "reasoning": "The named control was measured: mean limiter occupancy was 0.18828 in the steepest quartile versus 0.14939 in the third quartile [logs/pen_spin/r146_capture_bound_occupancy/summary.json]. The registered endpoint-level contrast was +0.03889, with a 95% interval of [+0.01516, +0.06262], whose upper bound is below the predicted +0.15 increase [logs/pen_spin/r146_capture_bound_occupancy/summary.json]. Thus a smaller directional increase is supported, but the registered magnitude is refuted; the interval describes variation across endpoints, not independent case-level replication [logs/pen_spin/r146_capture_bound_occupancy/summary.json]. Final-action-clamp truncation and delivered capture authority remain unmeasured, so this result does not establish whether limiting impairs control [logs/pen_spin/r146_capture_bound_occupancy/summary.json].",
+      "cited_artifacts": [
+        "logs/pen_spin/r146_capture_bound_occupancy/summary.json"
+      ],
+      "next_experiment": "none",
+      "recorded_at": "2026-12-01T10:21:06",
+      "call_id": "call_00360"
+    }
+  ],
+  "decision_id": "D-100",
   "history": [
     {
       "at": "2026-12-01T10:16:07",
       "from": "proposed",
       "to": "approved",
       "note": "triage round 3: both say approve"
+    },
+    {
+      "at": "2026-12-01T10:19:41",
+      "from": "approved",
+      "to": "running",
+      "note": "git 61f4f167ca"
+    },
+    {
+      "at": "2026-12-01T10:20:46",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-01T10:21:41",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-100: refuted"
     }
   ],
   "created_at": "2026-12-01T10:09:30",

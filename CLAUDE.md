@@ -882,6 +882,23 @@ D-034). `cases.py` and `layout.py` are numpy-only: manifests from pool seeds, th
   the rotated-reset loss. R-145 (does the nominal leader nominate the rotated leader) was rejected at triage: the answer
   was already visible in R-142's block table. **Bite:** a cohort selected on one policy's failures in one process
   shows large apparent "rescue" under any second policy; interpret only a contrast between two arms inside it.
+- **R-146 / R-147 results (D-100 refuted, D-101 supported; archive only, 2026-12-01) and R-148 (run complete, NOT yet
+  recorded in the ledger).** `capture_archive_audit.py` gained `--study capture_bound_occupancy` (limiter occupancy of
+  the ORIENT activations from frozen coefficients; steepest minus third inclination quartile +0.039 [+0.015, +0.063]
+  against +0.15, features never clipped: the module's own limiter is not what stops capture at steep resets; the final
+  action clamp is not in the archive) and `--study steep_ppo_feasibility` (R-137's cells, which live only on the box:
+  PPO minus JOINT above 0.8827 rad of inclination **+0.434 [+0.331, +0.536]**, PPO 0.61 vs JOINT 0.18; PPO by quartile
+  1.00 / 1.00 / 0.96 / 0.61; both keep the pen through 60 steps equally often and JOINT fails later by rolling too
+  slowly). `capture_module.py --study capture_axis_sign` (R-148; `CaptureController(feature_scale=)` multiplies the two
+  reset features, 1.0 is bit-identical; cells `b<k>_orient.<factual|reversed|zero>@rotation`; config block inherits
+  `capture_orientation` through a YAML merge key, which leaves that block's hash unchanged): on eight fresh rotated
+  manifests, as trained minus sign-reversed +0.122 [+0.068, +0.176], as trained minus zeroed +0.049 [+0.019, +0.078],
+  zeroed minus JOINT -0.001 [-0.036, +0.034], as trained minus JOINT +0.047 [+0.007, +0.088] (smaller than R-142's
+  +0.075); the steepest quartile is unmoved again. **These R-148 numbers have no verdict or decision**: the draft result
+  is `logs/pen_spin/r148_capture_axis_sign/research_result.draft.json`. **Bite (repeated from R-126, and it bit again):**
+  `research.py start ... | tail -1 && <launch>` hides a failed start, and the launch then runs unrecorded. A protocol
+  must list its frozen manifest files in `protocol.manifests`, not only its seeds, or `start` reads its own manifests
+  as spent seeds; an approved idea cannot be revised, so check `start`'s output before launching anything.
 - **Adding a study (2026-11-03).** `scripts/run_full_evolution.py` dispatches `--study` through the `PEN_SPIN_STUDIES`
   registry (`PenSpinStudy`: name, config key, module, `run`, `freeze_extra`); the argparse choices, the
   `--freeze-manifests` loop and `main()` all read it, and `_study_block` holds the shared preamble (config block, override

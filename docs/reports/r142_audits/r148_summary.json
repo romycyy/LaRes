@@ -1,0 +1,455 @@
+{
+ "study": "capture_axis_sign",
+ "config_sha256": "ebdf22885a3ebcf74ac02140702e8e7538d07dbd8e06fc72b537a30fc9821753",
+ "paired_success_difference": 0.1216796875,
+ "paired_success_difference_ci95": [
+  0.06770732562625317,
+  0.17565204937374682
+ ],
+ "primary": {
+  "mean": 0.1216796875,
+  "se": 0.019439376551225473,
+  "low": 0.06770732562625317,
+  "high": 0.17565204937374682,
+  "df": 4,
+  "lineages": 5,
+  "manifests": 8,
+  "variance_components": {
+   "lineage": 0.0015199933733258929,
+   "manifest": 0.0002707345145089285,
+   "residual": 0.001601954868861607
+  },
+  "lineage_sd": 0.038987092393840975,
+  "lineage_means": [
+   0.068359375,
+   0.1083984375,
+   0.18359375,
+   0.126953125,
+   0.12109375
+  ],
+  "lineage_t_interval": [
+   0.0701807435150964,
+   0.1731786314849036
+  ],
+  "threshold": 0.04,
+  "verdict": "supported",
+  "p_value": 0.0033227874099932453,
+  "direction_established": true
+ },
+ "secondary": {
+  "factual_minus_zero": {
+   "mean": 0.0486328125,
+   "se": 0.010648434224661482,
+   "low": 0.01906801941891791,
+   "high": 0.07819760558108209,
+   "df": 4,
+   "lineages": 5,
+   "manifests": 8,
+   "variance_components": {
+    "lineage": 0.0003213065011160715,
+    "manifest": 0.0001095363071986607,
+    "residual": 0.0014174325125558035
+   },
+   "lineage_sd": 0.017925024438367482,
+   "lineage_means": [
+    0.0283203125,
+    0.0517578125,
+    0.0849609375,
+    0.044921875,
+    0.033203125
+   ],
+   "lineage_t_interval": [
+    0.020910440786671,
+    0.07635518421332899
+   ],
+   "threshold": 0.0,
+   "verdict": "supported",
+   "p_value": 0.010283095790369,
+   "direction_established": true,
+   "holm": {
+    "p": 0.010283095790369,
+    "p_holm": 0.020566191580738,
+    "rejects": true
+   },
+   "established": true
+  },
+  "zero_minus_joint": {
+   "mean": -0.0013671875,
+   "se": 0.012654036609255187,
+   "low": -0.03650042550476031,
+   "high": 0.033766050504760316,
+   "df": 4,
+   "lineages": 5,
+   "manifests": 8,
+   "variance_components": {
+    "lineage": 0.0001800537109375,
+    "manifest": 0.0008868626185825892,
+    "residual": 0.000530242919921875
+   },
+   "lineage_sd": 0.013418409404154428,
+   "lineage_means": [
+    0.001953125,
+    0.0048828125,
+    -0.0283203125,
+    0.0126953125,
+    0.001953125
+   ],
+   "lineage_t_interval": [
+    -0.020855145522300018,
+    0.01812077052230002
+   ],
+   "threshold": 0.0,
+   "verdict": "inconclusive",
+   "p_value": 0.9191637764806984,
+   "direction_established": false,
+   "holm": {
+    "p": 0.9191637764806984,
+    "p_holm": 0.9191637764806984,
+    "rejects": false
+   },
+   "established": false
+  }
+ },
+ "factual_minus_joint": {
+  "mean": 0.047265625,
+  "se": 0.014647135358791152,
+  "low": 0.0065986577279147016,
+  "high": 0.0879325922720853,
+  "df": 4,
+  "lineages": 5,
+  "manifests": 8,
+  "variance_components": {
+   "lineage": 5.177089146205359e-05,
+   "manifest": 0.001428985595703125,
+   "residual": 0.0010224478585379464
+  },
+  "lineage_sd": 0.007195199195439525,
+  "lineage_means": [
+   0.0302734375,
+   0.056640625,
+   0.056640625,
+   0.0576171875,
+   0.03515625
+  ],
+  "lineage_t_interval": [
+   0.030626545667649017,
+   0.06390470433235099
+  ],
+  "threshold": 0.0,
+  "verdict": "supported",
+  "p_value": 0.03206808845479778,
+  "direction_established": true
+ },
+ "policies": {
+  "joint": {
+   "success": 0.55078125,
+   "drops": 141,
+   "cases": 1024
+  },
+  "b0_orient.factual": {
+   "success": 0.5810546875,
+   "drops": 98,
+   "cases": 1024
+  },
+  "b0_orient.reversed": {
+   "success": 0.5126953125,
+   "drops": 100,
+   "cases": 1024
+  },
+  "b0_orient.zero": {
+   "success": 0.552734375,
+   "drops": 81,
+   "cases": 1024
+  },
+  "b1_orient.factual": {
+   "success": 0.607421875,
+   "drops": 99,
+   "cases": 1024
+  },
+  "b1_orient.reversed": {
+   "success": 0.4990234375,
+   "drops": 156,
+   "cases": 1024
+  },
+  "b1_orient.zero": {
+   "success": 0.5556640625,
+   "drops": 106,
+   "cases": 1024
+  },
+  "b2_orient.factual": {
+   "success": 0.607421875,
+   "drops": 114,
+   "cases": 1024
+  },
+  "b2_orient.reversed": {
+   "success": 0.423828125,
+   "drops": 275,
+   "cases": 1024
+  },
+  "b2_orient.zero": {
+   "success": 0.5224609375,
+   "drops": 215,
+   "cases": 1024
+  },
+  "b3_orient.factual": {
+   "success": 0.6083984375,
+   "drops": 162,
+   "cases": 1024
+  },
+  "b3_orient.reversed": {
+   "success": 0.4814453125,
+   "drops": 126,
+   "cases": 1024
+  },
+  "b3_orient.zero": {
+   "success": 0.5634765625,
+   "drops": 113,
+   "cases": 1024
+  },
+  "b4_orient.factual": {
+   "success": 0.5859375,
+   "drops": 90,
+   "cases": 1024
+  },
+  "b4_orient.reversed": {
+   "success": 0.46484375,
+   "drops": 198,
+   "cases": 1024
+  },
+  "b4_orient.zero": {
+   "success": 0.552734375,
+   "drops": 134,
+   "cases": 1024
+  }
+ },
+ "endpoints": {
+  "b0_orient": {
+   "factual_minus_reversed": {
+    "mean": 0.068359375,
+    "ci95": [
+     0.03564179447264291,
+     0.1010769555273571
+    ]
+   },
+   "factual_minus_zero": {
+    "mean": 0.0283203125,
+    "ci95": [
+     -0.0010188783056191107,
+     0.057659503305619114
+    ]
+   },
+   "zero_minus_joint": {
+    "mean": 0.001953125,
+    "ci95": [
+     -0.029898081939386298,
+     0.0338043319393863
+    ]
+   },
+   "factual_minus_joint": {
+    "mean": 0.0302734375,
+    "ci95": [
+     -0.003486245833862242,
+     0.06403312083386224
+    ]
+   }
+  },
+  "b1_orient": {
+   "factual_minus_reversed": {
+    "mean": 0.1083984375,
+    "ci95": [
+     0.07964203319395467,
+     0.1371548418060453
+    ]
+   },
+   "factual_minus_zero": {
+    "mean": 0.0517578125,
+    "ci95": [
+     0.02489899907198821,
+     0.07861662592801179
+    ]
+   },
+   "zero_minus_joint": {
+    "mean": 0.0048828125,
+    "ci95": [
+     -0.024506254342542614,
+     0.03427187934254261
+    ]
+   },
+   "factual_minus_joint": {
+    "mean": 0.056640625,
+    "ci95": [
+     0.02652637399585859,
+     0.08675487600414142
+    ]
+   }
+  },
+  "b2_orient": {
+   "factual_minus_reversed": {
+    "mean": 0.18359375,
+    "ci95": [
+     0.1557124147120262,
+     0.2114750852879738
+    ]
+   },
+   "factual_minus_zero": {
+    "mean": 0.0849609375,
+    "ci95": [
+     0.059554307258457645,
+     0.11036756774154236
+    ]
+   },
+   "zero_minus_joint": {
+    "mean": -0.0283203125,
+    "ci95": [
+     -0.05803298258690928,
+     0.001392357586909282
+    ]
+   },
+   "factual_minus_joint": {
+    "mean": 0.056640625,
+    "ci95": [
+     0.025922131257379535,
+     0.08735911874262046
+    ]
+   }
+  },
+  "b3_orient": {
+   "factual_minus_reversed": {
+    "mean": 0.126953125,
+    "ci95": [
+     0.09703596078609225,
+     0.15687028921390775
+    ]
+   },
+   "factual_minus_zero": {
+    "mean": 0.044921875,
+    "ci95": [
+     0.017677383080365417,
+     0.07216636691963459
+    ]
+   },
+   "zero_minus_joint": {
+    "mean": 0.0126953125,
+    "ci95": [
+     -0.017548053484650977,
+     0.04293867848465098
+    ]
+   },
+   "factual_minus_joint": {
+    "mean": 0.0576171875,
+    "ci95": [
+     0.02794029907478574,
+     0.08729407592521427
+    ]
+   }
+  },
+  "b4_orient": {
+   "factual_minus_reversed": {
+    "mean": 0.12109375,
+    "ci95": [
+     0.09337770011240479,
+     0.1488097998875952
+    ]
+   },
+   "factual_minus_zero": {
+    "mean": 0.033203125,
+    "ci95": [
+     0.007418607531568366,
+     0.058987642468431634
+    ]
+   },
+   "zero_minus_joint": {
+    "mean": 0.001953125,
+    "ci95": [
+     -0.02860227298612763,
+     0.03250852298612763
+    ]
+   },
+   "factual_minus_joint": {
+    "mean": 0.03515625,
+    "ci95": [
+     0.005907676290761693,
+     0.0644048237092383
+    ]
+   }
+  }
+ },
+ "variants": {
+  "factual": 0.598046875,
+  "reversed": 0.4763671875,
+  "zero": 0.5494140625
+ },
+ "joint": 0.55078125,
+ "precision_note": "five frozen endpoints x eight shared manifests: endpoint-level intervals have 4 degrees of freedom; JOINT's cell is shared by the endpoints",
+ "by_inclination_quartile": {
+  "joint": [
+   0.90625,
+   0.7734375,
+   0.3203125,
+   0.203125
+  ],
+  "factual": [
+   0.97109375,
+   0.83203125,
+   0.39453125,
+   0.19453125
+  ],
+  "reversed": [
+   0.934375,
+   0.6546875,
+   0.21171875,
+   0.1046875
+  ],
+  "zero": [
+   0.95625,
+   0.790625,
+   0.315625,
+   0.13515625
+  ],
+  "edges_rad": [
+   0.3284510616588583,
+   0.601299271935776,
+   0.8883134639700688
+  ]
+ },
+ "by_rotation_quartile": {
+  "joint": [
+   0.89453125,
+   0.6640625,
+   0.48046875,
+   0.1640625
+  ],
+  "factual": [
+   0.95859375,
+   0.76328125,
+   0.45390625,
+   0.21640625
+  ],
+  "reversed": [
+   0.88046875,
+   0.55625,
+   0.3125,
+   0.15625
+  ],
+  "zero": [
+   0.934375,
+   0.68828125,
+   0.3890625,
+   0.1859375
+  ],
+  "edges_rad": [
+   0.6663229703580263,
+   0.9439597927277673,
+   1.148490980178748
+  ]
+ },
+ "accounting": {
+  "cells": 128,
+  "scored_episodes": 16384,
+  "training": "none",
+  "llm_calls": 0,
+  "driver_wall_minutes_this_launch": 47.1895369331042,
+  "max_minutes": 120.0
+ },
+ "limitation": "frozen endpoints of one study; one rotation scale (1.5); reversing a feature is out of the training distribution, so factual minus reversed bounds the response to orientation from above; factual minus zero is the reading's contribution"
+}

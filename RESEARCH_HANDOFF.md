@@ -19,7 +19,7 @@ decision log at the end of this file.
 
 ## Where this stands
 
-*Updated 2026-12-01, after D-099.*
+*Updated 2026-12-01, after D-101; R-148 is run but unrecorded.*
 
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
@@ -60,7 +60,14 @@ no symbolic controller worked at the start.
   archive audits of those cells followed (D-098, D-099; `docs/reports/r142_audits/report.html`), both inconclusive
   on their registered contrasts: the capture gain sits at low to moderate reset inclination and the steepest
   quarter of rotated resets is unmoved by either arm; the persistently slow cases are a churning set, not a fixed
-  one, and ORIENT shows no distinct effect inside it. The
+  one, and ORIENT shows no distinct effect inside it. Two more archive audits were decided (D-100, D-101): the
+  module's own output limiter is not what stops it at steep resets, and the PPO expert does succeed on most of the
+  steepest quarter where JOINT rarely does, so that region is feasible for a feedback controller; there JOINT keeps
+  the pen through the first second as often as the expert and fails later by rolling too slowly.
+- **Open item in the ledger.** R-148 (the frozen ORIENT endpoints with their reset features reversed or zeroed, on
+  fresh rotated cases) is approved and its run is complete, but the result is **not recorded**: the ledger refused
+  the start because the protocol named its seeds and not its manifest files, and the launch went ahead anyway. It
+  needs the user's choice on how to record it. Until then it has no verdict; do not cite its numbers as decided. The
   MetaWorld final-test split has never been opened.
 - **Replay caveat (D-096).** Two fresh unrendered processes of one configuration are bit-identical for the simpler
   controllers but not always for the module controllers or for PPO under rotated resets; outcomes almost always
@@ -221,6 +228,9 @@ no symbolic controller worked at the start.
   failures and then counting "rescues" under another measures that churn, not a treatment.
 - What is left of the rotated-reset weakness is the steepest inclinations. Neither a time schedule nor a linear
   read of the reset axis through six synergies moves them.
+- In the steepest resets the failure is not an early drop. Both the learner and the expert usually still hold the
+  pen after a second; the learner then rolls too slowly. A correction that ends after one second may simply end too
+  early for these cases, and the module's own clipping is not the reason it fails.
 
 ### Ideas that hold across both domains
 
@@ -246,6 +256,8 @@ no symbolic controller worked at the start.
      neither capture arm moved. The direction's V2 (a locally trained capture option or optimised short prefixes)
      is the natural candidate, but its registered opening condition was that both arms fail, and they did not;
      opening it for the steep cases only, and any new teacher, is the user's call.
+   - *How to record R-148.* Either add its eight manifest paths to the idea's protocol so the ledger can start and
+     record it (Claude will not hand-edit an approved idea), or reject it and re-register the same study.
    - *A selection instrument for structure search*, before any further LLM-versus-grammar comparison: more updates
      before ranking, larger panels, noise-scaled tolerances.
    - *Method generality*: the residual-then-re-capture recipe on another stage or object, to test the method rather
@@ -264,3 +276,5 @@ title and hypothesis) and writes the full block to the data file.
 - **D-097** (R-142, inconclusive, 2026-12-01): V1: measured capture authority, ORIENT versus matched TIME. Reset-axis-conditioned early joint synergies steer inclined pens into frozen JOINT's rolling basin, improving rotated-reset sustained success without materially reducing nominal success.
 - **D-098** (R-143, inconclusive, 2026-12-01): 1. Audit hidden turnover in persistent-slow failures. Orientation-conditioned capture changes which resets enter the persistent-slow state, so unchanged failure totals can conceal successful rescues offset by newly slow cases.
 - **D-099** (R-144, inconclusive, 2026-12-01): 2. Locate orientation-specific benefit along physical inclination. ORIENT compensates physical long-axis inclination rather than merely adding generic capture support, making its advantage over TIME larger at higher inclination within equal-quaternion-rotation strata.
+- **D-100** (R-146, refuted, 2026-12-01): Frozen capture-limiter occupancy audit. Steep reset-axis features drive more of ORIENT's six frozen synergy activations into their module limiter than third-quartile features.
+- **D-101** (R-147, supported, 2026-12-01): 2. Test whether archived PPO escapes the steep-reset failure region. PPO's state-dependent acquisition preserves successful rolling at steep physical inclinations where JOINT's acquisition fails, indicating a controller-specific rather than universal task limitation.
