@@ -190,6 +190,19 @@ def select_cases(per_seed: dict, upper_half: dict, gallery: int = 2) -> dict:
     return {"picks": picks, "missing_categories": missing}
 
 
+def plan_capture(selection: dict, policies: list) -> list:
+    """R-142's decided-study rerender: each policy on the six fixed V0 cases' manifest under nominal and rotation-only
+    resets (the cases keep their slots; nothing is regenerated)."""
+    by_seed = {}
+    for p in selection["picks"]:
+        by_seed.setdefault(int(p["seed"]), set()).add(int(p["index"]))
+    out = [{"seed": s, "cell": f"{pol}@{cond}", "indices": sorted(idx), "purpose": ["before_after"]}
+           for s, idx in sorted(by_seed.items()) for cond in (NOMINAL, ROTATION_ONLY) for pol in policies]
+    if len(out) > MAX_CONFIGURATIONS:
+        raise SystemExit(f"{len(out)} configurations exceed the agreed {MAX_CONFIGURATIONS}")
+    return out
+
+
 def plan(selection: dict, first_seed: int) -> list:
     """The rendered configurations ``{"seed", "cell", "indices", "purpose"}``, deduplicated, at most 20."""
     cfgs = {}
@@ -275,8 +288,19 @@ def conditions() -> dict:
     return {str(k): dict(v or {}) for k, v in source_blocks()[TILT_BLOCK]["conditions"].items()}
 
 
+CAPTURE_BLOCK, CAPTURE_PREFIX = "capture_orientation", "cap_"
+
+
 def base_controller(name: str):
     blocks = source_blocks()
+    if name.startswith(CAPTURE_PREFIX):                       # R-142: a frozen capture endpoint, e.g. ``cap_b3_orient``
+        from lares.envs.isaac_pen_spin import capture_module as cm
+
+        cfg = blocks[CAPTURE_BLOCK]
+        entry = cm.finalists(str(cfg["log_dir"]))[name[len(CAPTURE_PREFIX):]]
+        if cm.x_record(entry["x"], entry["arm"], entry["amplitude"])["sha256"] != entry["sha256"]:
+            raise SystemExit(f"{name}: the stored capture endpoint does not match its hash")
+        return cm.build(cfg, name, entry["arm"], entry["x"])
     if name in LADDER_CONTROLLERS:
         from lares.envs.isaac_pen_spin import ladder_confirmation as lc
 
@@ -311,9 +335,14 @@ class Telemetry:
     def reset(self, ctx):
         if hasattr(self.inner, "reset"):
             self.inner.reset(ctx)
-        self.has_module = all(hasattr(self.inner, k) for k in ("last_root", "elig", "gain", "n_in", "n_out", "T", "step"))
+        # a capture endpoint wraps the module controller: its module state is one level down
+        self.capture = self.inner if hasattr(self.inner, "last_correction") else None
+        self.module = self.inner.inner if self.capture is not None else self.inner
+        self.has_module = all(hasattr(self.module, k) for k in ("last_root", "elig", "gain", "n_in", "n_out", "T", "step"))
         if self.has_module:
             self.rows.update(sent_minus_root_norm=[], blend_beta=[], stroke_multiplier=[], triggered=[])
+        if self.capture is not None:
+            self.rows.update(capture_correction_norm=[], capture_commanded_norm=[])
 
     def __call__(self, obs, t, ctx):
         import torch
@@ -324,13 +353,16 @@ class Telemetry:
         with torch.no_grad():
             self.rows["pre_clamp_saturation"].append((a.abs() > 1.0).float().mean(dim=1).cpu().numpy())
             if self.has_module:
-                m = self.inner
+                m = self.module
                 u = (m.step - 1 - m.T).to(m.dtype)                # the controller already advanced its step counter
                 beta = torch.where(m.elig, rm.blend(u, m.n_in, m.n_out), torch.zeros_like(u))
                 self.rows["sent_minus_root_norm"].append((a - m.last_root).norm(dim=1).cpu().numpy())
                 self.rows["blend_beta"].append(beta.cpu().numpy())
                 self.rows["stroke_multiplier"].append(m.gain.scale[:, 0].cpu().numpy().copy())
                 self.rows["triggered"].append(m.elig.cpu().numpy().copy())
+            if self.capture is not None:                      # executed (after the final bounds) and commanded correction
+                self.rows["capture_correction_norm"].append(self.capture.last_correction.norm(dim=1).cpu().numpy())
+                self.rows["capture_commanded_norm"].append(self.capture.last_commanded.norm(dim=1).cpu().numpy())
         return a
 
     def extra_trace(self) -> dict:
@@ -365,6 +397,6 @@ def run(protocol_cfg: dict, config_path: str, out_dir: str) -> dict:
 
 
 __all__ = ["CATEGORIES", "CONSTRUCTION", "STUDY", "Telemetry", "agreement", "base_controller", "build_manifests", "category",
-           "conditions", "inclination", "long_axis", "make_controller", "manifest_for", "plan", "quartile_success",
+           "conditions", "inclination", "long_axis", "make_controller", "manifest_for", "plan", "plan_capture", "quartile_success",
            "quat_relative_angle", "rank_bins", "rebin", "reconstruct", "rotation_angle", "scaled_vectors", "select_cases",
            "tolerance_from_aa", "verify_geometry"]

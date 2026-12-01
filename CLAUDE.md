@@ -849,6 +849,25 @@ D-034). `cases.py` and `layout.py` are numpy-only: manifests from pool seeds, th
   happens to be exact (5 of 10 rendered rollouts "drift" by that rule while 1 outcome of 1,280 differs); a controller's
   per-step telemetry keeps running after its episode ends (auto-reset), so read events only inside `length`; every
   frozen controller clamps its own output, so pre-clamp saturation measured outside it is always 0.
+- **R-142 result (D-097, inconclusive on its +0.05 magnitude; direction and orientation-specificity established; V1 of
+  direction V3, 2026-12-01).** `capture_module.py` (`--study capture_orientation`; its own Isaac child for the smoke,
+  authority and training modes; cells `<policy>@{rotation,nominal}`). `CaptureController` wraps frozen JOINT and adds a
+  correction in steps 0-59 only, after JOINT's residual clamp and before the final action bounds: six joint synergies
+  x three features (TIME `[1, tau, tau^2]`, ORIENT `[1, e1, e2]` = constant and the signed transverse reset axis),
+  amplitude 0.5, 18 coefficients. Gates before training: zero coefficients reproduce JOINT on 665,000 env-steps with 0
+  mismatches; all six synergies pass a unit-pulse authority check. Five paired ARS blocks (36 updates, 512 placements,
+  half at rotation scale 1.5), then 12 fresh rotation-only 1.5x manifests (1,536 cases per policy) and 24 nominal
+  (3,072). **ORIENT minus JOINT on rotated resets +0.075 [+0.048, +0.102]** (five blocks, 4 df; all five positive);
+  ORIENT minus TIME +0.043 [+0.015, +0.071] (Holm p 0.027); TIME minus JOINT +0.032 [+0.001, +0.064]. Rotated success
+  JOINT 0.538 / TIME 0.571 / ORIENT 0.613; **nominal 0.787 / 0.830 / 0.876** (non-inferiority was registered,
+  superiority was not; best ORIENT block 0.912). All five ORIENT endpoints meet the candidate rule
+  (`logs/pen_spin/r142_capture_orientation/finalists.json`); none is installed or copied to `config/pen_spin/`.
+  Capture mostly converts early drops (often into late drops); persistent-slow failures on rotated resets barely move
+  (ORIENT mean 270 of 1,536 against JOINT's 288). Report: `docs/reports/r142_v1/report.html`, from `scripts/isaac/v0_visual_report.py --capture-report
+  <time endpoint> <orient endpoint> --display-rule "..."`; `visual_report.base_controller` serves `cap_b<k>_<arm>`.
+  **Bites:** a full-amplitude unconditional pulse on the index-and-middle curl drops the pen in 54 of 128 cases, so the
+  pathway can do harm; a child's `.started` marker blocks its relaunch; `gpu run` syncs, so never call it while a
+  driver's children are still loading the config they hashed; a 36-update run took 24 minutes, not the 20 estimated.
 - **Adding a study (2026-11-03).** `scripts/run_full_evolution.py` dispatches `--study` through the `PEN_SPIN_STUDIES`
   registry (`PenSpinStudy`: name, config key, module, `run`, `freeze_extra`); the argparse choices, the
   `--freeze-manifests` loop and `main()` all read it, and `_study_block` holds the shared preamble (config block, override

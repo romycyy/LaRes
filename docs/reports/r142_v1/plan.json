@@ -1,0 +1,97 @@
+{
+ "configurations": [
+  {
+   "seed": 5378,
+   "cell": "joint@nominal",
+   "indices": [
+    34,
+    52,
+    55,
+    68,
+    82,
+    115
+   ],
+   "purpose": [
+    "before_after"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "cap_b0_time@nominal",
+   "indices": [
+    34,
+    52,
+    55,
+    68,
+    82,
+    115
+   ],
+   "purpose": [
+    "before_after"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "cap_b0_orient@nominal",
+   "indices": [
+    34,
+    52,
+    55,
+    68,
+    82,
+    115
+   ],
+   "purpose": [
+    "before_after"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "joint@tilt_only",
+   "indices": [
+    34,
+    52,
+    55,
+    68,
+    82,
+    115
+   ],
+   "purpose": [
+    "before_after"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "cap_b0_time@tilt_only",
+   "indices": [
+    34,
+    52,
+    55,
+    68,
+    82,
+    115
+   ],
+   "purpose": [
+    "before_after"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "cap_b0_orient@tilt_only",
+   "indices": [
+    34,
+    52,
+    55,
+    68,
+    82,
+    115
+   ],
+   "purpose": [
+    "before_after"
+   ]
+  }
+ ],
+ "batches": 18,
+ "episodes": 2304,
+ "display_rule": "Endpoints shown: block 0, the block whose ORIENT-minus-TIME rotated-reset contrast is the median of the five (+0.033); chosen after the statistics, for display only."
+}

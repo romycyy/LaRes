@@ -19,7 +19,7 @@ decision log at the end of this file.
 
 ## Where this stands
 
-*Updated 2026-12-01, after D-095.*
+*Updated 2026-12-01, after D-097.*
 
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
@@ -36,9 +36,10 @@ no symbolic controller worked at the start.
   by diagnosis rather than by the LLM.
 - **The recipe reproduces in sign, not in level.** Five independent training lineages land a few points below the
   historical JOINT, which was a favourable draw. Its last stage (co-adapting the residual) is the unreliable one.
-- **Open weakness.** Initial pen tilt at reset. Wider resets cost JOINT about twice what they cost the PPO expert;
-  training on wider resets and further continuation did not help. Remaining failures are mostly at capture, before
-  the re-capture module acts.
+- **Open weakness.** Initial pen inclination at reset. Wider resets cost JOINT about twice what they cost the PPO
+  expert; training on wider resets and further continuation did not help. An early capture module (D-097) recovers
+  part of the loss, not most of it: rotated resets still score far below nominal ones, and the persistently slow
+  failures are untouched by it.
 - **The LLM's record.** Useful for writing a first structure from scratch and for whole-controller edits conditioned
   on successful expert traces (assembly). No advantage over grammar search or a template for bounded or structural
   edits once a numerical optimizer has the same budget (MetaWorld edits, pen-spin residual terms, recovery-module
@@ -48,9 +49,15 @@ no symbolic controller worked at the start.
   controllers (`docs/reports/r141_v0/report.html`; videos under `logs/pen_spin/r141_v0_visual_report/`) and a
   geometry audit. What earlier work called "tilt" is the total rotation of the reset quaternion; the pen's physical
   inclination is the second rotation draw alone, and inside a band of equal total rotation the more inclined half of
-  JOINT's cases fails clearly more often (observational). Capture will therefore read the signed transverse
-  components of the reset long axis. Next is the capture module itself, against a time-only control. The MetaWorld
-  final-test split has never been opened.
+  JOINT's cases fails clearly more often (observational). Its second step is done too (D-097): a capture module
+  wrapped around frozen JOINT, six joint synergies acting only in the first second, trained by ARS in five paired
+  blocks. The arm that reads the signed transverse reset axis (ORIENT) beats frozen JOINT on fresh rotated resets
+  in every block and beats the matched time-only arm (TIME) after multiplicity correction, so the benefit is
+  orientation-specific; the registered size of the gain over JOINT was narrowly not established. Neither arm costs
+  anything on nominal resets; both score higher there, ORIENT clearly so, which was not a registered superiority
+  test. Every ORIENT endpoint meets the candidate rule; none is installed. V2 of the direction (a new teacher) does
+  not open, because its condition was that both arms fail. Report: `docs/reports/r142_v1/report.html`. The
+  MetaWorld final-test split has never been opened.
 - **Replay caveat (D-096).** Two fresh unrendered processes of one configuration are bit-identical for the simpler
   controllers but not always for the module controllers or for PPO under rotated resets; outcomes almost always
   agree, traces do not. Treat a single cell as a sample, not as an exact replay.
@@ -199,6 +206,12 @@ no symbolic controller worked at the start.
   rotation draw inclines the axis, and it is the one that predicts JOINT's failures inside a band of equal total
   rotation. A persistently slow failure looks like a pen that settles steeply inclined across the fingers and stays
   there through the re-capture.
+- New authority in the first second works where more search on the old coordinates did not: a small linear map from
+  the reset axis to six joint synergies moved rotated-reset success when ARS continuation, reset mixtures and
+  start-up offsets had not. Gate the pathway first (exact zero, unit pulses) so a null would have meant something.
+- A time-only schedule in the same pathway also helps a little, and both arms help on nominal resets, so part of
+  the gain is a better generic capture, not orientation. Capture mostly converts early drops; it leaves the
+  persistently slow mode about where it was.
 
 ### Ideas that hold across both domains
 
@@ -217,10 +230,10 @@ no symbolic controller worked at the start.
    residual; fewer trained coordinates, matches JOINT within noise in every robustness condition). Claude's
    recommendation: install JOINT and keep the transplant as the parsimonious reference.
 2. **A new direction (the user's call).** What the record supports, in Claude's order of preference:
-   - *Capture from tilted resets.* The only remaining weakness with an identified mechanism. It needs new authority
-     in the first second of the episode (for example an orientation-conditioned capture behaviour), because more
-     ARS, reset mixtures, start-up offsets and module edits did not reach it. The PPO expert's smaller loss to tilt
-     shows better capture is possible, but expert takeover breaks the learner's grasp.
+   - *Capture from tilted resets.* Partly answered by D-097: an orientation-conditioned capture module helps on
+     rotated and nominal resets. Open under it: whether the nominal gain replicates as a registered superiority
+     test; whether a capture endpoint should become the best controller (the user's call, with installation);
+     and what reaches the persistently slow failures on rotated resets, which capture did not move.
    - *A selection instrument for structure search*, before any further LLM-versus-grammar comparison: more updates
      before ranking, larger panels, noise-scaled tolerances.
    - *Method generality*: the residual-then-re-capture recipe on another stage or object, to test the method rather
@@ -236,3 +249,4 @@ From D-096 on, `research.py decide --handoff` appends one line per decision here
 title and hypothesis) and writes the full block to the data file.
 
 - **D-096** (R-141, supported, 2026-12-01): V0: Replay-verified visual baseline and physical-axis audit. Physical long-axis misalignment disrupts JOINT's initial capture beyond what total reset-quaternion rotation predicts, making measured axis direction a useful capture feature.
+- **D-097** (R-142, inconclusive, 2026-12-01): V1: measured capture authority, ORIENT versus matched TIME. Reset-axis-conditioned early joint synergies steer inclined pens into frozen JOINT's rolling basin, improving rotated-reset sustained success without materially reducing nominal success.

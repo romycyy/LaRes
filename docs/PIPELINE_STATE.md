@@ -3,7 +3,8 @@
 This is the one document to read first. It describes the pipeline as it exists on `staging` at commit `613fa84`, and
 separates what has been **verified** from what is only **built**, **assumed** or **open**. It covers 91 research ideas
 (R-001 to R-091) and 63 decisions (D-001 to D-063); R-092 to R-096 and D-064 to D-068 (2026-11-20) are in section 6.4b,
-R-097 onward (2026-11-21, the no-LLM incumbent-residual direction) in section 6.4c.
+R-097 onward (2026-11-21, the no-LLM incumbent-residual direction) in section 6.4c, and the capture module of
+direction V3 (R-141, R-142; 2026-12-01) in section 6.4d.
 
 Authoritative sources, in order (if this file disagrees with them, they win):
 
@@ -394,6 +395,8 @@ separately gated steps (reproduce, controllability, usefulness). Isaac-only, `sc
 | JOINT continued on nominal resets vs a 50:50 mixture of nominal and 1.5x resets, five paired blocks (R-133; `--study recovery_reset_mixture`; 1,536 fresh cases per policy per condition) | MIXED minus NOMINAL on 1.5x resets **+0.004 [-0.012, +0.021]** (registered +0.08); expanded success JOINT 0.462 / nominal arm 0.465 / mixed arm 0.469; nominal 0.771 / 0.766 / 0.767 | D-092 (refuted; training-distribution coverage does not fix the wide-reset weakness) |
 | Archive-only: rolling around the end of support in R-128's stage-B endpoints (R-134); frozen JOINT at 1.5x resets by reconstructed initial geometry (R-135) | Weak lineage minus the others **-0.037 [-0.064, -0.011]** (predicted +0.10); transverse-quartile contrast -0.056 [-0.177, +0.064] (512 cases), -0.172 [-0.239, -0.105] (1,536); success by tilt quartile 0.81 / 0.59 / 0.38 / 0.16 in both archives | D-093 (refuted), D-094 (inconclusive; the wide-reset weakness tracks initial tilt, unregistered) |
 | Frozen JOINT, PPO and D-072 under tilt-only vs position-only 1.5x reset scaling (R-137; `--study tilt_reset_robustness`; 512 fresh identical cases per cell) | JOINT tilt-only minus position-only **-0.139 [-0.189, -0.089]** (registered -0.15); JOINT 0.777 nominal, 0.553 tilt-only, 0.691 position-only, 0.461 both; PPO 0.998 / 0.893 / 0.990 / 0.879 | D-095 (inconclusive on the magnitude; the direction is established: the wide-reset weakness is mostly initial tilt) |
+| V0 visual report of the frozen controllers on exact R-137 replays, with a geometry audit (R-141; `visual_report.py`, `scripts/isaac/v0_visual_report.py`; 10 configurations, 3,840 episodes; report `docs/reports/r141_v0/report.html`) | Reset orientation is `Rx(a) Ry(b)`, so the long axis inclines by exactly `|b|` (verified to 2.5e-7 rad); archived JOINT, upper minus lower inclination half within total-rotation strata **-0.209 [-0.280, -0.138]**; success by inclination quartile 0.92 / 0.72 / 0.40 / 0.17; two unrendered processes bit-identical in 5 of 10 configurations | D-096 (supported; capture reads the signed transverse components of the reset long axis) |
+| Capture module around frozen JOINT: six joint synergies in steps 0-59, ORIENT (reads the reset axis) vs matched TIME, five paired ARS blocks (R-142; `capture_module.py`, `--study capture_orientation`; 12 rotated + 24 nominal fresh manifests; report `docs/reports/r142_v1/report.html`) | ORIENT minus JOINT on rotation-only 1.5x **+0.075 [+0.048, +0.102]** (registered +0.05); ORIENT minus TIME +0.043 [+0.015, +0.071] (Holm p 0.027); TIME minus JOINT +0.032 [+0.001, +0.064]; rotated success JOINT 0.538 / TIME 0.571 / ORIENT 0.613; nominal 0.787 / 0.830 / 0.876; zero coefficients reproduce JOINT exactly; all six synergies passed the unit-pulse authority gate | D-097 (inconclusive on the magnitude; direction and orientation-specificity established; nominal non-inferior; nothing installed) |
 
 Found on the way: the incumbent's own action is saturated at +/-1 on `MFJ2` on 79% and `LFJ1` on 64% of steps
 150-180, so anything *added* to its action is clipped on those joints. Two fresh processes on the same batch are
@@ -403,6 +406,19 @@ episode's auto-reset and does differ). Pulses of this size changed no episode's 
 **The incumbent holds the pen with the middle finger and thumb only** (D-071, post hoc, from link-origin distance to an
 ideal capsule; the env has no contact sensor). D-069's "forefinger and ring finger track" was free-space motion, and
 any contact-level interface on this incumbent has to act through the two fingers that failed that gate.
+
+### 6.4d The capture module (2026-12-01, direction V3)
+
+`lares/envs/isaac_pen_spin/capture_module.py` (`--study capture_orientation`; its own Isaac child for the smoke,
+authority and training modes). `CaptureController` wraps frozen JOINT and adds, in steps 0-59 only, a correction
+`A * env(t) * sum_k S_k clip(c_k . phi, -1, 1)` after JOINT's own residual clamp and before the final action bounds,
+tapered to zero by step 60. Six synergies (wrist flexion, wrist deviation, radial curl, ulnar curl, thumb base, thumb
+curl), three features each: TIME reads `[1, tau, tau^2]`, ORIENT reads `[1, e1, e2]` with `e1, e2` the signed
+transverse components of the reset long axis. Gates before any training: zero coefficients reproduce JOINT exactly, the
+module acts in the window only, and every synergy shows unit-pulse authority on rotated states. Training is
+shared-placement antithetic ARS on the six-second success count, five paired blocks, half of each update's rows at
+rotation scale 1.5. Endpoints are in `logs/pen_spin/r142_capture_orientation/finalists.json`; none is installed and
+none is copied to `config/pen_spin/`. Result: the R-142 row above (D-097).
 
 ### 6.5 The current pen-spin incumbent
 
@@ -475,6 +491,17 @@ overview is `overview_2x2.gif`:
 
 The expert spins about three times faster than the incumbent and centres tighter (0.026 m vs 0.061 m). The
 incumbent's typical failure is the 0041 kind: a stable grasp with too little roll.
+
+**Frozen learned controllers and reset conditions (2026-12-01, R-141 / R-142).** The recorder also takes
+`--cell <controller>@<condition>` (D-058, D-072, R-106, R-118, JOINT, the transplant, PPO, or a capture endpoint
+`cap_b<k>_<time|orient>` under an R-137 reset condition), `--mp4` (full-speed video, the first second, the first second
+slowed, a preview GIF) and `--save-cell`. `scripts/isaac/v0_visual_report.py` is the report driver, run under Isaac's
+environment: per configuration it runs two unrendered references and one rendered rollout, then writes `report.html`,
+`videos/`, `plots/`, `cases.json` and `replay_agreement.json`. `--assemble-only` rebuilds a report with no simulation;
+`--capture-report <time endpoint> <orient endpoint> --display-rule "..."` rerenders the six fixed V0 cases with frozen
+JOINT and two R-142 endpoints. Committed copies of the reports are `docs/reports/r141_v0/` and `docs/reports/r142_v1/`;
+the videos stay under `logs/pen_spin/` (gitignored). Two unrendered processes of one configuration are not always
+bit-identical for the module controllers, so read a rendered case as a sample of that configuration.
 
 **Rendering needs numpy 1.x.** The box's Isaac venv has numpy 2.4.3. Isaac Sim 5.1's OmniGraph bindings cannot read
 numpy 2 arrays, so every camera annotator fails with "Unable to write from unknown dtype". The script refuses to run

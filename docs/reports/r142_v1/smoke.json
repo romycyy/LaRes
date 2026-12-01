@@ -1,0 +1,88 @@
+{
+ "mode": "smoke",
+ "gates": {
+  "joint_order": {
+   "passes": true
+  },
+  "zero_is_joint_time": {
+   "compared": 665016,
+   "mismatches": 0,
+   "passes": true
+  },
+  "scorer_live": {
+   "successes": 1253,
+   "passes": true
+  },
+  "equal_slots_agree": {
+   "max_abs_slot_difference": 0.025390625,
+   "noise_scaled_bound": 0.05365468171363676,
+   "passes": true
+  },
+  "rotated_rows_are_harder": {
+   "nominal_rows_success": 0.7275390625,
+   "rotated_rows_success": 0.49609375,
+   "passes": true
+  },
+  "zero_is_joint_orient": {
+   "compared": 666510,
+   "mismatches": 0,
+   "passes": true
+  },
+  "reset_features": {
+   "max_abs_error": 2.5059214414646647e-07,
+   "geometry": {
+    "quaternion_rad": 2.408413337769807e-07,
+    "axis_rad": 2.2524771683810782e-07,
+    "inclination_rad": 1.8510983701425232e-07,
+    "rotation_rad": 2.26744021669667e-07
+   },
+   "passes": true
+  },
+  "acts_in_window_only_time": {
+   "action_differs_env_steps": 91841,
+   "from_step_60": 0,
+   "passes": true
+  },
+  "acts_in_window_only_orient": {
+   "action_differs_env_steps": 98222,
+   "from_step_60": 0,
+   "passes": true
+  },
+  "state_reset": {
+   "passes": true
+  }
+ },
+ "aa": {
+  "slot_success": [
+   0.62109375,
+   0.6171875,
+   0.595703125,
+   0.61328125
+  ],
+  "pairwise_discordance": [
+   0.0703125,
+   0.099609375,
+   0.09375,
+   0.095703125,
+   0.08203125,
+   0.111328125
+  ],
+  "mean_discordance": 0.09212239583333333,
+  "slot_differences": [
+   0.00390625,
+   0.025390625,
+   0.0078125,
+   0.021484375,
+   0.00390625,
+   -0.017578125
+  ],
+  "sd_of_slot_differences": 0.015300171748508387,
+  "max_abs_slot_difference": 0.025390625,
+  "cases": 512
+ },
+ "starts": 20806,
+ "throughput": {
+  "transitions_per_s": 29247.911290217333
+ },
+ "passes": true
+}

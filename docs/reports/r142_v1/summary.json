@@ -1,0 +1,440 @@
+{
+ "study": "capture_orientation_report",
+ "generated_at": "2026-12-01 14:51:53",
+ "selection": {
+  "picks": [
+   {
+    "role": "gallery",
+    "rule": "lowest task hash in the first manifest (result-independent)",
+    "seed": 5378,
+    "index": 82,
+    "task_hash": "009b3f0609b393a8",
+    "case_id": "tilt-0082"
+   },
+   {
+    "role": "gallery",
+    "rule": "lowest task hash in the first manifest (result-independent)",
+    "seed": 5378,
+    "index": 68,
+    "task_hash": "02250b6713b7b017",
+    "case_id": "tilt-0068"
+   },
+   {
+    "role": "success",
+    "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+    "seed": 5378,
+    "index": 34,
+    "task_hash": "1ea0d2f7acb880b2",
+    "case_id": "tilt-0034"
+   },
+   {
+    "role": "early_drop",
+    "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+    "seed": 5378,
+    "index": 115,
+    "task_hash": "289adae9ab33705d",
+    "case_id": "tilt-0115"
+   },
+   {
+    "role": "persistent_slow",
+    "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+    "seed": 5378,
+    "index": 55,
+    "task_hash": "254953f50fb87401",
+    "case_id": "tilt-0055"
+   },
+   {
+    "role": "joint_fail_ppo_success",
+    "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+    "seed": 5378,
+    "index": 52,
+    "task_hash": "0751ac33493c1e1c",
+    "case_id": "tilt-0052"
+   }
+  ],
+  "missing_categories": [],
+  "rule": {
+   "gallery": "the two lowest task hashes of the first manifest",
+   "categories": [
+    "success",
+    "early_drop",
+    "persistent_slow",
+    "joint_fail_ppo_success"
+   ],
+   "early_drop_step": 60,
+   "slow_tail_steps": 120,
+   "condition": "tilt_only",
+   "stratum": "upper half of reconstructed initial inclination over the 512 archived cases",
+   "order": "first seed first"
+  }
+ },
+ "shown_policies": [
+  "joint",
+  "cap_b0_time",
+  "cap_b0_orient"
+ ],
+ "display_rule": "Endpoints shown: block 0, the block whose ORIENT-minus-TIME rotated-reset contrast is the median of the five (+0.033); chosen after the statistics, for display only.",
+ "replay_agreement": {
+  "configurations": [
+   {
+    "seed": 5378,
+    "cell": "joint@nominal",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      100,
+      100
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 1e-05,
+     "center_dist": 1e-06
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      100,
+      100
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "tolerance": {
+      "spin_rate": 1e-05,
+      "center_dist": 1e-06
+     },
+     "within_tolerance": true,
+     "passes": true
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "cap_b0_time@nominal",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      108,
+      108
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 1e-05,
+     "center_dist": 1e-06
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      108,
+      108
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "tolerance": {
+      "spin_rate": 1e-05,
+      "center_dist": 1e-06
+     },
+     "within_tolerance": true,
+     "passes": true
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "cap_b0_orient@nominal",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      99,
+      99
+     ],
+     "max_abs_spin_rate": 0.9026651382446289,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 2.362951636314392e-05,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 0.9026751382446289,
+     "center_dist": 2.462951636314392e-05
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      99,
+      99
+     ],
+     "max_abs_spin_rate": 0.9026651382446289,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 2.362951636314392e-05,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 0.9026751382446289,
+      "center_dist": 2.462951636314392e-05
+     },
+     "within_tolerance": true,
+     "passes": true
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "joint@tilt_only",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 3,
+     "successes": [
+      73,
+      73
+     ],
+     "max_abs_spin_rate": 9.56662631034851,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.00045975297689437866,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 9.56663631034851,
+     "center_dist": 0.0004607529768943787
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 1,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 44,
+     "successes": [
+      73,
+      72
+     ],
+     "max_abs_spin_rate": 88.5686206817627,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0010465607047080994,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 9.56663631034851,
+      "center_dist": 0.0004607529768943787
+     },
+     "within_tolerance": false,
+     "passes": false
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "cap_b0_time@tilt_only",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 15,
+     "successes": [
+      76,
+      76
+     ],
+     "max_abs_spin_rate": 7.006620764732361,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0006955191493034363,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 7.0066307647323605,
+     "center_dist": 0.0006965191493034363
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 15,
+     "successes": [
+      76,
+      76
+     ],
+     "max_abs_spin_rate": 7.006620764732361,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0006955191493034363,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 7.0066307647323605,
+      "center_dist": 0.0006965191493034363
+     },
+     "within_tolerance": true,
+     "passes": true
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "cap_b0_orient@tilt_only",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 103,
+     "successes": [
+      77,
+      77
+     ],
+     "max_abs_spin_rate": 17.882134437561035,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.004839375615119934,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 17.882144437561035,
+     "center_dist": 0.004840375615119934
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      77,
+      77
+     ],
+     "max_abs_spin_rate": 17.882134437561035,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0010788068175315857,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 17.882144437561035,
+      "center_dist": 0.004840375615119934
+     },
+     "within_tolerance": true,
+     "passes": true
+    }
+   }
+  ],
+  "rendered_disagreements": 1,
+  "rendered_outcome_mismatch_cases": 1,
+  "aa_outcome_mismatch_cases": 0,
+  "summary": "5 of 6 rendered rollouts agree with their unrendered reference under the frozen trace rule; over 768 compared cases 1 rendered outcomes differ from the reference, and 0 outcomes differ between the two unrendered references themselves; 0 of the 36 displayed videos is labelled drift."
+ },
+ "plain_language": [
+  "Rotation-only x1.5 resets, fresh cases: frozen JOINT 0.538; TIME endpoints 0.571 (min 0.556, max 0.588); ORIENT endpoints 0.613 (min 0.597, max 0.629).",
+  "Registered contrast, ORIENT minus ROOT: +0.075 [+0.048, +0.102]; against the predicted +0.05 this is <b>inconclusive</b>; direction established.",
+  "ORIENT minus TIME: +0.043 [+0.015, +0.071]; TIME minus ROOT: +0.032 [+0.001, +0.064].",
+  "Nominal resets: JOINT 0.787; ORIENT minus ROOT +0.089 (one-sided 95% lower bound +0.050, margin -0.02); TIME minus ROOT +0.043.",
+  "Candidates (gain with Holm over ten, and the drop bound): TIME 2 of 5, ORIENT 5 of 5. No endpoint is adopted.",
+  "On the six fixed V0 cases under rotated resets, sustained successes (scored reference): R-121 JOINT 2/6, JOINT + capture TIME (block 0) 3/6, JOINT + capture ORIENT (block 0) 3/6 (an illustration, not an estimate)."
+ ],
+ "plots": {
+  "blocks": "plots/blocks.png",
+  "training": "plots/training.png"
+ },
+ "accounting": {
+  "batches": 18,
+  "episodes": 2304,
+  "reruns": [],
+  "wall_minutes": 56.224766139189406
+ },
+ "limitations": [
+  "Five training blocks from one frozen root, one rotation scale (1.5), one synergy map and one amplitude (0.5).",
+  "TIME and ORIENT are matched policy families (same pathway, bounds, parameter count, placements and directions), not a single-feature ablation.",
+  "Nominal non-inferiority was tested as a fixed sequence at arm level only; per-endpoint nominal differences are descriptive.",
+  "The displayed endpoints were chosen after the statistics by the stated rule; the six cases are illustrations.",
+  "A video is one process's sample of its configuration; fresh processes do not always replay bit for bit (D-096)."
+ ]
+}

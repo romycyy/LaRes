@@ -1,0 +1,157 @@
+{
+ "rule": "A/A maximum absolute discrepancy plus the fixed margin",
+ "aa": {
+  "s5378/joint@nominal": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 0,
+   "successes": [
+    100,
+    100
+   ],
+   "max_abs_spin_rate": 0.0,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": true,
+   "max_abs_center_dist": 0.0,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": true,
+   "passes": true
+  },
+  "s5378/cap_b0_time@nominal": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 0,
+   "successes": [
+    108,
+    108
+   ],
+   "max_abs_spin_rate": 0.0,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": true,
+   "max_abs_center_dist": 0.0,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": true,
+   "passes": true
+  },
+  "s5378/cap_b0_orient@nominal": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 0,
+   "successes": [
+    99,
+    99
+   ],
+   "max_abs_spin_rate": 0.9026651382446289,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": false,
+   "max_abs_center_dist": 2.362951636314392e-05,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": false,
+   "passes": true
+  },
+  "s5378/joint@tilt_only": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 3,
+   "successes": [
+    73,
+    73
+   ],
+   "max_abs_spin_rate": 9.56662631034851,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": false,
+   "max_abs_center_dist": 0.00045975297689437866,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": false,
+   "passes": true
+  },
+  "s5378/cap_b0_time@tilt_only": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 15,
+   "successes": [
+    76,
+    76
+   ],
+   "max_abs_spin_rate": 7.006620764732361,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": false,
+   "max_abs_center_dist": 0.0006955191493034363,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": false,
+   "passes": true
+  },
+  "s5378/cap_b0_orient@tilt_only": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 103,
+   "successes": [
+    77,
+    77
+   ],
+   "max_abs_spin_rate": 17.882134437561035,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": false,
+   "max_abs_center_dist": 0.004839375615119934,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": false,
+   "passes": true
+  }
+ },
+ "tolerance": {
+  "s5378/joint@nominal": {
+   "spin_rate": 1e-05,
+   "center_dist": 1e-06
+  },
+  "s5378/cap_b0_time@nominal": {
+   "spin_rate": 1e-05,
+   "center_dist": 1e-06
+  },
+  "s5378/cap_b0_orient@nominal": {
+   "spin_rate": 0.9026751382446289,
+   "center_dist": 2.462951636314392e-05
+  },
+  "s5378/joint@tilt_only": {
+   "spin_rate": 9.56663631034851,
+   "center_dist": 0.0004607529768943787
+  },
+  "s5378/cap_b0_time@tilt_only": {
+   "spin_rate": 7.0066307647323605,
+   "center_dist": 0.0006965191493034363
+  },
+  "s5378/cap_b0_orient@tilt_only": {
+   "spin_rate": 17.882144437561035,
+   "center_dist": 0.004840375615119934
+  }
+ }
+}

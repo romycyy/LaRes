@@ -49,6 +49,17 @@ ROLE_LABELS = {"gallery": "result-independent (lowest case hash)", "success": "J
                "persistent_slow": "JOINT persistently slow", "joint_fail_ppo_success": "JOINT failure that PPO solves"}
 
 
+class _Labels(dict):
+    def __missing__(self, key):                              # R-142 endpoints: cap_b3_orient -> "capture ORIENT (block 3)"
+        if key.startswith(vr.CAPTURE_PREFIX):
+            block, arm = key[len(vr.CAPTURE_PREFIX):].split("_")
+            return f"JOINT + capture {arm.upper()} (block {block[1:]})"
+        return key
+
+
+LABELS = _Labels(LABELS)
+
+
 def _load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -216,6 +227,9 @@ def case_plot(path: str, title: str, trace: dict, extra: dict, i: int, spec) -> 
         ax.set_ylabel("module state\n(capture envelope: n/a)")
         ax = axes[4, col]
         ax.plot(t[sl], extra["telemetry_pre_clamp_saturation"][sl, i], color="#7f7f7f", label="fraction of action comps outside [-1, 1] pre-clamp")
+        if "telemetry_capture_correction_norm" in extra:
+            ax.plot(t[sl], extra["telemetry_capture_commanded_norm"][sl, i], color="#17becf", ls="--", label="|capture correction| commanded")
+            ax.plot(t[sl], extra["telemetry_capture_correction_norm"][sl, i], color="#17becf", label="|capture correction| executed")
         if has_module:
             ax.plot(t[sl], extra["telemetry_sent_minus_root_norm"][sl, i], color="#8c564b", label="|sent - root action|")
         ax.legend(loc="upper right", fontsize=7)
@@ -444,6 +458,225 @@ def write_report(out_dir: str, S: dict, entries: list) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+#  R-142: the decided-study report (the six fixed V0 cases before / after, every block's result)
+# ---------------------------------------------------------------------------------------------------------------------
+
+
+def capture_plots(out_dir: str, R: dict) -> dict:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    os.makedirs(os.path.join(out_dir, "plots"), exist_ok=True)
+    files = {}
+    blocks = R["blocks"]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+    for ax, cond, title in ((axes[0], "rotation", "rotation-only x1.5 resets (1,536 fresh cases per policy)"), (axes[1], "nominal", "nominal resets (3,072 fresh cases per policy)")):
+        x = np.arange(len(blocks))
+        ax.bar(x - 0.2, [b[f"time@{cond}"] for b in blocks], 0.4, label="TIME endpoint", color="#7f7f7f")
+        ax.bar(x + 0.2, [b[f"orient@{cond}"] for b in blocks], 0.4, label="ORIENT endpoint", color="#ff7f0e")
+        ax.axhline(R["joint"][cond], color="#1f77b4", ls="--", label="frozen JOINT (ROOT)")
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"block {b['block']}" for b in blocks])
+        ax.set_ylim(0, 1)
+        ax.set_ylabel("sustained success")
+        ax.set_title(title, fontsize=9)
+        ax.grid(axis="y", alpha=0.3)
+        ax.legend(fontsize=7)
+    fig.tight_layout()
+    files["blocks"] = "plots/blocks.png"
+    fig.savefig(os.path.join(out_dir, files["blocks"]), dpi=90)
+    plt.close(fig)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True)
+    for name, t in R["training"].items():
+        arm = name.split("_")[1]
+        axes[0].plot(t["rotated_rows_success"], color="#ff7f0e" if arm == "orient" else "#7f7f7f", alpha=0.7)
+        axes[1].plot(t["nominal_rows_success"], color="#ff7f0e" if arm == "orient" else "#7f7f7f", alpha=0.7)
+    axes[0].set_title("training: mean candidate success on the rotated half of each update (orange ORIENT, grey TIME)", fontsize=8)
+    axes[1].set_title("training: mean candidate success on the nominal half", fontsize=8)
+    for ax in axes:
+        ax.set_xlabel("ARS update (fresh placements every update: not a learning curve on fixed cases)")
+        ax.grid(alpha=0.3)
+    fig.tight_layout()
+    files["training"] = "plots/training.png"
+    fig.savefig(os.path.join(out_dir, files["training"]), dpi=90)
+    plt.close(fig)
+    return files
+
+
+def _ci(v: dict) -> str:
+    return "n/a" if v.get("low") is None else f"{v['mean']:+.3f} [{v['low']:+.3f}, {v['high']:+.3f}]"
+
+
+def write_capture_report(out_dir: str, R: dict, S: dict, entries: list) -> None:
+    sel, ag, shown = S["selection"], S["replay_agreement"], S["shown_policies"]
+    pr, sec, nom = R["primary"], R["secondary"], R["nominal"]
+    h = [f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+         f"<title>Capture Module Result</title><style>{CSS}</style><script>{JS}</script></head><body><main>"]
+    h.append("<h1>Capture from rotated resets: orientation-conditioned against time-only</h1>"
+             f"<p class='mut'>R-142 (V1 of research direction V3) &middot; generated {S['generated_at']} &middot; frozen R-121 JOINT plus a bounded capture "
+             "correction in control steps 0-59 &middot; five paired training blocks &middot; every endpoint is a final ARS mean, no selection &middot; videos are illustrations.</p>")
+    h.append("<h2>Result</h2><ul>" + "".join(f"<li>{x}</li>" for x in S["plain_language"]) + "</ul>")
+    h.append(f"<img class='plot' src='{S['plots']['blocks']}' alt='block results'>")
+    h.append("<table><tr><th>contrast (block-level, 4 df)</th><th>difference [95% interval]</th><th>reading</th></tr>"
+             f"<tr><td>PRIMARY: ORIENT minus ROOT, rotation-only</td><td>{_ci(pr)}</td><td>{pr['verdict']} against +0.05; direction {'established' if pr['direction_established'] else 'not established'}</td></tr>"
+             + "".join(f"<tr><td>{html.escape(k.replace('_', ' '))}</td><td>{_ci(v)}</td><td>Holm p {v['holm']['p_holm']:.3f}; {'established' if v['established'] else 'not established'}"
+                       f"{'' if v['gated_on_primary_direction'] else ' (gate: primary direction not established)'}</td></tr>" for k, v in sec.items())
+             + f"<tr><td>nominal: ORIENT minus ROOT</td><td>{nom['orient']['mean']:+.3f} (one-sided 95% lower {nom['orient']['one_sided_lower_95']:+.3f})</td>"
+               f"<td>{'non-inferior at -0.02' if nom['orient']['non_inferior'] else ('worse than -0.02' if nom['orient']['refuted'] else 'non-inferiority not established')}</td></tr>"
+             + f"<tr><td>nominal: TIME minus ROOT</td><td>{nom['time']['mean']:+.3f} (one-sided 95% lower {nom['time']['one_sided_lower_95']:+.3f})</td>"
+               f"<td>{('non-inferior at -0.02' if nom['time']['non_inferior'] else 'non-inferiority not established') if nom['time']['tested'] else 'not tested (fixed sequence): descriptive'}</td></tr></table>")
+    h.append("<h3>Every block</h3><table><tr><th>block</th><th>TIME rotation</th><th>ORIENT rotation</th><th>TIME nominal</th><th>ORIENT nominal</th></tr>"
+             + "".join(f"<tr><td>{b['block']}</td><td>{b['time@rotation']:.3f}</td><td>{b['orient@rotation']:.3f}</td><td>{b['time@nominal']:.3f}</td><td>{b['orient@nominal']:.3f}</td></tr>" for b in R["blocks"])
+             + f"<tr><td>frozen JOINT</td><td colspan='2'>{R['joint']['rotation']:.3f}</td><td colspan='2'>{R['joint']['nominal']:.3f}</td></tr></table>")
+    h.append("<h3>Every endpoint against JOINT</h3><table><tr><th>endpoint</th><th>rotation gain [95%]</th><th>Holm p</th><th>drop upper 95%</th><th>nominal difference (one-sided lower, descriptive)</th><th>candidate</th></tr>"
+             + "".join(f"<tr><td>{html.escape(k)}</td><td>{u['rotation_gain_over_joint'][0]:+.3f} [{u['rotation_gain_over_joint'][1]:+.3f}, {u['rotation_gain_over_joint'][2]:+.3f}]</td>"
+                       f"<td>{u['holm_p']:.3f}</td><td>{u['rotation_drop_upper_95']:+.3f}</td><td>{u['nominal_difference_from_joint'][0]:+.3f} ({u['nominal_one_sided_lower_95']:+.3f})</td>"
+                       f"<td>{'yes' if u['candidate'] else 'no'}</td></tr>" for k, u in R["endpoints"].items()) + "</table>"
+             "<p class='mut'>A candidate passed the rotated-reset gain (Holm over ten) and the drop bound. This study adopts no endpoint; adopting one needs its own confirmation.</p>")
+    lab = R["policies"]["rotation"]
+    names = list(lab[next(iter(lab))]["labels"])
+    h.append("<h3>Failure types under rotation-only resets</h3><table><tr><th>policy</th>" + "".join(f"<th>{html.escape(n)}</th>" for n in names) + "</tr>"
+             + "".join(f"<tr><td>{html.escape(p)}</td>" + "".join(f"<td>{v['labels'][n]}</td>" for n in names) + "</tr>" for p, v in lab.items()) + "</table>")
+    h.append(f"<img class='plot' src='{S['plots']['training']}' alt='training'>")
+    a = R["authority"]
+    h.append("<h2>Authority check before training (unit pulses on rotated resets)</h2><p class='mut'>One batch, 128 rotation-scaled placements per slot, never used for training or "
+             f"confirmation. A/A level of the pen-state measure between two zero slots: {a['aa']['pen_state_change']:.3f}; zero-slot success {a['aa']['success'][0]:.3f} / {a['aa']['success'][1]:.3f}.</p>"
+             "<table><tr><th>synergy</th><th>executed / commanded (+, -)</th><th>off-target</th><th>joint response (rad), sign agreement</th><th>pen-state change at step 59 (+, -)</th><th>episode success (+, -)</th><th>drops by step 60 (+, -)</th></tr>"
+             + "".join(f"<tr><td>{html.escape(k)} ({', '.join(v['joints'])})</td><td>{v['plus']['executed_over_commanded']:.2f}, {v['minus']['executed_over_commanded']:.2f}</td>"
+                       f"<td>{max(v['plus']['off_target_max'], v['minus']['off_target_max']):.1g}</td><td>{v['joint_response_rad']:+.2f}, {v['joint_response_sign_agreement']:.2f}</td>"
+                       f"<td>{v['plus']['pen_state_change']:.2f}, {v['minus']['pen_state_change']:.2f}</td><td>{v['plus']['success']:.2f}, {v['minus']['success']:.2f}</td>"
+                       f"<td>{v['plus']['drops_by_step_60']}, {v['minus']['drops_by_step_60']}</td></tr>" for k, v in a["synergies"].items()) + "</table>")
+    h.append("<h3>Learned coefficients of the displayed endpoints</h3>")
+    for p in shown[1:]:
+        f = R["finalists"][p[len(vr.CAPTURE_PREFIX):]]
+        cols = "<th>constant</th><th>tau</th><th>tau&sup2;</th>" if f["arm"] == "time" else "<th>constant</th><th>e1 (axis y)</th><th>e2 (axis z)</th>"
+        h.append(f"<table><tr><th>{html.escape(LABELS[p])}</th>{cols}</tr>" + "".join(f"<tr><td>{html.escape(k)}</td>" + "".join(f"<td>{x:+.2f}</td>" for x in c) + "</tr>" for k, c in f["coefficients"].items()) + "</table>")
+    h.append(f"<h2>The six fixed V0 cases, before and after</h2><p class='mut'>{html.escape(S['display_rule'])} The cases are the ones frozen for the V0 report "
+             "(two by hash alone, four illustrative JOINT categories); they keep their slots in the original 128-case batch. Regressions are shown as they fall.</p>")
+    for p in sel["picks"]:
+        for cond in ("tilt_only", "nominal"):
+            es = sorted([e for e in entries if e["seed"] == p["seed"] and e["index"] == p["index"] and e["condition"] == cond], key=lambda e: shown.index(e["controller"]))
+            h.append(row_block(f"c{p['index']}{cond}", f"{ROLE_LABELS[p['role']]}: s{p['seed']} slot {p['index']}, {COND_LABELS[cond]}", "", es))
+    h.append("<h2>First second (capture window), rotated resets</h2>")
+    firsts = sorted([e for e in entries if e["condition"] == "tilt_only"], key=lambda e: (e["index"], shown.index(e["controller"])))
+    h.append(row_block("first", "Normal speed, close-up", "", firsts, "first_second"))
+    h.append(row_block("slow", "Slow motion 0.25x, close-up", "", firsts, "first_second_slow"))
+    h.append("<h2>Telemetry</h2><p class='mut'>Unrendered reference of each displayed case. The last panel shows the capture correction commanded and executed (after the final action bounds).</p>")
+    for e in sorted(entries, key=lambda e: (e["index"], e["condition"], shown.index(e["controller"]))):
+        h.append(f"<details><summary>{html.escape(LABELS[e['controller']])} &middot; {html.escape(COND_LABELS[e['condition']])} &middot; slot {e['index']} &middot; {outcome_text(e['reference'])}</summary>"
+                 f"<img class='plot' loading='lazy' src='{html.escape(e['plot'])}' alt='telemetry'></details>")
+    h.append(f"<h2>Replay agreement</h2><p>{ag['summary']}</p><p class='mut'>Replays vary between fresh processes (D-096): a video is one sample of its configuration, annotated where its outcome differs from the scored reference.</p>")
+    h.append("<h2>Limitations</h2><ul>" + "".join(f"<li>{x}</li>" for x in S["limitations"]) + "</ul>")
+    h.append("<h2>Files</h2><ul><li><a href='cases.json'>cases.json</a>, <a href='replay_agreement.json'>replay_agreement.json</a>, <a href='summary.json'>summary.json</a></li><li><code>videos/</code>, <code>plots/</code></li></ul>")
+    h.append("</main></body></html>")
+    with open(os.path.join(out_dir, "report.html"), "w", encoding="utf-8") as f:
+        f.write("\n".join(h))
+
+
+def main_capture(args, full: dict) -> None:
+    """``--capture-report TIME_ENDPOINT ORIENT_ENDPOINT``: rerender the six fixed V0 cases with frozen JOINT and the two
+    named endpoints under nominal and rotation-only resets (two unrendered references and one rendering each), and
+    write R-142's report from its own ``summary.json``."""
+    v0, ccfg = full["research_protocols"][vr.STUDY], full["research_protocols"][vr.CAPTURE_BLOCK]
+    src = str(ccfg["log_dir"])
+    out = args.out_dir or os.path.join(src, "report")
+    os.makedirs(out, exist_ok=True)
+    R = _load(os.path.join(src, "summary.json"))
+    selection = _load(os.path.join(str(v0["log_dir"]), "selection.json"))
+    shown = ["joint"] + [vr.CAPTURE_PREFIX + e for e in args.capture_report]
+    configs = vr.plan_capture(selection, shown)
+    freeze_json(os.path.join(out, "plan.json"), {"configurations": configs, "batches": 3 * len(configs), "episodes": 3 * len(configs) * 128,
+                                                 "display_rule": args.display_rule}, "plan")
+    clock_path = os.path.join(out, "accounting.json")
+    clock = _load(clock_path) if os.path.exists(clock_path) else {"batches": 0, "reruns": [], "wall_s": 0.0}
+    t0 = time.time()
+
+    def ref_path(rep, c):
+        return os.path.join(out, "refs", rep, f"s{c['seed']}", f"{c['cell']}_cell.json")
+
+    def render_path(c):
+        return os.path.join(out, "rendered", f"s{c['seed']}", f"{c['cell']}_cell.json")
+
+    if not args.assemble_only:
+        for rep in ("a", "b"):
+            for c in configs:
+                run_reference(c["seed"], c["cell"], ref_path(rep, c), clock)
+                _dump(clock_path, clock)
+                print("reference", rep, c["seed"], c["cell"], flush=True)
+    aa, tol = {}, {}
+    for c in configs:
+        key = f"s{c['seed']}/{c['cell']}"
+        (ta_, ra_), (tb_, rb_) = load_cell(ref_path("a", c)), load_cell(ref_path("b", c))
+        aa[key] = vr.agreement(ta_, tb_, ra_, rb_)
+        tol[key] = vr.tolerance_from_aa(aa[key])
+    freeze_json(os.path.join(out, "tolerances.json"), {"rule": "A/A maximum absolute discrepancy plus the fixed margin", "aa": aa, "tolerance": tol}, "tolerance table")
+    if not args.assemble_only:
+        for c in configs:
+            run_render(c["seed"], c["cell"], c["indices"], os.path.join(out, "videos", f"s{c['seed']}"), render_path(c), str(v0["numpy1_overlay"]), clock)
+            _dump(clock_path, clock)
+            print("rendered", c["seed"], c["cell"], flush=True)
+    spec, sl = cases.STAGES[3], cases.obs_slices()["obj_rot"]
+    role_of = {(p["seed"], p["index"]): [p["role"]] for p in selection["picks"]}
+    agreements, entries = [], []
+    for c in configs:
+        key = f"s{c['seed']}/{c['cell']}"
+        controller, _, condition = c["cell"].partition("@")
+        tr, rows = load_cell(ref_path("a", c))
+        ex = dict(np.load(ref_path("a", c).replace(".json", ".extra.npz")))
+        rt, rrows = load_cell(render_path(c))
+        agreements.append({"seed": c["seed"], "cell": c["cell"], "aa": aa[key], "tolerance": tol[key], "rendered_vs_reference": vr.agreement(tr, rt, rows, rrows, tol[key])})
+        saved = _load(ref_path("a", c))
+        by_index = {int(v["env_index"]): v for v in _load(os.path.join(out, "videos", f"s{c['seed']}", f"{tag(c['cell'])}_summary.json"))["gifs"]}
+        for i in c["indices"]:
+            plot = os.path.join("plots", f"s{c['seed']}", f"{tag(c['cell'])}_{rows[i]['case_id']}.png")
+            case_plot(os.path.join(out, plot), f"{LABELS[controller]} | {COND_LABELS[condition]} | {rows[i]['case_id']} (s{c['seed']} slot {i})", tr, ex, i, spec)
+            v, L = by_index[i], int(rows[i]["length"])
+            entries.append({"seed": c["seed"], "index": int(i), "cell": c["cell"], "controller": controller, "condition": condition, "case_id": rows[i]["case_id"],
+                            "task_hash": rows[i]["task_hash"], "roles": role_of.get((c["seed"], int(i)), []),
+                            "reference": {k: rows[i][k] for k in ("sustained", "completed", "length", "mean_abs_spin", "final_center_dist", "tail_hit_fraction")},
+                            "reference_b": {k: load_cell(ref_path("b", c))[1][i][k] for k in ("sustained", "completed", "length")},
+                            "rendered": {k: rrows[i][k] for k in ("sustained", "completed", "length")},
+                            "drift": bool(rows[i]["sustained"] != rrows[i]["sustained"] or rows[i]["length"] != rrows[i]["length"]),
+                            "trigger_step": trigger_step(ex, i, L),
+                            "initial_inclination_measured_rad": float(vr.inclination(vr.long_axis(np.asarray(tr["obs"])[i, 0, sl]))),
+                            "blank_fraction": v["blank_fraction"], "files": {k: os.path.relpath(p, out) for k, p in v["files"].items()}, "plot": plot,
+                            "manifest": saved["manifest_path"], "manifest_sha256": saved["manifest_sha256"], "controller_params": saved["controller_params"]})
+    n_drift = sum(not a["rendered_vs_reference"]["passes"] for a in agreements)
+    r_out = sum(a["rendered_vs_reference"].get("outcome_mismatches", 0) for a in agreements)
+    aa_out = sum(a["aa"].get("outcome_mismatches", 0) for a in agreements)
+    ag = {"configurations": agreements, "rendered_disagreements": n_drift, "rendered_outcome_mismatch_cases": r_out, "aa_outcome_mismatch_cases": aa_out,
+          "summary": f"{len(agreements) - n_drift} of {len(agreements)} rendered rollouts agree with their unrendered reference under the frozen trace rule; over "
+                     f"{128 * len(agreements)} compared cases {r_out} rendered outcomes differ from the reference, and {aa_out} outcomes differ between the two unrendered references themselves; "
+                     f"{sum(e['drift'] for e in entries)} of the {len(entries)} displayed videos is labelled drift."}
+    pr, nom = R["primary"], R["nominal"]
+    wins = {p: sum(e["reference"]["sustained"] for e in entries if e["controller"] == p and e["condition"] == "tilt_only") for p in shown}
+    plain = [f"Rotation-only x1.5 resets, fresh cases: frozen JOINT {R['joint']['rotation']:.3f}; TIME endpoints {R['arms']['rotation']['time']['mean']:.3f} "
+             f"(min {R['arms']['rotation']['time']['min']:.3f}, max {R['arms']['rotation']['time']['max']:.3f}); ORIENT endpoints {R['arms']['rotation']['orient']['mean']:.3f} "
+             f"(min {R['arms']['rotation']['orient']['min']:.3f}, max {R['arms']['rotation']['orient']['max']:.3f}).",
+             f"Registered contrast, ORIENT minus ROOT: {_ci(pr)}; against the predicted +0.05 this is <b>{pr['verdict']}</b>; direction {'established' if pr['direction_established'] else 'not established'}.",
+             f"ORIENT minus TIME: {_ci(R['secondary']['orient_minus_time@rotation'])}; TIME minus ROOT: {_ci(R['secondary']['time_minus_joint@rotation'])}.",
+             f"Nominal resets: JOINT {R['joint']['nominal']:.3f}; ORIENT minus ROOT {nom['orient']['mean']:+.3f} (one-sided 95% lower bound {nom['orient']['one_sided_lower_95']:+.3f}, margin -0.02); "
+             f"TIME minus ROOT {nom['time']['mean']:+.3f}.",
+             f"Candidates (gain with Holm over ten, and the drop bound): TIME {R['candidate_endpoints']['time']} of 5, ORIENT {R['candidate_endpoints']['orient']} of 5. No endpoint is adopted.",
+             "On the six fixed V0 cases under rotated resets, sustained successes (scored reference): " + ", ".join(f"{LABELS[p]} {wins[p]}/6" for p in shown) + " (an illustration, not an estimate)."]
+    S = {"study": "capture_orientation_report", "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "selection": selection, "shown_policies": shown,
+         "display_rule": args.display_rule, "replay_agreement": ag, "plain_language": plain, "plots": capture_plots(out, R),
+         "accounting": {"batches": clock["batches"], "episodes": 3 * len(configs) * 128, "reruns": clock["reruns"], "wall_minutes": (clock["wall_s"] + time.time() - t0) / 60.0},
+         "limitations": ["Five training blocks from one frozen root, one rotation scale (1.5), one synergy map and one amplitude (0.5).",
+                         "TIME and ORIENT are matched policy families (same pathway, bounds, parameter count, placements and directions), not a single-feature ablation.",
+                         "Nominal non-inferiority was tested as a fixed sequence at arm level only; per-endpoint nominal differences are descriptive.",
+                         "The displayed endpoints were chosen after the statistics by the stated rule; the six cases are illustrations.",
+                         "A video is one process's sample of its configuration; fresh processes do not always replay bit for bit (D-096)."]}
+    _dump(os.path.join(out, "replay_agreement.json"), ag)
+    _dump(os.path.join(out, "cases.json"), {"selection": selection, "displayed": entries, "display_rule": args.display_rule})
+    _dump(os.path.join(out, "summary.json"), S)
+    write_capture_report(out, R, S, entries)
+    print(json.dumps({"report": os.path.join(out, "report.html"), "drift": n_drift, "fixed_case_successes": wins}, indent=1), flush=True)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 #  Driver
 # ---------------------------------------------------------------------------------------------------------------------
 
@@ -452,9 +685,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--assemble-only", action="store_true", help="no child process: rebuild plots and the report from saved cells")
+    ap.add_argument("--capture-report", nargs=2, metavar=("TIME_ENDPOINT", "ORIENT_ENDPOINT"), default=None,
+                    help="R-142's decided-study report: e.g. b2_time b3_orient (chosen after the statistics; say how in --display-rule)")
+    ap.add_argument("--display-rule", default="")
     args = ap.parse_args()
     os.chdir(ROOT)
     full = load_yaml(CONFIG)
+    if args.capture_report:
+        return main_capture(args, full)
     cfg = full["research_protocols"][vr.STUDY]
     out = args.out_dir or str(cfg["log_dir"])
     os.makedirs(out, exist_ok=True)

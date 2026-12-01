@@ -1,0 +1,232 @@
+{
+ "mode": "authority",
+ "cases_per_slot": 128,
+ "slots": 14,
+ "amplitude": 0.5,
+ "rotation_scale": 1.5,
+ "final_bounds_respected": true,
+ "aa": {
+  "pen_state_change": 0.037996805931844416,
+  "success": [
+   0.578125,
+   0.546875
+  ],
+  "discordance": 0.15625,
+  "drops_by_step_60": [
+   10,
+   10
+  ]
+ },
+ "synergies": {
+  "wrist_flex": {
+   "joints": [
+    "WRJ0"
+   ],
+   "plus": {
+    "commanded_abs_sum": 3120.75,
+    "executed_over_commanded": 1.0,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.27640876400011893,
+    "success": 0.4921875,
+    "drops_by_step_60": 12,
+    "alive_at_step_60": 116
+   },
+   "minus": {
+    "commanded_abs_sum": 3192.77490234375,
+    "executed_over_commanded": 0.9990808963775635,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.27786167923946575,
+    "success": 0.5234375,
+    "drops_by_step_60": 7,
+    "alive_at_step_60": 121
+   },
+   "pairs": 115,
+   "joint_response_rad": 0.8474339842796326,
+   "joint_response_sign_agreement": 1.0
+  },
+  "wrist_dev": {
+   "joints": [
+    "WRJ1"
+   ],
+   "plus": {
+    "commanded_abs_sum": 3129.42529296875,
+    "executed_over_commanded": 0.63979572057724,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.35684553575481076,
+    "success": 0.46875,
+    "drops_by_step_60": 17,
+    "alive_at_step_60": 111
+   },
+   "minus": {
+    "commanded_abs_sum": 3111.75,
+    "executed_over_commanded": 1.0,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.2516737160602096,
+    "success": 0.5625,
+    "drops_by_step_60": 11,
+    "alive_at_step_60": 117
+   },
+   "pairs": 113,
+   "joint_response_rad": 0.34665530920028687,
+   "joint_response_sign_agreement": 1.0
+  },
+  "radial_curl": {
+   "joints": [
+    "FFJ2",
+    "FFJ1",
+    "MFJ2",
+    "MFJ1"
+   ],
+   "plus": {
+    "commanded_abs_sum": 11738.501953125,
+    "executed_over_commanded": 0.7386676669120789,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.9724985022059579,
+    "success": 0.0,
+    "drops_by_step_60": 54,
+    "alive_at_step_60": 74
+   },
+   "minus": {
+    "commanded_abs_sum": 12231.6005859375,
+    "executed_over_commanded": 0.7625895738601685,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.42408624991793903,
+    "success": 0.3125,
+    "drops_by_step_60": 27,
+    "alive_at_step_60": 101
+   },
+   "pairs": 85,
+   "joint_response_rad": 0.6511858105659485,
+   "joint_response_sign_agreement": 1.0
+  },
+  "ulnar_curl": {
+   "joints": [
+    "RFJ2",
+    "RFJ1",
+    "LFJ2",
+    "LFJ1"
+   ],
+   "plus": {
+    "commanded_abs_sum": 12724.19921875,
+    "executed_over_commanded": 1.0,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.27259715641174204,
+    "success": 0.3984375,
+    "drops_by_step_60": 8,
+    "alive_at_step_60": 120
+   },
+   "minus": {
+    "commanded_abs_sum": 12772.0,
+    "executed_over_commanded": 0.616370677947998,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.15586055410386743,
+    "success": 0.5546875,
+    "drops_by_step_60": 6,
+    "alive_at_step_60": 122
+   },
+   "pairs": 117,
+   "joint_response_rad": 0.9750676155090332,
+   "joint_response_sign_agreement": 1.0
+  },
+  "thumb_base": {
+   "joints": [
+    "THJ4",
+    "THJ3"
+   ],
+   "plus": {
+    "commanded_abs_sum": 6199.25,
+    "executed_over_commanded": 0.5679181814193726,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.31876030475476236,
+    "success": 0.4609375,
+    "drops_by_step_60": 14,
+    "alive_at_step_60": 114
+   },
+   "minus": {
+    "commanded_abs_sum": 6389.2001953125,
+    "executed_over_commanded": 1.0,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.23662755550291228,
+    "success": 0.46875,
+    "drops_by_step_60": 5,
+    "alive_at_step_60": 123
+   },
+   "pairs": 113,
+   "joint_response_rad": 0.6421710848808289,
+   "joint_response_sign_agreement": 1.0
+  },
+  "thumb_curl": {
+   "joints": [
+    "THJ2",
+    "THJ1",
+    "THJ0"
+   ],
+   "plus": {
+    "commanded_abs_sum": 9317.1005859375,
+    "executed_over_commanded": 0.8164394497871399,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.2259666266686221,
+    "success": 0.484375,
+    "drops_by_step_60": 17,
+    "alive_at_step_60": 111
+   },
+   "minus": {
+    "commanded_abs_sum": 9431.92578125,
+    "executed_over_commanded": 0.6361976265907288,
+    "off_target_max": 0.0,
+    "pen_state_change": 0.12334191900831229,
+    "success": 0.5234375,
+    "drops_by_step_60": 11,
+    "alive_at_step_60": 117
+   },
+   "pairs": 112,
+   "joint_response_rad": 0.3190416693687439,
+   "joint_response_sign_agreement": 1.0
+  }
+ },
+ "verdict": {
+  "gate": {
+   "min_executed": 0.5,
+   "min_sign_agreement": 0.9,
+   "pen_ratio": 2.0,
+   "min_synergies": 2
+  },
+  "executed": {
+   "wrist_flex": true,
+   "wrist_dev": true,
+   "radial_curl": true,
+   "ulnar_curl": true,
+   "thumb_base": true,
+   "thumb_curl": true
+  },
+  "on_target_only": {
+   "wrist_flex": true,
+   "wrist_dev": true,
+   "radial_curl": true,
+   "ulnar_curl": true,
+   "thumb_base": true,
+   "thumb_curl": true
+  },
+  "joints_follow": {
+   "wrist_flex": true,
+   "wrist_dev": true,
+   "radial_curl": true,
+   "ulnar_curl": true,
+   "thumb_base": true,
+   "thumb_curl": true
+  },
+  "pen_moves": {
+   "wrist_flex": true,
+   "wrist_dev": true,
+   "radial_curl": true,
+   "ulnar_curl": true,
+   "thumb_base": true,
+   "thumb_curl": true
+  },
+  "synergies_moving_the_pen": 6,
+  "passes": true
+ },
+ "starts": 3651,
+ "passes": true,
+ "note": "pen_state_change = mean long-axis angle (rad) + 10 x mean centre-distance shift (m) at step 59 against zero slot 0; slot outcomes are diagnostic, on placements never used for training or confirmation"
+}
