@@ -1,0 +1,257 @@
+{
+ "rule": "A/A maximum absolute discrepancy plus the fixed margin",
+ "aa": {
+  "s5378/d058@nominal": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 0,
+   "successes": [
+    42,
+    42
+   ],
+   "max_abs_spin_rate": 0.0,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": true,
+   "max_abs_center_dist": 0.0,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": true,
+   "passes": true
+  },
+  "s5378/d072@nominal": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 0,
+   "successes": [
+    54,
+    54
+   ],
+   "max_abs_spin_rate": 0.0,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": true,
+   "max_abs_center_dist": 0.0,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": true,
+   "passes": true
+  },
+  "s5378/r106@nominal": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 0,
+   "successes": [
+    67,
+    67
+   ],
+   "max_abs_spin_rate": 0.0,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": true,
+   "max_abs_center_dist": 0.0,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": true,
+   "passes": true
+  },
+  "s5378/r118@nominal": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 44,
+   "successes": [
+    96,
+    96
+   ],
+   "max_abs_spin_rate": 76.69545364379883,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": false,
+   "max_abs_center_dist": 0.0010155290365219116,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": false,
+   "passes": true
+  },
+  "s5378/joint@nominal": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 0,
+   "successes": [
+    100,
+    100
+   ],
+   "max_abs_spin_rate": 0.0,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": true,
+   "max_abs_center_dist": 0.0,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": true,
+   "passes": true
+  },
+  "s5378/ppo@nominal": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 0,
+   "successes": [
+    128,
+    128
+   ],
+   "max_abs_spin_rate": 0.0,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": true,
+   "max_abs_center_dist": 0.0,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": true,
+   "passes": true
+  },
+  "s5378/joint@tilt_only": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 10,
+   "successes": [
+    73,
+    73
+   ],
+   "max_abs_spin_rate": 10.97885251045227,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": false,
+   "max_abs_center_dist": 0.0009810924530029297,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": false,
+   "passes": true
+  },
+  "s5378/joint@position_only": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 24,
+   "successes": [
+    87,
+    87
+   ],
+   "max_abs_spin_rate": 7.026099681854248,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": false,
+   "max_abs_center_dist": 0.0007879957556724548,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": false,
+   "passes": true
+  },
+  "s5378/transplant@tilt_only": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 0,
+   "outcome_mismatches": 0,
+   "completed_mismatches": 0,
+   "predicate_step_mismatches": 0,
+   "successes": [
+    70,
+    70
+   ],
+   "max_abs_spin_rate": 0.26912736892700195,
+   "nan_pattern_mismatches_spin_rate": 0,
+   "bit_identical_spin_rate": false,
+   "max_abs_center_dist": 0.0014074444770812988,
+   "nan_pattern_mismatches_center_dist": 0,
+   "bit_identical_center_dist": false,
+   "passes": true
+  },
+  "s5378/ppo@tilt_only": {
+   "same_cases": true,
+   "same_shapes": true,
+   "comparable": true,
+   "cases": 128,
+   "length_mismatches": 2,
+   "outcome_mismatches": 2,
+   "completed_mismatches": 1,
+   "predicate_step_mismatches": 498,
+   "successes": [
+    117,
+    115
+   ],
+   "max_abs_spin_rate": 59.586368560791016,
+   "nan_pattern_mismatches_spin_rate": 246,
+   "bit_identical_spin_rate": false,
+   "max_abs_center_dist": 0.291426595300436,
+   "nan_pattern_mismatches_center_dist": 246,
+   "bit_identical_center_dist": false,
+   "passes": false
+  }
+ },
+ "tolerance": {
+  "s5378/d058@nominal": {
+   "spin_rate": 1e-05,
+   "center_dist": 1e-06
+  },
+  "s5378/d072@nominal": {
+   "spin_rate": 1e-05,
+   "center_dist": 1e-06
+  },
+  "s5378/r106@nominal": {
+   "spin_rate": 1e-05,
+   "center_dist": 1e-06
+  },
+  "s5378/r118@nominal": {
+   "spin_rate": 76.69546364379883,
+   "center_dist": 0.0010165290365219115
+  },
+  "s5378/joint@nominal": {
+   "spin_rate": 1e-05,
+   "center_dist": 1e-06
+  },
+  "s5378/ppo@nominal": {
+   "spin_rate": 1e-05,
+   "center_dist": 1e-06
+  },
+  "s5378/joint@tilt_only": {
+   "spin_rate": 10.97886251045227,
+   "center_dist": 0.0009820924530029296
+  },
+  "s5378/joint@position_only": {
+   "spin_rate": 7.026109681854248,
+   "center_dist": 0.0007889957556724549
+  },
+  "s5378/transplant@tilt_only": {
+   "spin_rate": 0.26913736892700196,
+   "center_dist": 0.0014084444770812987
+  },
+  "s5378/ppo@tilt_only": {
+   "spin_rate": 59.58637856079102,
+   "center_dist": 0.291427595300436
+  }
+ }
+}

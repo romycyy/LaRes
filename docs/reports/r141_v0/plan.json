@@ -1,0 +1,140 @@
+{
+ "configurations": [
+  {
+   "seed": 5378,
+   "cell": "d058@nominal",
+   "indices": [
+    68,
+    82
+   ],
+   "purpose": [
+    "construction"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "d072@nominal",
+   "indices": [
+    68,
+    82
+   ],
+   "purpose": [
+    "construction"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "r106@nominal",
+   "indices": [
+    68,
+    82
+   ],
+   "purpose": [
+    "construction"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "r118@nominal",
+   "indices": [
+    68,
+    82
+   ],
+   "purpose": [
+    "construction"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "joint@nominal",
+   "indices": [
+    68,
+    82
+   ],
+   "purpose": [
+    "construction",
+    "paired_reset"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "ppo@nominal",
+   "indices": [
+    68,
+    82
+   ],
+   "purpose": [
+    "construction"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "joint@tilt_only",
+   "indices": [
+    34,
+    52,
+    55,
+    68,
+    82,
+    115
+   ],
+   "purpose": [
+    "paired_reset",
+    "failure"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "joint@position_only",
+   "indices": [
+    68,
+    82
+   ],
+   "purpose": [
+    "paired_reset"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "transplant@tilt_only",
+   "indices": [
+    34,
+    52,
+    55,
+    68,
+    82,
+    115
+   ],
+   "purpose": [
+    "failure"
+   ]
+  },
+  {
+   "seed": 5378,
+   "cell": "ppo@tilt_only",
+   "indices": [
+    34,
+    52,
+    55,
+    68,
+    82,
+    115
+   ],
+   "purpose": [
+    "failure"
+   ]
+  }
+ ],
+ "batches": 30,
+ "episodes": 3840,
+ "agreement_rule": {
+  "spin_margin": 1e-05,
+  "centre_margin": 1e-06,
+  "exact": [
+   "cases",
+   "shapes",
+   "outcome",
+   "length"
+  ]
+ }
+}

@@ -1,0 +1,1071 @@
+{
+ "study": "v0_visual_report",
+ "generated_at": "2026-12-01 07:12:28",
+ "archive": {
+  "manifests": {
+   "5378": {
+    "manifest": "config/manifests/pen_spin_stage3_tilt_s5378.yaml",
+    "sha256": "db73f9014b279a6b7e279f9281096781b0f15e2b7b40f8ab64fde0aac7dd17d0",
+    "cases": 128
+   },
+   "5379": {
+    "manifest": "config/manifests/pen_spin_stage3_tilt_s5379.yaml",
+    "sha256": "fa16fa1c3f1984e742bbd90cae6c3ed3b2763ad744818337d0a3b6bd2a89dbe9",
+    "cases": 128
+   },
+   "5380": {
+    "manifest": "config/manifests/pen_spin_stage3_tilt_s5380.yaml",
+    "sha256": "178d9a77c7a0ba328a5239fb21b33e0b074deb56d04023286b7c31ef86f805c1",
+    "cases": 128
+   },
+   "5381": {
+    "manifest": "config/manifests/pen_spin_stage3_tilt_s5381.yaml",
+    "sha256": "45e84f5ca57961dfff1393790fc2d5cbdb90a0268ddf12ebdf2939319d7e3914",
+    "cases": 128
+   }
+  },
+  "problems": [],
+  "passes": true,
+  "cells_checked": 48
+ },
+ "selection": {
+  "picks": [
+   {
+    "role": "gallery",
+    "rule": "lowest task hash in the first manifest (result-independent)",
+    "seed": 5378,
+    "index": 82,
+    "task_hash": "009b3f0609b393a8",
+    "case_id": "tilt-0082"
+   },
+   {
+    "role": "gallery",
+    "rule": "lowest task hash in the first manifest (result-independent)",
+    "seed": 5378,
+    "index": 68,
+    "task_hash": "02250b6713b7b017",
+    "case_id": "tilt-0068"
+   },
+   {
+    "role": "success",
+    "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+    "seed": 5378,
+    "index": 34,
+    "task_hash": "1ea0d2f7acb880b2",
+    "case_id": "tilt-0034"
+   },
+   {
+    "role": "early_drop",
+    "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+    "seed": 5378,
+    "index": 115,
+    "task_hash": "289adae9ab33705d",
+    "case_id": "tilt-0115"
+   },
+   {
+    "role": "persistent_slow",
+    "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+    "seed": 5378,
+    "index": 55,
+    "task_hash": "254953f50fb87401",
+    "case_id": "tilt-0055"
+   },
+   {
+    "role": "joint_fail_ppo_success",
+    "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+    "seed": 5378,
+    "index": 52,
+    "task_hash": "0751ac33493c1e1c",
+    "case_id": "tilt-0052"
+   }
+  ],
+  "missing_categories": [],
+  "rule": {
+   "gallery": "the two lowest task hashes of the first manifest",
+   "categories": [
+    "success",
+    "early_drop",
+    "persistent_slow",
+    "joint_fail_ppo_success"
+   ],
+   "early_drop_step": 60,
+   "slow_tail_steps": 120,
+   "condition": "tilt_only",
+   "stratum": "upper half of reconstructed initial inclination over the 512 archived cases",
+   "order": "first seed first"
+  }
+ },
+ "configurations": 10,
+ "geometry_verification": {
+  "batches": 10,
+  "cases": 1280,
+  "max_error": {
+   "quaternion_rad": 2.512175612348503e-07,
+   "axis_rad": 2.512154696824808e-07,
+   "inclination_rad": 2.0044173854039116e-07,
+   "rotation_rad": 2.3438245855267326e-07
+  },
+  "passes": true,
+  "per_configuration": [
+   {
+    "configuration": "s5378/d058@nominal",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.1445535641113438e-07,
+     "axis_rad": 1.836974113832268e-07,
+     "inclination_rad": 1.70357655870923e-07,
+     "rotation_rad": 1.9239353987732244e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   },
+   {
+    "configuration": "s5378/d072@nominal",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.1445535641113438e-07,
+     "axis_rad": 1.836974113832268e-07,
+     "inclination_rad": 1.70357655870923e-07,
+     "rotation_rad": 1.9239353987732244e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   },
+   {
+    "configuration": "s5378/r106@nominal",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.1445535641113438e-07,
+     "axis_rad": 1.836974113832268e-07,
+     "inclination_rad": 1.70357655870923e-07,
+     "rotation_rad": 1.9239353987732244e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   },
+   {
+    "configuration": "s5378/r118@nominal",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.1445535641113438e-07,
+     "axis_rad": 1.836974113832268e-07,
+     "inclination_rad": 1.70357655870923e-07,
+     "rotation_rad": 1.9239353987732244e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   },
+   {
+    "configuration": "s5378/joint@nominal",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.1445535641113438e-07,
+     "axis_rad": 1.836974113832268e-07,
+     "inclination_rad": 1.70357655870923e-07,
+     "rotation_rad": 1.9239353987732244e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   },
+   {
+    "configuration": "s5378/ppo@nominal",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.1445535641113438e-07,
+     "axis_rad": 1.836974113832268e-07,
+     "inclination_rad": 1.70357655870923e-07,
+     "rotation_rad": 1.9239353987732244e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   },
+   {
+    "configuration": "s5378/joint@tilt_only",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.512175612348503e-07,
+     "axis_rad": 2.512154696824808e-07,
+     "inclination_rad": 2.0044173854039116e-07,
+     "rotation_rad": 2.3438245855267326e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   },
+   {
+    "configuration": "s5378/joint@position_only",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.1445535641113438e-07,
+     "axis_rad": 1.836974113832268e-07,
+     "inclination_rad": 1.70357655870923e-07,
+     "rotation_rad": 1.9239353987732244e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   },
+   {
+    "configuration": "s5378/transplant@tilt_only",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.512175612348503e-07,
+     "axis_rad": 2.512154696824808e-07,
+     "inclination_rad": 2.0044173854039116e-07,
+     "rotation_rad": 2.3438245855267326e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   },
+   {
+    "configuration": "s5378/ppo@tilt_only",
+    "cases": 128,
+    "max_error": {
+     "quaternion_rad": 2.512175612348503e-07,
+     "axis_rad": 2.512154696824808e-07,
+     "inclination_rad": 2.0044173854039116e-07,
+     "rotation_rad": 2.3438245855267326e-07
+    },
+    "tolerance_rad": 0.0001,
+    "passes": true
+   }
+  ],
+  "b_zero_counterexample": {
+   "a_rad": 0.5,
+   "b_rad": 0.0,
+   "rotation_rad": 0.5,
+   "inclination_rad": 0.0
+  }
+ },
+ "rebin": {
+  "difference": -0.2091199270405837,
+  "ci95": [
+   -0.28019248774375966,
+   -0.13804736633740772
+  ],
+  "se": 0.03626217688885472,
+  "threshold": -0.1,
+  "verdict": "supported",
+  "includes_zero": false,
+  "cases": 512,
+  "strata": [
+   {
+    "stratum": 0,
+    "cases": 171,
+    "upper_cases": 85,
+    "lower_cases": 86,
+    "upper_success": 0.788235294117647,
+    "lower_success": 0.9186046511627907,
+    "difference": -0.13036935704514363,
+    "variance": 0.0028331898934961996,
+    "rotation_range": [
+     0.0993999470165339,
+     0.7686046744915429
+    ],
+    "median_inclination": 0.3006991453606795
+   },
+   {
+    "stratum": 1,
+    "cases": 171,
+    "upper_cases": 85,
+    "lower_cases": 86,
+    "upper_success": 0.38823529411764707,
+    "lower_success": 0.7558139534883721,
+    "difference": -0.36757865937072504,
+    "variance": 0.004940256873692455,
+    "rotation_range": [
+     0.7689954346129708,
+     1.0579533172636046
+    ],
+    "median_inclination": 0.6867877264043251
+   },
+   {
+    "stratum": 2,
+    "cases": 170,
+    "upper_cases": 85,
+    "lower_cases": 85,
+    "upper_success": 0.16470588235294117,
+    "lower_success": 0.29411764705882354,
+    "difference": -0.12941176470588237,
+    "variance": 0.004061062487278649,
+    "rotation_range": [
+     1.0602012167565407,
+     1.5246448298079536
+    ],
+    "median_inclination": 0.9247112136811974
+   }
+  ]
+ },
+ "descriptive": {
+  "success_by_quartile": {
+   "inclination": [
+    0.921875,
+    0.71875,
+    0.3984375,
+    0.171875
+   ],
+   "rotation": [
+    0.9140625,
+    0.640625,
+    0.4921875,
+    0.1640625
+   ],
+   "abs_a": [
+    0.6640625,
+    0.546875,
+    0.6171875,
+    0.3828125
+   ]
+  },
+  "success_by_sign_of_b": {
+   "negative": 0.5189393939393939,
+   "positive": 0.5887096774193549,
+   "cases": [
+    264,
+    248
+   ]
+  },
+  "correlation_inclination_rotation": 0.686082815272022,
+  "cases": 512,
+  "success": 0.552734375,
+  "note": "descriptive, reconstructed geometry, archived JOINT rotation-only x1.5; no causal claim"
+ },
+ "success_rate": -0.2091199270405837,
+ "success_rate_ci95": [
+  -0.28019248774375966,
+  -0.13804736633740772
+ ],
+ "replay_agreement": {
+  "configurations": [
+   {
+    "seed": 5378,
+    "cell": "d058@nominal",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      42,
+      42
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 1e-05,
+     "center_dist": 1e-06
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      42,
+      42
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "tolerance": {
+      "spin_rate": 1e-05,
+      "center_dist": 1e-06
+     },
+     "within_tolerance": true,
+     "passes": true
+    },
+    "reference_vs_archive": null
+   },
+   {
+    "seed": 5378,
+    "cell": "d072@nominal",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      54,
+      54
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 1e-05,
+     "center_dist": 1e-06
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      54,
+      54
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "tolerance": {
+      "spin_rate": 1e-05,
+      "center_dist": 1e-06
+     },
+     "within_tolerance": true,
+     "passes": true
+    },
+    "reference_vs_archive": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      54,
+      54
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "r106@nominal",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      67,
+      67
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 1e-05,
+     "center_dist": 1e-06
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      67,
+      67
+     ],
+     "max_abs_spin_rate": 0.3979072570800781,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 3.155320882797241e-05,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 1e-05,
+      "center_dist": 1e-06
+     },
+     "within_tolerance": false,
+     "passes": false
+    },
+    "reference_vs_archive": null
+   },
+   {
+    "seed": 5378,
+    "cell": "r118@nominal",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 44,
+     "successes": [
+      96,
+      96
+     ],
+     "max_abs_spin_rate": 76.69545364379883,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0010155290365219116,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 76.69546364379883,
+     "center_dist": 0.0010165290365219115
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 7,
+     "successes": [
+      96,
+      96
+     ],
+     "max_abs_spin_rate": 7.652867317199707,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0008069872856140137,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 76.69546364379883,
+      "center_dist": 0.0010165290365219115
+     },
+     "within_tolerance": true,
+     "passes": true
+    },
+    "reference_vs_archive": null
+   },
+   {
+    "seed": 5378,
+    "cell": "joint@nominal",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      100,
+      100
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 1e-05,
+     "center_dist": 1e-06
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      100,
+      100
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "tolerance": {
+      "spin_rate": 1e-05,
+      "center_dist": 1e-06
+     },
+     "within_tolerance": true,
+     "passes": true
+    },
+    "reference_vs_archive": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      100,
+      100
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "ppo@nominal",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      128,
+      128
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 1e-05,
+     "center_dist": 1e-06
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      128,
+      128
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "tolerance": {
+      "spin_rate": 1e-05,
+      "center_dist": 1e-06
+     },
+     "within_tolerance": true,
+     "passes": true
+    },
+    "reference_vs_archive": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      128,
+      128
+     ],
+     "max_abs_spin_rate": 0.0,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": true,
+     "max_abs_center_dist": 0.0,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": true,
+     "passes": true
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "joint@tilt_only",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 10,
+     "successes": [
+      73,
+      73
+     ],
+     "max_abs_spin_rate": 10.97885251045227,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0009810924530029297,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 10.97886251045227,
+     "center_dist": 0.0009820924530029296
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 1,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 31,
+     "successes": [
+      73,
+      72
+     ],
+     "max_abs_spin_rate": 88.5686206817627,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0010465607047080994,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 10.97886251045227,
+      "center_dist": 0.0009820924530029296
+     },
+     "within_tolerance": false,
+     "passes": false
+    },
+    "reference_vs_archive": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 1,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 44,
+     "successes": [
+      73,
+      72
+     ],
+     "max_abs_spin_rate": 88.5686206817627,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0010465607047080994,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": false
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "joint@position_only",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 24,
+     "successes": [
+      87,
+      87
+     ],
+     "max_abs_spin_rate": 7.026099681854248,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0007879957556724548,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 7.026109681854248,
+     "center_dist": 0.0007889957556724549
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 15,
+     "successes": [
+      87,
+      87
+     ],
+     "max_abs_spin_rate": 7.026099681854248,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0008668825030326843,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 7.026109681854248,
+      "center_dist": 0.0007889957556724549
+     },
+     "within_tolerance": false,
+     "passes": false
+    },
+    "reference_vs_archive": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 1,
+     "successes": [
+      87,
+      87
+     ],
+     "max_abs_spin_rate": 4.092975735664368,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0005975291132926941,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": true
+    }
+   },
+   {
+    "seed": 5378,
+    "cell": "transplant@tilt_only",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 0,
+     "successes": [
+      70,
+      70
+     ],
+     "max_abs_spin_rate": 0.26912736892700195,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0014074444770812988,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "passes": true
+    },
+    "tolerance": {
+     "spin_rate": 0.26913736892700196,
+     "center_dist": 0.0014084444770812987
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 0,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 65,
+     "successes": [
+      70,
+      70
+     ],
+     "max_abs_spin_rate": 13.207545757293701,
+     "nan_pattern_mismatches_spin_rate": 0,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.0037126094102859497,
+     "nan_pattern_mismatches_center_dist": 0,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 0.26913736892700196,
+      "center_dist": 0.0014084444770812987
+     },
+     "within_tolerance": false,
+     "passes": false
+    },
+    "reference_vs_archive": null
+   },
+   {
+    "seed": 5378,
+    "cell": "ppo@tilt_only",
+    "aa": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 2,
+     "outcome_mismatches": 2,
+     "completed_mismatches": 1,
+     "predicate_step_mismatches": 498,
+     "successes": [
+      117,
+      115
+     ],
+     "max_abs_spin_rate": 59.586368560791016,
+     "nan_pattern_mismatches_spin_rate": 246,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.291426595300436,
+     "nan_pattern_mismatches_center_dist": 246,
+     "bit_identical_center_dist": false,
+     "passes": false
+    },
+    "tolerance": {
+     "spin_rate": 59.58637856079102,
+     "center_dist": 0.291427595300436
+    },
+    "rendered_vs_reference": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 1,
+     "outcome_mismatches": 0,
+     "completed_mismatches": 0,
+     "predicate_step_mismatches": 80,
+     "successes": [
+      117,
+      117
+     ],
+     "max_abs_spin_rate": 31.69038724899292,
+     "nan_pattern_mismatches_spin_rate": 2,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.05088633019477129,
+     "nan_pattern_mismatches_center_dist": 2,
+     "bit_identical_center_dist": false,
+     "tolerance": {
+      "spin_rate": 59.58637856079102,
+      "center_dist": 0.291427595300436
+     },
+     "within_tolerance": true,
+     "passes": false
+    },
+    "reference_vs_archive": {
+     "same_cases": true,
+     "same_shapes": true,
+     "comparable": true,
+     "cases": 128,
+     "length_mismatches": 3,
+     "outcome_mismatches": 2,
+     "completed_mismatches": 2,
+     "predicate_step_mismatches": 595,
+     "successes": [
+      117,
+      115
+     ],
+     "max_abs_spin_rate": 65.57093620300293,
+     "nan_pattern_mismatches_spin_rate": 426,
+     "bit_identical_spin_rate": false,
+     "max_abs_center_dist": 0.3231589070055634,
+     "nan_pattern_mismatches_center_dist": 426,
+     "bit_identical_center_dist": false,
+     "passes": false
+    }
+   }
+  ],
+  "rendered_disagreements": 5,
+  "aa_instabilities": 1,
+  "rendered_outcome_mismatch_cases": 1,
+  "rendered_length_mismatch_cases": 1,
+  "cases_compared": 1280,
+  "aa_bit_identical_configurations": 5,
+  "displayed_cases_with_drift": 1,
+  "summary": "5 of 10 rendered rollouts agree with their unrendered reference under the frozen rule (5 drift). Most of that drift is in the continuous traces only: 8 of 10 rendered rollouts reproduce every outcome and episode length of their reference, and over all 1280 compared cases 1 outcomes and 1 lengths differ (1 of the 32 displayed videos is labelled drift). Two unrendered processes of one configuration are bit-identical in 5 of 10 configurations and not in the others, so a fresh process is not always a bit-exact replay; 1 configurations showed A/A instability (two unrendered processes disagreeing on an outcome or length); of 6 configurations that have an archived R-137 cell, 4 reproduce every archived outcome and length (3 bit-identical in spin)."
+ },
+ "feature_decision": "The inclination prediction is supported on the archive, so V1's capture module reads the <b>signed transverse components of the reset long axis</b>, <code>e1 = axis_y = sin a sin b</code> and <code>e2 = axis_z = -cos a sin b</code> (zero for an untilted pen, and unchanged by a pure roll about the pen's axis). Axial-phase features are not included.",
+ "plain_language": [
+  "On nominal resets the frozen R-121 JOINT controller succeeds on 77.7% of archived cases and the PPO expert on 99.8%; scaling only the two rotation draws by 1.5 takes JOINT to 55.3% and PPO to 89.3%; scaling only position and joint draws takes JOINT to 69.1% (archived R-137; not re-estimated here).",
+  "The videos show the same placements under each controller and condition, including drops in the first second and episodes that keep the pen but roll too slowly.",
+  "5 of 10 rendered rollouts agree with their unrendered reference under the frozen rule (5 drift). Most of that drift is in the continuous traces only: 8 of 10 rendered rollouts reproduce every outcome and episode length of their reference, and over all 1280 compared cases 1 outcomes and 1 lengths differ (1 of the 32 displayed videos is labelled drift). Two unrendered processes of one configuration are bit-identical in 5 of 10 configurations and not in the others, so a fresh process is not always a bit-exact replay; 1 configurations showed A/A instability (two unrendered processes disagreeing on an outcome or length); of 6 configurations that have an archived R-137 cell, 4 reproduce every archived outcome and length (3 bit-identical in spin).",
+  "Geometry: the registered archive contrast of higher against lower physical inclination within total-rotation strata is -0.209 [-0.280, -0.138] (supported against a predicted decrease of at least 0.10).",
+  "JOINT success by quartile of physical inclination |b|: 0.92 / 0.72 / 0.40 / 0.17; by |a|: 0.66 / 0.55 / 0.62 / 0.38; by total rotation: 0.91 / 0.64 / 0.49 / 0.16 (descriptive)."
+ ],
+ "plots": {
+  "success_by_condition": "plots/success_by_condition.png",
+  "geometry": "plots/geometry.png"
+ },
+ "accounting": {
+  "batches_run_including_reruns": 30,
+  "planned_batches": 30,
+  "episodes": 3840,
+  "episode_ceiling": 7680,
+  "reruns": [],
+  "wall_minutes": 55.49325738747915,
+  "llm_calls": 0,
+  "training": "none",
+  "new_seeds": []
+ },
+ "code": {
+  "visual_report.py": "930f9fdca262b9905e51bf06c2b8fd56e886330f1d5b24886456f29771c6473d",
+  "runner.py": "ba462aa6e8abf8bce20d5cc3bfcda5def4ae11fa54e493cfa77adbc1c4a35c6f",
+  "protocols.py": "e6d2b1ea8cab47734e176438a352443640ffbc506cee806d7d254dd8182d493b",
+  "cases.py": "f0ba4595eb95be369473acc1d8d170229aa54f7e8757d5bc304557fe20c7b01f",
+  "recovery_module.py": "934304492f4a7a20d4b4f56ca74b522fcd8e51d385642e8161a86f2ca6ccd166",
+  "frozen_robustness.py": "6841f293a719c030a5ecd9c028ead93e21446679895f71fc0a59ce0f5b2a8a01",
+  "ladder_confirmation.py": "95a43d51d1519bd0025cd158a595b818d27d58ab38302e69ead07b6fdf7c91d4",
+  "record_pen_spin_gif.py": "27f320beca76275a2cc0d854977a57472161d94a79b16db50774bb4e70afd473",
+  "v0_visual_report.py": "ebe6a324458e225df72fc12c799cfb64e76b67e2da9c68e7d3f2b7aae5c51a6e"
+ },
+ "limitations": [
+  "Videos are illustrations of selected cases; success rates come only from the archived R-137 evaluation.",
+  "Category cases are selected on outcomes (labelled illustrative); the two gallery cases are selected by hash alone.",
+  "Initial geometry for the 512 archived cases is reconstructed, verified against the simulator only on the replayed batches.",
+  "The geometry contrast is observational: inclination and the other rotation draw trade off inside a rotation stratum.",
+  "R-137 scaled both rotation draws together; the separate effect of each draw has not been isolated by intervention.",
+  "One frozen controller lineage; one scale (1.5); rendered rollouts are checked against, never substituted for, the unrendered reference.",
+  "Re-capture trigger steps shown here are recorded directly; trigger steps quoted from older archives (R-130) were reconstructed."
+ ]
+}

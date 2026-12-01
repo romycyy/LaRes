@@ -38,7 +38,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "The 95% interval for standardized upper-minus-lower inclination success lies entirely above -0.10. An interval crossing -0.10 is inconclusive; an interval including zero provides no evidence of an inclination-associated difference.",
   "cost_estimate": {
@@ -58,17 +58,413 @@
     "round": 4,
     "note": "This is the right first deliverable: matched visual evidence, synchronized telemetry and verified physical-axis geometry before capture training; I accept the implementer's corrections, including the now-applied gpu run launcher, native diagnostics and publication of rendering drift. Residual confou"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-01T01:15:59",
+    "git_sha": "c481f8b475711e70622910fa8e79577a52ca46c5",
+    "dirty_worktree": false,
+    "log_dir": "logs/pen_spin/r141_v0_visual_report",
+    "finished_at": "2026-12-01T02:13:38"
+  },
+  "result": {
+    "metrics": {
+      "success_rate": -0.2091199270405837,
+      "success_rate_ci95": [
+        -0.28019248774375966,
+        -0.13804736633740772
+      ],
+      "upper_minus_lower_inclination_by_rotation_stratum": [
+        -0.13036935704514363,
+        -0.36757865937072504,
+        -0.12941176470588237
+      ],
+      "joint_success_by_inclination_quartile": [
+        0.921875,
+        0.71875,
+        0.3984375,
+        0.171875
+      ],
+      "joint_success_by_total_rotation_quartile": [
+        0.9140625,
+        0.640625,
+        0.4921875,
+        0.1640625
+      ],
+      "joint_success_by_abs_a_quartile": [
+        0.6640625,
+        0.546875,
+        0.6171875,
+        0.3828125
+      ],
+      "rendered_rollouts_agreeing_under_frozen_rule": 5,
+      "rendered_rollouts": 10,
+      "rendered_outcome_mismatch_cases": 1,
+      "rendered_length_mismatch_cases": 1,
+      "cases_compared": 1280,
+      "aa_bit_identical_configurations": 5,
+      "aa_instability_configurations": 1,
+      "geometry_max_error_rad": 2.512175612348503e-07
+    },
+    "controls": {
+      "registered_verdict": "supported",
+      "threshold": -0.1,
+      "cases": 512,
+      "strata": [
+        {
+          "stratum": 0,
+          "cases": 171,
+          "upper_cases": 85,
+          "lower_cases": 86,
+          "upper_success": 0.788235294117647,
+          "lower_success": 0.9186046511627907,
+          "difference": -0.13036935704514363,
+          "variance": 0.0028331898934961996,
+          "rotation_range": [
+            0.0993999470165339,
+            0.7686046744915429
+          ],
+          "median_inclination": 0.3006991453606795
+        },
+        {
+          "stratum": 1,
+          "cases": 171,
+          "upper_cases": 85,
+          "lower_cases": 86,
+          "upper_success": 0.38823529411764707,
+          "lower_success": 0.7558139534883721,
+          "difference": -0.36757865937072504,
+          "variance": 0.004940256873692455,
+          "rotation_range": [
+            0.7689954346129708,
+            1.0579533172636046
+          ],
+          "median_inclination": 0.6867877264043251
+        },
+        {
+          "stratum": 2,
+          "cases": 170,
+          "upper_cases": 85,
+          "lower_cases": 85,
+          "upper_success": 0.16470588235294117,
+          "lower_success": 0.29411764705882354,
+          "difference": -0.12941176470588237,
+          "variance": 0.004061062487278649,
+          "rotation_range": [
+            1.0602012167565407,
+            1.5246448298079536
+          ],
+          "median_inclination": 0.9247112136811974
+        }
+      ],
+      "geometry_verification": {
+        "passes": true,
+        "batches": 10,
+        "cases": 1280,
+        "max_error": {
+          "quaternion_rad": 2.512175612348503e-07,
+          "axis_rad": 2.512154696824808e-07,
+          "inclination_rad": 2.0044173854039116e-07,
+          "rotation_rad": 2.3438245855267326e-07
+        },
+        "tolerance_rad": 0.0001,
+        "b_zero_counterexample": {
+          "a_rad": 0.5,
+          "b_rad": 0.0,
+          "rotation_rad": 0.5,
+          "inclination_rad": 0.0
+        }
+      },
+      "correlation_inclination_rotation": 0.686082815272022,
+      "success_by_sign_of_b": {
+        "negative": 0.5189393939393939,
+        "positive": 0.5887096774193549,
+        "cases": [
+          264,
+          248
+        ]
+      },
+      "replay_agreement_per_configuration": [
+        {
+          "cell": "d058@nominal",
+          "aa_outcome_mismatches": 0,
+          "aa_length_mismatches": 0,
+          "aa_max_abs_spin": 0.0,
+          "rendered_outcome_mismatches": 0,
+          "rendered_length_mismatches": 0,
+          "rendered_max_abs_spin": 0.0,
+          "passes": true,
+          "reference_vs_archive": null
+        },
+        {
+          "cell": "d072@nominal",
+          "aa_outcome_mismatches": 0,
+          "aa_length_mismatches": 0,
+          "aa_max_abs_spin": 0.0,
+          "rendered_outcome_mismatches": 0,
+          "rendered_length_mismatches": 0,
+          "rendered_max_abs_spin": 0.0,
+          "passes": true,
+          "reference_vs_archive": {
+            "outcome_mismatches": 0,
+            "length_mismatches": 0,
+            "bit_identical_spin_rate": true
+          }
+        },
+        {
+          "cell": "r106@nominal",
+          "aa_outcome_mismatches": 0,
+          "aa_length_mismatches": 0,
+          "aa_max_abs_spin": 0.0,
+          "rendered_outcome_mismatches": 0,
+          "rendered_length_mismatches": 0,
+          "rendered_max_abs_spin": 0.3979072570800781,
+          "passes": false,
+          "reference_vs_archive": null
+        },
+        {
+          "cell": "r118@nominal",
+          "aa_outcome_mismatches": 0,
+          "aa_length_mismatches": 0,
+          "aa_max_abs_spin": 76.69545364379883,
+          "rendered_outcome_mismatches": 0,
+          "rendered_length_mismatches": 0,
+          "rendered_max_abs_spin": 7.652867317199707,
+          "passes": true,
+          "reference_vs_archive": null
+        },
+        {
+          "cell": "joint@nominal",
+          "aa_outcome_mismatches": 0,
+          "aa_length_mismatches": 0,
+          "aa_max_abs_spin": 0.0,
+          "rendered_outcome_mismatches": 0,
+          "rendered_length_mismatches": 0,
+          "rendered_max_abs_spin": 0.0,
+          "passes": true,
+          "reference_vs_archive": {
+            "outcome_mismatches": 0,
+            "length_mismatches": 0,
+            "bit_identical_spin_rate": true
+          }
+        },
+        {
+          "cell": "ppo@nominal",
+          "aa_outcome_mismatches": 0,
+          "aa_length_mismatches": 0,
+          "aa_max_abs_spin": 0.0,
+          "rendered_outcome_mismatches": 0,
+          "rendered_length_mismatches": 0,
+          "rendered_max_abs_spin": 0.0,
+          "passes": true,
+          "reference_vs_archive": {
+            "outcome_mismatches": 0,
+            "length_mismatches": 0,
+            "bit_identical_spin_rate": true
+          }
+        },
+        {
+          "cell": "joint@tilt_only",
+          "aa_outcome_mismatches": 0,
+          "aa_length_mismatches": 0,
+          "aa_max_abs_spin": 10.97885251045227,
+          "rendered_outcome_mismatches": 1,
+          "rendered_length_mismatches": 0,
+          "rendered_max_abs_spin": 88.5686206817627,
+          "passes": false,
+          "reference_vs_archive": {
+            "outcome_mismatches": 1,
+            "length_mismatches": 0,
+            "bit_identical_spin_rate": false
+          }
+        },
+        {
+          "cell": "joint@position_only",
+          "aa_outcome_mismatches": 0,
+          "aa_length_mismatches": 0,
+          "aa_max_abs_spin": 7.026099681854248,
+          "rendered_outcome_mismatches": 0,
+          "rendered_length_mismatches": 0,
+          "rendered_max_abs_spin": 7.026099681854248,
+          "passes": false,
+          "reference_vs_archive": {
+            "outcome_mismatches": 0,
+            "length_mismatches": 0,
+            "bit_identical_spin_rate": false
+          }
+        },
+        {
+          "cell": "transplant@tilt_only",
+          "aa_outcome_mismatches": 0,
+          "aa_length_mismatches": 0,
+          "aa_max_abs_spin": 0.26912736892700195,
+          "rendered_outcome_mismatches": 0,
+          "rendered_length_mismatches": 0,
+          "rendered_max_abs_spin": 13.207545757293701,
+          "passes": false,
+          "reference_vs_archive": null
+        },
+        {
+          "cell": "ppo@tilt_only",
+          "aa_outcome_mismatches": 2,
+          "aa_length_mismatches": 2,
+          "aa_max_abs_spin": 59.586368560791016,
+          "rendered_outcome_mismatches": 0,
+          "rendered_length_mismatches": 1,
+          "rendered_max_abs_spin": 31.69038724899292,
+          "passes": false,
+          "reference_vs_archive": {
+            "outcome_mismatches": 2,
+            "length_mismatches": 3,
+            "bit_identical_spin_rate": false
+          }
+        }
+      ],
+      "selection": {
+        "picks": [
+          {
+            "role": "gallery",
+            "rule": "lowest task hash in the first manifest (result-independent)",
+            "seed": 5378,
+            "index": 82,
+            "task_hash": "009b3f0609b393a8",
+            "case_id": "tilt-0082"
+          },
+          {
+            "role": "gallery",
+            "rule": "lowest task hash in the first manifest (result-independent)",
+            "seed": 5378,
+            "index": 68,
+            "task_hash": "02250b6713b7b017",
+            "case_id": "tilt-0068"
+          },
+          {
+            "role": "success",
+            "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+            "seed": 5378,
+            "index": 34,
+            "task_hash": "1ea0d2f7acb880b2",
+            "case_id": "tilt-0034"
+          },
+          {
+            "role": "early_drop",
+            "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+            "seed": 5378,
+            "index": 115,
+            "task_hash": "289adae9ab33705d",
+            "case_id": "tilt-0115"
+          },
+          {
+            "role": "persistent_slow",
+            "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+            "seed": 5378,
+            "index": 55,
+            "task_hash": "254953f50fb87401",
+            "case_id": "tilt-0055"
+          },
+          {
+            "role": "joint_fail_ppo_success",
+            "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+            "seed": 5378,
+            "index": 52,
+            "task_hash": "0751ac33493c1e1c",
+            "case_id": "tilt-0052"
+          }
+        ],
+        "missing_categories": [],
+        "rule": {
+          "gallery": "the two lowest task hashes of the first manifest",
+          "categories": [
+            "success",
+            "early_drop",
+            "persistent_slow",
+            "joint_fail_ppo_success"
+          ],
+          "early_drop_step": 60,
+          "slow_tail_steps": 120,
+          "condition": "tilt_only",
+          "stratum": "upper half of reconstructed initial inclination over the 512 archived cases",
+          "order": "first seed first"
+        }
+      },
+      "accounting": {
+        "batches_run_including_reruns": 30,
+        "planned_batches": 30,
+        "episodes": 3840,
+        "episode_ceiling": 7680,
+        "reruns": [],
+        "wall_minutes": 55.49325738747915,
+        "llm_calls": 0,
+        "training": "none",
+        "new_seeds": []
+      },
+      "feature_decision": "signed transverse components of the reset long axis: e1 = axis_y = sin a sin b, e2 = axis_z = -cos a sin b; no axial-phase feature"
+    },
+    "artifacts": [
+      "logs/pen_spin/r141_v0_visual_report/report.html",
+      "logs/pen_spin/r141_v0_visual_report/videos",
+      "logs/pen_spin/r141_v0_visual_report/plots",
+      "logs/pen_spin/r141_v0_visual_report/cases.json",
+      "logs/pen_spin/r141_v0_visual_report/replay_agreement.json",
+      "logs/pen_spin/r141_v0_visual_report/summary.json",
+      "docs/reports/r141_v0/report.html"
+    ],
+    "notes": "Registered contrast (archived JOINT, rotation-only x1.5, 512 cases, three equal-count total-rotation strata, upper minus lower physical-inclination half, equal weights): -0.209, case-level 95% interval [-0.280, -0.138], wholly below -0.10: supported. Observational; inclination and the other rotation draw trade off inside a stratum. Geometry: reset orientation is Rx(a) Ry(b) on a pen along x, inclination = |b| exactly, verified against the simulator's step-zero quaternion in all 10 replayed reference batches (1,280 cases, max error 2.5e-7 rad). 10 configurations, 30 batches, 3,840 replay episodes of 7,680 allowed, 55 minutes, no rerun, no new seed, no LLM call. Replay: under the frozen rule 5 of 10 rendered rollouts agree; the other 5 differ in continuous traces beyond their A/A tolerance; over 1,280 compared cases 1 outcome and 1 length differ; 1 of 32 displayed videos is labelled drift. Two unrendered fresh processes were bit-identical in only 5 of 10 configurations (not for R-118, JOINT under rotation-only / position-only, transplant, PPO under rotation-only), and PPO under rotation-only disagreed on 2 outcomes between two unrendered processes: a fresh process is not always a bit-exact replay, contrary to the D-034 assumption for these controllers. Deviations: (1) after the run, a reporting bug was fixed in the driver (a re-capture trigger step was read from steps after an episode had ended) and the agreement summary sentence gained case-level counts; the report was reassembled with --assemble-only, no simulation, frozen selection / tolerances / plan unchanged. (2) The pre-clamp saturation diagnostic is 0 everywhere because every frozen controller clamps its own output; it carries no information. (3) All four illustrative categories were found in manifest s5378, so manifests s5379-s5381 were not replayed. Frames inspected (contact sheet): hand and pen visible, overlay, dial and axis inset readable, 359 frames at 60 fps for time-out episodes."
+  },
+  "prediction_outcome": {
+    "metric": "success_rate",
+    "before": null,
+    "after": -0.2091199270405837,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "advisor",
+      "verdict": "supported",
+      "confidence": 0.98,
+      "reasoning": "The named control was measured: across 512 archived cases, the equally standardized upper-minus-lower inclination success_rate contrast was -0.209, with a 95% interval of [-0.280, -0.138], entirely below the registered -0.10 threshold [logs/pen_spin/r141_v0_visual_report/summary.json]. Geometry verification passed, with maximum error 2.51e-7 rad against a 1e-4 rad tolerance [logs/pen_spin/r141_v0_visual_report/summary.json]. This supports the registered descriptive association, not a causal explanation or demonstrated benefit from orientation-conditioned control, because inclination and the other rotation draw trade off within strata [logs/pen_spin/r141_v0_visual_report/summary.json]. Only 5 of 10 rendered configurations passed the frozen agreement rule, so the videos are not uniformly exact replays; that limitation does not change the unchanged archived outcomes used for the registered contrast [logs/pen_spin/r141_v0_visual_report/replay_agreement.json; logs/pen_spin/r141_v0_visual_report/summary.json]. Actual expenditure was 3,840 simulator episodes and zero LLM calls [logs/pen_spin/r141_v0_visual_report/summary.json].",
+      "cited_artifacts": [
+        "logs/pen_spin/r141_v0_visual_report/summary.json",
+        "logs/pen_spin/r141_v0_visual_report/replay_agreement.json"
+      ],
+      "next_experiment": "Seek separate agreement on a finitely costed shared-placement ARS comparison of signed-reset-axis-conditioned capture against an equally budgeted time-only capture control, keeping later JOINT components frozen and scoring full-episode success_rate.",
+      "recorded_at": "2026-12-01T02:14:33",
+      "call_id": "call_00337"
+    },
+    {
+      "source": "implementer",
+      "verdict": "supported",
+      "confidence": 0.9,
+      "reasoning": "(Written before the advisor's analysis; its first submission was refused on a non-numeric confidence, so it is recorded after the analysis call with unchanged text.) The registered archive contrast is -0.209 with a case-level 95% interval [-0.280, -0.138], wholly below the -0.10 threshold: supported by the frozen rule; per stratum -0.130, -0.368, -0.129. Precondition held: the reconstruction (inclination = |b|) matches the simulator's step-zero quaternions to 2.5e-7 rad in all ten replayed batches. Observational, 512 cases, one frozen controller, one scale; inside a stratum more inclination means less of the other draw, so it does not show that orientation conditioning will help. The deliverable is complete: 32 matched videos (full, first second, 0.25x), telemetry plots, cases.json, replay agreement, frames inspected. Replay agreement is mixed and reported: 5 of 10 rendered rollouts pass the frozen trace rule, 1 outcome and 1 length differ over 1,280 cases; two unrendered fresh processes are bit-identical in only 5 of 10 configurations, which weakens the D-034 assumption for the module controllers and for PPO under rotation.",
+      "cited_artifacts": [],
+      "next_experiment": "Propose V1: a bounded capture correction around frozen JOINT in steps 0-59 reading the signed transverse components of the reset long axis, against a matched time-only control, with a unit-pulse authority gate before training, five paired blocks, full-episode success, fresh confirmation manifests.",
+      "recorded_at": "2026-12-01T02:14:44",
+      "call_id": ""
+    }
+  ],
+  "decision_id": "D-096",
   "history": [
     {
       "at": "2026-12-01T01:04:30",
       "from": "proposed",
       "to": "approved",
       "note": "triage round 4: both say approve"
+    },
+    {
+      "at": "2026-12-01T01:15:59",
+      "from": "approved",
+      "to": "running",
+      "note": "git c481f8b475"
+    },
+    {
+      "at": "2026-12-01T02:13:38",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-01T02:14:46",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-096: supported"
     }
   ],
   "created_at": "2026-12-01T01:00:03",

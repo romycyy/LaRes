@@ -169,11 +169,13 @@ def run_render(seed, cell: str, indices: list, video_dir: str, render_cell: str,
 # ---------------------------------------------------------------------------------------------------------------------
 
 
-def trigger_step(extra: dict, i: int):
+def trigger_step(extra: dict, i: int, length: int):
+    """The recorded step of the re-capture decision inside the case's own episode (steps after it ended belong to the
+    auto-reset episode and are not counted)."""
     trig = extra.get("telemetry_triggered")
-    if trig is None or not trig[:, i].any():
+    if trig is None or not trig[:int(length), i].any():
         return None
-    return int(np.argmax(trig[:, i]))
+    return int(np.argmax(trig[:int(length), i]))
 
 
 def case_plot(path: str, title: str, trace: dict, extra: dict, i: int, spec) -> None:
@@ -186,7 +188,7 @@ def case_plot(path: str, title: str, trace: dict, extra: dict, i: int, spec) -> 
     t = np.arange(L)
     quat = np.asarray(trace["obs"])[i, :L, cases.obs_slices()["obj_rot"]]
     incl = np.degrees(vr.inclination(vr.long_axis(quat)))
-    trig = trigger_step(extra, i)
+    trig = trigger_step(extra, i, L)
     has_module = "telemetry_blend_beta" in extra
     fig, axes = plt.subplots(5, 2, figsize=(13, 11), sharex="col")
     for col, hi in enumerate((min(120, L), L)):
@@ -552,7 +554,7 @@ def main():
                             "reference": {k: rows[i][k] for k in ("sustained", "completed", "length", "mean_abs_spin", "final_center_dist", "tail_hit_fraction")},
                             "rendered": {k: rrows[i][k] for k in ("sustained", "completed", "length")},
                             "drift": bool(rows[i]["sustained"] != rrows[i]["sustained"] or rows[i]["length"] != rrows[i]["length"]),
-                            "trigger_step": trigger_step(ex, i), "trigger_source": "recorded directly from the controller" if "telemetry_triggered" in ex else "not applicable (no module)",
+                            "trigger_step": trigger_step(ex, i, L), "trigger_source": "recorded directly from the controller" if "telemetry_triggered" in ex else "not applicable (no module)",
                             "capture_envelope": "not applicable",
                             "mean_pre_clamp_saturation": float(ex["telemetry_pre_clamp_saturation"][:L, i].mean()) if L else None,
                             "initial_inclination_measured_rad": float(vr.inclination(vr.long_axis(np.asarray(tr["obs"])[i, 0, sl]))),
@@ -586,9 +588,21 @@ def main():
     arc_n = sum(a["reference_vs_archive"] is not None for a in agreements)
     arc_same = sum(bool(a["reference_vs_archive"] and a["reference_vs_archive"].get("outcome_mismatches") == 0 and a["reference_vs_archive"].get("length_mismatches") == 0) for a in agreements)
     arc_bit = sum(bool(a["reference_vs_archive"] and a["reference_vs_archive"].get("bit_identical_spin_rate")) for a in agreements)
+    r_out = sum(a["rendered_vs_reference"].get("outcome_mismatches", 0) for a in agreements)
+    r_len = sum(a["rendered_vs_reference"].get("length_mismatches", 0) for a in agreements)
+    r_exact = sum(a["rendered_vs_reference"].get("outcome_mismatches") == 0 and a["rendered_vs_reference"].get("length_mismatches") == 0 for a in agreements)
+    aa_bit = sum(bool(a["aa"].get("bit_identical_spin_rate")) for a in agreements)
+    n_cases = sum(a["rendered_vs_reference"].get("cases", 0) for a in agreements)
+    shown_drift = sum(e["drift"] for e in entries)
     ag = {"configurations": agreements, "rendered_disagreements": n_drift, "aa_instabilities": n_aa,
+          "rendered_outcome_mismatch_cases": r_out, "rendered_length_mismatch_cases": r_len, "cases_compared": n_cases,
+          "aa_bit_identical_configurations": aa_bit, "displayed_cases_with_drift": shown_drift,
           "summary": f"{len(agreements) - n_drift} of {len(agreements)} rendered rollouts agree with their unrendered reference under the frozen rule "
-                     f"({n_drift} drift); {n_aa} configurations showed A/A instability (two unrendered processes disagreeing on an outcome or length); "
+                     f"({n_drift} drift). Most of that drift is in the continuous traces only: {r_exact} of {len(agreements)} rendered rollouts reproduce every "
+                     f"outcome and episode length of their reference, and over all {n_cases} compared cases {r_out} outcomes and {r_len} lengths differ "
+                     f"({shown_drift} of the {len(entries)} displayed videos is labelled drift). Two unrendered processes of one configuration are bit-identical "
+                     f"in {aa_bit} of {len(agreements)} configurations and not in the others, so a fresh process is not always a bit-exact replay; "
+                     f"{n_aa} configurations showed A/A instability (two unrendered processes disagreeing on an outcome or length); "
                      f"of {arc_n} configurations that have an archived R-137 cell, {arc_same} reproduce every archived outcome and length ({arc_bit} bit-identical in spin)."}
     if rebin and rebin["verdict"] == "supported":
         decision = ("The inclination prediction is supported on the archive, so V1's capture module reads the <b>signed transverse components of the reset long axis</b>, "

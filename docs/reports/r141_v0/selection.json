@@ -1,0 +1,67 @@
+{
+ "picks": [
+  {
+   "role": "gallery",
+   "rule": "lowest task hash in the first manifest (result-independent)",
+   "seed": 5378,
+   "index": 82,
+   "task_hash": "009b3f0609b393a8",
+   "case_id": "tilt-0082"
+  },
+  {
+   "role": "gallery",
+   "rule": "lowest task hash in the first manifest (result-independent)",
+   "seed": 5378,
+   "index": 68,
+   "task_hash": "02250b6713b7b017",
+   "case_id": "tilt-0068"
+  },
+  {
+   "role": "success",
+   "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+   "seed": 5378,
+   "index": 34,
+   "task_hash": "1ea0d2f7acb880b2",
+   "case_id": "tilt-0034"
+  },
+  {
+   "role": "early_drop",
+   "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+   "seed": 5378,
+   "index": 115,
+   "task_hash": "289adae9ab33705d",
+   "case_id": "tilt-0115"
+  },
+  {
+   "role": "persistent_slow",
+   "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+   "seed": 5378,
+   "index": 55,
+   "task_hash": "254953f50fb87401",
+   "case_id": "tilt-0055"
+  },
+  {
+   "role": "joint_fail_ppo_success",
+   "rule": "lowest task hash in the category, upper half of reconstructed inclination; outcome-selected: illustrative only",
+   "seed": 5378,
+   "index": 52,
+   "task_hash": "0751ac33493c1e1c",
+   "case_id": "tilt-0052"
+  }
+ ],
+ "missing_categories": [],
+ "rule": {
+  "gallery": "the two lowest task hashes of the first manifest",
+  "categories": [
+   "success",
+   "early_drop",
+   "persistent_slow",
+   "joint_fail_ppo_success"
+  ],
+  "early_drop_step": 60,
+  "slow_tail_steps": 120,
+  "condition": "tilt_only",
+  "stratum": "upper half of reconstructed initial inclination over the 512 archived cases",
+  "order": "first seed first"
+ }
+}

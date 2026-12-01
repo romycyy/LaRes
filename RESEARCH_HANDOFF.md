@@ -43,9 +43,17 @@ no symbolic controller worked at the start.
   on successful expert traces (assembly). No advantage over grammar search or a template for bounded or structural
   edits once a numerical optimizer has the same budget (MetaWorld edits, pen-spin residual terms, recovery-module
   edits), and none from generating in a new representation on pen spin (modular code, contact-frame rules).
-- **Loop status.** Direction V2 is exhausted: all four of its questions were decided, the follow-ups ran, and two
-  propose calls in a row produced nothing that survived triage. The loop waits on the user (see the questions
-  below). The MetaWorld final-test split has never been opened.
+- **Loop status.** Direction V3 (`docs/NEXT_RESEARCH_DIRECTION_V3.md`, set 2026-12-01): show the behaviour, then
+  improve capture from rotated resets. Its first step is done (D-096): a replay-verified visual report of the frozen
+  controllers (`docs/reports/r141_v0/report.html`; videos under `logs/pen_spin/r141_v0_visual_report/`) and a
+  geometry audit. What earlier work called "tilt" is the total rotation of the reset quaternion; the pen's physical
+  inclination is the second rotation draw alone, and inside a band of equal total rotation the more inclined half of
+  JOINT's cases fails clearly more often (observational). Capture will therefore read the signed transverse
+  components of the reset long axis. Next is the capture module itself, against a time-only control. The MetaWorld
+  final-test split has never been opened.
+- **Replay caveat (D-096).** Two fresh unrendered processes of one configuration are bit-identical for the simpler
+  controllers but not always for the module controllers or for PPO under rotated resets; outcomes almost always
+  agree, traces do not. Treat a single cell as a sample, not as an exact replay.
 
 ## How the research is run
 
@@ -185,6 +193,13 @@ no symbolic controller worked at the start.
 - LLM construction of the recovery module matched but did not beat grammar edits or the unedited template; the
   ranking instrument, not the proposer, is the bottleneck for structure search.
 
+### Show the behaviour, then capture (direction V3, from 2026-12-01)
+
+- Rotation of the reset quaternion and inclination of the pen's long axis are different things; only the second
+  rotation draw inclines the axis, and it is the one that predicts JOINT's failures inside a band of equal total
+  rotation. A persistently slow failure looks like a pen that settles steeply inclined across the fingers and stays
+  there through the re-capture.
+
 ### Ideas that hold across both domains
 
 1. Imitation signals (loss, dense labels, a saturated expert) do not track task success; select on rollouts.
@@ -220,3 +235,4 @@ D-001 to D-095 are summarised by arc above; their full blocks are in `docs/resea
 From D-096 on, `research.py decide --handoff` appends one line per decision here (decision, idea, outcome, date,
 title and hypothesis) and writes the full block to the data file.
 
+- **D-096** (R-141, supported, 2026-12-01): V0: Replay-verified visual baseline and physical-axis audit. Physical long-axis misalignment disrupts JOINT's initial capture beyond what total reset-quaternion rotation predicts, making measured axis direction a useful capture feature.

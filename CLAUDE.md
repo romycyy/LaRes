@@ -828,6 +828,27 @@ D-034). `cases.py` and `layout.py` are numpy-only: manifests from pool seeds, th
   orientation, about twice as costly for JOINT as for the expert; D-092 showed training on wider resets does not fix it.
   Direction V2 then stopped under the exhaustion rule (R-138 to R-140 rejected by agreement). Session summary for R-128
   to R-140: `docs/SESSION_2026-11-23_PEN_SPIN_SUMMARY.md`.
+- **R-141 result (D-096, supported; V0 of direction `docs/NEXT_RESEARCH_DIRECTION_V3.md`, 2026-12-01).**
+  `visual_report.py` (numpy-only geometry, case selection, replay agreement; `Telemetry` wraps any frozen controller
+  and records the module's blend, boost and trigger per step; `--study v0_visual_report` serves its cells
+  `<controller>@<condition>`), `scripts/isaac/v0_visual_report.py` (the driver: run under Isaac's environment; it
+  spawns two unrendered references and one rendered rollout per configuration, then writes `report.html`, `videos/`,
+  `plots/`, `cases.json`, `replay_agreement.json`; `--assemble-only` rebuilds the report with no simulation) and
+  `scripts/isaac/record_pen_spin_gif.py --cell <controller>@<condition> --mp4 --save-cell <cell.json>` (any of D-058,
+  D-072, R-106, R-118, JOINT, transplant, PPO under an R-137 reset condition; `make_env_rendered` now takes the
+  runner's `condition`). Report: `docs/reports/r141_v0/report.html` (videos in `logs/pen_spin/r141_v0_visual_report/`,
+  not committed). **Geometry:** the reset writes `Rx(a) Ry(b)` on a pen along x, so the long axis is
+  `(cos b, sin a sin b, -cos a sin b)` and its inclination is exactly `|b|`; what R-135 / R-137 called "tilt" is the
+  total quaternion rotation (`visual_report.reconstruct`, verified against the simulator to 2.5e-7 rad). Registered
+  archive contrast (JOINT, rotation-only 1.5x, 512 cases): upper minus lower inclination half within total-rotation
+  strata **-0.209 [-0.280, -0.138]**; success by inclination quartile 0.92 / 0.72 / 0.40 / 0.17. Capture features for
+  V1: the signed transverse components of the reset long axis. **Bites:** two fresh unrendered processes of one
+  configuration were bit-identical in only 5 of 10 configurations (not for R-118, JOINT under rotation- or
+  position-only resets, the transplant, PPO under rotation; PPO disagreed on 2 of 128 outcomes), so D-034's "first run
+  is bit-identical" does not hold for every controller; an A/A-plus-margin trace tolerance is too tight wherever A/A
+  happens to be exact (5 of 10 rendered rollouts "drift" by that rule while 1 outcome of 1,280 differs); a controller's
+  per-step telemetry keeps running after its episode ends (auto-reset), so read events only inside `length`; every
+  frozen controller clamps its own output, so pre-clamp saturation measured outside it is always 0.
 - **Adding a study (2026-11-03).** `scripts/run_full_evolution.py` dispatches `--study` through the `PEN_SPIN_STUDIES`
   registry (`PenSpinStudy`: name, config key, module, `run`, `freeze_extra`); the argparse choices, the
   `--freeze-manifests` loop and `main()` all read it, and `_study_block` holds the shared preamble (config block, override
