@@ -2007,3 +2007,54 @@ research_protocols:
     reference_repeats: 2
     max_minutes: 480
     numpy1_overlay: "/home/ubuntu/np126_overlay"
+  # R-142 (V1 of direction V3; no LLM): a bounded capture correction around the frozen R-121 JOINT controller in control
+  # steps 0-59, after its residual clamp and re-capture blend and before the final action bounds (capture_module.py).
+  # Two matched arms of 18 coefficients on six fixed joint synergies: TIME reads [1, tau, tau^2], ORIENT reads the signed
+  # transverse components of the reset long axis (D-096). Smoke, then a unit-pulse authority gate (nothing is trained if
+  # it fails), then five paired blocks of shared-placement antithetic ARS (36 updates, half of each update's placements
+  # with rotation draws x1.5), terminal means frozen with no selection, then ROOT and the ten endpoints on 12 fresh
+  # manifests under rotation-only x1.5 and 24 under nominal resets. Everything below is frozen before any outcome.
+  #   python scripts/run_shadowhand_spin_stages.py --study capture_orientation
+  capture_orientation:
+    log_dir: "logs/pen_spin/r142_capture_orientation"
+    incumbent_asset: "config/pen_spin/d058_fixed_stroke_incumbent"
+    reference_descriptor: "config/pen_spin/symbolic_reward_reference/reference.json"
+    reference_residual: *d070_selected
+    reference_residual_sha256: *d070_selected_sha256
+    control_dt: 0.016666666666666666
+    pool_seed: 5393
+    actor: *sr_actor
+    normalization_path: "logs/pen_spin/r103_symbolic_reward/normalization.json"
+    normalization_sha256: "75239d0a0367c95c3e9fd06b78abf8887d5e2124bf5f2bea1fc77061cea856ac"
+    root_finalist: "config/pen_spin/r106_success_ars_finalist/finalist.json"
+    root_theta_sha256: "8a7abf11b5d5995af441f55943339f1f2785b054479e122a75e6520142e98bef"
+    module_bounds: {threshold: [1.0, 6.0], ramp_out: [3.0, 80.0]}
+    joint_asset: "config/pen_spin/r121_joint_finalist/finalist.json"
+    joint_sha256: "1527eb5643a59f9b77858f0dc5852280badd1f6ec012c0efa7c30019c794713c"
+    centre_tolerance: 0.08
+    amplitude: 0.5                  # action units; the correction's bound before the final clamp
+    rotation_scale: 1.5             # R-137's rotation-only condition
+    cases_per_slot: 512
+    rotated_rows: 256               # of each update's 512 placements, the last 256 have their rotation draws scaled
+    updates: 36
+    ars: {nu: 0.1, alpha: 0.05}
+    optimizer_seeds: [5382, 5383, 5384, 5385, 5386]
+    placement_seeds: [5387, 5388, 5389, 5390, 5391]
+    smoke_seed: 5382                # the smoke draws optimizer seed 5382's own placement stream, which training never uses
+    smoke_aa_sd_multiplier: 4.0
+    authority_seed: 5392
+    authority_cases: 128
+    authority_min_executed: 0.5
+    authority_min_sign_agreement: 0.9
+    authority_pen_ratio: 2.0
+    authority_min_synergies: 2
+    rotation_confirmation_seeds: [5393, 5394, 5395, 5396, 5397, 5398, 5399, 5400, 5401, 5402, 5403, 5404]
+    nominal_confirmation_seeds: [5393, 5394, 5395, 5396, 5397, 5398, 5399, 5400, 5401, 5402, 5403, 5404,
+                                 5405, 5406, 5407, 5408, 5409, 5410, 5411, 5412, 5413, 5414, 5415, 5416]
+    confirmation_cases: 128
+    confirmation_manifest_template: "config/manifests/pen_spin_stage3_capture_s{seed}.yaml"
+    threshold: 0.05
+    nominal_margin: 0.02
+    drop_margin: 0.05
+    start_ceiling: 3300000
+    max_minutes: 480
