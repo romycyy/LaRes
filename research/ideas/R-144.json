@@ -1,0 +1,165 @@
+{
+  "id": "R-144",
+  "title": "2. Locate orientation-specific benefit along physical inclination",
+  "hypothesis": "ORIENT compensates physical long-axis inclination rather than merely adding generic capture support, making its advantage over TIME larger at higher inclination within equal-quaternion-rotation strata.",
+  "prediction": {
+    "metric": "paired_success_difference",
+    "direction": "increase",
+    "threshold": 0.04,
+    "against": "R-142 matched TIME endpoints standardized to the same physical-inclination strata",
+    "rationale": "Measure the high-minus-low inclination difference in ORIENT-minus-TIME paired success, retaining V0's within-total-rotation stratification. A four-point interaction would localize where orientation conditioning contributes. Unlike D-096, this concerns treatment-effect heterogeneity, not JOINT's baseline geometry association."
+  },
+  "protocol": {
+    "script": "scripts/run_shadowhand_spin_stages.py",
+    "config": "config/shadowhand_spin_stages.yaml",
+    "command": "gpu run python scripts/run_shadowhand_spin_stages.py --study capture_inclination_benefit",
+    "seeds": [],
+    "manifests": [],
+    "episodes": 0,
+    "llm_calls": 0,
+    "code_changes": [
+      "lares/envs/isaac_pen_spin/capture_archive_audit.py (shared with R-143; numpy only, no Isaac import, no simulation): reads only the 12 archived R-142 rotated confirmation manifests and their eleven paired cells each.",
+      "Geometry and strata fixed before any outcome is read: each case's reset is its manifest placement vector under the cell's recorded condition (rotation draws x1.5) through cases.scale_placements; visual_report.reconstruct gives total rotation and long-axis inclination; D-096's rule unchanged (visual_report.rank_bins): three equal-count total-rotation strata over the 1,536 pooled cases, each split at its own median inclination into an upper and a lower half, strata weighted equally. The stratum and half of every case is written to strata.json before any cell's outcomes are loaded.",
+      "Registered estimator: for each training block k, the equal-weight mean over the three strata of [(ORIENT_k minus TIME_k success in the upper inclination half) minus (the same in the lower half)]; five block values, their mean and a t interval with 4 df. Supported if the lower bound is at least +0.04, refuted if the upper bound is below +0.04, otherwise inconclusive; an interval containing zero establishes no inclination-specific benefit. Declared precision: the overall ORIENT-minus-TIME contrast has SE 0.010 on these cases, so this difference of halves is expected to have SE 0.02 to 0.03 and +0.04 is establishable only for an interaction near +0.10.",
+      "Descriptive companions, not tests: ORIENT minus JOINT, TIME minus JOINT and ORIENT minus TIME by inclination quartile and by total-rotation quartile, with five-block t intervals; success of JOINT, TIME and ORIENT by inclination quartile. Findings are effect modification in one archive, not a causal claim about inclination and not a promotion test.",
+      "config/shadowhand_spin_stages.yaml block capture_inclination_benefit (source log dir, 12 manifests, rotation strata 3, threshold 0.04) and registry entry; tests in tests/test_capture_archive_audit.py. Output: logs/pen_spin/r144_capture_inclination/summary.json, strata.json and plots; a committed copy with a short HTML page under docs/reports/r142_audits/. No video: archived confirmation cells have no renders.",
+      "The result authorises nothing by itself: no training, no installation, no V2."
+    ],
+    "needs_gpu": false,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "The five-block interval upper bound for the interaction is below +0.04. An interval including zero is not evidence of inclination-specific benefit; unavailable reset geometry makes the audit inconclusive pending the stored per-case initial long axis.",
+  "cost_estimate": {
+    "episodes": 0,
+    "llm_calls": 0,
+    "wall_time_minutes": 20
+  },
+  "open_question_refs": [
+    2
+  ],
+  "briefing_sha256": "d50909ae8e81e5a2aba0d9966aa658bf7193c521cb07d10439ae0f69aea98103",
+  "proposal_call_id": "call_00343",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-01T10:01:14",
+    "advisor_call_id": "call_00349",
+    "round": 3,
+    "note": "This revised archive audit tests whether orientation-specific benefit concentrates at greater physical inclination, which D-096's baseline geometry association did not settle, for 0 simulator episodes, 0 LLM calls and approximately 20 CPU minutes. I accept the implementer's runnability correction, d"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:01:14",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 3: both say approve"
+    }
+  ],
+  "created_at": "2026-12-01T09:56:08",
+  "direction": "Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Make the first deliverable a reproducible visual report: matched nominal and rotated-reset rollouts, failures, and synchronized telemetry. Audit the distinction between reset quaternion rotation and physical pen-axis inclination. Next test a bounded orientation-conditioned capture module with authority during the first 60 control steps, leaving the trained rolling residual and later re-capture module frozen. Use shared-placement ARS and full-episode outcomes. Compare with an equally budgeted time-only capture control. If this family cannot reach a successful hand-off state, test a locally trained capture option or optimized short prefixes whose value is measured by completing the episode with frozen JOINT. Defer new LLM structure comparisons until ranking reliability is established. Preserve the benchmark, all frozen assets, the final-test lock, and the existing advisor/implementer agreement process. Impose no new global budget ceiling; each protocol must declare finite costs. Produce visual artifacts after each decided study, including negative results.",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "At 0 simulator episodes and 0 LLM calls, this directly extends the physical-axis audit by testing where orientation conditioning helps, rather than repeating the baseline geometry association. Its weakest point is that retrospective effect modification cannot establish inclination as the causal mechanism, which the protocol already acknowledges. Retain the paired_success_difference prediction of an increase of at least 0.04 in the high-minus-low inclination interaction for ORIENT versus matched TIME: an upper interval bound below +0.04 refutes it, and an interval including zero establishes no inclination-specific benefit. The outcome-independent strata and separate training-block estimates make this a useful exploratory guide to any separately negotiated capture revision.",
+          "suggested_changes": [],
+          "priority": 2,
+          "call_id": "call_00344",
+          "briefing_sha256": "384c2626a9988af1bacdff917cd5219429ad13b7fca1434434b2cdeedc37acf8",
+          "at": "2026-12-01T09:57:18"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Approve the question, revise the protocol for the same runnability defect as R-143: the command uses flags the report driver does not have and needs no Isaac. Register it as 'python scripts/run_shadowhand_spin_stages.py --study capture_inclination_benefit' in the same numpy-only module (lares/envs/isaac_pen_spin/capture_archive_audit.py), reusing visual_report.reconstruct and visual_report.rebin unchanged so the strata and the upper/lower inclination split are exactly D-096's rule (total-rotation strata, split at the within-stratum median inclination), fixed from placement vectors before any outcome is read. Estimator to freeze: per block, (ORIENT minus TIME success in the upper half) minus (the same in the lower half), averaged over strata with D-096's weights; five block values, t interval with 4 df. Power must be declared honestly: the overall ORIENT-minus-TIME contrast has SE 0.010 on 1,536 cases, so this difference of halves has SE near 0.02 to 0.03 and +0.04 is establishable only for an interaction near +0.10; an interval containing both 0 and +0.04 is inconclusive. Also add the descriptive companion that makes the result usable either way: ORIENT minus JOINT and TIME minus JOINT by inclination quartile. No video claims: archived confirmation cells have no renders.",
+          "changes_applied": [],
+          "at": "2026-12-01T09:57:40"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "This zero-episode audit can localize orientation-specific capture benefit beyond D-096's baseline geometry association. I accept the implementer's objections about nonexistent flags, limited interaction power, and missing archived renders; the protocol as written is not runnable. The result remains exploratory effect modification rather than causal identification, but can inform a separately agreed capture revision.",
+          "suggested_changes": [
+            "Replace the command with gpu run bash -lc 'python scripts/run_shadowhand_spin_stages.py --study capture_inclination_benefit'; register the archive-only study in the shared capture_archive_audit module, reusing visual_report.reconstruct and visual_report.rebin unchanged. Reuse config/shadowhand_spin_stages.yaml and the frozen JOINT reference; create no new config or simulator path.",
+            "Restrict inputs to the 12 archived R-142 rotated confirmation manifests. Fix D-096's total-rotation strata, within-stratum median inclination splits, and weights from placement vectors before reading outcomes; preserve the frozen full-episode outcome aggregation.",
+            "Freeze the prediction as metric paired_success_difference, direction increase, threshold 0.04, comparing ORIENT against matched TIME through the standardized high-minus-low inclination interaction. Compute one weighted interaction per training block and a five-block paired t interval with 4 degrees of freedom.",
+            "Set falsified_by to an interaction interval upper bound below +0.04. Establish the registered magnitude only if the lower bound reaches +0.04; otherwise report inconclusive unless refuted, and never treat an interval including zero as evidence of a difference. State the limited power explicitly; missing geometry requires the stored per-case initial long axis, not regenerated resets.",
+            "Add descriptive ORIENT-minus-JOINT and TIME-minus-JOINT contrasts by inclination quartile. Produce geometry-benefit maps and available failure/telemetry panels, including negative results; explicitly state that confirmation cells have no renders and make no matched-video claims.",
+            "Retain the finite estimate of 0 simulator episodes, 0 LLM calls, and 20 minutes of CPU work on the remote box. Use no new seeds, regenerate no spent cases, and never access final-test."
+          ],
+          "priority": 1,
+          "call_id": "call_00346",
+          "briefing_sha256": "a49147b0fdb749a9f2953710d0438213902c23da5b07c887a0c3fc2cdf1e5cef",
+          "at": "2026-12-01T09:58:50"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed revise; I will apply the listed changes: study capture_inclination_benefit in the same module, D-096 strata and split from placement vectors before outcomes, one weighted interaction per block, five-block t interval with 4 df.",
+          "changes_applied": [],
+          "at": "2026-12-01T09:59:28"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This revised archive audit tests whether orientation-specific benefit concentrates at greater physical inclination, which D-096's baseline geometry association did not settle, for 0 simulator episodes, 0 LLM calls and approximately 20 CPU minutes. I accept the implementer's runnability correction, declared precision limits and absence of archived renders; the frozen geometry-only strata and five-block estimator address the protocol objections, although retrospective effect modification cannot establish a causal mechanism. Retain the prediction: paired_success_difference increases by at least 0.04 for the standardized high-minus-low inclination interaction comparing ORIENT against matched TIME; it is falsified if the interval upper bound is below +0.04, supported only if the lower bound reaches +0.04, and otherwise inconclusive, with an interval containing zero establishing no inclination-specific benefit. Reuse scripts/run_shadowhand_spin_stages.py and config/shadowhand_spin_stages.yaml with the shared archive-audit module, publish plots and HTML including negative results, and authorize no simulation, installation or V2.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00349",
+          "briefing_sha256": "10025763a235f7db8af679b27e4a4443beb04cf87e900a81d6b756a5af8551e7",
+          "at": "2026-12-01T10:01:07"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol is runnable, archive-only, with the cohort or strata frozen before outcomes, the estimator and its limited precision declared, and no downstream authorisation.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:01:14"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 3
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-01T10:00:14",
+      "round": 2,
+      "patch": {
+        "protocol": {
+          "script": "scripts/run_shadowhand_spin_stages.py",
+          "config": "config/shadowhand_spin_stages.yaml",
+          "command": "gpu run python scripts/run_shadowhand_spin_stages.py --study capture_inclination_benefit",
+          "seeds": [],
+          "manifests": [],
+          "episodes": 0,
+          "llm_calls": 0,
+          "needs_gpu": false,
+          "needs_llm": false,
+          "code_changes": [
+            "lares/envs/isaac_pen_spin/capture_archive_audit.py (shared with R-143; numpy only, no Isaac import, no simulation): reads only the 12 archived R-142 rotated confirmation manifests and their eleven paired cells each.",
+            "Geometry and strata fixed before any outcome is read: each case's reset is its manifest placement vector under the cell's recorded condition (rotation draws x1.5) through cases.scale_placements; visual_report.reconstruct gives total rotation and long-axis inclination; D-096's rule unchanged (visual_report.rank_bins): three equal-count total-rotation strata over the 1,536 pooled cases, each split at its own median inclination into an upper and a lower half, strata weighted equally. The stratum and half of every case is written to strata.json before any cell's outcomes are loaded.",
+            "Registered estimator: for each training block k, the equal-weight mean over the three strata of [(ORIENT_k minus TIME_k success in the upper inclination half) minus (the same in the lower half)]; five block values, their mean and a t interval with 4 df. Supported if the lower bound is at least +0.04, refuted if the upper bound is below +0.04, otherwise inconclusive; an interval containing zero establishes no inclination-specific benefit. Declared precision: the overall ORIENT-minus-TIME contrast has SE 0.010 on these cases, so this difference of halves is expected to have SE 0.02 to 0.03 and +0.04 is establishable only for an interaction near +0.10.",
+            "Descriptive companions, not tests: ORIENT minus JOINT, TIME minus JOINT and ORIENT minus TIME by inclination quartile and by total-rotation quartile, with five-block t intervals; success of JOINT, TIME and ORIENT by inclination quartile. Findings are effect modification in one archive, not a causal claim about inclination and not a promotion test.",
+            "config/shadowhand_spin_stages.yaml block capture_inclination_benefit (source log dir, 12 manifests, rotation strata 3, threshold 0.04) and registry entry; tests in tests/test_capture_archive_audit.py. Output: logs/pen_spin/r144_capture_inclination/summary.json, strata.json and plots; a committed copy with a short HTML page under docs/reports/r142_audits/. No video: archived confirmation cells have no renders.",
+            "The result authorises nothing by itself: no training, no installation, no V2."
+          ]
+        }
+      },
+      "note": "Agreed revision: runnable archive-only study; D-096 strata fixed from placement vectors before outcomes; estimator and precision declared."
+    }
+  ]
+}

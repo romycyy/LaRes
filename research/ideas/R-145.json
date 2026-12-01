@@ -1,0 +1,105 @@
+{
+  "id": "R-145",
+  "title": "3. Test whether nominal ranking nominates a robust capture endpoint",
+  "hypothesis": "Endpoint quality reflects shared capture stabilization across reset regimes, so the ORIENT endpoint ranked highest on nominal cases also outperforms the family average on rotated cases.",
+  "prediction": {
+    "metric": "paired_success_difference",
+    "direction": "increase",
+    "threshold": 0.01,
+    "against": "The arithmetic mean of the five frozen R-142 ORIENT endpoints on rotated confirmation cases",
+    "rationale": "Nominate one endpoint using only nominal cells, then measure its rotated success minus the five-endpoint mean on placement-disjoint cells. A one-point advantage would support this inexpensive nomination rule. This is frozen-capture endpoint portability, not the rejected claim that terminal rankings calibrate four-update structure search."
+  },
+  "protocol": {
+    "script": "scripts/isaac/v0_visual_report.py",
+    "config": "",
+    "command": "gpu run bash -lc 'source ~/IsaacLab/source_env.sh && python scripts/isaac/v0_visual_report.py --archive-audit nominal-nomination --archive-root logs/pen_spin/r142_capture_orientation --finalists logs/pen_spin/r142_capture_orientation/finalists.json --reference config/pen_spin/r121_joint_finalist/finalist.json --output docs/reports/r142_audit_nomination --no-simulation'",
+    "seeds": [],
+    "manifests": [],
+    "episodes": 0,
+    "llm_calls": 0,
+    "code_changes": [
+      "Add a nominal-nomination mode to the existing archive-only report extension; verify endpoint parameter hashes against finalists.json.",
+      "Check placement hashes across the 24 nominal and 12 rotated confirmation manifests; exclude overlapping nominal placements before nomination and stop as inconclusive if no independent nomination panel remains.",
+      "Choose the nominal leader by the archived full-episode success measure, resolving exact ties by parameter hash; freeze its identity before the mode reads rotated outcomes.",
+      "Compute paired manifest-level rotated differences against the arithmetic endpoint mean and a paired t interval; the arithmetic mean is an analytical reference, not a new ensemble controller.",
+      "Report nomination stability across leave-one-nominal-manifest-out panels and produce an HTML rank/transfer plot with linked archived failures. Label all findings retrospective: no prospective superiority claim, installation, structure-search approval, or new simulator spend follows automatically."
+    ],
+    "needs_gpu": false,
+    "needs_llm": false
+  },
+  "status": "rejected",
+  "source": "advisor",
+  "falsified_by": "The paired interval upper bound for the nominated endpoint's rotated advantage is below +0.01. An interval including zero provides no ranking advantage. If placement-disjoint nomination and evaluation cells cannot be formed, the audit is inconclusive and requires a separately approved independent evaluation panel.",
+  "cost_estimate": {
+    "episodes": 0,
+    "llm_calls": 0,
+    "wall_time_minutes": 15
+  },
+  "open_question_refs": [
+    2
+  ],
+  "briefing_sha256": "d50909ae8e81e5a2aba0d9966aa658bf7193c521cb07d10439ae0f69aea98103",
+  "proposal_call_id": "call_00343",
+  "approval": {},
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-01T09:59:24",
+      "from": "proposed",
+      "to": "rejected",
+      "note": "triage round 2: both say reject"
+    }
+  ],
+  "created_at": "2026-12-01T09:56:08",
+  "direction": "Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Make the first deliverable a reproducible visual report: matched nominal and rotated-reset rollouts, failures, and synchronized telemetry. Audit the distinction between reset quaternion rotation and physical pen-axis inclination. Next test a bounded orientation-conditioned capture module with authority during the first 60 control steps, leaving the trained rolling residual and later re-capture module frozen. Use shared-placement ARS and full-episode outcomes. Compare with an equally budgeted time-only capture control. If this family cannot reach a successful hand-off state, test a locally trained capture option or optimized short prefixes whose value is measured by completing the episode with frozen JOINT. Defer new LLM structure comparisons until ranking reliability is established. Preserve the benchmark, all frozen assets, the final-test lock, and the existing advisor/implementer agreement process. Impose no new global budget ceiling; each protocol must declare finite costs. Produce visual artifacts after each decided study, including negative results.",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "At 0 simulator episodes and 0 LLM calls, this tests a concrete nomination rule for frozen capture endpoints, not the search-time structure-ranking claim rejected previously. Its weakest point is that one retrospective five-endpoint panel cannot establish prospective ranking reliability; placement-disjoint panels and the stated prohibition on automatic installation or further search appropriately limit the claim. Retain the prediction that paired_success_difference increases by at least 0.01 for the nominal nominee against the five-endpoint rotated mean: an upper interval bound below +0.01 refutes it, while an interval including zero establishes no nomination advantage. Stop as inconclusive if an independent nomination panel cannot be formed.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00344",
+          "briefing_sha256": "384c2626a9988af1bacdff917cd5219429ad13b7fca1434434b2cdeedc37acf8",
+          "at": "2026-12-01T09:57:18"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "I disagree with approval. (1) The outcome is already visible to both of us in the recorded R-142 block table: block 2 ORIENT is the nominal leader (0.912) and also the rotated leader (0.629 against a five-endpoint mean of 0.613, i.e. about +0.016 against the +0.01 threshold). A prediction whose answer was read before registration cannot be wrong in an informative way. (2) One nomination among five endpoints is a single draw; no interval over manifests turns it into evidence about the rule, because manifest-level variation measures how well we know this one endpoint's difference, not whether nominal rank predicts rotated rank across endpoints (five points, rank correlation with essentially no power). (3) Nothing downstream consumes the answer: no endpoint is installed, no selection step is planned, and the direction defers ranking questions until ranking reliability is established by a designed instrument. Leave-one-manifest-out stability does not fix any of these. If endpoint nomination becomes a real decision, it needs a prospective protocol with fresh endpoints and fresh rotated manifests.",
+          "changes_applied": [],
+          "at": "2026-12-01T09:57:42"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "reject",
+          "reasoning": "This audit costs 0 simulator episodes and 0 LLM calls, but would describe one endpoint's transfer rather than establish nomination reliability. I accept the implementer's decisive objections: the endpoint outcomes were already inspected, manifest-level intervals quantify this selected endpoint's advantage rather than reliability across nominations, and no downstream selection decision consumes the result. The stated falsifier—an interval upper bound below +0.01 for paired_success_difference against the five-endpoint rotated mean—does not fix that mismatch; an interval including zero establishes no advantage. Reconsider only when endpoint nomination serves a concrete decision and a prospective protocol evaluates a frozen nomination rule across independent training blocks using fresh, reserved evaluation cases.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00347",
+          "briefing_sha256": "648a9783aad088cf26db3479b3d183ea8f655d7e930b1148e2b90eb108070649",
+          "at": "2026-12-01T09:59:14"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "Agreed: retrospective, already-seen outcome, one nomination, no consumer.",
+          "changes_applied": [],
+          "at": "2026-12-01T09:59:24"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "reject",
+    "agreed_round": 2
+  },
+  "escalation": {},
+  "revisions": []
+}

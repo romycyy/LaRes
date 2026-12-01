@@ -1,0 +1,168 @@
+{
+  "id": "R-143",
+  "title": "1. Audit hidden turnover in persistent-slow failures",
+  "hypothesis": "Orientation-conditioned capture changes which resets enter the persistent-slow state, so unchanged failure totals can conceal successful rescues offset by newly slow cases.",
+  "prediction": {
+    "metric": "paired_success_difference",
+    "direction": "increase",
+    "threshold": 0.03,
+    "against": "R-142 matched TIME endpoints, restricted to archived JOINT-persistent-slow rotated cases",
+    "rationale": "Test ORIENT minus TIME using the unchanged full-episode success measure within the JOINT-defined cohort. A three-point gain would justify investigating capture access to slow failures; marginal failure counts alone cannot establish that access."
+  },
+  "protocol": {
+    "script": "scripts/run_shadowhand_spin_stages.py",
+    "config": "config/shadowhand_spin_stages.yaml",
+    "command": "gpu run python scripts/run_shadowhand_spin_stages.py --study capture_slow_turnover",
+    "seeds": [],
+    "manifests": [],
+    "episodes": 0,
+    "llm_calls": 0,
+    "code_changes": [
+      "lares/envs/isaac_pen_spin/capture_archive_audit.py (new, numpy only, no Isaac import, no simulation): reads the R-142 rotated confirmation cells (12 manifests x {joint, b0..b4 time, b0..b4 orient}) under logs/pen_spin/r142_capture_orientation/confirmation/rotation, checks that the eleven policies of a manifest are paired case for case by task hash, and labels every episode with R-142's own rule (recovery_tail_audit.label with capture_module.LABEL_CFG).",
+      "Cohort: the cases whose archived frozen-JOINT rotated episode is labelled persistent_slow. The cohort's case identifiers are computed from the JOINT cells alone and written to cohort.json before any TIME or ORIENT cell is opened; a missing or unpaired cell makes the study inconclusive, nothing is rerun.",
+      "Registered estimator: for each training block k, the cohort mean of (ORIENT_k sustained success minus TIME_k sustained success); the five block values, their mean and a t interval with 4 df. Supported if the lower bound is at least +0.03, refuted if the upper bound is below +0.03, otherwise inconclusive; an interval containing zero establishes no benefit. Declared precision: the cohort is about 290 of 1,536 cases, so the block-level standard error is expected near 0.03 and +0.03 can be established only by an effect near +0.10.",
+      "Descriptive, not tests: the 7x7 label transition tables JOINT->TIME and JOINT->ORIENT summed over blocks, entries into persistent_slow from each JOINT label, and raw cohort success of each arm. The raw rescue rate is not a treatment effect: conditioning on one noisy JOINT sample inflates both arms' apparent rescue equally (two processes of JOINT disagree on about 9% of cases); only the ORIENT-minus-TIME contrast inside the cohort is interpreted.",
+      "Prior exposure, registered: the implementer has seen the marginal label counts per endpoint in R-142's recorded summary (JOINT 288 persistent slow; ORIENT 280/316/242/221/293; TIME 298/327/342/293/279) but no conditional contrast or transition table.",
+      "config/shadowhand_spin_stages.yaml block capture_slow_turnover (source log dir, 12 manifests, threshold 0.03) and registry entry in scripts/run_shadowhand_spin_stages.py; tests/test_capture_archive_audit.py. Output: logs/pen_spin/r143_capture_slow_turnover/summary.json, cohort.json and plots; a committed copy with a short HTML page under docs/reports/r142_audits/. Archived confirmation cells have no renders, so no video is produced or claimed.",
+      "The result authorises nothing by itself: no training, no installation, no V2."
+    ],
+    "needs_gpu": false,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "The five-block paired interval upper bound is below +0.03. An interval spanning zero establishes no benefit. Missing matched labels or outcomes makes the audit inconclusive; the needed measurement is the archived matched full-episode outcome on JOINT-slow cases.",
+  "cost_estimate": {
+    "episodes": 0,
+    "llm_calls": 0,
+    "wall_time_minutes": 20
+  },
+  "open_question_refs": [
+    2
+  ],
+  "briefing_sha256": "d50909ae8e81e5a2aba0d9966aa658bf7193c521cb07d10439ae0f69aea98103",
+  "proposal_call_id": "call_00343",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-01T10:01:12",
+    "advisor_call_id": "call_00348",
+    "round": 3,
+    "note": "This revised audit can distinguish hidden slow-case rescue from compensating new failures that D-097's marginal counts cannot settle, at 0 simulator episodes, 0 LLM calls and approximately 20 minutes. I accept the implementer's corrections: the registered archive-only driver/config, JOINT-only cohor"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:01:12",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 3: both say approve"
+    }
+  ],
+  "created_at": "2026-12-01T09:56:08",
+  "direction": "Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Make the first deliverable a reproducible visual report: matched nominal and rotated-reset rollouts, failures, and synchronized telemetry. Audit the distinction between reset quaternion rotation and physical pen-axis inclination. Next test a bounded orientation-conditioned capture module with authority during the first 60 control steps, leaving the trained rolling residual and later re-capture module frozen. Use shared-placement ARS and full-episode outcomes. Compare with an equally budgeted time-only capture control. If this family cannot reach a successful hand-off state, test a locally trained capture option or optimized short prefixes whose value is measured by completing the episode with frozen JOINT. Defer new LLM structure comparisons until ranking reliability is established. Preserve the benchmark, all frozen assets, the final-test lock, and the existing advisor/implementer agreement process. Impose no new global budget ceiling; each protocol must declare finite costs. Produce visual artifacts after each decided study, including negative results.",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "At 0 simulator episodes and 0 LLM calls, this audit can distinguish genuine slow-case rescue from compensating new failures and inform a bounded capture follow-up. Its weakest point is dependence on complete, consistently matched archived labels; missing matches must yield inconclusive, not reconstructed rollouts. Retain the prediction that paired_success_difference increases by at least 0.03 against matched TIME within the JOINT-slow cohort: an upper interval bound below +0.03 refutes it, while an interval including zero establishes no benefit. Keep conditional rescue separate from overall improvement and preserve the prohibition on opening V2.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00344",
+          "briefing_sha256": "384c2626a9988af1bacdff917cd5219429ad13b7fca1434434b2cdeedc37acf8",
+          "at": "2026-12-01T09:57:18"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "The question is worth its zero simulator cost: marginal persistent-slow counts (JOINT 288, ORIENT mean about 270 of 1,536) cannot say whether capture reaches slow cases. But the protocol is not runnable as written. (1) The command invokes flags that do not exist (--archive-audit, --archive-root, --finalists, --reference, --output, --no-simulation) on the report driver and wraps a no-Isaac job in Isaac's environment; every earlier archive audit is its own numpy-only module behind run_shadowhand_spin_stages.py --study, with a config block and a unit test, and that is what should be registered: script scripts/run_shadowhand_spin_stages.py, config config/shadowhand_spin_stages.yaml, command 'python scripts/run_shadowhand_spin_stages.py --study capture_slow_turnover', code in lares/envs/isaac_pen_spin/capture_archive_audit.py. (2) The cohort must be frozen from the JOINT rotated cell alone using R-142's own label (capture_module's persistent_slow), before any endpoint outcome is read, and the analysis must say that conditioning on one JOINT sample inflates both arms' rescue rates equally (two processes of JOINT itself disagree on about 9 percent of cases), so only the ORIENT-minus-TIME contrast inside the cohort is interpretable, never the raw rescue rate. (3) Declare the interval: per-block ORIENT-minus-TIME success within the cohort, five block means, t interval with 4 df; the cohort is about 288 cases, so the block-level SE will be near 0.03 and the study can establish +0.03 only if the effect is near +0.10; say so. (4) Declare that I have already seen the marginal label counts per endpoint (they are in the recorded R-142 summary) but not any conditional contrast. (5) Report output under docs/reports/r142_audits/, plots and tables only; archived cells carry no video, so 'linked videos' can only be the six fixed cases already rendered.",
+          "changes_applied": [],
+          "at": "2026-12-01T09:57:38"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "This zero-episode audit could distinguish hidden slow-case rescue from compensating new failures, which D-097's marginal counts cannot settle. I accept the implementer's objections about nonexistent flags, cohort conditioning, limited precision, prior exposure and unavailable videos; the protocol as written is not runnable. Its weakest point is that a small, single-JOINT-defined cohort permits only a noisy conditional ORIENT-minus-TIME comparison, not an interpretable raw rescue rate.",
+          "suggested_changes": [
+            "Use scripts/run_shadowhand_spin_stages.py with config/shadowhand_spin_stages.yaml and command: gpu run python scripts/run_shadowhand_spin_stages.py --study capture_slow_turnover. Implement the archive-only functionality in lares/envs/isaac_pen_spin/capture_archive_audit.py through the established audit pattern, with a config block and unit test; prohibit Isaac imports and simulator initialization.",
+            "Freeze and save cohort case identifiers using only the archived JOINT rotated cell and capture_module's R-142 persistent_slow definition before reading TIME or ORIENT outcomes. Restrict inputs to R-142 confirmation archives and referenced non-held-out metadata; never access final-test.",
+            "Register that marginal endpoint label counts have already been inspected but the conditional contrast has not. Explain that conditioning on a noisy JOINT sample can inflate apparent rescue in both arms; interpret only their matched contrast, not raw rescue as a treatment benefit.",
+            "Retain the prediction: paired_success_difference increases by at least 0.03 for ORIENT against matched R-142 TIME endpoints within the frozen JOINT-persistent-slow rotated cohort. Compute five paired block means and a two-sided 95% paired t interval with 4 degrees of freedom; with SE approximately 0.03, establishing the full threshold requires an observed contrast near +0.11.",
+            "Retain falsified_by: an interval upper bound below +0.03 refutes the registered magnitude; an interval including zero provides no evidence of benefit. Missing matched labels or outcomes makes the audit inconclusive, requiring the archived matched full-episode outcomes on the JOINT-slow cohort, not new rollouts.",
+            "Report JOINT-to-TIME and JOINT-to-ORIENT transitions, including newly slow cases, separately from overall outcomes. Write plots, tables and an HTML report under docs/reports/r142_audits/; use synchronized archived telemetry where available and link only the six already-rendered fixed cases, explicitly noting absent videos.",
+            "Keep the finite cost at 0 simulator episodes, 0 LLM calls and an estimated 20 minutes, with no seeds or manifests generated and no replay. Authorize no training, installation or V2; any bounded V1 follow-up requires separate agreement."
+          ],
+          "priority": 1,
+          "call_id": "call_00345",
+          "briefing_sha256": "46669ad9263bba38d5c17c0fbbc5513bf62ff3a4e34bc80cd19004cb7fafaf73",
+          "at": "2026-12-01T09:58:18"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed revise; I will apply the listed changes: study capture_slow_turnover in capture_archive_audit.py, cohort frozen from the JOINT rotated cells alone, exposure and conditioning caveats registered, five-block t interval.",
+          "changes_applied": [],
+          "at": "2026-12-01T09:59:26"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This revised audit can distinguish hidden slow-case rescue from compensating new failures that D-097's marginal counts cannot settle, at 0 simulator episodes, 0 LLM calls and approximately 20 minutes. I accept the implementer's corrections: the registered archive-only driver/config, JOINT-only cohort freeze, prior-exposure disclosure, five-block estimator and plots-only report now address the earlier objections. Its weakest point remains the small, noisy JOINT-defined cohort: only the conditional ORIENT-minus-TIME contrast is interpretable, not raw rescue or overall improvement. Retain the prediction that paired_success_difference increases by at least 0.03 against matched R-142 TIME endpoints within that cohort; falsified_by is an interval upper bound below +0.03, an interval including zero establishes no benefit, and missing matched archives makes the audit inconclusive without reruns.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00348",
+          "briefing_sha256": "9ea6255c220e0419d4f5be6176705eaaa79087d16681003b1c7adf7baea0176f",
+          "at": "2026-12-01T10:00:41"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol is runnable, archive-only, with the cohort or strata frozen before outcomes, the estimator and its limited precision declared, and no downstream authorisation.",
+          "changes_applied": [],
+          "at": "2026-12-01T10:01:12"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 3
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-01T10:00:12",
+      "round": 2,
+      "patch": {
+        "protocol": {
+          "script": "scripts/run_shadowhand_spin_stages.py",
+          "config": "config/shadowhand_spin_stages.yaml",
+          "command": "gpu run python scripts/run_shadowhand_spin_stages.py --study capture_slow_turnover",
+          "seeds": [],
+          "manifests": [],
+          "episodes": 0,
+          "llm_calls": 0,
+          "needs_gpu": false,
+          "needs_llm": false,
+          "code_changes": [
+            "lares/envs/isaac_pen_spin/capture_archive_audit.py (new, numpy only, no Isaac import, no simulation): reads the R-142 rotated confirmation cells (12 manifests x {joint, b0..b4 time, b0..b4 orient}) under logs/pen_spin/r142_capture_orientation/confirmation/rotation, checks that the eleven policies of a manifest are paired case for case by task hash, and labels every episode with R-142's own rule (recovery_tail_audit.label with capture_module.LABEL_CFG).",
+            "Cohort: the cases whose archived frozen-JOINT rotated episode is labelled persistent_slow. The cohort's case identifiers are computed from the JOINT cells alone and written to cohort.json before any TIME or ORIENT cell is opened; a missing or unpaired cell makes the study inconclusive, nothing is rerun.",
+            "Registered estimator: for each training block k, the cohort mean of (ORIENT_k sustained success minus TIME_k sustained success); the five block values, their mean and a t interval with 4 df. Supported if the lower bound is at least +0.03, refuted if the upper bound is below +0.03, otherwise inconclusive; an interval containing zero establishes no benefit. Declared precision: the cohort is about 290 of 1,536 cases, so the block-level standard error is expected near 0.03 and +0.03 can be established only by an effect near +0.10.",
+            "Descriptive, not tests: the 7x7 label transition tables JOINT->TIME and JOINT->ORIENT summed over blocks, entries into persistent_slow from each JOINT label, and raw cohort success of each arm. The raw rescue rate is not a treatment effect: conditioning on one noisy JOINT sample inflates both arms' apparent rescue equally (two processes of JOINT disagree on about 9% of cases); only the ORIENT-minus-TIME contrast inside the cohort is interpreted.",
+            "Prior exposure, registered: the implementer has seen the marginal label counts per endpoint in R-142's recorded summary (JOINT 288 persistent slow; ORIENT 280/316/242/221/293; TIME 298/327/342/293/279) but no conditional contrast or transition table.",
+            "config/shadowhand_spin_stages.yaml block capture_slow_turnover (source log dir, 12 manifests, threshold 0.03) and registry entry in scripts/run_shadowhand_spin_stages.py; tests/test_capture_archive_audit.py. Output: logs/pen_spin/r143_capture_slow_turnover/summary.json, cohort.json and plots; a committed copy with a short HTML page under docs/reports/r142_audits/. Archived confirmation cells have no renders, so no video is produced or claimed.",
+            "The result authorises nothing by itself: no training, no installation, no V2."
+          ]
+        }
+      },
+      "note": "Agreed revision: runnable archive-only study in its own module; cohort frozen from JOINT alone; estimator, precision and prior exposure declared."
+    }
+  ]
+}

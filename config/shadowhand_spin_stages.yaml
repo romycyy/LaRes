@@ -2058,3 +2058,27 @@ research_protocols:
     drop_margin: 0.05
     start_ceiling: 3300000
     max_minutes: 480
+  # R-143 (archive only; no Isaac, no simulation): inside the cases whose archived frozen-JOINT rotated episode is
+  # persistently slow, R-142's ORIENT endpoints minus its matched TIME endpoints (capture_archive_audit.py). The cohort
+  # is written from the JOINT cells alone before any endpoint cell is opened.
+  #   python scripts/run_shadowhand_spin_stages.py --study capture_slow_turnover
+  capture_slow_turnover:
+    log_dir: "logs/pen_spin/r143_capture_slow_turnover"
+    pool_seed: 0
+    source_log_dir: "logs/pen_spin/r142_capture_orientation"
+    manifests: 12
+    blocks: 5
+    min_cohort: 100
+    threshold: 0.03
+  # R-144 (archive only; no Isaac, no simulation): ORIENT minus TIME in the upper minus the lower inclination half of
+  # D-096's total-rotation strata, on the same R-142 rotated cells. Strata are written from placement vectors alone
+  # before any outcome is read.
+  #   python scripts/run_shadowhand_spin_stages.py --study capture_inclination_benefit
+  capture_inclination_benefit:
+    log_dir: "logs/pen_spin/r144_capture_inclination"
+    pool_seed: 0
+    source_log_dir: "logs/pen_spin/r142_capture_orientation"
+    manifests: 12
+    blocks: 5
+    rotation_strata: 3
+    threshold: 0.04

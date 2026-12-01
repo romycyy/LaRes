@@ -83,6 +83,8 @@ PEN_SPIN_STUDIES = {
     "tilt_reset_robustness": "tilt_reset_robustness",              # R-137 (frozen JOINT under tilt-only vs position-only reset scaling)
     "capture_orientation": "capture_module",                       # R-142 (V1: orientation-conditioned vs time-only capture around frozen JOINT)
     "v0_visual_report": "visual_report",                           # R-141 (cells of the replay-verified visual report; driver: scripts/isaac/v0_visual_report.py)
+    "capture_slow_turnover": "capture_archive_audit",              # R-143 (archive-only: ORIENT minus TIME inside the JOINT-persistent-slow cohort)
+    "capture_inclination_benefit": "capture_archive_audit",        # R-144 (archive-only: ORIENT minus TIME by reconstructed inclination)
 }
 
 
