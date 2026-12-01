@@ -5,8 +5,10 @@ description: Run the LaRes auto-research loop (propose -> triage with the adviso
 
 # Research cycle
 
-The ledger under `research/` is the record. `RESEARCH_HANDOFF.md` is narrative only and is appended
-by `research.py decide --handoff`. `docs/deprecated/IMPLEMENTATION_PROGRESS.md` and `docs/deprecated/DEBUG_PROGRESS.md` are frozen
+The ledger under `research/` is the record. `RESEARCH_HANDOFF.md` holds ideas and process only; `research.py decide
+--handoff` appends one line to its decision log and the full block (all metrics) to `docs/research_data/decision_blocks.md`.
+When a decision changes where the research stands, update the handoff's "Where this stands" and "Questions requiring a
+research decision" sections in words (the advisor's briefing reads them); numbers belong in the data file. `docs/deprecated/IMPLEMENTATION_PROGRESS.md` and `docs/deprecated/DEBUG_PROGRESS.md` are frozen
 history; never add to them. `research/STATE.md` is generated; never hand-edit it.
 
 ## Roles
@@ -61,7 +63,7 @@ Run it until the user interrupts, the loop guard stops it, or something escalate
 7. **Verdict, yours first.** `python scripts/research.py verdict R-xxx --verdict ... --confidence ... --reasoning "..." --next "..."`.
    Then `python scripts/research.py analyse R-xxx`.
 8. **Decide.** `python scripts/research.py decide R-xxx --summary "<one paragraph for the handoff>" --review --handoff`.
-   Agreement writes `D-nnn` and appends the handoff. Disagreement: read the advisor's review, restate
+   Agreement writes `D-nnn`, appends the decision block to the data file and a line to the handoff. Disagreement: read the advisor's review, restate
    with `verdict` (new argument or changed verdict) and run `decide --review --handoff` again. After the
    round cap it escalates: report both verdicts to the user and stop.
 9. **Close the pass.** `python scripts/research.py state`; commit `research/`, code and handoff together,

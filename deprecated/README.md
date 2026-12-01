@@ -179,7 +179,7 @@ chosen component in two of six replicates and the outcome in one, for 10% of the
 does look worth something, beating an unlocalised search by 0.150 and a randomly chosen component by
 0.083, but both intervals include zero over six runs. Optimizer-only wins because its rollout probe
 recovers the pre-collapse checkpoint, which is the Phase 5 finding rather than anything about repair.
-Read `RESEARCH_HANDOFF.md` before building on this module.
+Read `docs/research_data/evidence_pre_ledger.md` (the repair sections) before building on this module.
 
 Run one diagnosis and repair with `scripts/diagnose_repair.py`, and the AC-6 ablation with
 `scripts/ablate_repair.py`. Every arm of that ablation gets the identical budget of

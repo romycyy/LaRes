@@ -27,7 +27,7 @@ Usage (from the project root)::
     python scripts/research.py analyse  R-001                                  # advisor verdict (needs OPENAI_API_KEY)
     python scripts/research.py decide   R-001 [--summary "..."] [--review] [--handoff]   # agree -> decision
     python scripts/research.py decide   R-001 --ruling refuted --note "..."     # USER rules on an escalated verdict
-    python scripts/research.py handoff  R-001                                  # append the decision to RESEARCH_HANDOFF.md
+    python scripts/research.py handoff  R-001                                  # append the decision (block to the data file, one line to RESEARCH_HANDOFF.md)
 
 Every subcommand that changes an idea regenerates ``research/STATE.md``. Every proposal
 lands in ``research/proposals.jsonl`` and every triage round in ``research/triage.jsonl``.
@@ -79,7 +79,10 @@ from lares.research.schemas import (  # noqa: E402
 from lares.research.state import loop_guard, write_state  # noqa: E402
 from lares.utils.cli import openai_client  # noqa: E402
 
+#: Ideas and process: one idea-level line per decision is appended to its decision log.
 HANDOFF = os.path.join(_PROJECT_ROOT, "RESEARCH_HANDOFF.md")
+#: Data: the full decision block (prediction, protocol, metrics, controls, summary, next step).
+DECISION_BLOCKS = os.path.join(_PROJECT_ROOT, "docs", "research_data", "decision_blocks.md")
 
 # Tests replace this with a factory returning an Advisor over a scripted call.
 ADVISOR_FACTORY = None
@@ -396,9 +399,15 @@ def _append_handoff(idea, decision):
     if decision.next_step:
         block.append(f"**Next.** {decision.next_step}")
     block.append("")
-    with open(HANDOFF, "a", encoding="utf-8") as f:
+    with open(DECISION_BLOCKS, "a", encoding="utf-8") as f:
         f.write("\n".join(block))
-    print(f"appended {decision.id} to RESEARCH_HANDOFF.md")
+    outcome = decision.outcome + ("" if decision.agreed else ", user ruling")
+    line = (f"- **{decision.id}** ({idea.id}, {outcome}, {decision.recorded_at[:10]}): {idea.title}. "
+            f"{idea.hypothesis}\n")
+    with open(HANDOFF, "a", encoding="utf-8") as f:
+        f.write(line)
+    print(f"appended {decision.id}: full block to {os.path.relpath(DECISION_BLOCKS, _PROJECT_ROOT)}, "
+          f"one line to RESEARCH_HANDOFF.md")
 
 
 def cmd_handoff(args):
@@ -452,7 +461,7 @@ def main(argv=None):
     s.add_argument("--next", default=""); s.add_argument("--review", action="store_true", help="ask the advisor to reconsider on disagreement")
     s.add_argument("--ruling", choices=VERDICTS, default=None); s.add_argument("--note", default="")
     s.add_argument("--max-rounds", type=int, default=DEFAULT_MAX_ROUNDS)
-    s.add_argument("--handoff", action="store_true", help="also append the decision to RESEARCH_HANDOFF.md"); s.set_defaults(fn=cmd_decide)
+    s.add_argument("--handoff", action="store_true", help="also append the decision block to docs/research_data/decision_blocks.md and one line to RESEARCH_HANDOFF.md"); s.set_defaults(fn=cmd_decide)
     s = sub.add_parser("handoff"); s.add_argument("id"); s.set_defaults(fn=cmd_handoff)
 
     args = p.parse_args(argv)

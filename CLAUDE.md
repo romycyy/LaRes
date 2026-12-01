@@ -826,6 +826,8 @@ D-034). `cases.py` and `layout.py` are numpy-only: manifests from pool seeds, th
   [-0.189, -0.089]**; against nominal 0.777 it loses 0.225 under tilt-only, 0.086 under position-only, 0.316 under
   both. PPO loses 0.105 and D-072 0.104 under tilt-only. The wide-reset weakness of D-089 is mostly initial
   orientation, about twice as costly for JOINT as for the expert; D-092 showed training on wider resets does not fix it.
+  Direction V2 then stopped under the exhaustion rule (R-138 to R-140 rejected by agreement). Session summary for R-128
+  to R-140: `docs/SESSION_2026-11-23_PEN_SPIN_SUMMARY.md`.
 - **Adding a study (2026-11-03).** `scripts/run_full_evolution.py` dispatches `--study` through the `PEN_SPIN_STUDIES`
   registry (`PenSpinStudy`: name, config key, module, `run`, `freeze_extra`); the argparse choices, the
   `--freeze-manifests` loop and `main()` all read it, and `_study_block` holds the shared preamble (config block, override
@@ -916,7 +918,12 @@ only after the round cap (5) is the idea `escalated` for the user to `rule` (tri
 Inspection logs: `research/proposals.jsonl` (every proposal, parsed or not), `research/triage.jsonl` (every
 round: advisor decision and reasoning, Claude's position and reasoning, outcome), `research/llm_calls.jsonl`.
 `docs/deprecated/IMPLEMENTATION_PROGRESS.md` and `docs/deprecated/DEBUG_PROGRESS.md` are frozen history (2026-10-13); do not add to them.
-`RESEARCH_HANDOFF.md` receives only the decision blocks `research.py` appends.
+`RESEARCH_HANDOFF.md` holds ideas and process only (rewritten 2026-12-01): where the research stands, how it is run,
+what each arc taught, the open questions, and a decision log to which `research.py decide --handoff` appends one line
+per decision. The full decision blocks (every metric and control) go to `docs/research_data/decision_blocks.md`; the
+pre-ledger evidence log is `docs/research_data/evidence_pre_ledger.md`; index in `docs/research_data/README.md`. The
+research briefing reads the handoff's "Where this stands" and "Questions requiring a research decision" sections, so
+keep those current and keep exact numbers out of the handoff.
 
 ## Things that will bite you
 
@@ -956,7 +963,7 @@ round: advisor decision and reasoning, Claude's position and reasoning, outcome)
 - **The saved incumbent scores 0.00, not 0.30.** `logs/evolution/best_policy_code.py` is generation
   2 candidate 0, which its run reported at 402.76 reward and 0.30 success on 10 unmatched episodes.
   Re-scored on the development manifest it gets ~105 reward and 0.000 success. Treat 0.00 as the
-  incumbent; see `RESEARCH_HANDOFF.md`.
+  incumbent; see `docs/research_data/evidence_pre_ledger.md`.
 - **Rendering pen spin needs numpy 1.x.** The box's Isaac venv has numpy 2.4.3, and Isaac Sim 5.1's camera annotators
   fail under it ("Unable to write from unknown dtype"). `scripts/isaac/record_pen_spin_gif.py` runs with
   `PYTHONPATH=/home/ubuntu/np126_overlay` (numpy 1.26.4 installed with `pip install --target`); the venv is unchanged.

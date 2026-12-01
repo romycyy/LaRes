@@ -160,7 +160,8 @@ def render_state(root, recent: int = 5) -> str:
     if reserved:
         lines.append(f"- Reserved seeds (an open idea's own frozen manifest): {dict(sorted(reserved.items()))}")
     lines += ["", "## Pointers", "",
-              "- Narrative findings: `RESEARCH_HANDOFF.md` (appended once per decision)",
+              "- Ideas and process: `RESEARCH_HANDOFF.md` (one line appended per decision)",
+              "- Decision blocks with every metric: `docs/research_data/decision_blocks.md`",
               "- Current pipeline: `docs/PIPELINE_STATE.md`; frozen history: `docs/deprecated/`",
               f"- Every proposal: `research/{PROPOSALS_LOG}`; every triage round: `research/{TRIAGE_LOG}`",
               "- Advisor calls: `research/llm_calls.jsonl`; briefings: `research/briefings/`",
