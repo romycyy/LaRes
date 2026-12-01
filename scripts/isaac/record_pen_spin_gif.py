@@ -16,6 +16,12 @@ Run under Isaac's Python on the box::
 
 Controllers: ``incumbent`` (the D-058 fixed-stroke incumbent, rebuilt from the R-081 protocol block and checked
 against ``config/pen_spin/d058_fixed_stroke_incumbent/incumbent.json``) and ``ppo_expert`` (the D-036 checkpoint).
+
+R-141 added ``--cell <controller>@<condition>``: any frozen controller of ``visual_report.make_controller`` (D-058,
+D-072, R-106, R-118, JOINT, the transplant, PPO) under an R-137 reset condition, which reaches the simulator exactly
+as in ``protocols.run_cell``. With ``--mp4`` each watched environment gets a full-speed MP4, a first-second close-up at
+normal speed and at 0.25x, and a small GIF preview; ``--save-cell`` writes the rendered rollout as a cell (JSON, trace
+and telemetry) so it can be compared with an unrendered reference of the same configuration.
 """
 
 from __future__ import annotations
@@ -109,15 +115,42 @@ class FrameGrabber:
         return self.inner(obs, t, ctx)
 
 
-def annotate(frames, trace, i, label, stage_spec, stride):
+def _axis_inset(d, img, axis, incl_deg):
+    """Two small panels, bottom right: the measured long axis (orange) over the nominal axis (grey), seen from above
+    (x-y) and from the side (x-z). A projection of the recorded quaternion, not a tracked image feature."""
+    r, pad = 26, 8
+    for k, (name, j) in enumerate((("top x-y", 1), ("side x-z", 2))):
+        cx = img.width - (2 - k) * (2 * r + pad) + r
+        cy = img.height - r - 30
+        d.rectangle([cx - r - 2, cy - r - 2, cx + r + 2, cy + r + 2], fill=(0, 0, 0), outline=(110, 110, 110))
+        d.line([cx - r, cy, cx + r, cy], fill=(150, 150, 150), width=2)
+        if axis is not None and np.all(np.isfinite(axis)):
+            d.line([cx - r * axis[0], cy + r * axis[j], cx + r * axis[0], cy - r * axis[j]], fill=(255, 140, 30), width=3)
+        d.text((cx - r, cy + r + 3), name, fill=(255, 255, 255))
+    if incl_deg is not None:
+        d.rectangle([img.width - 2 * (2 * r + pad) - 4, img.height - 2 * r - 62, img.width, img.height - 2 * r - 34], fill=(0, 0, 0))
+        d.text((img.width - 2 * (2 * r + pad), img.height - 2 * r - 62), f"axis incl {incl_deg:4.1f} deg", fill=(255, 255, 255))
+        d.text((img.width - 2 * (2 * r + pad), img.height - 2 * r - 48), "grey = nominal axis", fill=(255, 255, 255))
+
+
+def annotate(frames, trace, i, label, stage_spec, stride, *, steps=None, banner=None, crop=None, size=None, extra_lines=()):
+    """Overlay one environment's frames. ``steps`` = ``(first, last)`` recorded steps to keep; ``crop`` = the central
+    fraction of the frame to enlarge (a close-up); ``size`` = output ``(w, h)``; ``banner`` = a line under the header."""
     from PIL import Image, ImageDraw
 
     out = []
     n = int(trace["length"][i])
+    first, last = steps or (0, n)
+    quat = None
+    if "obs" in trace:
+        from lares.envs.isaac_pen_spin import cases as _cases
+        from lares.envs.isaac_pen_spin import visual_report as vr
+
+        quat = np.asarray(trace["obs"])[i][:, _cases.obs_slices()["obj_rot"]]
     hit = 0
     roll = 0.0  # the pen's roll angle about its own axis, integrated from the recorded axial rate (60 Hz)
     for t, frame in enumerate(frames):
-        if t >= n:
+        if t >= n or t >= last:
             break
         spin = float(trace["spin_rate"][t, i]) if t < trace["spin_rate"].shape[0] else float("nan")
         cd = float(trace["center_dist"][t, i])
@@ -125,29 +158,64 @@ def annotate(frames, trace, i, label, stage_spec, stride):
         hit += ok
         if np.isfinite(spin):
             roll += spin / 60.0
-        if t % stride:
+        if t < first or (t - first) % stride:
             continue
         img = Image.fromarray(frame.astype(np.uint8))
+        if crop:
+            w, h = img.size
+            dw, dh = int(w * (1 - crop) / 2), int(h * (1 - crop) / 2)
+            img = img.crop((dw, dh, w - dw, h - dh)).resize((w, h), Image.BILINEAR)
         d = ImageDraw.Draw(img)
-        lines = [label, f"t={t / 60.0:4.2f}s  step {t:3d}/{trace['max_episode_length']}",
+        lines = [label, *extra_lines, f"t={t / 60.0:4.2f}s  step {t:3d}/{trace['max_episode_length']}",
                  f"axial spin {spin:+6.2f} rad/s (need |.|>{stage_spec.success_spin_rate:g})",
                  f"centre dist {cd:.3f} m (need <{stage_spec.success_center_tolerance:g})",
                  f"step success {'YES' if ok else 'no '}   hits so far {hit}"]
+        if banner:
+            lines.append(banner)
         d.rectangle([0, 0, img.width, 16 * len(lines) + 6], fill=(0, 0, 0))
         for k, s in enumerate(lines):
-            d.text((6, 4 + 16 * k), s, fill=(120, 255, 120) if (k == 4 and ok) else (255, 255, 255))
+            colour = (120, 255, 120) if (s.startswith("step success") and ok) else ((255, 220, 60) if s == banner else (255, 255, 255))
+            d.text((6, 4 + 16 * k), s, fill=colour)
         # Roll dial: a capsule rolling about its own axis looks still on camera, so draw the integrated roll angle.
-        cx, cy, r = img.width - 44, 44, 34
+        cx, cy, r = img.width - 44, 16 * len(lines) + 50, 34
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 255, 255), width=2)
         d.line([cx, cy, cx + r * np.cos(roll), cy - r * np.sin(roll)], fill=(255, 140, 30), width=4)
-        d.text((cx - 22, cy + r + 2), "pen roll", fill=(255, 255, 255))
+        d.rectangle([img.width - 176, cy + r + 2, img.width, cy + r + 32], fill=(0, 0, 0))
+        d.text((img.width - 172, cy + r + 2), "integrated angular velocity", fill=(255, 255, 255))
+        d.text((img.width - 172, cy + r + 16), "(not visual tracking)", fill=(255, 255, 255))
+        if quat is not None and t < quat.shape[0]:
+            axis = vr.long_axis(quat[t])
+            _axis_inset(d, img, axis, float(np.degrees(vr.inclination(axis))))
+        if size:
+            img = img.resize(tuple(size), Image.BILINEAR)
         out.append(np.asarray(img))
     return out
 
 
+def save_cell(path, trace, ctrl, manifest_path, condition, physical):
+    """The rendered rollout in the layout of ``protocols.run_cell`` (so one loader reads both)."""
+    from lares.envs.isaac_pen_spin import cases
+    from lares.utils.hashing import sha256_file
+
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    keys = ["length", "completed", "pred", "center_dist", "spin_rate", "transverse_rate", "reward"] + [k for k in ("obs", "actions") if k in trace]
+    np.savez_compressed(path.replace(".json", ".npz"), **{k: trace[k] for k in keys})
+    extra = getattr(ctrl, "extra_trace", None)
+    if callable(extra):
+        np.savez_compressed(path.replace(".json", ".extra.npz"), **extra())
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"stage": int(trace["stage"]), "controller": ctrl.name, "manifest_id": trace["manifest_id"], "manifest_path": manifest_path,
+                   "manifest_sha256": sha256_file(manifest_path), "controller_params": getattr(ctrl, "params", None), "rendered": True,
+                   "max_episode_length": int(trace["max_episode_length"]), "episodes": cases.reduce_episodes(trace),
+                   "condition": condition, "physical": physical}, f, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--controller", required=True, choices=["incumbent", "ppo_expert"])
+    ap.add_argument("--controller", default=None, choices=["incumbent", "ppo_expert"])
+    ap.add_argument("--cell", default=None, help="<controller>@<condition> of visual_report.make_controller (R-141)")
+    ap.add_argument("--mp4", action="store_true", help="write MP4s (full, first second, first second at 0.25x) and a small GIF preview")
+    ap.add_argument("--save-cell", default=None, help="write the rendered rollout as a cell (.json, .npz, .extra.npz) at this path")
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--archived", default=None, help="the protocol cell (.json, with its .npz) this batch reproduces")
     ap.add_argument("--env-index", type=int, nargs="+", default=[0])
@@ -158,6 +226,8 @@ def main():
     ap.add_argument("--eye", type=float, nargs=3, default=[0.30, -0.62, 0.78], help="camera offset from env origin")
     ap.add_argument("--target", type=float, nargs=3, default=[0.0, -0.36, 0.58])
     args = ap.parse_args()
+    if (args.controller is None) == (args.cell is None):
+        raise SystemExit("give exactly one of --controller and --cell")
 
     require_numpy1()
     cfg = load_yaml(CONFIG)
@@ -173,15 +243,24 @@ def main():
 
         manifest = EvaluationManifest.load(args.manifest)
         stage = cases.stage_of(manifest)
-        ctrl = build_controller(args.controller, cfg)
+        if args.cell:
+            from lares.envs.isaac_pen_spin import visual_report as vr
+
+            ctrl = vr.make_controller(args.cell)
+        else:
+            ctrl = build_controller(args.controller, cfg)
+        condition = getattr(ctrl, "env_condition", None)       # as protocols.run_cell reads it
+        tag = (args.cell or args.controller).replace("@", "_at_")
 
         orig_make = rmod.make_env
 
-        def make_env_rendered(stage_, num_envs, device="cuda:0", enhanced_determinism=False):
+        def make_env_rendered(stage_, num_envs, device="cuda:0", enhanced_determinism=False, condition=None):
             import importlib
 
             cfg_mod = importlib.import_module("lares.envs.isaac_pen_spin.shadow_hand_spin_env_cfg")
             ecfg = getattr(cfg_mod, cases.STAGES[stage_].cfg_class)()
+            if condition:                                        # the same call, in the same place, as runner.make_env
+                rmod.apply_condition(ecfg, condition)
             ecfg.scene.num_envs = int(num_envs)
             ecfg.sim.device = device
             ecfg.sim.physx.enable_enhanced_determinism = bool(enhanced_determinism)
@@ -194,15 +273,19 @@ def main():
             return rmod.MeasuredShadowHandSpinEnv(cfg=ecfg, render_mode="rgb_array")
 
         rmod.make_env = make_env_rendered
-        run = rmod.PenSpinBatchRunner(stage, len(manifest), device=str(cfg["device"]))
+        run = rmod.PenSpinBatchRunner(stage, len(manifest), device=str(cfg["device"]), condition=condition)
         rmod.make_env = orig_make
+        physical = rmod.physical_record(run.env) if condition is not None else None
         if hasattr(ctrl, "attach"):
             ctrl.attach(run.env)
         grab = FrameGrabber(ctrl, run.env, args.env_index, args.eye, args.target)
         try:
-            trace = run.run(manifest, grab)
+            trace = run.run(manifest, grab, record_obs=bool(args.cell))
         finally:
             run.close()
+        if args.save_cell:
+            save_cell(args.save_cell, trace, ctrl, args.manifest, condition, physical)
+            print("wrote", args.save_cell, flush=True)
 
         episodes = cases.reduce_episodes(trace)
         os.makedirs(args.out_dir, exist_ok=True)
@@ -228,15 +311,33 @@ def main():
             e = episodes[i]
             verdict = ("SUSTAINED SUCCESS" if e["sustained"] else
                        "DROPPED" if not e["completed"] else "FAILED (not sustained)")
-            label = f"{args.controller}  {e['case_id']}  -> {verdict}"
-            frames = annotate(grab.frames[i], trace, i, label, spec, args.stride)
-            path = os.path.join(args.out_dir, f"{args.controller}_{e['case_id']}.gif")
-            imageio.mimsave(path, frames, duration=1000.0 / args.fps, loop=0)
+            label = f"{args.cell or args.controller}  {e['case_id']}  -> {verdict}"
             blank = float(np.mean([f.std() < 1.0 for f in grab.frames[i]])) if grab.frames[i] else 1.0
+            stem = os.path.join(args.out_dir, f"{tag}_{e['case_id']}")
+            if args.mp4:
+                small = (args.resolution[0] // 2, args.resolution[1] // 2)
+                clips = {"full": (annotate(grab.frames[i], trace, i, label, spec, 1), 60),
+                         "first_second": (annotate(grab.frames[i], trace, i, label, spec, 1, steps=(0, 60), crop=0.6,
+                                                   banner="FIRST SECOND, close-up, normal speed"), 60),
+                         "first_second_slow": (annotate(grab.frames[i], trace, i, label, spec, 1, steps=(0, 60), crop=0.6,
+                                                        banner="SLOW MOTION 0.25x (first second, close-up)"), 15)}
+                files = {}
+                for name, (frames, fps) in clips.items():
+                    files[name] = f"{stem}_{name}.mp4"
+                    imageio.mimsave(files[name], frames, fps=fps, codec="libx264", quality=7, macro_block_size=16)
+                files["preview"] = f"{stem}_preview.gif"
+                imageio.mimsave(files["preview"], annotate(grab.frames[i], trace, i, label, spec, 6, size=small), duration=100.0, loop=0)
+                written.append({"files": files, "env_index": i, "frames": len(clips["full"][0]), "blank_fraction": blank, **e})
+                print("wrote", files["full"], f"({len(clips['full'][0])} frames, blank {blank:.2f})", flush=True)
+                continue
+            frames = annotate(grab.frames[i], trace, i, label, spec, args.stride)
+            path = stem + ".gif"
+            imageio.mimsave(path, frames, duration=1000.0 / args.fps, loop=0)
             written.append({"path": path, "env_index": i, "frames": len(frames), "blank_fraction": blank, **e})
             print("wrote", path, f"({len(frames)} frames, blank {blank:.2f})", flush=True)
-        with open(os.path.join(args.out_dir, f"{args.controller}_summary.json"), "w", encoding="utf-8") as f:
-            json.dump({"controller": args.controller, "manifest": args.manifest, "archive_check": check,
+        with open(os.path.join(args.out_dir, f"{tag}_summary.json"), "w", encoding="utf-8") as f:
+            json.dump({"controller": args.cell or args.controller, "manifest": args.manifest, "condition": condition,
+                       "controller_params": getattr(ctrl, "params", None), "archive_check": check, "camera": {"eye": args.eye, "target": args.target},
                        "gifs": written}, f, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     except BaseException:
         import traceback

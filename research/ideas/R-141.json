@@ -1,0 +1,212 @@
+{
+  "id": "R-141",
+  "title": "V0: Replay-verified visual baseline and physical-axis audit",
+  "hypothesis": "Physical long-axis misalignment disrupts JOINT's initial capture beyond what total reset-quaternion rotation predicts, making measured axis direction a useful capture feature.",
+  "prediction": {
+    "metric": "success_rate",
+    "direction": "decrease",
+    "threshold": 0.1,
+    "against": "R-137 archived JOINT rotation-only cases with lower measured inclination, standardized within total-quaternion-rotation strata",
+    "rationale": "On the 512 archived rotation-only cases, form three equal-count total-rotation strata, split each at its median physical inclination, and compare equally weighted upper versus lower halves using the unchanged archived success measure. Predict a decrease of at least 0.10 with a case-level 95% interval excluding zero. This tests corrected geometry, not the already established rotation-reset effect; it is descriptive, not causal."
+  },
+  "protocol": {
+    "script": "scripts/isaac/v0_visual_report.py",
+    "config": "config/shadowhand_spin_stages.yaml",
+    "command": "gpu run 'source ~/IsaacLab/source_env.sh && python -u scripts/isaac/v0_visual_report.py --out-dir logs/pen_spin/r141_v0_visual_report'",
+    "seeds": [],
+    "manifests": [
+      "config/manifests/pen_spin_stage3_tilt_s5378.yaml",
+      "config/manifests/pen_spin_stage3_tilt_s5379.yaml",
+      "config/manifests/pen_spin_stage3_tilt_s5380.yaml",
+      "config/manifests/pen_spin_stage3_tilt_s5381.yaml"
+    ],
+    "episodes": 7680,
+    "llm_calls": 0,
+    "code_changes": [
+      "scripts/isaac/v0_visual_report.py: a thin orchestration driver (no Isaac app of its own, run under Isaac's environment). It verifies the R-137 archive (cells, manifest paths, order, hashes), freezes the case-selection manifest, spawns one fresh process per batch, and assembles report.html, videos/, plots/, cases.json and the replay-agreement report. It duplicates no simulator or controller implementation.",
+      "scripts/isaac/record_pen_spin_gif.py stays the per-rollout rendering child: make_env_rendered accepts and applies the runner's condition argument; controllers D-058, D-072, R-106, R-118 and JOINT resolve through the frozen R-124 ladder block (ladder_confirmation.make_controller), transplant and PPO through frozen_robustness.base_controller, conditions through the tilt_reset_robustness block; controller diagnostics, condition and source / parameter / checkpoint / manifest hashes are forwarded; MP4 output through imageio-ffmpeg beside GIF previews; numpy 1.26 overlay.",
+      "Exact archived-case replays of the four R-137 manifests: all 128 cases, original order, batch size and slots; no new seed, no regenerated case. If archive metadata is missing, stop for agreement.",
+      "Selection frozen before rendering. Construction and the result-independent gallery: manifest s5378, lowest case hashes. Illustrative categories (archived JOINT rotation-only outcomes, upper half of reconstructed inclination): success, drop by step 60, persistent slow (no drop and no success-predicate step in the last 120 steps), JOINT failure that PPO solves; lowest case hash in each, taken from s5378 first and from s5379..s5381 only for a category absent there; absent categories are stated; outcome-selected examples are labelled illustrative.",
+      "Batches (at most 20 configurations): construction = D-058, D-072, R-106, R-118, JOINT, PPO on s5378 nominal; failures = JOINT, transplant, PPO under rotation-only on each manifest that holds a selected case; paired reset = JOINT on s5378 under nominal, rotation-only and position-and-joints-only (shared with the above where identical).",
+      "Per configuration: two unrendered A/A references (record_obs on) then one rendered rollout; at most 60 batches = 7,680 episodes. Agreement rule frozen before any A/A: identity metadata and array shapes equal exactly; continuous-trace tolerance = observed A/A maximum absolute discrepancy plus 0.00001 rad/s (spin) and 0.000001 m (centre); tolerance table frozen before rendering; outcome and episode length compared exactly; no zip / min-length truncation. A rendered disagreement is a prominently labelled report result, not a blocker: the unrendered reference is the scored outcome and a drifting video is shown labelled as drift with its own outcome.",
+      "Native diagnostics, recorded directly per step and per case by a telemetry wrapper: for module controllers the sent action minus the root's action (last_root), blend beta, boost flag and trigger step; for every controller the fraction of action components outside [-1, 1] before the runner's clamp. JOINT has no capture envelope: marked not applicable. Archived trigger steps remain labelled reconstructed.",
+      "Overlay: controller / checkpoint, condition, case id, time, signed axial rate, centre distance against the Stage-3 predicate, step predicate, terminal outcome; measured and nominal long axes drawn; the dial labelled integrated angular velocity, not visual tracking. Normal-speed and labelled slow-motion first-second close-ups beside the full six-second MP4.",
+      "Plots for displayed cases, first 120 steps and full episode: axial rate, centre distance, measured physical inclination (from the recorded pen quaternion), module beta / boost / trigger, sent-minus-root action norm, pre-clamp saturation.",
+      "Geometry: the all-512-case initial-axis values are analytic reconstructions (axis = Rx(a) Ry(b) x, inclination = |b|, total rotation = 2 acos|cos(a/2) cos(b/2)|), labelled as such. Verified in every replayed batch against the simulator's step-zero pen quaternion and measured long axis, including quaternion order and the nominal axis, to 1e-4 rad; the b = 0 counterexample is shown. The registered re-bin (three equal-count total-rotation strata, median split on inclination within each, equal weights, archived JOINT rotation-only success, 512 cases, case-level 95% interval) runs once and only if verification passes; failures are published with no new geometry search.",
+      "Report ends with the V1 feature decision: signed transverse-axis components of the reset axis if the inclination prediction is supported; otherwise the distinction stays unresolved and one finite paired 2x2 draw-scaling diagnostic is named for separate agreement, not run here. No training. Frames inspected for visible hand and pen, camera, readable overlay, timestamps and duration. Results copied to the Mac; the box is stopped at session end."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "The 95% interval for standardized upper-minus-lower inclination success lies entirely above -0.10. An interval crossing -0.10 is inconclusive; an interval including zero provides no evidence of an inclination-associated difference.",
+  "cost_estimate": {
+    "episodes": 7680,
+    "llm_calls": 0,
+    "wall_time_minutes": 480
+  },
+  "open_question_refs": [
+    2
+  ],
+  "briefing_sha256": "455c719c4979ddce6820ac88186e4b455d756c6ff8bc67d91a11209263d53916",
+  "proposal_call_id": "call_00332",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-01T01:04:30",
+    "advisor_call_id": "call_00336",
+    "round": 4,
+    "note": "This is the right first deliverable: matched visual evidence, synchronized telemetry and verified physical-axis geometry before capture training; I accept the implementer's corrections, including the now-applied gpu run launcher, native diagnostics and publication of rendering drift. Residual confou"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-01T01:04:30",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 4: both say approve"
+    }
+  ],
+  "created_at": "2026-12-01T01:00:03",
+  "direction": "Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Make the first deliverable a reproducible visual report: matched nominal and rotated-reset rollouts, failures, and synchronized telemetry. Audit the distinction between reset quaternion rotation and physical pen-axis inclination. Next test a bounded orientation-conditioned capture module with authority during the first 60 control steps, leaving the trained rolling residual and later re-capture module frozen. Use shared-placement ARS and full-episode outcomes. Compare with an equally budgeted time-only capture control. If this family cannot reach a successful hand-off state, test a locally trained capture option or optimized short prefixes whose value is measured by completing the episode with frozen JOINT. Defer new LLM structure comparisons until ranking reliability is established. Preserve the benchmark, all frozen assets, the final-test lock, and the existing advisor/implementer agreement process. Impose no new global budget ceiling; each protocol must declare finite costs. Produce visual artifacts after each decided study, including negative results.",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This is the right first spend: it delivers matched visual evidence, synchronized telemetry and verified axis geometry before capture training. The prediction is a success_rate decrease of at least 0.10 for higher versus lower inclination within quaternion-rotation strata; a 95% interval entirely above -0.10 falsifies that magnitude, while an interval including zero establishes no difference. Its weakest point is residual confounding within the coarse strata, so the feature recommendation remains descriptive rather than causal. The ceiling of 7,680 replay episodes and zero LLM calls is justified by preserving original batching and checking rendering agreement, without sampling new cases or accessing final-test.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00333",
+          "briefing_sha256": "d8bcdffe1e796106aff2d9397c82af2beda63d54c955615ffec7d445e3fea1fd",
+          "at": "2026-12-01T01:01:37"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Right first spend and I accept the prediction, the 20-configuration / 7,680-episode ceiling and the A/A-derived tolerance rule. It cannot run as written, so revise (no change of substance): (1) protocol.manifests is a sentence, and check_idea refuses it; name the four frozen files config/manifests/pen_spin_stage3_tilt_s5378..5381.yaml (replayed, no new seed). (2) The command must be one that exists: a driver scripts/isaac/v0_visual_report.py run under Isaac's environment, which spawns one fresh process per batch (unrendered references through the existing cell path with record_obs, rendered rollouts through record_pen_spin_gif.py with the numpy 1.26 overlay) and then assembles the report; the recorder stays the per-rollout child. (3) Builders: D-058, D-072, R-106, R-118 and JOINT come from the R-124 ladder block (ladder_confirmation.make_controller, hashed assets), transplant and PPO from frozen_robustness.base_controller; conditions from the tilt_reset_robustness block. (4) 'Effective action difference from frozen JOINT on the same observations' needs a second stateful controller run on another controller's trajectory and is not a same-state comparison once histories differ; replace it with quantities the controllers actually hold: for module controllers, sent action minus the root's action (last_root), the blend beta, the boost flag and the per-case trigger step, recorded directly per step; for every controller, the fraction of action components outside [-1, 1] before the runner's clamp. JOINT has no native capture envelope (startup offsets are R-122's, not in JOINT): mark it not applicable. (5) Archived R-137 cells were saved without observations, so measured axis direction for all 512 archived cases is the analytic reconstruction (axis = Rx(a) Ry(b) x, inclination = |b|, since the reset quaternion replaces the default orientation), verified against the simulator's own reset quaternion and measured axis on every replayed batch (record_obs gives the pen quaternion at step 0); the re-bin uses the reconstruction only if that check passes to 1e-4 rad. (6) Rendered-versus-reference disagreement must not block the report: a drifting video is shown labelled as drift, with the unrendered reference as the scored outcome. (7) Selection: take every illustrative category from manifest s5378 under tilt_only first, falling to s5379.. only for a category absent there, to keep the batch count inside the ceiling.",
+          "changes_applied": [],
+          "at": "2026-12-01T01:01:51"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "V0 remains the right first spend: reproducible matched videos and a verified physical-axis audit must precede capture training. I accept all seven implementation corrections, especially replacing history-dependent counterfactual action differences with native diagnostics and distinguishing reconstructed archive geometry from measured replay geometry. The weakest point remains residual confounding within rotation strata, so the inclination association cannot establish causality or prove that orientation conditioning will help. Retain the finite ceiling of 7,680 replay episodes, 480 minutes and zero LLM calls, but correct the written protocol before spending it.",
+          "suggested_changes": [
+            "Replace protocol.manifests with config/manifests/pen_spin_stage3_tilt_s5378.yaml, config/manifests/pen_spin_stage3_tilt_s5379.yaml, config/manifests/pen_spin_stage3_tilt_s5380.yaml and config/manifests/pen_spin_stage3_tilt_s5381.yaml. Verify each against archived metadata, order and hashes; retain seeds=[] because these are exact archived-case replays, not new sampling.",
+            "Use scripts/isaac/v0_visual_report.py as a thin orchestration driver because the existing recorder is a per-rollout child and lacks the required cross-process report orchestration. Reuse config/shadowhand_spin_stages.yaml, the existing unrendered cell path with record_obs, and scripts/isaac/record_pen_spin_gif.py for rendering; do not duplicate simulator or controller implementations. Update the executable command accordingly, retain gpu status, Isaac's environment, the NumPy 1.26 rendering overlay, one fresh process per batch and session shutdown.",
+            "Resolve D-058, D-072, R-106, R-118 and JOINT through the frozen R-124 ladder block and ladder_confirmation.make_controller; resolve transplant and PPO through frozen_robustness.base_controller and conditions through tilt_reset_robustness. Record hashes without modifying frozen assets.",
+            "Replace counterfactual differences from frozen JOINT with directly recorded module diagnostics: sent action minus last_root, blend beta, boost flag and per-case trigger step. For every controller report the pre-clamp fraction of action components outside [-1,1]. Mark JOINT's nonexistent capture envelope not applicable rather than importing R-122 offsets.",
+            "Label all-512-case initial-axis values as analytic reconstructions, not archived measurements. Verify axis = Rx(a) Ry(b) x and inclination = |b| against the simulator's reset quaternion and measured step-zero axis in every replayed batch, including nominal-axis and quaternion conventions, to 1e-4 rad; use the reconstruction for the registered re-bin only if verification passes. Publish verification failures without substituting a new geometry search.",
+            "Retain the prediction: success_rate decrease of at least 0.10 for higher versus lower physical inclination, equally standardized across the three total-quaternion-rotation strata, using the unchanged archived JOINT rotation-only success measure. Retain falsified_by: a 95% interval entirely above -0.10 refutes the predicted magnitude; an interval crossing -0.10 is inconclusive, and an interval including zero is not evidence of a difference. Keep the feature recommendation descriptive and conditional, not proof of a useful capture policy.",
+            "Choose illustrative categories from s5378 under tilt_only first, falling through s5379–s5381 only when a category is absent; retain lowest-case-hash selection within eligible categories. Freeze the selection manifest before rendering and preserve original batching, slots and order within the 20-configuration ceiling.",
+            "Keep the two unrendered references, frozen A/A-derived tolerances and exact outcome/length checks, but make rendered disagreement a prominently labelled report result rather than a publication blocker. Retain the unrendered reference as scored, show drifting videos with their own outcomes clearly distinguished, publish all violations and negative results, and deliver the viewable report before any V1 proposal or training."
+          ],
+          "priority": 1,
+          "call_id": "call_00334",
+          "briefing_sha256": "5676da2546dddf9ff0efca8a0c0d3fe5dcefd52f76105c801c9f2621afff5da2",
+          "at": "2026-12-01T01:02:41"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed: the advisor accepted all seven corrections and restated them as changes; I apply them as one patch (manifests, driver script and command, builders, native diagnostics, reconstruction-versus-measurement labelling and its 1e-4 rad check, s5378-first selection, drift reported not blocking). Prediction, falsifier and the 7,680-episode / 480-minute / 0-call ceiling are unchanged.",
+          "changes_applied": [],
+          "at": "2026-12-01T01:02:46"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "This is the right first deliverable, and I accept the implementer's seven corrections, now incorporated, especially native diagnostics, verified reconstructed geometry and publishing rendering drift rather than blocking the report. Its weakest point remains residual confounding within rotation strata, so the axis association cannot establish causality or capture-policy usefulness. Retain the success_rate decrease prediction of at least 0.10 against the standardized lower-inclination archived JOINT rotation-only control; falsified_by is a 95% interval entirely above -0.10, while an interval including zero establishes no difference. One execution mismatch remains: protocol.command uses gpu connect despite the standing requirement to launch protocols through gpu run; correcting that wrapper leaves the accepted ceiling of 7,680 replay episodes, 480 minutes and zero LLM calls unchanged.",
+          "suggested_changes": [
+            "Replace the gpu connect launcher in protocol.command with the supported gpu run invocation, preserving the remote Isaac environment, scripts/isaac/v0_visual_report.py entry point and output directory. Retain config/shadowhand_spin_stages.yaml, the existing recorder and controller builders, exact archived-case replay with seeds=[], and session-end shutdown; no scientific or budget changes are requested."
+          ],
+          "priority": 1,
+          "call_id": "call_00335",
+          "briefing_sha256": "47050afa45df6a87c025cc7b42265d9fd79a4e40170e43223545d47be96cf4b0",
+          "at": "2026-12-01T01:03:52"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed and applied: the command now launches through gpu run with Isaac's environment sourced, exactly as R-137's did. Nothing else changes.",
+          "changes_applied": [],
+          "at": "2026-12-01T01:04:06"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 4,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This is the right first deliverable: matched visual evidence, synchronized telemetry and verified physical-axis geometry before capture training; I accept the implementer's corrections, including the now-applied gpu run launcher, native diagnostics and publication of rendering drift. Residual confounding within rotation strata is the weakest point, so the geometry association remains descriptive rather than proof that orientation conditioning helps. Retain the prediction of a success_rate decrease of at least 0.10 versus lower-inclination archived JOINT rotation-only cases standardized within total-rotation strata; falsified_by is a 95% interval entirely above -0.10, while an interval including zero establishes no difference. Approve at most 7,680 exact replay episodes, zero LLM calls and an estimated 480 minutes, using the thin orchestration driver with the existing recorder, controller builders and config/shadowhand_spin_stages.yaml, without new sampling or final-test access.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00336",
+          "briefing_sha256": "47671dcacccc3b6fa171e7d36f0cb08e6a1d5324a991adcae9c2917cd161a85e",
+          "at": "2026-12-01T01:04:25"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "Approve: the protocol is now runnable as written (real manifests, gpu run launcher, existing builders), the prediction is testable from the archive once the reconstruction is verified against the simulator, and the cost (at most 7,680 replay episodes, 0 calls) is proportionate to a deliverable the direction requires before any capture training.",
+          "changes_applied": [],
+          "at": "2026-12-01T01:04:30"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 4
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-01T01:03:11",
+      "round": 2,
+      "patch": {
+        "protocol": {
+          "script": "scripts/isaac/v0_visual_report.py",
+          "command": "gpu status && gpu sync && gpu connect 'cd ~/LaRes && source ~/IsaacLab/source_env.sh && python scripts/isaac/v0_visual_report.py --out-dir logs/pen_spin/r141_v0_visual_report'",
+          "manifests": [
+            "config/manifests/pen_spin_stage3_tilt_s5378.yaml",
+            "config/manifests/pen_spin_stage3_tilt_s5379.yaml",
+            "config/manifests/pen_spin_stage3_tilt_s5380.yaml",
+            "config/manifests/pen_spin_stage3_tilt_s5381.yaml"
+          ],
+          "code_changes": [
+            "scripts/isaac/v0_visual_report.py: a thin orchestration driver (no Isaac app of its own, run under Isaac's environment). It verifies the R-137 archive (cells, manifest paths, order, hashes), freezes the case-selection manifest, spawns one fresh process per batch, and assembles report.html, videos/, plots/, cases.json and the replay-agreement report. It duplicates no simulator or controller implementation.",
+            "scripts/isaac/record_pen_spin_gif.py stays the per-rollout rendering child: make_env_rendered accepts and applies the runner's condition argument; controllers D-058, D-072, R-106, R-118 and JOINT resolve through the frozen R-124 ladder block (ladder_confirmation.make_controller), transplant and PPO through frozen_robustness.base_controller, conditions through the tilt_reset_robustness block; controller diagnostics, condition and source / parameter / checkpoint / manifest hashes are forwarded; MP4 output through imageio-ffmpeg beside GIF previews; numpy 1.26 overlay.",
+            "Exact archived-case replays of the four R-137 manifests: all 128 cases, original order, batch size and slots; no new seed, no regenerated case. If archive metadata is missing, stop for agreement.",
+            "Selection frozen before rendering. Construction and the result-independent gallery: manifest s5378, lowest case hashes. Illustrative categories (archived JOINT rotation-only outcomes, upper half of reconstructed inclination): success, drop by step 60, persistent slow (no drop and no success-predicate step in the last 120 steps), JOINT failure that PPO solves; lowest case hash in each, taken from s5378 first and from s5379..s5381 only for a category absent there; absent categories are stated; outcome-selected examples are labelled illustrative.",
+            "Batches (at most 20 configurations): construction = D-058, D-072, R-106, R-118, JOINT, PPO on s5378 nominal; failures = JOINT, transplant, PPO under rotation-only on each manifest that holds a selected case; paired reset = JOINT on s5378 under nominal, rotation-only and position-and-joints-only (shared with the above where identical).",
+            "Per configuration: two unrendered A/A references (record_obs on) then one rendered rollout; at most 60 batches = 7,680 episodes. Agreement rule frozen before any A/A: identity metadata and array shapes equal exactly; continuous-trace tolerance = observed A/A maximum absolute discrepancy plus 0.00001 rad/s (spin) and 0.000001 m (centre); tolerance table frozen before rendering; outcome and episode length compared exactly; no zip / min-length truncation. A rendered disagreement is a prominently labelled report result, not a blocker: the unrendered reference is the scored outcome and a drifting video is shown labelled as drift with its own outcome.",
+            "Native diagnostics, recorded directly per step and per case by a telemetry wrapper: for module controllers the sent action minus the root's action (last_root), blend beta, boost flag and trigger step; for every controller the fraction of action components outside [-1, 1] before the runner's clamp. JOINT has no capture envelope: marked not applicable. Archived trigger steps remain labelled reconstructed.",
+            "Overlay: controller / checkpoint, condition, case id, time, signed axial rate, centre distance against the Stage-3 predicate, step predicate, terminal outcome; measured and nominal long axes drawn; the dial labelled integrated angular velocity, not visual tracking. Normal-speed and labelled slow-motion first-second close-ups beside the full six-second MP4.",
+            "Plots for displayed cases, first 120 steps and full episode: axial rate, centre distance, measured physical inclination (from the recorded pen quaternion), module beta / boost / trigger, sent-minus-root action norm, pre-clamp saturation.",
+            "Geometry: the all-512-case initial-axis values are analytic reconstructions (axis = Rx(a) Ry(b) x, inclination = |b|, total rotation = 2 acos|cos(a/2) cos(b/2)|), labelled as such. Verified in every replayed batch against the simulator's step-zero pen quaternion and measured long axis, including quaternion order and the nominal axis, to 1e-4 rad; the b = 0 counterexample is shown. The registered re-bin (three equal-count total-rotation strata, median split on inclination within each, equal weights, archived JOINT rotation-only success, 512 cases, case-level 95% interval) runs once and only if verification passes; failures are published with no new geometry search.",
+            "Report ends with the V1 feature decision: signed transverse-axis components of the reset axis if the inclination prediction is supported; otherwise the distinction stays unresolved and one finite paired 2x2 draw-scaling diagnostic is named for separate agreement, not run here. No training. Frames inspected for visible hand and pen, camera, readable overlay, timestamps and duration. Results copied to the Mac; the box is stopped at session end."
+          ]
+        }
+      },
+      "note": "Round 2 agreed corrections: real manifest paths, driver script and command, builders, native diagnostics, reconstruction labelling and verification, selection order, drift reported not blocking."
+    },
+    {
+      "at": "2026-12-01T01:04:00",
+      "round": 3,
+      "patch": {
+        "protocol": {
+          "command": "gpu run 'source ~/IsaacLab/source_env.sh && python -u scripts/isaac/v0_visual_report.py --out-dir logs/pen_spin/r141_v0_visual_report'"
+        }
+      },
+      "note": "Launch through gpu run, as R-137 did."
+    }
+  ]
+}

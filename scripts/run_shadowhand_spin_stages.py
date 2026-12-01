@@ -81,6 +81,7 @@ PEN_SPIN_STUDIES = {
     "stage_b_release_audit": "stage_b_release_audit",              # R-134 (archive-only: rolling around the end of support, weak lineage)
     "reset_geometry_audit": "reset_geometry_audit",                # R-135 (archive-only: JOINT's success by reconstructed reset geometry)
     "tilt_reset_robustness": "tilt_reset_robustness",              # R-137 (frozen JOINT under tilt-only vs position-only reset scaling)
+    "v0_visual_report": "visual_report",                           # R-141 (cells of the replay-verified visual report; driver: scripts/isaac/v0_visual_report.py)
 }
 
 

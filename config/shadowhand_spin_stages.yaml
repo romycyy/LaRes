@@ -1995,3 +1995,15 @@ research_protocols:
     manifest_template: "config/manifests/pen_spin_stage3_tilt_s{seed}.yaml"
     threshold: 0.15
     drop_margin: 0.05
+  # R-141 (V0 of docs/NEXT_RESEARCH_DIRECTION_V3.md; no training, no new case): exact replays of R-137's four manifests
+  # for the visual report. Controllers and conditions resolve from the stage3_consolidated_ladder and
+  # tilt_reset_robustness blocks above (visual_report.py); this block only names the study's own outputs and ceilings.
+  #   python -u scripts/isaac/v0_visual_report.py --out-dir logs/pen_spin/r141_v0_visual_report      (under Isaac's env)
+  v0_visual_report:
+    log_dir: "logs/pen_spin/r141_v0_visual_report"
+    pool_seed: 0
+    archive: "logs/pen_spin/r137_tilt_reset"
+    max_configurations: 20
+    reference_repeats: 2
+    max_minutes: 480
+    numpy1_overlay: "/home/ubuntu/np126_overlay"
