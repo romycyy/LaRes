@@ -898,7 +898,8 @@ D-034). `cases.py` and `layout.py` are numpy-only: manifests from pool seeds, th
   is `logs/pen_spin/r148_capture_axis_sign/research_result.draft.json`. **Bite (repeated from R-126, and it bit again):**
   `research.py start ... | tail -1 && <launch>` hides a failed start, and the launch then runs unrecorded. A protocol
   must list its frozen manifest files in `protocol.manifests`, not only its seeds, or `start` reads its own manifests
-  as spent seeds; an approved idea cannot be revised, so check `start`'s output before launching anything.
+  as spent seeds; an approved idea cannot be revised, so check `start`'s output before launching anything. Session summary for R-141
+  to R-148: `docs/SESSION_2026-12-01_PEN_SPIN_SUMMARY.md`.
 - **Adding a study (2026-11-03).** `scripts/run_full_evolution.py` dispatches `--study` through the `PEN_SPIN_STUDIES`
   registry (`PenSpinStudy`: name, config key, module, `run`, `freeze_extra`); the argparse choices, the
   `--freeze-manifests` loop and `main()` all read it, and `_study_block` holds the shared preamble (config block, override
