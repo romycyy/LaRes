@@ -28,7 +28,7 @@
     "needs_gpu": false,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "The five-block interval upper bound for the interaction is below +0.04. An interval including zero is not evidence of inclination-specific benefit; unavailable reset geometry makes the audit inconclusive pending the stored per-case initial long axis.",
   "cost_estimate": {
@@ -48,17 +48,175 @@
     "round": 3,
     "note": "This revised archive audit tests whether orientation-specific benefit concentrates at greater physical inclination, which D-096's baseline geometry association did not settle, for 0 simulator episodes, 0 LLM calls and approximately 20 CPU minutes. I accept the implementer's runnability correction, d"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-01T10:04:06",
+    "git_sha": "67c242d8944d1cd7d983a07e11f68a4a9d57cc99",
+    "dirty_worktree": true,
+    "log_dir": "logs/pen_spin/r144_capture_inclination",
+    "finished_at": "2026-12-01T10:04:40"
+  },
+  "result": {
+    "metrics": {
+      "paired_success_difference": 0.054166666666666675,
+      "paired_success_difference_ci95_low": -0.003614901612685767,
+      "paired_success_difference_ci95_high": 0.11194823494601912,
+      "orient_minus_time_upper_half": 0.06979166666666667,
+      "orient_minus_time_upper_half_low": 0.025743017017330214,
+      "orient_minus_time_upper_half_high": 0.11384031631600312,
+      "orient_minus_time_lower_half": 0.015625,
+      "orient_minus_time_lower_half_low": -0.020580815807699694,
+      "orient_minus_time_lower_half_high": 0.051830815807699694,
+      "joint_upper_minus_lower": -0.23046875,
+      "orient_minus_joint_interaction": -0.017708333333333333,
+      "time_minus_joint_interaction": -0.071875,
+      "block0_interaction": -0.028645833333333332,
+      "block1_interaction": 0.07682291666666667,
+      "block2_interaction": 0.06770833333333333,
+      "block3_interaction": 0.08072916666666667,
+      "block4_interaction": 0.07421875,
+      "joint_success_inclination_q1": 0.8984375,
+      "time_success_inclination_q1": 0.9380208333333334,
+      "orient_success_inclination_q1": 0.9640625,
+      "orient_minus_time_inclination_q1": 0.026041666666666664,
+      "orient_minus_time_inclination_q1_low": -0.023421372053385223,
+      "orient_minus_time_inclination_q1_high": 0.07550470538671855,
+      "orient_minus_joint_inclination_q1": 0.065625,
+      "orient_minus_joint_inclination_q1_low": 0.032381223159401576,
+      "orient_minus_joint_inclination_q1_high": 0.09886877684059843,
+      "time_minus_joint_inclination_q1": 0.03958333333333334,
+      "time_minus_joint_inclination_q1_low": -0.008724767016898387,
+      "time_minus_joint_inclination_q1_high": 0.08789143368356506,
+      "joint_success_inclination_q2": 0.75,
+      "time_success_inclination_q2": 0.840625,
+      "orient_success_inclination_q2": 0.8609375,
+      "orient_minus_time_inclination_q2": 0.0203125,
+      "orient_minus_time_inclination_q2_low": -0.018313954933869284,
+      "orient_minus_time_inclination_q2_high": 0.05893895493386929,
+      "orient_minus_joint_inclination_q2": 0.1109375,
+      "orient_minus_joint_inclination_q2_low": 0.08881695660965196,
+      "orient_minus_joint_inclination_q2_high": 0.13305804339034802,
+      "time_minus_joint_inclination_q2": 0.090625,
+      "time_minus_joint_inclination_q2_low": 0.039940467750087506,
+      "time_minus_joint_inclination_q2_high": 0.1413095322499125,
+      "joint_success_inclination_q3": 0.3385416666666667,
+      "time_success_inclination_q3": 0.3557291666666667,
+      "orient_success_inclination_q3": 0.4484375,
+      "orient_minus_time_inclination_q3": 0.09270833333333332,
+      "orient_minus_time_inclination_q3_low": 0.046717550071300296,
+      "orient_minus_time_inclination_q3_high": 0.13869911659536635,
+      "orient_minus_joint_inclination_q3": 0.10989583333333335,
+      "orient_minus_joint_inclination_q3_low": 0.07893179955943662,
+      "orient_minus_joint_inclination_q3_high": 0.14085986710723009,
+      "time_minus_joint_inclination_q3": 0.0171875,
+      "time_minus_joint_inclination_q3_low": -0.010964384204383233,
+      "time_minus_joint_inclination_q3_high": 0.045339384204383236,
+      "joint_success_inclination_q4": 0.16666666666666666,
+      "time_success_inclination_q4": 0.14843750000000003,
+      "orient_success_inclination_q4": 0.18020833333333333,
+      "orient_minus_time_inclination_q4": 0.03177083333333334,
+      "orient_minus_time_inclination_q4_low": -0.008770603406681204,
+      "orient_minus_time_inclination_q4_high": 0.07231227007334788,
+      "orient_minus_joint_inclination_q4": 0.013541666666666669,
+      "orient_minus_joint_inclination_q4_low": -0.0264152882092461,
+      "orient_minus_joint_inclination_q4_high": 0.053498621542579436,
+      "time_minus_joint_inclination_q4": -0.018229166666666664,
+      "time_minus_joint_inclination_q4_low": -0.0523728443757544,
+      "time_minus_joint_inclination_q4_high": 0.015914511042421073
+    },
+    "controls": {
+      "simulation": "none",
+      "cases": 1536,
+      "rotation_strata": 3,
+      "blocks": 5,
+      "manifests": 12,
+      "strata_written_before_outcomes": true,
+      "inclination_quartile_edges_rad": [
+        0.28962310484821796,
+        0.5816477300892179,
+        0.8826924999205907
+      ],
+      "rotation_quartile_success": {
+        "joint": [
+          0.9088541666666666,
+          0.6432291666666666,
+          0.4401041666666667,
+          0.16145833333333334
+        ],
+        "time": [
+          0.9125,
+          0.7135416666666667,
+          0.45,
+          0.2067708333333333
+        ],
+        "orient": [
+          0.953125,
+          0.7994791666666666,
+          0.4828125,
+          0.21822916666666664
+        ]
+      }
+    },
+    "artifacts": [
+      "logs/pen_spin/r144_capture_inclination/summary.json",
+      "logs/pen_spin/r144_capture_inclination/strata.json"
+    ],
+    "notes": "Registered: per block, the equal-weight mean over D-096's three total-rotation strata of (ORIENT minus TIME in the upper inclination half) minus (the same in the lower half); five blocks, t with 4 df: +0.054 [-0.004, +0.112], block values -0.029, +0.077, +0.068, +0.081, +0.074. The interval contains zero and the +0.04 threshold: inconclusive; an inclination-specific benefit is not established (four of five blocks agree; block 0 does not). ORIENT minus TIME is +0.070 [+0.026, +0.114] in the upper halves and +0.016 [-0.021, +0.052] in the lower halves. Descriptive (not tests), success by inclination quartile (edges 0.29, 0.58, 0.88 rad): JOINT 0.898 / 0.750 / 0.339 / 0.167; TIME 0.938 / 0.841 / 0.356 / 0.148; ORIENT 0.964 / 0.861 / 0.448 / 0.180. ORIENT minus TIME by quartile: +0.026, +0.020, +0.093 [+0.047, +0.139], +0.032 [-0.009, +0.072]. ORIENT minus JOINT: +0.066, +0.111, +0.110, +0.014 [-0.026, +0.053]. TIME minus JOINT: +0.040, +0.091, +0.017, -0.018. So the time-only schedule helps at low and moderate inclination only, ORIENT adds its gain in the third quartile (about 33 to 51 degrees), and neither arm moves the steepest quartile (above about 51 degrees), where every policy stays near 0.15 to 0.18. Against JOINT the upper-minus-lower interaction is negative for both arms (ORIENT -0.018, TIME -0.072): capture gains are, if anything, smaller in the more inclined halves; ORIENT's advantage over TIME there comes from TIME losing its gain, not from ORIENT gaining more than at low inclination. Limits: effect modification in one archive, not a causal claim; quartile tables are unadjusted for multiplicity; declared SE was 0.02 to 0.03 (observed 0.021). No simulation, no video. Run as registered through gpu run on the box's copy of the archive."
+  },
+  "prediction_outcome": {
+    "metric": "paired_success_difference",
+    "before": null,
+    "after": 0.054166666666666675,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "inconclusive",
+      "confidence": 0.9,
+      "reasoning": "Stated before the advisor's analysis. The registered interaction is +0.054 [-0.004, +0.112]; the interval contains zero (barely) and the +0.04 threshold, so by the frozen rule it is inconclusive: an inclination-specific ORIENT-over-TIME benefit is suggested (four of five blocks, +0.07 to +0.08) but not established. I will not call it supported on the point estimate. The descriptive quartile table carries the decision-relevant content: ORIENT's advantage over TIME sits in the third inclination quartile, and the steepest quartile (above about 0.88 rad) is unmoved by either arm (JOINT 0.167, TIME 0.148, ORIENT 0.180). Against JOINT, capture gains are not larger at high inclination; they are smaller. So the capture module improves moderate inclinations and generic capture, and does not reach the cases that drive the rotated-reset loss.",
+      "cited_artifacts": [],
+      "next_experiment": "The remaining rotated-reset weakness is concentrated in the steepest inclination quartile, which this capture family did not move. That is the evidence a V2-style question would need, but V2's registered opening condition (both arms failed) is not met and a new teacher is not approved; leave the choice to the user.",
+      "recorded_at": "2026-12-01T10:04:42",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "inconclusive",
+      "confidence": 0.99,
+      "reasoning": "Against matched TIME, the registered rotation-standardized high-minus-low inclination paired_success_difference is +0.05417, with a 95% interval of [-0.00361, +0.11195] [logs/pen_spin/r144_capture_inclination/summary.json]. The interval contains both zero and the +0.04 threshold, so the prediction is neither supported nor refuted, and no inclination-specific benefit is established [logs/pen_spin/r144_capture_inclination/summary.json]. The positive upper-half contrast does not establish an upper-versus-lower difference or identify an inclination-compensation mechanism [logs/pen_spin/r144_capture_inclination/summary.json].",
+      "cited_artifacts": [
+        "logs/pen_spin/r144_capture_inclination/summary.json"
+      ],
+      "next_experiment": "none",
+      "recorded_at": "2026-12-01T10:05:03",
+      "call_id": "call_00351"
+    }
+  ],
+  "decision_id": "D-099",
   "history": [
     {
       "at": "2026-12-01T10:01:14",
       "from": "proposed",
       "to": "approved",
       "note": "triage round 3: both say approve"
+    },
+    {
+      "at": "2026-12-01T10:04:06",
+      "from": "approved",
+      "to": "running",
+      "note": "git 67c242d894 (dirty)"
+    },
+    {
+      "at": "2026-12-01T10:04:40",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-01T10:05:11",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-099: inconclusive"
     }
   ],
   "created_at": "2026-12-01T09:56:08",

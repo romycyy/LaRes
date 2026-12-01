@@ -1,0 +1,257 @@
+{
+ "study": "capture_slow_turnover",
+ "simulation": "none",
+ "source": "logs/pen_spin/r142_capture_orientation",
+ "estimator": "five training-block values, mean and t interval with 4 df",
+ "paired_success_difference": 0.04444444444444444,
+ "paired_success_difference_ci95": [
+  -0.05759854037625503,
+  0.1464874292651439
+ ],
+ "verdict": "inconclusive",
+ "primary": {
+  "mean": 0.04444444444444444,
+  "ci95": [
+   -0.05759854037625503,
+   0.1464874292651439
+  ],
+  "block_values": [
+   0.1423611111111111,
+   0.06597222222222222,
+   0.06597222222222222,
+   0.03125,
+   -0.08333333333333333
+  ],
+  "df": 4,
+  "threshold": 0.03,
+  "verdict": "inconclusive",
+  "includes_zero": true
+ },
+ "cohort_cases": 288,
+ "cases": 1536,
+ "joint_success": 0.5384114583333334,
+ "joint_labels": {
+  "success": 827,
+  "drop_early": 205,
+  "drop_late": 41,
+  "off_centre": 67,
+  "persistent_slow": 288,
+  "intermittent": 56,
+  "near_miss": 52
+ },
+ "arms": {
+  "time": {
+   "cohort_success_by_block": [
+    0.3229166666666667,
+    0.3715277777777778,
+    0.3680555555555556,
+    0.4166666666666667,
+    0.4652777777777778
+   ],
+   "outside_cohort_success_by_block": [
+    0.6201923076923077,
+    0.6065705128205128,
+    0.5993589743589743,
+    0.6209935897435898,
+    0.6161858974358975
+   ],
+   "transitions_mean_per_endpoint": {
+    "success": {
+     "success": 667.6,
+     "drop_early": 13.0,
+     "drop_late": 13.8,
+     "off_centre": 18.6,
+     "persistent_slow": 76.8,
+     "intermittent": 18.6,
+     "near_miss": 18.6
+    },
+    "drop_early": {
+     "success": 17.0,
+     "drop_early": 72.4,
+     "drop_late": 42.2,
+     "off_centre": 13.8,
+     "persistent_slow": 57.0,
+     "intermittent": 1.6,
+     "near_miss": 1.0
+    },
+    "drop_late": {
+     "success": 6.6,
+     "drop_early": 10.8,
+     "drop_late": 8.4,
+     "off_centre": 2.4,
+     "persistent_slow": 11.4,
+     "intermittent": 1.2,
+     "near_miss": 0.2
+    },
+    "off_centre": {
+     "success": 17.6,
+     "drop_early": 6.2,
+     "drop_late": 5.2,
+     "off_centre": 13.0,
+     "persistent_slow": 21.2,
+     "intermittent": 2.4,
+     "near_miss": 1.4
+    },
+    "persistent_slow": {
+     "success": 112.0,
+     "drop_early": 5.6,
+     "drop_late": 5.2,
+     "off_centre": 22.6,
+     "persistent_slow": 122.4,
+     "intermittent": 12.0,
+     "near_miss": 8.2
+    },
+    "intermittent": {
+     "success": 28.8,
+     "drop_early": 4.6,
+     "drop_late": 4.6,
+     "off_centre": 5.0,
+     "persistent_slow": 9.2,
+     "intermittent": 2.2,
+     "near_miss": 1.6
+    },
+    "near_miss": {
+     "success": 27.0,
+     "drop_early": 3.4,
+     "drop_late": 2.8,
+     "off_centre": 2.6,
+     "persistent_slow": 9.8,
+     "intermittent": 3.0,
+     "near_miss": 3.4
+    }
+   },
+   "left_slow_mean": 165.6,
+   "left_slow_to_success_mean": 112.0,
+   "entered_slow_mean": 185.4,
+   "entered_slow_from": {
+    "success": 76.8,
+    "drop_early": 57.0,
+    "drop_late": 11.4,
+    "off_centre": 21.2,
+    "intermittent": 9.2,
+    "near_miss": 9.8
+   },
+   "slow_count_by_block": [
+    298,
+    327,
+    342,
+    293,
+    279
+   ]
+  },
+  "orient": {
+   "cohort_success_by_block": [
+    0.4652777777777778,
+    0.4375,
+    0.4340277777777778,
+    0.4479166666666667,
+    0.3819444444444444
+   ],
+   "outside_cohort_success_by_block": [
+    0.6274038461538461,
+    0.6642628205128205,
+    0.6738782051282052,
+    0.6522435897435898,
+    0.657051282051282
+   ],
+   "transitions_mean_per_endpoint": {
+    "success": {
+     "success": 698.2,
+     "drop_early": 9.6,
+     "drop_late": 14.0,
+     "off_centre": 18.8,
+     "persistent_slow": 53.2,
+     "intermittent": 16.0,
+     "near_miss": 17.2
+    },
+    "drop_early": {
+     "success": 26.0,
+     "drop_early": 46.2,
+     "drop_late": 54.2,
+     "off_centre": 8.8,
+     "persistent_slow": 64.0,
+     "intermittent": 2.8,
+     "near_miss": 3.0
+    },
+    "drop_late": {
+     "success": 12.6,
+     "drop_early": 6.6,
+     "drop_late": 10.6,
+     "off_centre": 3.2,
+     "persistent_slow": 6.8,
+     "intermittent": 1.0,
+     "near_miss": 0.2
+    },
+    "off_centre": {
+     "success": 21.0,
+     "drop_early": 8.8,
+     "drop_late": 8.2,
+     "off_centre": 10.4,
+     "persistent_slow": 14.8,
+     "intermittent": 1.8,
+     "near_miss": 2.0
+    },
+    "persistent_slow": {
+     "success": 124.8,
+     "drop_early": 6.8,
+     "drop_late": 4.8,
+     "off_centre": 20.8,
+     "persistent_slow": 112.0,
+     "intermittent": 10.6,
+     "near_miss": 8.2
+    },
+    "intermittent": {
+     "success": 31.4,
+     "drop_early": 3.6,
+     "drop_late": 3.2,
+     "off_centre": 3.4,
+     "persistent_slow": 8.8,
+     "intermittent": 3.8,
+     "near_miss": 1.8
+    },
+    "near_miss": {
+     "success": 28.2,
+     "drop_early": 2.6,
+     "drop_late": 3.2,
+     "off_centre": 2.6,
+     "persistent_slow": 10.8,
+     "intermittent": 2.0,
+     "near_miss": 2.6
+    }
+   },
+   "left_slow_mean": 176.0,
+   "left_slow_to_success_mean": 124.8,
+   "entered_slow_mean": 158.4,
+   "entered_slow_from": {
+    "success": 53.2,
+    "drop_early": 64.0,
+    "drop_late": 6.8,
+    "off_centre": 14.8,
+    "intermittent": 8.8,
+    "near_miss": 10.8
+   },
+   "slow_count_by_block": [
+    280,
+    316,
+    242,
+    221,
+    293
+   ]
+  }
+ },
+ "orient_minus_time_outside_cohort": {
+  "mean": 0.04230769230769231,
+  "ci95": [
+   0.01046704490939862,
+   0.074148339705986
+  ],
+  "block_values": [
+   0.007211538461538462,
+   0.057692307692307696,
+   0.07451923076923077,
+   0.03125,
+   0.040865384615384616
+  ]
+ },
+ "caveat": "the cohort is defined by one noisy JOINT sample, so each arm's raw cohort success overstates rescue; only ORIENT minus TIME inside the cohort is interpreted"
+}

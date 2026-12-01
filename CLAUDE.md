@@ -868,6 +868,20 @@ D-034). `cases.py` and `layout.py` are numpy-only: manifests from pool seeds, th
   **Bites:** a full-amplitude unconditional pulse on the index-and-middle curl drops the pen in 54 of 128 cases, so the
   pathway can do harm; a child's `.started` marker blocks its relaunch; `gpu run` syncs, so never call it while a
   driver's children are still loading the config they hashed; a 36-update run took 24 minutes, not the 20 estimated.
+- **R-143 / R-144 results (D-098, D-099, both inconclusive; archive-only audits of R-142's rotated cells, 2026-12-01).**
+  `capture_archive_audit.py` (`--study capture_slow_turnover`, `--study capture_inclination_benefit`; one module, two
+  registry names told apart by `protocol_cfg["study"]`; no Isaac) and `scripts/capture_audit_report.py` (the page
+  `docs/reports/r142_audits/report.html`: tables and inline SVG, no plotting library, since `lares-local` has no
+  matplotlib). Inside the 288 of 1,536 cases where JOINT is persistently slow, ORIENT minus TIME is +0.044
+  [-0.058, +0.146] (outside the cohort +0.042): no slow-case benefit. **The slow set churns**: more than half of JOINT's
+  slow cases leave the label under either arm, the time-only control included, and as many other cases enter it, so a
+  constant slow count says nothing about which cases are slow. ORIENT minus TIME in the upper minus the lower
+  inclination half of D-096's strata: +0.054 [-0.004, +0.112]. **Success by inclination quartile (edges 17 / 33 / 51
+  degrees): JOINT 0.90 / 0.75 / 0.34 / 0.17, TIME 0.94 / 0.84 / 0.36 / 0.15, ORIENT 0.96 / 0.86 / 0.45 / 0.18**: the
+  capture module helps up to moderate inclination and does not move the steepest quartile, which now carries most of
+  the rotated-reset loss. R-145 (does the nominal leader nominate the rotated leader) was rejected at triage: the answer
+  was already visible in R-142's block table. **Bite:** a cohort selected on one policy's failures in one process
+  shows large apparent "rescue" under any second policy; interpret only a contrast between two arms inside it.
 - **Adding a study (2026-11-03).** `scripts/run_full_evolution.py` dispatches `--study` through the `PEN_SPIN_STUDIES`
   registry (`PenSpinStudy`: name, config key, module, `run`, `freeze_extra`); the argparse choices, the
   `--freeze-manifests` loop and `main()` all read it, and `_study_block` holds the shared preamble (config block, override

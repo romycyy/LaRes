@@ -29,7 +29,7 @@
     "needs_gpu": false,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "The five-block paired interval upper bound is below +0.03. An interval spanning zero establishes no benefit. Missing matched labels or outcomes makes the audit inconclusive; the needed measurement is the archived matched full-episode outcome on JOINT-slow cases.",
   "cost_estimate": {
@@ -49,17 +49,124 @@
     "round": 3,
     "note": "This revised audit can distinguish hidden slow-case rescue from compensating new failures that D-097's marginal counts cannot settle, at 0 simulator episodes, 0 LLM calls and approximately 20 minutes. I accept the implementer's corrections: the registered archive-only driver/config, JOINT-only cohor"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-01T10:02:54",
+    "git_sha": "67c242d8944d1cd7d983a07e11f68a4a9d57cc99",
+    "dirty_worktree": false,
+    "log_dir": "logs/pen_spin/r143_capture_slow_turnover",
+    "finished_at": "2026-12-01T10:03:28"
+  },
+  "result": {
+    "metrics": {
+      "paired_success_difference": 0.04444444444444444,
+      "paired_success_difference_ci95_low": -0.05759854037625503,
+      "paired_success_difference_ci95_high": 0.1464874292651439,
+      "cohort_cases": 288,
+      "cases": 1536,
+      "orient_minus_time_outside_cohort": 0.04230769230769231,
+      "orient_minus_time_outside_cohort_low": 0.01046704490939862,
+      "orient_minus_time_outside_cohort_high": 0.074148339705986,
+      "block0_orient_minus_time_in_cohort": 0.1423611111111111,
+      "block1_orient_minus_time_in_cohort": 0.06597222222222222,
+      "block2_orient_minus_time_in_cohort": 0.06597222222222222,
+      "block3_orient_minus_time_in_cohort": 0.03125,
+      "block4_orient_minus_time_in_cohort": -0.08333333333333333,
+      "time_cohort_success_mean": 0.38888888888888895,
+      "time_left_slow_mean_cases": 165.6,
+      "time_left_slow_to_success_mean_cases": 112.0,
+      "time_entered_slow_mean_cases": 185.4,
+      "time_entered_slow_from_joint_success_mean_cases": 76.8,
+      "time_still_slow_mean_cases": 122.4,
+      "orient_cohort_success_mean": 0.4333333333333334,
+      "orient_left_slow_mean_cases": 176.0,
+      "orient_left_slow_to_success_mean_cases": 124.8,
+      "orient_entered_slow_mean_cases": 158.4,
+      "orient_entered_slow_from_joint_success_mean_cases": 53.2,
+      "orient_still_slow_mean_cases": 112.0
+    },
+    "controls": {
+      "simulation": "none",
+      "joint_persistent_slow_cases": 288,
+      "joint_rotation_success": 0.5384114583333334,
+      "time_slow_count_by_block": [
+        298,
+        327,
+        342,
+        293,
+        279
+      ],
+      "orient_slow_count_by_block": [
+        280,
+        316,
+        242,
+        221,
+        293
+      ],
+      "cohort_written_before_endpoints": true,
+      "blocks": 5,
+      "manifests": 12
+    },
+    "artifacts": [
+      "logs/pen_spin/r143_capture_slow_turnover/summary.json",
+      "logs/pen_spin/r143_capture_slow_turnover/cohort.json"
+    ],
+    "notes": "Registered: inside the 288 cases (of 1,536) whose archived JOINT rotated episode is persistently slow, ORIENT minus matched TIME sustained success per block, five blocks, t with 4 df: +0.044 [-0.058, +0.146]; block values +0.142, +0.066, +0.066, +0.031, -0.083. The interval contains both zero and the +0.03 threshold: inconclusive, no benefit established. Outside the cohort the same contrast is +0.042 [+0.010, +0.074], so the cohort shows no larger or smaller ORIENT-over-TIME effect than the rest. Descriptive (not tests): the persistent-slow set is not a fixed set of cases. Of JOINT's 288 slow cases, on average 166 are no longer slow under a TIME endpoint (112 succeed) and 176 under an ORIENT endpoint (125 succeed), while 185 (TIME) and 158 (ORIENT) other cases become slow, 77 and 53 of them from JOINT successes. Raw cohort success is 0.39 (TIME) and 0.43 (ORIENT) but this is not rescue: the cohort is selected on one noisy JOINT sample, and the time-only control leaves the cohort almost as often as ORIENT does. The roughly constant marginal slow count (JOINT 288, TIME mean 308, ORIENT mean 270) therefore hides a turnover of more than half the cohort that is common to both arms. Declared limits: block-level SE about 0.037, so +0.03 was establishable only near +0.10 or more; one archive; the cohort label uses R-142's rule (tail hit fraction at most 0.2, completed, centred). No simulation, no video (cells carry no renders). Run as registered through gpu run on the box's copy of the archive; the summary was then copied to the Mac."
+  },
+  "prediction_outcome": {
+    "metric": "paired_success_difference",
+    "before": null,
+    "after": 0.04444444444444444,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "inconclusive",
+      "confidence": 0.9,
+      "reasoning": "Stated before the advisor's analysis. The registered contrast inside the JOINT-persistent-slow cohort is +0.044 [-0.058, +0.146] over five blocks; the interval contains zero and the +0.03 threshold, so by the frozen rule it is inconclusive and establishes no slow-case benefit of ORIENT over TIME. The point estimate equals the contrast outside the cohort (+0.042), so there is no sign the cohort is special. The useful finding is descriptive: more than half the cohort leaves the slow label under either arm, including the time-only control, and a similar number of other cases enters, so the slow set is a churned population rather than a fixed set of hard resets; the hypothesis's premise (hidden turnover) is true, but the turnover is not orientation-specific and is partly selection on a noisy JOINT sample.",
+      "cited_artifacts": [],
+      "next_experiment": "Do not launch a slow-case capture study on this evidence. If the slow mode is pursued, first measure its A/A turnover (two JOINT processes on the same cases) so perturbation-induced turnover can be separated from process noise; that needs simulation and a new agreed protocol.",
+      "recorded_at": "2026-12-01T10:03:30",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "inconclusive",
+      "confidence": 0.99,
+      "reasoning": "Against the named matched TIME control, ORIENT's paired_success_difference within the JOINT-persistent-slow cohort was +0.0444, with a 95% interval of [-0.0576, +0.1465] [logs/pen_spin/r143_capture_slow_turnover/summary.json]. The interval includes both zero and the registered +0.03 threshold, so it establishes no benefit and neither supports nor refutes the predicted magnitude [logs/pen_spin/r143_capture_slow_turnover/summary.json]. Descriptively, an average of 165.6 cohort cases left persistent-slow under TIME and 176.0 under ORIENT, while 185.4 and 158.4 other cases respectively entered it [logs/pen_spin/r143_capture_slow_turnover/summary.json]. This documents turnover under both arms, but the raw exits do not establish orientation-specific rescue in the JOINT-selected cohort [logs/pen_spin/r143_capture_slow_turnover/summary.json].",
+      "cited_artifacts": [
+        "logs/pen_spin/r143_capture_slow_turnover/summary.json"
+      ],
+      "next_experiment": "none",
+      "recorded_at": "2026-12-01T10:03:54",
+      "call_id": "call_00350"
+    }
+  ],
+  "decision_id": "D-098",
   "history": [
     {
       "at": "2026-12-01T10:01:12",
       "from": "proposed",
       "to": "approved",
       "note": "triage round 3: both say approve"
+    },
+    {
+      "at": "2026-12-01T10:02:54",
+      "from": "approved",
+      "to": "running",
+      "note": "git 67c242d894"
+    },
+    {
+      "at": "2026-12-01T10:03:28",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-01T10:04:02",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-098: inconclusive"
     }
   ],
   "created_at": "2026-12-01T09:56:08",

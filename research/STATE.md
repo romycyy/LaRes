@@ -1,6 +1,6 @@
 # Research state
 
-_Generated 2026-12-01T10:01:15 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
+_Generated 2026-12-01T10:05:11 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
 
 ## Direction
 
@@ -11,18 +11,15 @@ Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Mak
 | escalated | 0 |
 | analysed | 0 |
 | running | 0 |
-| approved | 2 |
+| approved | 0 |
 | proposed | 0 |
 | deferred | 30 |
-| decided | 97 |
+| decided | 99 |
 | rejected | 16 |
 
 ## Needs attention
 
-- **R-143** [approved] 1. Audit hidden turnover in persistent-slow failures
-  - `python scripts/research.py start R-143` then run its command
-- **R-144** [approved] 2. Locate orientation-specific benefit along physical inclination
-  - `python scripts/research.py start R-144` then run its command
+- Nothing open. Next: `python scripts/research.py propose` (uses the direction above), then `triage`.
 
 ## Deferred (right idea, not now; `triage R-xxx` re-opens one)
 
@@ -59,6 +56,12 @@ Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Mak
 
 ## Last 5 decisions
 
+- D-099 · R-144 · **inconclusive** · 2026-12-01
+  Archive-only audit of R-142's rotated cells (capture_archive_audit.py, --study capture_inclination_benefit). ORIENT minus TIME in the upper minus the lower inclination half of D-096's rotation strata is +0.054 [-0.004, +0.112] over five blocks (registered +0.04): suggested in four of five blocks, not established. Descriptively, by inclination quartile JOINT scores 0.90 / 0.75 / 0.34 / 0.17, TIME 0.94 / 0.84 / 0.36 / 0.15 and ORIENT 0.96 / 0.86 / 0.45 / 0.18: the time-only schedule helps at low and moderate inclination, ORIENT adds its gain in the third quartile, and neither arm moves the steepest quartile (above about 51 degrees), which now carries most of the rotated-reset loss.
+  Next: The remaining rotated-reset weakness is concentrated in the steepest inclination quartile, which this capture family did not move. That is the evidence a V2-style question would need, but V2's registered opening condition (both arms failed) is not met and a new teacher is not approved; leave the choice to the user.
+- D-098 · R-143 · **inconclusive** · 2026-12-01
+  Archive-only audit of R-142's rotated cells (capture_archive_audit.py, --study capture_slow_turnover). Inside the 288 of 1,536 cases whose frozen-JOINT episode is persistently slow, ORIENT minus matched TIME is +0.044 [-0.058, +0.146] over five blocks (registered +0.03): no slow-case benefit established, and the same contrast outside the cohort is +0.042. Descriptively the slow set churns: more than half of JOINT's slow cases are no longer slow under either arm, the time-only control included, and a similar number of other cases become slow, so a constant slow count hides turnover that is not orientation-specific and is partly selection on one noisy JOINT sample.
+  Next: Do not launch a slow-case capture study on this evidence. If the slow mode is pursued, first measure its A/A turnover (two JOINT processes on the same cases) so perturbation-induced turnover can be separated from process noise; that needs simulation and a new agreed protocol.
 - D-097 · R-142 · **inconclusive** · 2026-12-01
   V1 capture module around frozen JOINT (capture_module.py, --study capture_orientation): six joint synergies acting in steps 0-59, trained by shared-placement antithetic ARS in five paired blocks, TIME (time-only) against ORIENT (reads the signed transverse reset axis). Zero coefficients reproduce JOINT exactly and all six synergies passed the unit-pulse authority gate before training. On 12 fresh rotation-only 1.5x manifests ORIENT minus JOINT is +0.075 [+0.048, +0.102] (all five blocks positive): direction established, the registered +0.05 magnitude not established. ORIENT minus matched TIME +0.043 [+0.015, +0.071] (Holm p 0.027), so the benefit is orientation-specific; TIME minus JOINT +0.032 [+0.001, +0.064]. On 24 fresh nominal manifests both arms are non-inferior and descriptively better (JOINT 0.787, TIME 0.830, ORIENT 0.876). Rotated-reset success: JOINT 0.538, TIME 0.571, ORIENT 0.613, so capture closes about a quarter of the rotation loss. Five of five ORIENT endpoints meet the candidate rule; none is adopted or installed. V2 does not open: its condition (both arms failed despite authority) is not met.
   Next: Do not open V2: its condition (both arms failed despite authority) is not met. Produce the decided-study report rerendering the fixed V0 cases with JOINT, TIME and ORIENT endpoints. No endpoint is installed. A natural follow-up is whether the remaining rotated-reset failures (persistent slow about 280 of 1,536, unchanged by capture) need a different mechanism than early capture, and whether the nominal gain replicates as a registered superiority test.
@@ -68,12 +71,6 @@ Continue Stage-3 Shadow Hand axial-rolling research from frozen R-121 JOINT. Mak
 - D-095 · R-137 · **inconclusive** · 2026-11-23
   Prospective follow-up to D-094: frozen JOINT, PPO and D-072 on four fresh manifests under reset conditions that scale the rotation draws and the position / joint draws separately. Confirmatory: JOINT tilt-only 1.5x minus JOINT position-only 1.5x on 512 identical cases -0.139 [-0.189, -0.089]; the direction is established, the registered -0.15 is not (inconclusive). Against nominal (0.777) JOINT loses 0.225 under tilt-only, 0.086 under position-only and 0.316 under both; PPO loses 0.105 and D-072 0.104 under tilt-only. The wide-reset weakness is mostly an initial-orientation effect, larger for JOINT than for the expert.
   Next: The wide-reset weakness is mostly an initial-orientation effect, shared in part by the expert. Improving it is a capture-authority question (early drops before the module acts), outside what ARS continuation, mixtures or module edits changed in this direction: a new direction for the user.
-- D-094 · R-135 · **inconclusive** · 2026-11-23
-  Archive-only audit of the frozen JOINT controller at 1.5x resets by reconstructed initial geometry. Registered: standardized highest-minus-lowest transverse-displacement quartile success -0.056 [-0.177, +0.064] on R-129's 512 cases (inconclusive against -0.15); separate replication on R-133's 1,536 cases -0.172 [-0.239, -0.105]. Descriptive and identical in both archives: success falls with the pen's initial tilt, 0.81 / 0.59 / 0.38 / 0.16 and 0.82 / 0.53 / 0.33 / 0.18 across tilt quartiles, while axial displacement is flat; the wide-reset weakness of D-089 is mostly an initial-orientation effect (unregistered; needs a prospective test). No episode was run.
-  Next: The wide-reset weakness looks like an initial-orientation effect; that is a new mechanism to test prospectively (for example frozen JOINT on resets that scale tilt and position separately) and, if it holds, a capture-authority question beyond this direction's scope. Hand the choice of direction back to the user.
-- D-093 · R-134 · **refuted** · 2026-11-23
-  Archive-only audit of R-128's stage-B cells: among re-captured episodes the rolling-step fraction rises across the end of recovery support by 0.166 / 0.321 / 0.186 / 0.092 / 0.313 in lineages 0-4; the weak lineage 2 minus the mean of the others is -0.037 [-0.064, -0.011] against a predicted +0.10: refuted. All five stage-B modules have long ramp-outs and stroke multipliers near 1, so lineage 2 is not distinctive at that stage. No episode was run.
-  Next: Do not pursue support-release explanations of the Q1 variance. Run the already approved R-135 archive audit, then let the loop's exhaustion rule return the decision to the user.
 
 ## Last 5 triage rounds (full log: `research/triage.jsonl`)
 

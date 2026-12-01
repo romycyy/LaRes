@@ -1,0 +1,7718 @@
+{
+ "rule": "D-096: equal-count total-rotation strata over the pooled cases, each split at its median inclination; strata weighted equally",
+ "cases": 1536,
+ "strata": [
+  {
+   "stratum": 0,
+   "cases": 512,
+   "upper_cases": 256,
+   "rotation_range_rad": [
+    0.05552071808938423,
+    0.7529229237219291
+   ],
+   "median_inclination_rad": 0.3058880071446377
+  },
+  {
+   "stratum": 1,
+   "cases": 512,
+   "upper_cases": 256,
+   "rotation_range_rad": [
+    0.7531566598543741,
+    1.081812860350265
+   ],
+   "median_inclination_rad": 0.6516424445737047
+  },
+  {
+   "stratum": 2,
+   "cases": 512,
+   "upper_cases": 256,
+   "rotation_range_rad": [
+    1.0818449787133977,
+    1.6073330097987282
+   ],
+   "median_inclination_rad": 0.9378931141974778
+  }
+ ],
+ "assignment": [
+  {
+   "task_hash": "23b9fdd69bc8af99",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "2d287c1c79819bdf",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0a15719bc8563c24",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "fc18849281135ced",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "83a3659d5889cb61",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "52423091456cf202",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "cf2f461c85096936",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "6de7a0e90f97ca70",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9bdb055325ea9158",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1f206e01be704ee3",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "ff7e3dd18c03ef41",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d5ab9ab3640b374c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "a28caa778a67c641",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c802fa743340990b",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "24dd10b405583ec3",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "a071f224e707e940",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ef7d587db1393cc4",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "78cd52ed347d3f6f",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "4e1802e8b1e0ba63",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "175ba4f48ef8b358",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "18d4564b6cd2833a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9ffcd427396580bb",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "14ebb9bdbc72dbbe",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "9795d85793b6fb69",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "bc10e964d082531a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ae02b35f31be7a63",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ddd83803cba821b2",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "dd5d3fdaadce9233",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "3b227254930cabd6",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f9316a618bc45a89",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "1f07fa5b1d39f86b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "fe856266773725e4",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "b9cab2d9f7fa96e9",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "7b8aa8234462b741",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "e2bf6cd6db7ce3d5",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "fb01370af7c98c1b",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "141c8fbc22fad2ef",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d22410123abafc65",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d9814d32452ef258",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "bc64b325844987b5",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0c3fe7f9eed568fa",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "6b4d69a6df03b11a",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3a94dbdc9b5196c4",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "81fb0f9a9fd26fad",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a9f5dda5ccf513e5",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "4e234b1038945259",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "c5cca4a10bb06992",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "865cf33e8f715b6e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e99ce06ae6ce31d5",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a61ec7c72b246231",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "16c0c8591badd14d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "861d8b1c8cd1ad31",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "f8769440a7f67692",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "573e72faacf0a94a",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ad960d2991f92808",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "c4ed5a2f223012b7",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a05cd1ed89e2b94f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "050ef82c75ac8ac9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "be53713fd3d83afb",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "149ff9109570d282",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d17def215a36dc8f",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "dcd5911bdb8030a6",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3846c733cca5e0cc",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "a8aaa43403e8d444",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "80c9923e1ab8b512",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2c1400a45437cbb8",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "10705d776766271c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "460982cbb8501899",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "cad1a67ea90a76f6",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0fedf3c04f784b76",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "812e798303d7533e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "51f6510b26c7d145",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "788367410d3a40dd",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9a8cba62cdc05f5b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "c0d4f3b21f1d457a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "cc065d00f00fd218",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "4214c668473eb30c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "cdf1c27dcffe9c42",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "704da64209a473d6",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1c96c57b227e9302",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "5a6cd932dbf5d9d0",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6a0ab2ecfe6d48f9",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "d298fc326edd7bae",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "37e7b292796f3d39",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "cda2db3d6657592e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "3fc7c167da38a698",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "5a0958c2979ba56d",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "51f50cb910e4a60a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2eef4fe2f1f3ae2a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "4b34bc57a92741b5",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "90265da533c38823",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "fd4e20be6ff7b26b",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "b36129d8697f2625",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "79310ca53c2b4823",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "67dc9b81eb88db4a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "d90cd323d58d0206",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "54825b41f7322217",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "538c645bf12904e0",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8cfc4ea95d413d3a",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c10111bef205cac5",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "16633d13505046dd",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d2c191f7ea43bb0e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "0393e6a7cef1bd79",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "232aca652e697e66",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "aea89c26f39e1e2b",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "2f554814a2707f94",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "46b48e352b0b3fa2",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3fe1006d1661889a",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d1a4affb0b0cd3f6",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "cabc89b2de573857",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "4ba769240d6a35ea",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9a65bc45d119c9dc",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "c5da0a6e73864d0b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "83fd5b2898d1ff5b",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "874ab4c1ff1c0b35",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b497b51545476ac1",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "5294ea917eae5137",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c1e1a6fe77d2cc6d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "0c0b136cdfcabceb",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "3bb5873b4af27ad5",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a3a7fe47ff9f65e6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "479edd805341f87d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "319edddd5b8d25b0",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "df16bea9dfd98909",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a90be1bff21b06bb",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0b7f14f635fdb603",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "323d2e03a2dd0407",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "abb8d7fdd47cec05",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "84856f0694698354",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0e5646a628ba04c3",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "a829561a6312c8b5",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d85153a2cdb02dba",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "225bd47897f559c1",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ae0714a41db5f78d",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0c38e1c9455836e0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "8800e94f39aee377",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "626e14d0de5384d5",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ff0956c6e7cc38be",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6d35aa16980b8602",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3e35d4e05c69dca6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "71721d62868d6379",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "dfa24932dad79cf2",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2fb9330e04508213",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "08d267927acafb02",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "34308b7ea9101c2c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "eb9277519130bd69",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "fb91551c41663c82",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "8fbf89f557b5edbe",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "79f8416cf986ceaf",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "02640dd6b4c8b548",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f250881b5d5922e9",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9851c0ba95fed184",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c3ed5df9419091f0",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3524284f421c36ff",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "7da2c496ba0d83e7",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "d226ddb0319338a5",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "4152ef69c7cd4cfd",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "ced8f1a7de92b9f0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "029361eaa40bec0c",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "752477d86d9b8fb4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "3bf519e785525137",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "160d1a30c0a45910",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ed3895e5d2c972b2",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "20747c5439bc4caa",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "62a2b84b440f70e3",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "53a3460f475cdf73",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "9b0f3d8375f8d9e5",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "82a0e0aed339ac02",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "97cd29a3116b9d17",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "70943ef249cf66b3",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e5ffd8ee5ee361e4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "9efe92586c946a37",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "216b9ac4af95a08f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "8310935cadf03fff",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "0139a31012053a05",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "5fd067a73976caba",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1f0ff7fc2f1d0328",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "8454c7709fd90002",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "dfa699afe27f0de2",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f44791b086e173d2",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "446d1e39705d4b48",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "748be945093028fa",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "c80b6617aae124cb",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "2d5bde0dd87f3aec",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "2b5fc3dfaac27a74",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9c8b36e56c4125a9",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "3103268ee374b7c3",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "dec284391263d2c5",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9bf17e748d95ba71",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "992a09bcc15b97e4",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9c99cd43752670a9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "caecdbf7688839ae",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "be260bbcbde21bd7",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c6c718ce59a6c050",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "85ee8f22b650bb1c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "95a03b487ee8c16c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f47dd202fa78ad41",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3477003292cc3b59",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "91530464320c9321",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6816b93699709219",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "fba039b447f16187",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "5a26db585e23d986",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "0322cda779d5c0fc",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1d7b190c74f6096f",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "6bcbda90b0268003",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "373f5c0df964cc47",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "47bfda3e8f010213",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c6950d07811a16e9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "0ecdae60d7e4a62f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "9e91218151f48bed",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "27cc51e956e35afe",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f42ba5b4b37f9c85",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "14cb3693bd679d0a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "c5a01f62d1fea2f8",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "9f72f9337d249e7a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "48bcd4ce2d60a575",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "ecee0fc139a58921",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d01ee147931980da",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "d876f511387a58e1",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "d65451d47d7f7a19",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "4c25a1282c59cef1",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "cc19c6b4b69f57e9",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c0f22100cff31b58",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "3141662ddc7cf46c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "30a829992b854050",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f66743528142279e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "48f21faaffc11a45",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "911134fe5b97a351",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "473c0f28b06e48e0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "cd07cfff8c122bfd",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "85068919e73821dd",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b829ca3d22f878f8",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b871c0e7a8d00ad7",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1f3f24a7612a9a69",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0f59281320f3b2b6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "29e862f85123bfa0",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f450ea1597d78dda",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "99cee7c75f91a590",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "5ab24bdc661ff121",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1177a5e49e173cc9",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "64dcb575595f1f91",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9215c7c470ad558f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "ccc2a71f628e8d4e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "23250bf0ea77ae0e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "56d04293b3aa4fae",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "eba4832ddf748850",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "26015adb322f3f29",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "ea25ef8c50d05376",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "97eb1a2a81fbac7a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "6c095fa45fd12280",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "27429c788041df34",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "c5e96538a936ed58",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0afc6e91f37a8338",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d79657875d59c6eb",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1ddcdf91831754a9",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "60336369aeea4a4e",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "528c669c52b42c3f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "3a2b3a1b43e257e1",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "04fcd305a2d6260a",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6ea7d89c7c2eccd1",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "311b972a80240f4b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "2ab4d35d1604ac75",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f1a90ac36dc7c071",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "002bce6939a9ade9",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "5c1b2791f736f891",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "762ad6d928da96f2",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "77f9e8a3e9e78e93",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "733eb22a5dcecb27",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "38f8573e2e178e8c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "a2929512f34fcb95",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e5c3ae03185f9451",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "79365280ad3266ff",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0c43d3405b3e9e39",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "4e2b2cc80bc93602",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "3e97610d241b1074",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "7b6a6eb173efeddf",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0ae5298330bfaca7",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "cb3fc3904d3d8b93",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "00769c2019eed28e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "1bf2e7029a22e98c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "25f5c3ddb920c8f8",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "8c5fd8aa1d20a4ec",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e3c782609f81cd1a",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6299575d21da5775",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "d71a5cb8f0bdd928",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "3fe0b2ae7e22b495",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "7d7bfe3a64791f07",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "803f2b5027e1cb27",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "e43f42082f56bcee",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "e6c4f3762d6ace88",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "d1fe11abc6b7a463",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "5a401182528b40c7",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "98a4e05109a2bd2f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "dc652ee756f1f791",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "0329a532b6268fd0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "8983710fb1e2b5a9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1e958d84ad376ea0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e17a2a8982e808a1",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1f712e034801bb9c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "a5630cbaf111aa81",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "992924f927eedb26",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "2aebc3c24be336f3",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "538749dd5bfe90bf",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "47c249d550867014",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c950b4ebcddf88c6",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "15279d78fa27bb27",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "9276227fcbe68de5",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "4bbbc473d433c919",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "83771d2ad083a339",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "d38aedcc38e32611",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "04375a60912c9e40",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "715b1bc29a633529",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "546091b274f8b951",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "028ff4d7b82dbd90",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "fa6d761e8a0b40aa",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "845eecfe96f4c3bf",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "4605ef4623bce148",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a82925179183f888",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "415785e21d41c421",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "900da5d4c6394952",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1225a207889144b5",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "7a793cfff383dfd4",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "09ac903fa285a4ee",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "39e7f72592dca768",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d412195186ff4559",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6813852dc05af784",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "69a15064ad983304",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c1312c7e3c3fcb8c",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "82cec0829b9cab1d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "22add57e0adc76e0",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f0ba3fc8dc7a49df",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0e01010c21d35fa6",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "bf5be45f34726cde",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "1421dcca1aedbf0c",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1b945239e805f789",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "38a36a5f8a797e25",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "fdbbcd89d95f488f",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "5d02ea71ee30605b",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "050ebd355e313a40",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0ecb111f6e5be732",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "6f74a9c75cc679ff",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0d1a1ac4330ec6a7",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "10b7789aeb15b986",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "a8bc2d50a4822ec8",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "15804c832ca9b6c2",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "7f564ca5ed563c2f",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0365fd3a991418ef",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "f3c4a47d37f6bb5d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a7b17d57b58a93ca",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "e0d2842579d270c8",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "565a02c9e02350fb",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a08a041a7e550ce5",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "38c85b5fb8f1f56f",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "3925b539b83f033f",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "e18d03fc4a6c0ad8",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9d4fedce20766576",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "5022e870b0386b4f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "4d53cb08a515dee6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "006d00638b782db6",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "90707266931f6ab0",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f5864d990c29bbe6",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "283bd620b5b8fbd3",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "35b524329c532e41",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1c6fb5f787093c55",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "a3b6bbc3275dddd2",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "6d765605fd094267",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "03114fa4546c9004",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "03efb04fd21d2b23",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "c5e7a872bcbf54a0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a4f202a3396fd9d8",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "667e46de04755dc1",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "2fec6893474d814b",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "33afe10d360c0303",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "9dbcb65e79b668af",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "0620cff0d55e0328",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "5266d8282a79c752",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "fdfa7075a027ce69",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "8dea614d4ffcbc2a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b9c266e491ec3cf5",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "e7a4b88f4c009f94",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "5d389a677a03ebc5",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "25dd8eb6700abc6e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9532fd8a431ed2fc",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "62b88d31d6c8d5c2",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2517ba059eb07bf3",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1cc999a18e162444",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "9db30746aa3669ca",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1bfb9a281042ae6b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "49ce6e13103fa669",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "275e13484349fae5",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "edd654bb2bded8bb",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "1ef8761973eb834e",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "67bf5068a492e995",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "41a0c31bf2292d10",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f43bb51ee6587a15",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6d88a90ba4e62aa5",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "beec1a94b274130d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b7819ad569d88b4e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "5ce9a2621d7cf7d0",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "12346b6b07fbbbd3",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "32b46c4e52caafc4",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "577f72217890e93e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "757110b705aa8cd5",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "982569d32f4aa282",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "b6926fc72ce4e84a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "53b0797e47bc374d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a5caf36e307a7b45",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "c58f109ddc1db60d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "58861869e1a91168",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2bf2344c8431e315",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "09f042447085c78e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ca0f45eccb4e2669",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "098335b2772a95aa",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "0fdb07344a0b20fe",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c7ea398c96ce4d8f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e7f594315823e3e3",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f849a36396283aa1",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "5d2671dd54d16e7a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1dd3cd485ac827e3",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e9cb7792cc14b710",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "4125ea2bb2ba849b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "8c98143b4c1ee556",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "68a7384f5c5e031b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d7bb4504e9ce049e",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b5aa1a8df0c7a87b",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "643fc2a25a58575d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6b73731778fe2ce5",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "31322e67c2b636cb",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "a28ab8e9eac19501",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "34d55cfe3e105b38",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "ef7b36fca0a81dc9",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9c42753cbcec11d5",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "da4b6db1b719d312",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "be95b04f951edd1f",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "df6fd3586b5fc66d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "d8b134766e022c3d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "aa76e1dfa9cb0323",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "15484b762dbd1e51",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "46b1b81b1bdc4df1",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "1c552d449fea959e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "744ee22065a1a3f7",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "c742b3853324071e",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "d1b4fa32f6f91a7f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "36d01d1705153788",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "d3c414ad3fd84378",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "115c07157d01643f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "c663568dc0644f86",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "c45700106046ca0c",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "30553d61bccbf554",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "1065ad2fb9e41838",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f6c2d1c567b12ae4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "87e25d896e6f361b",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d4f752cf0c499ff3",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "91c9da54f7312c3f",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "3cb78d522ceaf2d7",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6d124cfe28cfbebd",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "7be711989735af89",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "160ff6f2b04f69ea",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "61683a66684a1679",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b92476fe77407784",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "83f776577d289062",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2faaf500f30f5707",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "27d73447b5e90f87",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "bd7c64792ab5ed06",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a030ec330cad5bdf",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6ad7f320b39c2b5d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "d8bda1714f370e8d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9dcd27f19c5b3327",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "195006313d703fa6",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "08a30307a8f5bf96",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "14c9eaf2a3b1d5c0",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "df9dfee1bd5cbb0b",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "8971e13524ec2f15",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "82c631f60acff88d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "4f95e3cb8d70351e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "8149983a877d51e3",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8153fe352fce0839",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "b40bc16e178eb444",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "fd49b839ba32e4fd",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e40463f12be92527",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b9e3478af8b880c0",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "2ee5bc10b61d700c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "7a3ea2edb6948c8e",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "0b89405e8a26e858",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3797db143753028d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "bca5299719a49ec1",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c23be6eaf9835500",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "803b2c484f0567e0",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e888c79de5f7c3a9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "9af80f56024672ae",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b659d7d4f9ad5d80",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "2353efccb4e11c3d",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c34ea53994ce4410",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "ac5f9b482947363b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "20887fb316b9ea41",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "d2598a4e6c3ea499",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e2c0b45fa6d62cc6",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "140e62f1a8110571",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "239e7c63bf440732",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "25a0601cd638bdce",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "1ec7c1e5ebd648b4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "f89447a4bdef4ec2",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "318429e3bd0b399e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "020c5a86add91d12",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "9d428ef12d41c6f3",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "7994da3bf0947319",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "edf30dd002beeba6",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8f17375172c37d31",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "537ce9a85b3b8af9",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "240a56b180d7d47d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "db9cfb8fb12303be",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a011e2f5c63bcd13",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a3a959076ebc9558",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "51cd7a586509391d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "28eff72722988a5a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "84e126c899069902",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "402e3b5ff2ae5c85",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "769f1f1e9be97a49",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "04c384465de4d077",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "89602b109970a6bf",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "3f6cbf24f23946a8",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1876f1c3c1633263",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "dc98922628dcfdb5",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "fd4c68988a3077d9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "7e20a69957f081ba",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "915cd9e421436c8a",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "defc6ba51fa6f404",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "157888a0244c59b4",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "290ff9f50dbe824f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "ee9002665fa74049",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "c6b17ac9bf4cc96f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "2fa88ca2575b0838",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "6c31125b4728b418",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "70f1acf8b55b6fa5",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "6358571bf8f75fe2",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "702e4358c3ec34e1",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "5c081f7679e308db",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "2f0e58ff9a8bba1d",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "fc3f94540d609a58",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d7a7ad215dd6f10c",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "db42fa7971366e2f",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "a475276a6e542276",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "9e24ae678c64c873",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "7d445fe3cc535454",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "5cd1c2b08544ac2d",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "58400c36cc669a38",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0de6e04a3928850b",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "fd403d6fda2bca38",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1b4e1b443c86e304",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "72baff5fe72e8e79",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "025bbb0705b7bb79",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "648a58e509a3b93f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "51af40d0413a9207",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "8a3c8548f719aea5",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "187c706c61f5fabd",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "282863ee9ad238cf",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "5b1ae90f12af6723",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f67c0dfb733aaab6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b62c000d79e21d41",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "2031dae657ddbabf",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c595a0f1f4ba64b7",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "6d5f7bb0212022db",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9693269786c9bcc9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "72e55bd4ad2e3826",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "fad7de2652c8e732",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "c433023bfa405ac3",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2216234ab0078ad5",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6ba733923157ae8a",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "490983a1e602625c",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "540df286c02680e1",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "91132b9d8aeb2120",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "59bbadad3a71d70b",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "75c6405907deb8d5",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f1aa7c8557c1e923",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "120eefc3a7fd3db1",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9c3aa08c3a9d766c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c8ff71bea939ab04",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "878565ab2c6db9a8",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "6e93d0614ff6f3ff",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9938cc2146b31d77",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "1702cbbb45bf4e2f",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "7d0b0188acc08d18",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9be57509b2390b76",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "1e22f8c1018cf543",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "c5e1d24cc3d07f7a",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "f7d1051322894a20",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "72bda8903465ff97",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "11f2cb7674ecb65c",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "3e2778673cb1e2c9",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ce98decb270733f2",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f556769360131da7",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "75efda0faa745298",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0746acaad4c09dbc",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "510d610b369748f7",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "8f5803d891cd000e",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b0de45ea9b6bc10a",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "ebce25c4df4f1078",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "1036f6bb763fba2d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "cdce275a5c5c05d3",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "33ba8d68cb60c17d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "154cdb15a64ffb57",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "e0a30b119bb6003a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "b151907eb9d505e1",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "7a74385d34f35b90",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "e77abf509f0a7c3c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "24b74842bea774f4",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ecca16e1090af206",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b211a6e3b62cee28",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "af358149d69aba2d",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "24904213ec9b18d0",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "5c1bd7ac848a43ac",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "a384c4758ab09beb",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "7190dce588dab9a8",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "7f0f31dab3db50fb",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9b59c81181f7a533",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "5c7863647b5dfe0b",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "374504befa803718",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "7d9a69f3e3f79853",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "986b0a45733f739f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "5394675e89e9a9f7",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "a2933221f66cb940",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e93aaa11e8aed887",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0653b89c03c0ae58",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "101e49af7d45eccf",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "89be0c3d67b32329",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "593baee5e3972744",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b9e285e96f95f956",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "0d96b0ba63641e11",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "213bff0af65e1d8c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "82fc42b399baae76",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "85a0b6eaaefe61c2",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c822515f1e069a60",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "4ed78cdb147f8e61",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "07d7d22053657707",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "a6de1fbc125d82c8",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9013a20b867c27f5",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "a7f449d9b5493bc7",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "516e4362158aeece",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "61eb7403f703c36b",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e94b9b659857ef0d",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "23e5cfc78bad19b3",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f99af9c384f9443b",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "e943f2c01cc7f41a",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "45a56bb1146201e5",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "af8e5b0a03c054e1",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "fb6b69d897faca03",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "6c3cb19b50326910",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "3664d1b447fbc4d7",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d050309c7e7aa9ff",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "492165647aca4ffd",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "139bb6b6980e3ab4",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "385030e5f435a19c",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "55f3aa87dcf33d7f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "7006a02aa14c039d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "ea151dcea32dcd0c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "e51bef717b41f5dc",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "14ca37ffaef959f1",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f3d6d6a79e7b12b3",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ee636977cc2d17d8",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "087ddbda5cb579ef",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "93bc4f9cf62e37c8",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "253e34d516d9e78b",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "f08a59cfbe25f246",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "91415708ff5fd864",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f7f521d8b70fc279",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "1b381de13dcf8a4f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "6e5b453f0cd4ac76",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b15e9fed2f5e4241",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0ab10208ba472d75",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "2b516d6b7bf1ce0a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "67a80f31a19c4ca5",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "7d1f2dbc8d898899",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f33b252cd7e80153",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "554e08556406e04b",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "609e5060f8d521d8",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "51cfeaa48470783c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6aa545dadce36835",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "cc9a3336e31f7a02",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "88d6921b4f44d8e0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "9d94edaf29a334e9",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "25cb682517f8b069",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1f18597f827c54ca",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b3bf38a16e607066",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "a0b074d72b11d2c0",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "99689ab8413a1fbc",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "fd1457d088e0aeff",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "73705badaf2decbb",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "57714b309174c3d0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "8d1c4c7a6345eaef",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "95c06275b313e3fd",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "7aea2364c260a547",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ce15af02f57b612d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "cb89a9d0cc7ae066",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "bb100d98f25729ec",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "bcd74b08ef738b48",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "35b76673523dd40f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9f779de2f306b136",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "118730523ad3cbb1",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "043baf0009904a6e",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "e8f7502f53bffb0b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "38c410d7feb6ba34",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a8aae78a5ff445a5",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "c45d9fdbe40d4df9",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "bfa8359fcb5e24d6",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "574367e5401e9f2f",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "74fc6095fbe0e990",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "66f791a653a531f5",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2b106f90f43e1ee0",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "67a15f7e20d4009b",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "49c14ca4f6657f91",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "b5eccf9ff8b11b85",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ad6d050934e76711",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "b90165f104292e3b",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "428eb78e75c3f79a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d4c321d85f52bb8d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "9aeb8e1f35edac87",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "19daabe0ab1af9ec",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "2764518f558ae0bc",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d9af3a097095674e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "4a6a73d78f1f03bd",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c353296c362f3717",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "820689b75e7626ae",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "54c1af4570915ad0",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3ce85994fa5253b4",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b70c3d631feafaa7",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "64f2fb0dd42b1c28",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d9c5eb77c3096416",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "36746d2238ebefbb",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "94dba391c5fb4519",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0dda1c05f90f9525",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ccb4e1edfae89cbc",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c31f4f45743bdf1c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "af620c7ef3ace47d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "3f6cbb6244fedac9",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "2001c21d88cd20b6",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "020796b907f265b3",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "fe48db7aad3aca7e",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "08a7587b66508fa7",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a858f993eda91209",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "128620f118845cea",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "9aa8eb60f8ff36a8",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "f51a9a2e2e0777d0",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b257dddad2d4544b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "cf8fce2a3ca2bb42",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "04c8b6d48593a52d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "dd02623a0819ad8f",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "383d2201b05aa888",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "8e6e4a58af141aba",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "ccfe8650abde6e54",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "f6b0429b7d6bc8ca",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "636a5d87298fde3c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e87dd049140dcba7",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f6fc4923a7106b6d",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c79d1a759fac8a1a",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "99de9794c3a5bbf1",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "84a482df2578ed75",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "7860ba01cc8f75eb",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3a1004621f49b18b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "df2f2528402699ba",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "cb6082e1f7291739",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "e3be8a599d42c950",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "819bcc02e76d643e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "8feb9c78db5950e7",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b9981a71725e69d9",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "caa26ba64e7cc9af",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "251d06a1d77affb1",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1e0569173db6045d",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9da810648ea294bc",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a8c69784a2f08073",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "7f8fe14991ad5881",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d54aabd8725ce840",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "401276aa6d860d24",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "48998cd45c22bcaf",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d898e3240231a13c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "662cfc88527e25ad",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "f1322b30a6941333",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "8d2e58881a454c64",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "7a3e546b9c0cdb20",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "b9226de5d315eead",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e59d5741e2bdff77",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "8c0699159f421b5a",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "28de8570367bf3b5",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "730633b6a66d7c31",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "8860ee049587a8cd",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "d1500af473e02e37",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6f67fabeba5477d4",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a4ebd12772f065aa",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "e23beec2e049559d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "3972d76ab5421c5b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "b3a01118bf1bf101",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "28f899d71d555426",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "33ec27394c1faeff",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "eaaa244d13c14114",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "20aa0c4e1a678476",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "af11ec1ef71a038d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "97838d6a0021513d",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "37770acca14cd447",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ea357bf20d13ae5f",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "393afaf8f193b08a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "becdb78a73ba786f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "26c5fbdc34499e1b",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ab49e2f4c8ac4ed2",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b7dec517c13b2ddf",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "07a4c832c279ca77",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "011331ae6c80b535",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "65f6dfff4cc3b1af",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "e98d2881e8b32338",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "366d9b68ef056cc6",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "dea337dd80c9047c",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3bf68ffab0863dc3",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c335a2eefd0fd92b",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "3dcd72f723fcae83",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9f06a95b004324ab",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "1a960703d848b6f1",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "068fffd51900b957",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "218cbf7483196d15",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0fcc772d54666d60",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "fcb7ab9d71bee726",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "87f9ccffcd3a0c7f",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c38f7f6e40310084",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "05c47029c0536db5",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "051ac71d4c17a40e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "a7fd1c703822f2b6",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "f95ae962b6aec00c",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "8f503a0c83c5e09d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "169c9e2ba5ad7938",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "7198cc1f5c9d2507",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "a6f42dea7f342dca",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "a83e14fd5ae58317",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f14ba86a12c1e3bf",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b7a44ac3073398c8",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1bbedbf480c754dd",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "1ea36297961f2f9d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9500a404804b8cae",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "46be981ed43da865",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "76bde660107382f8",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6149298b35aefa13",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "791ea675c9a9c50d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "164f0c3fe3f7fe14",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "27a93adc6de9430f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "7311c30048d9dd36",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e14c3f09220166f6",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9bdc9c6fc43296e2",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "544a2da93363f23a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "6ff37e1b20180805",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b7b8df3ce3eebacf",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d3dbe11de76d179f",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "8739c290831f9c42",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "14ac8804eb07027a",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2a0f455bc89b2742",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "a4648585db2ef07c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "73481e6cec9ce008",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "8cc775c41c3b4087",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6bf9491a8c9b07f7",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "fce94f081d173c60",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d07931cba9637284",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "a7cb46e749617ca7",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a58bf549ab3e3479",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "65101b063355181d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c0e5401e8eb7f922",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ac1a447e8d2d45bd",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "496bc2348090e376",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d0fd963c525d75d0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "3d14c45e07d623a9",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b8e9f44d27a86599",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "081658a83e53ab2e",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "13450ba1cc3af918",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d96966693e123d37",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "2be291ce331963e3",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "cac49fc87598223d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "c357288aa0fcfde7",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "796e157004962071",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "59e9df79e35acc5c",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "463285d9084cdd7e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "7c58ff7e3c2f79bd",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "796c6d21046ef368",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "131b1961e6b2359c",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "1e3beaafc135ca3a",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "5c68ef32c13857df",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1b983ed105a9fe41",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "bed7721e2c2538cf",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "44b9db4a755323c0",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "9d5bec4735cf6bc6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a0507e76d7c6a54c",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "9d0d78cf908d69e7",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "7716bc02c8794cb4",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "6dd47e776df12006",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b6b4656f9f9e51b0",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9f33f494c0e871d4",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "64e3c341f477fa3c",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "294cc350bcc7c196",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0333c4f6a391c25f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "e6c62f4b3443d705",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "c24f99f1bc6e5533",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3b910b01f76b20b8",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f19cb376378ecd25",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "661d7fda4f8d7024",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8fe4aa26d81e2923",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c24bcf4fa3353c01",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "5261ddd5d3a6b958",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6a7d4ba597086ec1",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "778e8acec259a3bf",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "e1e19921ebf67217",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "e5fd03c8dc960bcb",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "bbbaa064becc8199",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "63401ede18023a05",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c43fe83c03db960e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "b688da0ed4b121e0",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "8dfcdf60f9519857",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f86afa619baa9ac3",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "676f20fd8ca1109a",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "1dc31e912174a95e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2142e7dae9620cd2",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "190a2f834796487c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ab4af6308ef0c3d6",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "06799161d7d7cb51",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "15e39ca38aa85b2d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "92ba61fbdc36015d",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "432e4fe90b50f6c4",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "e589bfe0b40ba5c7",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "01a11066f2872908",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "a8b1dfc71a395d82",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "e38e90a00bce0c39",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b03a4598955c3c81",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "3aa81cbf19abcf1c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "fe32f2ac314afe39",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "5a84c5d58453d08f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "9489142d8ba19bd9",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "88a2a8d0397e1ade",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "60ebda28f94eae11",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "194cc6735e0716fc",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e8e7c5a16ba23fab",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "5e9e3f1c96f3550c",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1e2456acd8786d46",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "4ce5acab4ebee81b",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "8fd949d947be1cef",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "9616efbe43d3c08c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "bac8ca16ecec5846",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1648729628037af9",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "98595ab5715135d5",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "66f4c5b752856b5f",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e5911f872e75c416",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "16913f9ceb6ea7ca",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ec604249e986c4cd",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "213cc8c51c1fd844",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "e81e9dab9605a0f0",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6ae52cc2b5f4e628",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "4f62acc09b6892c5",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e3345ef6ae2bc91a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "c08ca191675b4966",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "5f938b758fd95088",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "76a38a57414051c2",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "745c2aa99c17f37f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b1f2b56f7f3b6a93",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b36c8ff65785a8e3",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d4ecc01ddd26a9e3",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "3bef021e215f528d",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "64607b57f90726ab",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "97dcc5fef7a63352",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "40358fce2cf2118d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "80ed64b5f52feb31",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "dee48734775b866c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "9e4983954d635595",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a32a3318ffdd202c",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "5fc29b60e345b605",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "194146d980857736",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "81a5fe87f5e431c4",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1030cdc96107c261",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "7910300e80aafe6f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "0b91cce1ea75f1fc",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "0822573971ae0494",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "918fec537749aa2b",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9e6c813e1754e706",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "259244ca79041be3",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "51a433b9aa3a84f4",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2d6622e66f623085",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "28d59bf1dd727766",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "b8f1a09c5e01f88b",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "7c291de9a99632e4",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d38a0006563ca48b",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "278835bd8401c118",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "836b8b1916181191",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "3be9aa23047c303e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d8d49ac8bb45a8c4",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "4ee0e0df97d8cea0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "5fc4b0348c79d5bb",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "7eb6a57ded61d9c7",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1a7346483ef0b277",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "5e0ecb4dfa01c64c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "393ac94c9625f0ff",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "40f4e372966d7e25",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b272c617cd139545",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "bca3efdb4b1c1bc4",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "dc53bc460323acc9",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "e3b5805b9bca69b7",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a0f587ae356cbedc",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "efd1f5033b952278",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9240b6d5160a9128",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "4da1edbbda303e9c",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f453e83bdce51c51",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "766984ecdbe8fc48",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "e564bc72186f3a37",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f845d4961ee85f84",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "993f32df1fbcd07e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "b4970637322fca74",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "de9e7215fa82a3e6",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c880d3ff8cffcb0f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "8fdb6de9b27c4c0f",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "b5835a124d9e1056",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "5fd64a3390697311",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "a88ec62e1e737724",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "02ea107ff11d9001",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "1200b1f2d4ec1bdf",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "781601b42fec6395",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ddfd3e63d67beeab",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "577b4c13e0e4c581",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "efeace2c18f97a8c",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a52a8d890ed77ee8",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "2dafdb6c15cad79a",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "72b433a5f5473f97",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "64f43ad3df185a4a",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "3c8fad21ca8cf2a7",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9d390b358f416c6a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "83456a5b878a9ce4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "162d77c5075dc058",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b4e195cace7eb73d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1b9db9ebc423dfeb",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0baed3f72dfb50e8",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "189f76f8ee3415da",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "892e1c09ed1486dd",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "b5612982cbf50e65",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "4d902bc3d8768a33",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "307debbd9afc4d7f",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "da2afb47c9313a6e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "67afb927365495ff",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b5c316ee37f4b12c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "93f0e3ef0824a3dd",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "72e6463f4dfb2ff8",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "99f4fe9556cc2ec1",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0af9f5c9b1c12b88",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "56a9b0fb5f19ecc6",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f3e67d2dc31f2b36",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "f579eb4cd48aaea6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "763ef873d4c26bfa",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "40f4ac5533766034",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f9b6b0c3562d16da",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "0cd06a5ae3d96beb",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "864155605dfc5f43",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "7472057cb72a427b",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "4706c933355260d7",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "81d3d6120d62ca91",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "be07e9dc7ed28a55",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e1b5018c14c74725",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0e1850dd6ba637a3",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "19fa296b81b11006",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f3ab485c665cf12b",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "fc55363f96495951",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "6001eb7919550240",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8464c1726ebdc7ba",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "57e35e6b4d754846",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "41d451f67b344e41",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "b31d83c2040ee4e1",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "677567c1986b9e43",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "96279a4c9588ee97",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "686931b86729aa47",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "18244a2de6d1d8d6",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "73fde86034484134",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "7812482d7a7ca673",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "d61dc6d0e1c2be7c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "87040624786ddd12",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "bafd307480ab8389",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "740bf8fee0cd90e7",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ce64fc6577903341",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "55b6b349426b03f4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e39225390509ebfb",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e6a2463d1a304d3a",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "33bb920bc25eec29",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "75bc1aebff205f35",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "cb8c2053116a6f00",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "dd675d4dc9325413",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "42994e6459f81c52",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "12bfcbcf33456911",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b698337c69e70510",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "dc7ea71f1ef5fecb",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "72320edbf892a835",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "5aa08e5160a2434b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "033af48dee8c1e03",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "873bdef602144d97",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2303e98ca243f888",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "127e574bc7a58265",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "c0565b6ea058933f",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "7d7a4baf7c7477f8",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "42292edd88a44f76",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "5a1815e7e65695c4",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "1eb2fa2b7d747f47",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "6c05ed68a0abdc71",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "180704d46633bb52",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ec24333034f56718",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "2bfe0147df6e77c9",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "8c20902b1f819bdc",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "701784e8f405fdd4",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "71403374a54a6617",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9f9344a1b7ad04da",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b1880acdbd65c7b0",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "330ac8781badd8a4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "fc662f8d839d335e",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "65ca2d8d57c26a1b",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "7a4bf6cb0ab79729",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c56e4a5271662138",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "ab1d7f897e38641c",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "db624a305a96baa4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "27740468bf0b99cd",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "5fb8c652b592ae03",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "3d9f8f02f7d5cfc2",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "837f5eaa4e228e67",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "404aba0f3f2ffec8",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "b4e2d884d04ed6f3",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "2eb71c8b392fce7b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "995f0ee8cfba51b1",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "3c83010ce48a6bc0",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8c62da107fc08bf5",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "4ef07f59ae7d5c10",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "dcb8876c463e8e12",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "1942c17e18deb45a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "fcf731017e4b93cc",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "771927409f85fc83",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3072a03b8d1e4e1d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "22fb454158c1aa4c",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "02350c45a7427d5a",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "a8a774bbdafe6546",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "88460f06463e892d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6ccb082bea33829e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ac2be18c0212197c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "fa57f1666128eabe",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "4bb7b017c50aa87a",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "d48e851f5e7f659f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "fb40d25329b32cb5",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "f60300f85dbe7880",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f596fc8a93dbd7e8",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "6a874a8e8f5fbb49",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "fcdbcd383ba16c47",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "ad727aefcb9f397d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "7a6aeaac8c16c155",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9415b9a19a821fe2",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2722a248fbf29d0a",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "18e85efe50694de1",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b2b16fc9083bacd5",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e279f88e416f106f",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e1990472af20de62",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f65a5384ff753d64",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "7245d3b1c5ebd0c3",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "a7297ad778f6a48b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "8fae0159c8d7d426",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "dce3be1bfbcb41a1",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "e930f2316f029013",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "62d154a9a167800b",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "884e40624f667c20",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "13ef4eaa35774a41",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "2f64c93a3c834547",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0608963a010e09bd",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "9b497785c6ee49d5",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "a86fe583f76622dc",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "9f442695f77e101f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "18ac062c428796a1",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "ea510e88c0c355dd",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "6fdf76e545d117b8",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "48949b034ac83976",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0d853f6ae51e57aa",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "0e578fe9a7d2fa2c",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "379d3674f710d020",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "17f877809bb808e8",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3df0131e3d4649b4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "5648b0506cdd5de1",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "45736213b82ed92e",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "d44c17f649f8a887",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "85bea616507b81d1",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "63c9321553f42099",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "6c5008941b8d8692",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c3398f7f14ff9028",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "b201dd9ed8931aa0",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ba409df559e13f45",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "860dae292787727f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f7c7d44db2f13aae",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9efaca973ae5972e",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "76aeb36cd15553c9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "993aed8825de8383",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3675134253805d32",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "018422706bf5bb5d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "364eb30dd51b2a80",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "3a56409b9c5e4036",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0897074c79b5e7c9",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2c3cddce4678a993",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "6c31a98533ffde07",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "66ec430c2c48fe7b",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "af35538a9e68360d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "dc612158ba60f050",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "604c3ea3ec3c5ef0",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "7cdcb5bbe6e2241d",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e510e9c57fec7a90",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d4409a8be85442e0",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "34ca7feec1900ad5",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "39c39e864a5040d3",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "579608fab4291d84",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "9d3689650507dfce",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "c056481eb8e41eaa",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "cc5605ec772729e0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "880f13accd1d4af1",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "bff38c98ccfcd881",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "3fc01d050ba610c6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "465aa306105bc345",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "71a4b303810383f2",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8ea046f8414e3732",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ac3b8009075db326",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8385c0ed0b5fb348",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d69fa4bd0fd24f3d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "27b3c0159fc1ebcb",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "be363ba776b27786",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "588beabde74c611f",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0ec5ced0551ce97b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "9cc68403750fb912",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "10c2715672f40724",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "3bdd5e74e1ded77d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "323392de7bc1b199",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "931a598fb3432062",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "928fbefec6d6d3aa",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c1dcc024ebd175c4",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "ea8b0c0246c1d70e",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "20cdbe02c3034b78",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2e5c247f2a969b16",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "32d690f71a87d970",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "62e55135088ec940",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e97c602ce88e3e7d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "0534e67215cb0f63",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d3075ca86e142975",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "57247d46a92ce4b0",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2ea9c1cdbc51a67f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0e384e11c9f93666",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "1f13fe97e184000f",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "bb9cc96f6c24699d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "7204a3f5a240454f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "909c206510bf44cd",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "156a3f09fe20738e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9e244983cc6215d1",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "00b5eaad59acc120",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "bb545e8c91b13352",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "39e01e1935de0cc1",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1e9bb61b0e3773b9",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "290a8f88a3c4ff6b",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "8d66eae38bd93001",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "5e2c29e3d6b1e708",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "28e974b3ce89fccd",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8a532be1942c77ad",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "38cd9fdacc02f2b6",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "f891f29bafc6b3c2",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "b660febc811921d5",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "de96625d6a00b5dd",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "bc509e15dde6df57",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "c841209af7d8046b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "b4b47dc142e798aa",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "fd89abf159b9a443",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "2b8e5e1f48c397a0",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9c925c85c474d5cc",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "c0a89c93059087d6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "55e4173692248928",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "6a8af92539de473c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0fe48d51cc6dbceb",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "89f390b6f6c1c936",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "ceff0a6968e70386",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "08c4a689a8c090c7",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3db3806435c1a0d9",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "f711ecc194a8d634",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "4b2d901811ffdbd9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1ba740a6b055743f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "950cce9bb19a0e01",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "26456df1298eff8a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d786aa912e8b5fe8",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "778631e2a88e61bf",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f1746d010a2dbb47",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "39bbf0fe528f6a2a",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e8aab1b1db6d1976",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "d4db52e1b08385c7",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e1f722bb29cd367b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "30949d99d5a680e9",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "4510eb19c61d70d5",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "1bddd9f5f5349c8e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "a87abb7e9f3c11c3",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "e569b450245f2985",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1307e8ffab8e2196",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "cfab844c4d304ede",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "e34bfe9690684995",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8fe2f5dfbe0fb589",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "084e48e83a013b91",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b8bd56a2634b589d",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8f8ce4cfae0d73be",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "fda8372f264b7326",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "bb8a32c70818bfda",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "344b4a742bff925d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "145f2ef1e06eca4d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "090d8e237767f024",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "69c59a5ebe7e95a4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "963901725025a0ed",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "d5a6c7bc2e3fca4a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "25374c458c472757",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3f43f41f848b08e3",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "9626185e6402affc",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3f2ea396d4e42558",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "154f24f6200a56fd",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b10b81da1698607a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "de1dd78d602c2442",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9cbdca8866d9d209",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "7750f51c2942e448",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f63e747cf2272072",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f630e2b599fb0f64",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2b4e05ed3288c5ba",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "44ed6c8485270aca",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "424145020eacf87b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f4c4b0d2d9a904ba",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "aa680b2752e4b8bd",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "1f801dfca965894d",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "39dd3a4a2ac92328",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6b1336974b1bff24",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "7b16ae58549ead09",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "8fc920c4754dc95f",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "72e1524a3662f33d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6ba60c8117f0d69f",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "12cbf15998920ea9",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "63d57a7bee01e1b7",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "8d2b98eb3a94c133",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ea16d55ac1e7df17",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9634dec98881418e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "b05d5b737b645e78",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "63ed7db30184a94e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "5875ec19910c5f88",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "0f878937a83c17f0",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "631fdda9a64a1975",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6f9cab28da511c0d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "fee0f529e348f81c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "d1ecad5b2e5a8bbb",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "035324d15390fe84",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d0bf9f96283fd391",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "20c2672682e409c9",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "82ee095a690273fe",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "e065f5b08fb849e0",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "7e19111447b17b62",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "a5e98cc995a46e0a",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "bf44c317c3fa7869",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b525f60b506fffc5",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "345f45986722f5b4",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "d6a50d6912dfafae",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "92f67561407319e6",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "54c81582118db032",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "76edd4c25efd34f8",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "9e3665e8fa790cd5",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f912c9d90a14d17e",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8be72b80fde1f779",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "42fa79851255bb40",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "4f8861117339d0ec",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "81fcdc155a312872",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "685416d7deadfc6b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "32d9ffa1ed4646bb",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "10220fe32b4637b7",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "800d886958eb9bcc",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "88478766cc24bc41",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "282e4a8d57e1d0b8",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "7943847485a049ed",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "40f0e554b4c6ccc6",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "00bcff3c2c1eb0cd",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "72fde52abf381d64",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c4e95ea585e6adf1",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9c45edf65a694db6",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "fbbb81f6899055fd",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3e734f9b50f19240",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "6ff341e9c71d0ec6",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c34966adf41f21cd",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0137df6737b5ba11",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "179c3dd95a00d709",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "c2be02c92e8ddef5",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "029a368b7d330e0f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "12dd601b3ff857ed",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "6710a61509e0e322",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "4323902d1c062e53",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2984483e32c08c9b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "52c0f9816ed43fbc",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "70d088db1b4961eb",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "71207e973ad3a7ae",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ee11b9b69c4c1c11",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "0655533437e4f027",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "e2c71c4ebd1b2506",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "96d5c34516373e4c",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "b803bb4575540b6c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "8a3aae54514aa0eb",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "dcacf7a4c3fb814f",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "b97bd09748521141",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3f1741343f870244",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "68ac285c1e7a8e11",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "d0f26e2c8c664578",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "e5a1259cbd87cb58",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "260c8afed31f3cbe",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "8b49472431c1605e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "7df5f6272bcb2db3",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "5d1c28c18db0388e",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "0beb9e67928665ac",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "25bd88dd418e4017",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "16a055f8c0d6d696",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "986925b947921540",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3fa888a3da295b69",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "f955dcbe42f0ece2",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "78579b1370847519",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "bb233b0741f5e185",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "caad19816f35c4fb",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "177269091a59c7b2",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f7ce7825b5c0c3a1",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "dd837281dd11ec36",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "58ef293fa35d9014",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "25fa239e4277e56c",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "adba49e22c52e140",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "76f6281956a2ec54",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "25006b07c36fdb3d",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "8de404b868a89c0b",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "a934feaf1ca09deb",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "32939c78e288602d",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "dada8358fc535e61",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "634fb7297ecec96b",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "50ce875a104d6662",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "8bf59b812422d895",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "fb3249480c9ba041",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "eeaa28bb61b5a6ba",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "1a3e037ee0691aa0",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "96a5c0cde5716931",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "2247445297b7c095",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "8895d2580e3a5b94",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "a7f794810c11afd6",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9a67bd5d2a5928e5",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "eee35f8e559e1282",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "8175cfa89daceb22",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "7720eea6df8c91a9",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2b5eb32fcdc24e65",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "6cc0ea85c77fb318",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "d207f4ace707b495",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "502247628b1f487b",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "046da00c3b60bfe6",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "26484e36eac7178d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "ea3b853d40a8c645",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0c4e40aacff783e7",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0a0bfc8a1f73f888",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2b59ed3036608543",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "450b4ec0004de556",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "71997d57e66c9c07",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "c40bb49499ac74eb",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "2520dcf7efc1332a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "d2694adb99c42d9d",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b8bbdb4567a42a43",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b69c2ef47bfdd447",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "dd51ba876a7eac93",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b534e3b9fffb46d6",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "4f72567bcb68e134",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ed050ae0d12a640c",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f046e62a1c1f2f61",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "eea9ac84ab6b1067",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "db37730be0950a72",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "60732abb99fd2068",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "1789e2fab9c84441",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "b8f0d89bf4b46664",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "420466d552a49172",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "2f7301f1712bc37f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "e4753943deead633",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "ea30a416f4f04258",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ac93fc02cbd7751b",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "7b608f1884c3cf94",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "d211f1b00919818e",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "60feb498efbc22fc",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "34988161a80ea579",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "6f6b8c78ac9f4e00",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "01b42f6f86d95b68",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "2c19f223d2f1cb3e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "9c5e6b7fdaecc1b6",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "da14fd6f9023c198",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ec1d00b602796a77",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "78ce78d334317bec",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "348a8084cdf0cc0b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ea754ef4ff7c4d09",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "27495dd425af5b60",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "5ec930621d702610",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0c7ba9056c56e1f4",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "793cdff424a0e53d",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "38105a000ea9950e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "3a51eabdba195ee2",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "ed4646bc818a1c9a",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "5eb6b5e489f17b9c",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "55b891772ddc21ca",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "ed13c8a0212451d3",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "e410a7854835c7f2",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3373637c97bc9c24",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "ef36e896663196f8",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f5d9d2609f67eb8b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "732922207bea503b",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "98c3d84d5db0c872",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "2b8bf1de0ada0bce",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0eaa525077029c3f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "aca784546d18979e",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "949ae9f31ceff27e",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c19a4a2422182e1e",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "1823f76a2dc0132a",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "aeb62a2deeb74314",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "f79fab1cb9c19baa",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "77fb00bbc53a7850",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "5f7583a858eeccc1",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "0075abfc479fb1fc",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "420203d75fb6402c",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "86ffa67a77c8ee72",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "5ae1b6ecefa27bde",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "9d05e8f09ffa606f",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "b8a85e97aadba92d",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "ec0d1a74fc54ed36",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "b5126eb40f895fb0",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "16c7fa0eed91471e",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "89b63e1b9c4da971",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "343b3c7bd689d4d9",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "3ca3e0d571b03212",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "080e0cf461562037",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "6e5571cbab76b46a",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "216e000a241fdf7f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "0dd4543117d10451",
+   "stratum": 0,
+   "upper": 0
+  },
+  {
+   "task_hash": "24b1b1356f5d2bc1",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "e5307a1cbca6c35f",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "b20dd72a5320c722",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "811a33d87678d912",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "0359c4b3a758d7ab",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "72e744856985a03b",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "4ae6a25658c69d19",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "a5ba3d96ce56ffde",
+   "stratum": 2,
+   "upper": 0
+  },
+  {
+   "task_hash": "df187689c9187f11",
+   "stratum": 1,
+   "upper": 1
+  },
+  {
+   "task_hash": "c016e0ca106c3cbd",
+   "stratum": 2,
+   "upper": 1
+  },
+  {
+   "task_hash": "62f13f067b880b69",
+   "stratum": 1,
+   "upper": 0
+  },
+  {
+   "task_hash": "65f8ebf84f179332",
+   "stratum": 0,
+   "upper": 1
+  },
+  {
+   "task_hash": "f33ba90400d058cc",
+   "stratum": 2,
+   "upper": 0
+  }
+ ]
+}
