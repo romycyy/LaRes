@@ -1,6 +1,6 @@
 # Research state
 
-_Generated 2026-12-02T02:53:24 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
+_Generated 2026-12-02T02:58:52 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
 
 ## Direction
 
@@ -11,9 +11,9 @@ After the current Eureka expert migration qualifies, investigate whether previou
 | escalated | 0 |
 | analysed | 0 |
 | running | 0 |
-| approved | 1 |
+| approved | 2 |
 | proposed | 0 |
-| deferred | 2 |
+| deferred | 1 |
 | decided | 102 |
 | rejected | 46 |
 
@@ -21,10 +21,11 @@ After the current Eureka expert migration qualifies, investigate whether previou
 
 - **R-148** [approved] Falsify signed-axis capture alignment on the frozen ORIENT endpoints
   - `python scripts/research.py start R-148` then run its command
+- **R-150** [approved] V4-T2 pilot: Can a cold symbolic regrasp gait retain and rotate?
+  - `python scripts/research.py start R-150` then run its command
 
 ## Deferred (right idea, not now; `triage R-xxx` re-opens one)
 
-- R-150 V4-T2 pilot: Can a cold symbolic regrasp gait retain and rotate?: This bounded symbolic bootstrap could supply the partially competent parent needed for trace repair, but its physical-progress accounting must first be establis
 - R-151 V4-T3 gate: Verify expert recovery from symbolic learner states: Expert takeover is the correct gate before learner-state corrections, but it requires an eligible frozen R-150 parent and should follow the prioritized equal-bu
 
 ## Last 5 decisions
@@ -47,11 +48,11 @@ After the current Eureka expert migration qualifies, investigate whether previou
 
 ## Last 5 triage rounds (full log: `research/triage.jsonl`)
 
+- R-150 round 3 · advisor approve / implementer approve → agreed (approved)
+- R-150 round 2 · advisor revise / implementer revise → agreed (proposed)
 - R-149 round 3 · advisor approve / implementer approve → agreed (approved)
 - R-149 round 2 · advisor revise / implementer revise → agreed (proposed)
 - R-149 round 1 · advisor approve / implementer revise → disagreed (proposed)
-- R-151 round 1 · advisor defer / implementer defer → agreed (deferred)
-- R-150 round 1 · advisor defer / implementer defer → agreed (deferred)
 
 ## Standing constraints
 

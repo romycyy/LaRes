@@ -3,11 +3,11 @@
   "title": "V4-T2 pilot: Can a cold symbolic regrasp gait retain and rotate?",
   "hypothesis": "A small orientation-triggered finger-release sequence provides enough symbolic control authority to rotate the pen while preserving the reset grasp.",
   "prediction": {
-    "metric": "signed_goal_progress",
+    "metric": "object_displacement",
     "direction": "increase",
     "threshold": 1.5707963267948966,
     "against": "baseline",
-    "rationale": "Baseline holds the reset joint targets through the unchanged action decoder. The selected cold symbolic gait must add at least pi/2 radians of physically verified signed transverse progress over the full episode, counting every case including drops; retention is a separate mandatory eligibility gate."
+    "rationale": "object_displacement is recorded here as the signed net rotation of the pen about the task's spin axis, in radians, from the angular-velocity integral R-149 validated (per case over in-play steps; every case counts, including drops). Baseline: the reset-grasp hold through the unchanged action decoder on the identical manifests. The selected cold symbolic gait must add at least pi/2 rad (about 8% of the expert's median net rotation). signed_goal_progress (goals / 598) is reported separately. Retention is a separate mandatory eligibility gate."
   },
   "protocol": {
     "script": "scripts/run_eureka_pen_spin.py",
@@ -20,29 +20,31 @@
       6033
     ],
     "manifests": [
-      "config/manifests/eureka_pen_spin_v4_t2_screen_s6030.yaml",
-      "config/manifests/eureka_pen_spin_v4_t2_confirmation_s6031.yaml",
-      "config/manifests/eureka_pen_spin_v4_t2_confirmation_s6032.yaml",
-      "config/manifests/eureka_pen_spin_v4_t2_video_s6033.yaml"
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_screen_s6030.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_confirmation_s6031.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_confirmation_s6032.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_video_s6033.yaml"
     ],
     "episodes": 544,
     "llm_calls": 0,
     "code_changes": [
-      "Extend scripts/run_eureka_pen_spin.py with the v4_t2_symbolic_bootstrap study module and checked, fully symbolic policies.",
-      "Create and commit the listed eureka_pen_spin_pool manifests: 32 screen cases and three 64-case manifests.",
-      "Prerecord four cold, bounded gait controllers using current-task joint anatomy, reset-grasp targets and pen/goal orientation-triggered finger release; use no expert action labels, fitting, archived controllers or LLM generation.",
-      "Run only after T1 establishes the physical-progress accounting. Screen four gaits plus reset-grasp hold: 160 episodes.",
-      "Select one gait by a preregistered retention-first, physical-progress-second rule; freeze it before two confirmation manifests comparing it with reset-grasp hold: 256 episodes.",
-      "Require confirmation retention through step 120 of at least 0.50 and positive physical progress before declaring a parent eligible for trace-repair planning; separately report timeout, frozen success and paired progress intervals. Do not claim unrestricted symbolic capacity from this finite-library test.",
-      "Archive the selected readable controller and hashes under logs/eureka_pen_spin/v4_t2_bootstrap; do not install or promote it on partial-progress evidence.",
-      "After the verdict, record both frozen controllers on the separate full-batch video manifest: 128 episodes, with playable matched videos and telemetry."
+      "Add the study module lares/envs/eureka_pen_spin/symbolic_bootstrap.py and register it in scripts/run_eureka_pen_spin.py as v4_t2_symbolic_bootstrap.",
+      "Create and commit the four listed manifests (cases.manifest_path naming, eureka_pen_spin_pool seeds 6030-6033): 32 screen cases and three 64-case manifests.",
+      "Write four cold, bounded gait controllers as checked SymbolicPolicy sources (GeneratedPolicy classes passing the live validator on the Eureka-ShadowHandSpin-v0 schema), using current-task joint anatomy, reset-grasp targets and pen/goal orientation-triggered finger release. No expert action labels, no fitting, no archived controllers, no controller-generation calls. They are a hand-authored library by the implementer, informed by task anatomy and by prior exposure to the expert's videos and statistics; not expert-naive.",
+      "Freeze and hash the four sources, their parameter values and the selection and tie-breaking rule in the config before the screen manifest runs; the study refuses to run if a hash differs.",
+      "Screen the four gaits plus the reset-grasp hold, each the complete 32-case screen manifest in its own fresh process: 160 episodes.",
+      "Selection rule (frozen): among gaits whose retention through step 120 on the screen is at least 0.50, the largest mean net rotation about the spin axis; ties by lower drop count, then library order. If no gait meets the retention floor, select the highest-retention gait and report that the gate failed at the screen.",
+      "Confirmation: the selected gait and the hold on two 64-case manifests, each cell a full batch in its own fresh process: 256 episodes. Report the paired interval of net rotation (rad) over 128 cases, retention through step 120, timeouts, sustained success and goals / 598.",
+      "Parent eligibility for trace-repair planning: confirmation retention through step 120 at least 0.50 and positive mean net rotation. Do not claim symbolic capacity in general from this finite library.",
+      "Archive the selected controller and hashes under logs/eureka_pen_spin/v4_t2_bootstrap; do not install or promote it.",
+      "After the verdict, record the selected gait and the hold on the separate video manifest (full batch, 128 episodes) with playable matched videos."
     ],
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "deferred",
+  "status": "approved",
   "source": "advisor",
-  "falsified_by": "An upper 95% paired interval bound below pi/2 refutes the predicted progress gain. If no candidate retains the pen through step 120 on at least half of confirmation cases while making positive physical goal progress, this library supplies no partial-competence parent, regardless of its progress estimate.",
+  "falsified_by": "An upper 95% paired interval bound below 1.5707963267948966 rad refutes the predicted magnitude; an interval including zero establishes no directional improvement. Independently, the library supplies no partial-competence parent unless the selected gait retains the pen through step 120 on at least half of the confirmation cases and its mean net rotation about the spin axis is positive.",
   "cost_estimate": {
     "episodes": 544,
     "llm_calls": 0,
@@ -53,7 +55,13 @@
   ],
   "briefing_sha256": "77add0f9694d4f5f29e46e38cba6cfec3ba793ad1251371f696bf10f773c27f4",
   "proposal_call_id": "call_00364",
-  "approval": {},
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-02T02:58:50",
+    "advisor_call_id": "call_00370",
+    "round": 3,
+    "note": "With R-149 decided, this bounded orientation-triggered release study is the right next spend to find a parent for prioritized trace repair; its limitation is that four hand-authored gaits cannot settle symbolic capacity generally. I accept the implementer's unit correction, disclosed expert-video ex"
+  },
   "run": {},
   "result": {},
   "prediction_outcome": {},
@@ -65,6 +73,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T02:57:16",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T02:58:50",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 3: both say approve"
     }
   ],
   "created_at": "2026-12-02T02:40:44",
@@ -89,11 +109,90 @@
           "at": "2026-12-02T02:42:17"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "R-149 is now decided, so this bounded search for a partially competent trace-repair parent is the right next study. I accept the implementer's objections: signed_goal_progress has fractional units, prior exposure to expert videos prevents an expert-naive claim, and the manifest paths need correction. The current prediction therefore cannot authorize a run; failure would concern only this four-controller library, not symbolic capacity generally. Reuse scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml within the declared 544 simulator episodes and 0 LLM calls.",
+          "suggested_changes": [
+            "Replace the prediction metric with object_displacement, explicitly recorded as signed transverse angular displacement in radians using R-149's validated net spin-axis angular-velocity integral: direction increase, threshold 1.5707963267948966, against reset-grasp hold. Include every case, including drops, and retain signed_goal_progress separately as goals/598.",
+            "Update falsified_by: an upper 95% paired interval bound below 1.5707963267948966 radians refutes the predicted magnitude; an interval including zero establishes no directional improvement. Preserve the independent parent-eligibility gate of confirmation retention through step 120 at least 0.50 and positive physical progress.",
+            "Freeze and hash all four controllers, their parameters, and the precise selection and tie-breaking rule before running the screen manifest. Describe them as a hand-authored library informed by task anatomy and prior expert-video/statistical exposure, not as expert-naive; continue to prohibit expert action labels, fitting, archived controllers and controller-generation calls.",
+            "Place all four manifests under config/eureka_pen_spin/manifests/ and reference them through cases.manifest_path. Retain free eureka_pen_spin_pool seeds 6030–6033, identical full-batch manifests across compared controllers, the 544-episode ceiling, and the separate 128-episode matched-video stage after the verdict."
+          ],
+          "priority": 1,
+          "call_id": "call_00369",
+          "briefing_sha256": "b5f619676c05f1a089b6ffd47920bbd99da8c7334216de412fdcc9daa81f79b7",
+          "at": "2026-12-02T02:57:16"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed on all four changes. object_displacement is the nearest ledger metric name for an angle; the result will record it explicitly as net rotation about the spin axis in radians from the angular-velocity integral, per case over in-play steps, drops included. One consequence of D-102 to write into the protocol: the hold pose's net rotation is the control, and R-149 found the expert itself makes about 3 net turns (about 19.6 rad) per episode, so pi/2 is about 8% of the teacher's net rotation: a low bar for partial competence, which is what a repair parent needs. The library is hand-authored by the implementer with knowledge of the expert's videos and statistics; it will be frozen and hashed, with its selection rule, in the config before the screen manifest runs.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:57:40"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "With R-149 decided, this bounded orientation-triggered release study is the right next spend to find a parent for prioritized trace repair; its limitation is that four hand-authored gaits cannot settle symbolic capacity generally. I accept the implementer's unit correction, disclosed expert-video exposure and low partial-competence bar: the prediction is an object_displacement increase of at least 1.5707963267948966 radians versus reset-grasp hold on identical manifests, with controllers and selection frozen and hashed. An upper 95% paired bound below that threshold falsifies the predicted magnitude, an interval including zero supplies no directional evidence, and confirmation retention below 0.50 or nonpositive mean rotation disqualifies the parent. Reuse scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml with free seeds 6030–6033 for 544 simulator episodes, including matched videos, and 0 LLM calls; archive without promotion.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00370",
+          "briefing_sha256": "2fe8951d773fd2e62b38bb9aadd7df4fe1f24fb8bd802030a693051be5b9d490",
+          "at": "2026-12-02T02:58:05"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol has the physical-rotation metric, the frozen hashed library and selection rule, and the right manifest paths. 544 episodes, no LLM calls. It is the parent search the trace-repair comparison needs; a failure is a statement about these four gaits only.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:58:50"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "approve",
+    "agreed_round": 3
   },
   "escalation": {},
-  "revisions": []
+  "revisions": [
+    {
+      "at": "2026-12-02T02:57:42",
+      "round": 2,
+      "patch": {
+        "prediction": {
+          "metric": "object_displacement",
+          "direction": "increase",
+          "threshold": 1.5707963267948966,
+          "against": "baseline",
+          "rationale": "object_displacement is recorded here as the signed net rotation of the pen about the task's spin axis, in radians, from the angular-velocity integral R-149 validated (per case over in-play steps; every case counts, including drops). Baseline: the reset-grasp hold through the unchanged action decoder on the identical manifests. The selected cold symbolic gait must add at least pi/2 rad (about 8% of the expert's median net rotation). signed_goal_progress (goals / 598) is reported separately. Retention is a separate mandatory eligibility gate."
+        },
+        "falsified_by": "An upper 95% paired interval bound below 1.5707963267948966 rad refutes the predicted magnitude; an interval including zero establishes no directional improvement. Independently, the library supplies no partial-competence parent unless the selected gait retains the pen through step 120 on at least half of the confirmation cases and its mean net rotation about the spin axis is positive.",
+        "protocol": {
+          "manifests": [
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_screen_s6030.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_confirmation_s6031.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_confirmation_s6032.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_video_s6033.yaml"
+          ],
+          "code_changes": [
+            "Add the study module lares/envs/eureka_pen_spin/symbolic_bootstrap.py and register it in scripts/run_eureka_pen_spin.py as v4_t2_symbolic_bootstrap.",
+            "Create and commit the four listed manifests (cases.manifest_path naming, eureka_pen_spin_pool seeds 6030-6033): 32 screen cases and three 64-case manifests.",
+            "Write four cold, bounded gait controllers as checked SymbolicPolicy sources (GeneratedPolicy classes passing the live validator on the Eureka-ShadowHandSpin-v0 schema), using current-task joint anatomy, reset-grasp targets and pen/goal orientation-triggered finger release. No expert action labels, no fitting, no archived controllers, no controller-generation calls. They are a hand-authored library by the implementer, informed by task anatomy and by prior exposure to the expert's videos and statistics; not expert-naive.",
+            "Freeze and hash the four sources, their parameter values and the selection and tie-breaking rule in the config before the screen manifest runs; the study refuses to run if a hash differs.",
+            "Screen the four gaits plus the reset-grasp hold, each the complete 32-case screen manifest in its own fresh process: 160 episodes.",
+            "Selection rule (frozen): among gaits whose retention through step 120 on the screen is at least 0.50, the largest mean net rotation about the spin axis; ties by lower drop count, then library order. If no gait meets the retention floor, select the highest-retention gait and report that the gate failed at the screen.",
+            "Confirmation: the selected gait and the hold on two 64-case manifests, each cell a full batch in its own fresh process: 256 episodes. Report the paired interval of net rotation (rad) over 128 cases, retention through step 120, timeouts, sustained success and goals / 598.",
+            "Parent eligibility for trace-repair planning: confirmation retention through step 120 at least 0.50 and positive mean net rotation. Do not claim symbolic capacity in general from this finite library.",
+            "Archive the selected controller and hashes under logs/eureka_pen_spin/v4_t2_bootstrap; do not install or promote it.",
+            "After the verdict, record the selected gait and the hold on the separate video manifest (full batch, 128 episodes) with playable matched videos."
+          ]
+        }
+      },
+      "note": "Round 2 agreed changes: physical net rotation as the metric, frozen hashed hand-authored library and selection rule, manifests under config/eureka_pen_spin/manifests."
+    }
+  ]
 }

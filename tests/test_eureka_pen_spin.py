@@ -12,6 +12,8 @@ import sys
 import tempfile
 import unittest
 
+import yaml
+
 import numpy as np
 import torch
 
@@ -20,7 +22,8 @@ sys.path.insert(0, _PROJECT_ROOT)
 
 from lares.core.obs_schema import active_schema, get_obs_schema  # noqa: E402
 from lares.core.policy_generation import GENERATED_IMPORTS, TASK_NOTES  # noqa: E402
-from lares.envs.eureka_pen_spin import cases, child, layout, qualification, teacher_signal  # noqa: E402
+from lares.envs.eureka_pen_spin import (  # noqa: E402
+    cases, child, layout, qualification, symbolic_bootstrap, teacher_signal)
 from lares.envs.eureka_pen_spin.backend import (  # noqa: E402
     EurekaExpertActor, EurekaPenSpinStream, HoldActor, ReplayActor, actor_spec)
 from lares.eval.manifest import EvaluationManifest  # noqa: E402
@@ -367,6 +370,68 @@ class TestTeacherSignal(unittest.TestCase):
                 ctrl(torch.zeros(2, 211), 0, None)
             with self.assertRaises(SystemExit):
                 child.build_controller({**spec, "actions_sha256": "0" * 64}, cases.TASK_ID)
+
+
+class TestSymbolicBootstrap(unittest.TestCase):
+    def test_every_gait_passes_the_live_validator_and_moves(self):
+        from lares.core.obs_schema import get_obs_schema
+        from lares.core.policy_validator import validate_policy
+
+        obs = torch.randn(8, cases.OBS_DIM)
+        for name, src in symbolic_bootstrap.LIBRARY.items():
+            policy = symbolic_bootstrap.build_actor(name).policy
+            report = validate_policy(policy, cases.OBS_DIM, cases.NUM_ACTIONS, source=src,
+                                     schema=get_obs_schema(cases.TASK_ID), forbid_scale_parameters=True)
+            self.assertTrue(report.ok, (name, [str(e) for e in report.errors]))
+            mean, _ = policy(obs)
+            self.assertGreater(float(mean.std(dim=0).max()), 0.01, name)
+
+    def test_the_config_freezes_the_library(self):
+        with open(os.path.join(_PROJECT_ROOT, "config", "eureka_pen_spin.yaml"), encoding="utf-8") as f:
+            block = yaml.safe_load(f)["v4_t2_symbolic_bootstrap"]
+        self.assertEqual(symbolic_bootstrap.require_frozen(block), symbolic_bootstrap.library_hashes())
+        changed = {**block, "frozen": {**block["frozen"], "retention_floor": 0.4}}
+        with self.assertRaises(SystemExit):
+            symbolic_bootstrap.require_frozen(changed)
+
+    def test_the_selection_rule(self):
+        def cell(ret, rot, drops):
+            return {"retention_through_step_120": ret, "net_rotation_rad_mean": rot, "drops": drops}
+
+        screen = {"phase_wave": cell(0.9, 1.0, 3), "ring_oscillator": cell(0.4, 9.0, 20),
+                  "wrist_swirl": cell(0.6, 2.0, 12), "goal_chaser": cell(0.6, 2.0, 10)}
+        self.assertEqual(symbolic_bootstrap.select(screen)["selected"], "goal_chaser")     # tie on rotation: fewer drops
+        screen["goal_chaser"] = cell(0.6, 2.0, 12)
+        self.assertEqual(symbolic_bootstrap.select(screen)["selected"], "wrist_swirl")     # full tie: library order
+        low = {k: cell(0.1 * i, 5.0, 30) for i, k in enumerate(symbolic_bootstrap.LIBRARY)}
+        self.assertEqual(symbolic_bootstrap.select(low), {"selected": "goal_chaser", "screen_gate": "failed",
+                                                          "eligible": []})
+
+    def test_paired_rotation_counts_a_drop_at_step_zero_as_zero(self):
+        gait = {"m": [{"case_id": "a", "about_spin_axis_turns": 0.5}, {"case_id": "b", "about_spin_axis_turns": None}]}
+        hold = {"m": [{"case_id": "a", "about_spin_axis_turns": 0.0}, {"case_id": "b", "about_spin_axis_turns": 0.25}]}
+        c = symbolic_bootstrap.paired_rotation(gait, hold)
+        self.assertAlmostEqual(c["object_displacement"], 2 * np.pi * (0.5 - 0.25) / 2)
+
+    def test_the_whole_study_against_a_mocked_simulator(self):
+        with tempfile.TemporaryDirectory() as d:
+            block = {"log_dir": os.path.join(d, "out"), "screen_seed": 51, "screen_cases": 4,
+                     "confirmation_seeds": [52, 53], "confirmation_cases": 4, "video_seed": 54,
+                     "frozen": symbolic_bootstrap.library_hashes()}
+            requests = []
+
+            def factory(name, work):
+                return EurekaPenSpinStream(work, name, runner=fake_runner(requests))
+
+            s = symbolic_bootstrap.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
+            self.assertEqual(len(requests), 5 + 4)                      # five screen cells, then 2 x 2 confirmation
+            self.assertIn(s["selected"], symbolic_bootstrap.LIBRARY)
+            self.assertEqual(s["episodes_run"], 5 * 4 + 2 * 8)
+            self.assertEqual(s["confirmation"]["contrast"]["cases"], 8)
+            self.assertTrue(os.path.isfile(os.path.join(block["log_dir"], "selection.json")))
+            with self.assertRaises(SystemExit):
+                symbolic_bootstrap.run({**block, "frozen": {}}, os.path.join(d, "manifests"), factory,
+                                       EurekaExpertActor(), HoldActor())
 
 
 class TestConfig(unittest.TestCase):

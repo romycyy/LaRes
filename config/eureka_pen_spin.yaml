@@ -52,6 +52,28 @@ v4_t1_teacher_signal:
   sensitivity_seed: 6020             # numpy stream for the sample (not a pool seed)
   support_reference_states: 20000
 
+# R-150 (direction V4, T2 pilot; approved 2026-12-02 after one revision round): four hand-authored cold symbolic gaits
+# against the reset-grasp hold; lares/envs/eureka_pen_spin/symbolic_bootstrap.py. No LLM call, no fitting. 416 episodes
+# (5 x 32 screen, 2 x 2 x 64 confirmation) plus 128 for the videos after the verdict. The frozen block is the library:
+# the study refuses to run if a source, the selection rule or a threshold differs from it.
+#   python scripts/run_eureka_pen_spin.py --study v4_t2_symbolic_bootstrap
+v4_t2_symbolic_bootstrap:
+  log_dir: "logs/eureka_pen_spin/v4_t2_bootstrap"
+  screen_seed: 6030
+  screen_cases: 32
+  confirmation_seeds: [6031, 6032]
+  confirmation_cases: 64
+  video_seed: 6033
+  frozen:
+    sources:
+      phase_wave: "c1f5fcd385b4b9bbea96123bc8b104c276354d2288632f539aa35fd648664986"
+      ring_oscillator: "a6ad393cad858cef641ce6568c2fa272f0b9ad53befbe9e440897428391d7719"
+      wrist_swirl: "ab0207b374e19253ba77499e99b575bf1973a0e0c1bef99f93e4a456745c28b6"
+      goal_chaser: "205b272e2e6d7cd23c07577e7a2c702bdd9bfe43f78be5b609f4654d765cd0a3"
+    selection_rule_sha256: "2106a3c0e8025f38bd4c5d4a3fc9bc4a44b9cd01122ae9ae6ac8a9d283cb6d2e"
+    retention_step: 120
+    retention_floor: 0.5
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false

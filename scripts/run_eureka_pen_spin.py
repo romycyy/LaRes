@@ -22,7 +22,8 @@ from lares.utils.cli import load_yaml  # noqa: E402
 
 DEFAULT_CONFIG = os.path.join("config", "eureka_pen_spin.yaml")
 #: study name -> module under ``lares.envs.eureka_pen_spin`` (imported lazily, so ``--help`` imports none)
-STUDIES = {"expert_qualification": "qualification", "v4_t1_teacher_signal": "teacher_signal"}
+STUDIES = {"expert_qualification": "qualification", "v4_t1_teacher_signal": "teacher_signal",
+           "v4_t2_symbolic_bootstrap": "symbolic_bootstrap"}
 
 
 def main() -> None:
