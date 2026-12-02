@@ -1,0 +1,91 @@
+{
+  "id": "R-155",
+  "title": "Audit omitted-observation signal in the failed symbolic fits",
+  "hypothesis": "Observation blocks omitted by R-153 contain predictable action residuals that adding more terms over its retained inputs cannot recover.",
+  "prediction": {
+    "metric": "fitting.validation_loss_end",
+    "direction": "decrease",
+    "threshold": 0.1,
+    "against": "baseline",
+    "rationale": "Compare executed-action MSE, normalized by archived teacher action variance, against an equally sized retained-input expansion; a 0.10 reduction would justify changing the input representation rather than merely increasing its capacity."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_omitted_observation_audit'",
+    "seeds": [],
+    "manifests": [],
+    "episodes": 0,
+    "llm_calls": 0,
+    "code_changes": [
+      "scripts/run_eureka_pen_spin.py: add an archive-only study using R-153's saved episode-disjoint training and held-out traces, checked observation schema, executed-action labels, and frozen fitted-controller residuals.",
+      "config/eureka_pen_spin.yaml: register two deterministic sparse residual fits with identical 512-total-coefficient caps: baseline expands only R-153's retained inputs; challenger can additionally read omitted observation blocks. Freeze term selection using training episodes only and report blockwise attribution, training error, and held-out error.",
+      "This differs from D-104 by isolating missing observation information under matched coefficient budgets, rather than repeating either failed controller family. It is a reconstruction diagnostic, not evidence of successful control or permission to select policies by validation loss.",
+      "Write a new study report without altering historical verdicts; embed the existing playable matched videos linked from docs/reports/r153_t3_capacity/report.html. No new simulator execution or seed consumption."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "An episode-block interval whose upper bound for the normalized loss reduction is below 0.10 refutes the predicted magnitude; an interval including zero establishes no advantage.",
+  "cost_estimate": {
+    "episodes": 0,
+    "llm_calls": 0,
+    "wall_time_minutes": 20
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "869bbbf1fa8412dff8e5315ca87d0dd8ef41b1387525770c4637c5d35871095e",
+  "proposal_call_id": "call_00380",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-02T03:32:41",
+    "advisor_call_id": "call_00381",
+    "round": 1,
+    "note": "This is the highest-information next spend: 0 simulator episodes, 0 LLM calls and approximately 20 GPU minutes to distinguish omitted-input benefit from retained-input expansion. Its weakest point is scope: a matched 512-coefficient comparison can establish an advantage within these dictionaries, no"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T03:32:41",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 1: both say approve"
+    }
+  ],
+  "created_at": "2026-12-02T03:31:17",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This is the highest-information next spend: 0 simulator episodes, 0 LLM calls and approximately 20 GPU minutes to distinguish omitted-input benefit from retained-input expansion. Its weakest point is scope: a matched 512-coefficient comparison can establish an advantage within these dictionaries, not fundamental impossibility of reconstruction from retained inputs. The predicted decrease of at least 0.10 in normalized fitting.validation_loss_end versus the retained-input expansion is falsified if the episode-block interval's upper bound is below 0.10; an interval including zero establishes no advantage.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00381",
+          "briefing_sha256": "c97e6977063ee322fcb72e5f54c6cefaddffc0ff8ec9a477c12b6101cbb5669b",
+          "at": "2026-12-02T03:32:29"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "Zero episodes and zero calls, and it decides the next study's design. D-102's shadow queries already point this way: the hand block moved the executed action about as much as a whole-observation swap, and R-153's families read only joint positions from it. One reporting commitment from me: the previous-action block is an omitted input whose predictive value is mostly autocorrelation of the label, so the result will also give the challenger's figure with that block excluded.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:32:41"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 1
+  },
+  "escalation": {},
+  "revisions": []
+}

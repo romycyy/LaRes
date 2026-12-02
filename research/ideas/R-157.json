@@ -1,0 +1,102 @@
+{
+  "id": "R-157",
+  "title": "Bounded no-trace LLM search for a goal-reaching symbolic parent",
+  "hypothesis": "Episodic feedback can guide LLM-written state-conditioned symbolic structure beyond the goal-progress ceiling of the frozen cold gaits and small imitation families.",
+  "prediction": {
+    "metric": "gate_statistics",
+    "direction": "increase",
+    "threshold": 0.1,
+    "against": "baseline",
+    "rationale": "Against the reset-grasp hold, predict at least a 0.10 increase in the fraction reaching three goals while retaining the pen through step 300, with a paired interval excluding zero; retention or small rotation alone cannot qualify a parent."
+  },
+  "protocol": {
+    "script": "scripts/run_full_evolution.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml'",
+    "seeds": [
+      6090,
+      6091,
+      6092,
+      6093,
+      6094,
+      6095,
+      6096
+    ],
+    "manifests": [
+      "config/manifests/eureka_pen_spin/v4_parent_search_screen_s6090.yaml",
+      "config/manifests/eureka_pen_spin/v4_parent_search_probe_s6091.yaml",
+      "config/manifests/eureka_pen_spin/v4_parent_search_development_s6092.yaml",
+      "config/manifests/eureka_pen_spin/v4_parent_search_development_s6093.yaml",
+      "config/manifests/eureka_pen_spin/v4_parent_search_development_s6094.yaml",
+      "config/manifests/eureka_pen_spin/v4_parent_search_development_s6095.yaml",
+      "config/manifests/eureka_pen_spin/v4_parent_search_video_s6096.yaml"
+    ],
+    "episodes": 1232,
+    "llm_calls": 12,
+    "code_changes": [
+      "Run only if the preceding studies leave no independently verified eligible parent; otherwise defer this search and resume the existing trace-repair prerequisites. Run one protocol at a time.",
+      "config/eureka_pen_spin.yaml: register a parent-only no-trace search with three independent four-call lineages, bc_steps=0, no expert queries or demonstrations, no numerical fitting, and no plateau-triggered trace repair. Every generation or syntax-correction call counts against the 12-call cap; use gpt-6.1-sol, reasoning_effort high, temperature 1.",
+      "scripts/run_full_evolution.py: enforce the finite study budget and archive every checked symbolic candidate. Supply only the task/schema and preceding episodic outcomes within that lineage; retain existing symbolic safety and readability checks. Unlike R-150's four frozen stateless gaits, this tests feedback-guided structural exploration, not another hand-authored gait library.",
+      "Evaluate 12 candidates plus hold on the same 32-case screen: 416 episodes. Evaluate two finalists per lineage plus hold on a disjoint 32-case probe: 224 episodes. Freeze one finalist per lineage using probe outcomes, then evaluate all three plus hold on four identical 32-case development batches: 512 episodes.",
+      "Render the three finalists, hold and released expert on a matched 16-case video manifest: 80 episodes. Publish a new report with playable synchronized videos and preserve all earlier verdicts. No incumbent installation or promotion follows from the partial-competence gate; sustained-success promotion remains governed by the existing strict paired rule."
+    ],
+    "needs_gpu": true,
+    "needs_llm": true
+  },
+  "status": "deferred",
+  "source": "advisor",
+  "falsified_by": "If the upper paired interval bound for selected-parent minus hold eligibility is below +0.10, the declared search budget fails the prediction; an interval including zero is not evidence of improvement.",
+  "cost_estimate": {
+    "episodes": 1232,
+    "llm_calls": 12,
+    "wall_time_minutes": 120
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "869bbbf1fa8412dff8e5315ca87d0dd8ef41b1387525770c4637c5d35871095e",
+  "proposal_call_id": "call_00380",
+  "approval": {},
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T03:32:39",
+      "from": "proposed",
+      "to": "deferred",
+      "note": "triage round 1: both say defer"
+    }
+  ],
+  "created_at": "2026-12-02T03:31:17",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "defer",
+          "reasoning": "This is a justified fallback for obtaining a parent, distinct from the frozen hand-authored gait library, but its own opening condition remains unresolved until the preceding representation studies finish. The 1232-episode, 12-call budget should wait because an eligible parent would redirect spending to the prioritized trace-versus-no-trace comparison; moreover, comparison against hold tests parent utility, not the causal benefit of episodic feedback. The predicted gate_statistics increase of at least 0.10 versus reset-grasp hold is falsified by an upper paired interval bound below 0.10, and an interval including zero establishes no improvement.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00381",
+          "briefing_sha256": "c97e6977063ee322fcb72e5f54c6cefaddffc0ff8ec9a477c12b6101cbb5669b",
+          "at": "2026-12-02T03:32:29"
+        },
+        "implementer": {
+          "position": "defer",
+          "reasoning": "Agreed. Twelve model calls are a fallback once the representation studies have said whether a fitted parent is reachable.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:32:39"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "defer",
+    "agreed_round": 1
+  },
+  "escalation": {},
+  "revisions": []
+}

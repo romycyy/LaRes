@@ -1,0 +1,100 @@
+{
+  "id": "R-156",
+  "title": "Capacity-gated imitation with explicit state interactions",
+  "hypothesis": "Multiplicative interactions between hand configuration and pen-goal geometry can represent mode-dependent expert actions that the two R-153 families cannot express.",
+  "prediction": {
+    "metric": "gate_statistics",
+    "direction": "increase",
+    "threshold": 0.1,
+    "against": "baseline",
+    "rationale": "The primary statistic is the fraction reaching at least three goals while retaining the pen through step 300; require a 0.10 increase over a parameter-matched additive symbolic control, with a paired interval excluding zero."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_interaction_capacity_parent'",
+    "seeds": [
+      6080,
+      6081,
+      6082,
+      6083,
+      6084,
+      6085
+    ],
+    "manifests": [
+      "config/manifests/eureka_pen_spin/v4_interaction_probe_s6080.yaml",
+      "config/manifests/eureka_pen_spin/v4_interaction_development_s6081.yaml",
+      "config/manifests/eureka_pen_spin/v4_interaction_development_s6082.yaml",
+      "config/manifests/eureka_pen_spin/v4_interaction_development_s6083.yaml",
+      "config/manifests/eureka_pen_spin/v4_interaction_development_s6084.yaml",
+      "config/manifests/eureka_pen_spin/v4_interaction_video_s6085.yaml"
+    ],
+    "episodes": 896,
+    "llm_calls": 0,
+    "code_changes": [
+      "scripts/run_eureka_pen_spin.py: add a new capacity study with readable sparse expressions at 512- and 2048-coefficient caps. Challenger permits products between named hand-state and pen-goal features; baseline uses additive univariate terms over the same inputs, matched coefficient caps and fitting budgets. Freeze the feature dictionary before fitting.",
+      "config/eureka_pen_spin.yaml: reuse archived expert traces and unchanged normalization; register checkpoints at 250, 500 and 1000 fitting steps. Require at least 80% training and episode-held-out action variance explained, with a gap no greater than 0.10, before spending rollout episodes. Reconstruction is only a capacity gate, never a success proxy or checkpoint-ranking criterion.",
+      "Rollout-select each arm exclusively on the separate 32-case probe. Budget at most 12 checkpoint evaluations plus the frozen R-153 affine controller and hold: 448 episodes. Evaluate the two selected policies and frozen affine controller on four identical 32-case development batches: 384 episodes. Do not substitute smaller batches or fit on development outcomes.",
+      "Render all three frozen symbolic controllers and the released expert on the same 16-case video manifest: 64 episodes. Publish playable matched videos and a new report even after a negative result; stop before rollouts if neither family passes the capacity gate.",
+      "Unlike D-104, this explicitly tests cross-state interaction capacity against an equal-capacity additive control. It neither reopens R-154 nor installs an incumbent: any eligible parent returns to the deferred packet and trace-control prerequisites, and any promotion still requires the existing strict paired sustained-success rule."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "deferred",
+  "source": "advisor",
+  "falsified_by": "Failure to explain at least 80% of both training and held-out executed-action variance within the declared capacity cap refutes the proposed representation's reconstruction adequacy; after that gate passes, an upper paired interval bound below +0.10 refutes the predicted competence gain.",
+  "cost_estimate": {
+    "episodes": 896,
+    "llm_calls": 0,
+    "wall_time_minutes": 100
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "869bbbf1fa8412dff8e5315ca87d0dd8ef41b1387525770c4637c5d35871095e",
+  "proposal_call_id": "call_00380",
+  "approval": {},
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T03:32:37",
+      "from": "proposed",
+      "to": "deferred",
+      "note": "triage round 1: both say defer"
+    }
+  ],
+  "created_at": "2026-12-02T03:31:17",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "defer",
+          "reasoning": "The interaction-versus-additive comparison addresses a representation mechanism not settled by the two smaller R-153 families, but R-155 should first establish whether omitted observations deserve priority. Spending up to 896 simulator episodes and 0 LLM calls now risks testing a richer dictionary over an inadequate input representation; the reconstruction gate limits that risk but does not justify bypassing the free diagnostic. After the capacity gate passes, the predicted gate_statistics increase of at least 0.10 versus the parameter-matched additive control is falsified by an upper paired interval bound below 0.10, and an interval including zero supplies no improvement evidence.",
+          "suggested_changes": [],
+          "priority": 2,
+          "call_id": "call_00381",
+          "briefing_sha256": "c97e6977063ee322fcb72e5f54c6cefaddffc0ff8ec9a477c12b6101cbb5669b",
+          "at": "2026-12-02T03:32:29"
+        },
+        "implementer": {
+          "position": "defer",
+          "reasoning": "Agreed. Whether to add interactions over the same inputs or to widen the inputs is exactly what R-155 answers for free; R-156's dictionaries should be written after it.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:32:37"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "defer",
+    "agreed_round": 1
+  },
+  "escalation": {},
+  "revisions": []
+}

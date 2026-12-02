@@ -102,6 +102,17 @@ v4_t5_capacity_parent:
     gate_step: 300
     eligible_rate: 0.2
 
+# R-155 (approved 2026-12-02, first round): archive-only reconstruction audit on R-153's teacher trace and split;
+# lares/envs/eureka_pen_spin/observation_audit.py. No simulator, no LLM call, no seed.
+#   python scripts/run_eureka_pen_spin.py --study v4_omitted_observation_audit
+v4_omitted_observation_audit:
+  log_dir: "logs/eureka_pen_spin/v4_omitted_observation_audit"
+  source_dir: "logs/eureka_pen_spin/v4_t5_capacity_parent"
+  affine_step: 1000
+  val_fraction: 0.2
+  terms_per_joint: 25                # 20 joints x 25 = 500 fitted coefficients (plus an intercept per joint)
+  coefficient_cap: 512
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false

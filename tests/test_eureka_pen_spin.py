@@ -23,7 +23,7 @@ sys.path.insert(0, _PROJECT_ROOT)
 from lares.core.obs_schema import active_schema, get_obs_schema  # noqa: E402
 from lares.core.policy_generation import GENERATED_IMPORTS, TASK_NOTES  # noqa: E402
 from lares.envs.eureka_pen_spin import (  # noqa: E402
-    capacity_parent, cases, child, layout, qualification, symbolic_bootstrap, teacher_signal)
+    capacity_parent, cases, child, layout, observation_audit, qualification, symbolic_bootstrap, teacher_signal)
 from lares.envs.eureka_pen_spin.backend import (  # noqa: E402
     EurekaExpertActor, EurekaPenSpinStream, HoldActor, ReplayActor, actor_spec)
 from lares.eval.manifest import EvaluationManifest  # noqa: E402
@@ -517,6 +517,39 @@ class TestCapacityParent(unittest.TestCase):
             n = len(requests)
             capacity_parent.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
             self.assertEqual(len(requests), n)
+
+
+class TestObservationAudit(unittest.TestCase):
+    def test_forward_selection_finds_the_generating_columns(self):
+        rng = np.random.default_rng(0)
+        X = rng.normal(size=(2000, 40))
+        y = 2.0 * X[:, 7] - 1.5 * X[:, 31] + 0.3
+        cols, coef, b = observation_audit.forward_select(X, y, 2)
+        self.assertEqual(sorted(cols), [7, 31])
+        self.assertAlmostEqual(b, 0.3, places=6)
+
+    def test_an_omitted_block_that_drives_the_residual_is_found_and_attributed(self):
+        rng = np.random.default_rng(1)
+        sl = cases.obs_slices()
+        state = capacity_parent.build_policy("affine").state_dict()
+
+        def data(n):
+            obs = rng.normal(size=(n, cases.OBS_DIM)).astype(np.float32)
+            with torch.no_grad():
+                base = capacity_parent.build_policy("affine", state)(torch.as_tensor(obs))[0].numpy()
+            act = np.clip(base + 0.3 * obs[:, sl["hand_dof_vel"]][:, :20], -1, 1).astype(np.float64)
+            return obs, act
+
+        otr, atr = data(3000)
+        ova, ava = data(900)
+        out = observation_audit.audit(otr, atr, ova, ava, np.repeat(np.arange(9), 100), state, 3)
+        self.assertEqual(out["baseline"]["coefficients"], 60)
+        self.assertEqual(out["challenger"]["coefficients"], 60)
+        self.assertGreater(out["contrast"]["reduction"], 0.1)
+        self.assertGreater(out["contrast"]["ci95"][0], 0.0)
+        self.assertGreater(out["challenger"]["selected_share_by_block"]["hand_dof_vel"], 0.3)
+        self.assertGreater(out["drop_one_block"]["hand_dof_vel"], out["challenger"]["held_out_normalised_mse"] + 0.05)
+        self.assertLess(out["only_one_block"]["hand_dof_vel"], out["baseline"]["held_out_normalised_mse"])
 
 
 class TestConfig(unittest.TestCase):
