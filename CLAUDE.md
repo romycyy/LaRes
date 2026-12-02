@@ -481,6 +481,12 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   train/held-out gap (capacity, not overfitting). The fitted affine controller makes 1.6 rad of net rotation against
   the hold's 0.07, with 47 drops against 14. Deferred behind a goal-reaching parent: R-151 (takeover gate), R-152
   (packet coverage), R-154 (trace versus no-trace repair, 48 LLM calls). Report: `docs/reports/r153_t3_capacity/`.
+- **R-155 result (D-105, refuted; 2026-12-02).** `observation_audit.py` (`--study v4_omitted_observation_audit`;
+  archive-only, reads R-153's trace, split and affine state from `source_dir`). Reading the omitted observation blocks
+  lowers held-out normalised action error by 0.025 [0.024, 0.027] against an equal 500-coefficient expansion of the
+  retained inputs (predicted 0.10). That retained-input expansion (linear, squared, pairwise products; forward
+  selection per joint) explains about 84% of held-out action variance against 19% for the affine family: R-153's
+  limit was functional form, not inputs. Reconstruction only; it has not predicted rollout here.
 - **Not yet run.** `python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml` (plateau-triggered trace
   repair on this task: development seed 6010, probe 6011, demonstration 6012, all frozen) is implemented and tested
   against a mocked simulator (`tests/test_eureka_pen_spin.py`) but has never run live: it is a gpt-6.1-sol run and

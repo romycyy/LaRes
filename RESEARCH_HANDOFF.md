@@ -58,6 +58,12 @@ case gets past one goal. The trace-repair comparison, the takeover gate and the 
 a parent that reaches goals; that parent now needs either a much richer symbolic family, with a stated reconstruction
 target, or the pipeline's own LLM search. Report: `docs/reports/r153_t3_capacity/report.html`.
 
+**Fourth V4 result (D-105, refuted, and it redirects).** The observation blocks those families never read add only a
+little. What they lacked was form: a same-sized expansion of the inputs they already read, with squares and pairwise
+products, reproduces most of the expert's action variance on held-out episodes. So the next parent attempt is an
+interaction family over the same inputs (R-156), not wider inputs. Caution carried forward: this is reconstruction on
+teacher states, and reconstruction has not predicted rollout on this task before.
+
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
 should be next to numerical search and fitting. It began on MetaWorld push, moved to the harder MetaWorld tasks,
@@ -330,3 +336,4 @@ title and hypothesis) and writes the full block to the data file.
 - **D-102** (R-149, supported, 2026-12-02): V4-T1: Audit executed teacher signals and clock-only replay. The expert's state-conditioned action timing limits transfer of successful executed-action sequences as clock-only controls to different reset cases.
 - **D-103** (R-150, refuted, 2026-12-02): V4-T2 pilot: Can a cold symbolic regrasp gait retain and rotate?. A small orientation-triggered finger-release sequence provides enough symbolic control authority to rotate the pen while preserving the reset grasp.
 - **D-104** (R-153, refuted, 2026-12-02): 2. Capacity-checked imitation pilot for a goal-reaching symbolic parent. A fitted phase-conditioned symbolic controller can represent enough of the new teacher's state-dependent action structure to reach goals where R-150's unfitted stateless gaits could not.
+- **D-105** (R-155, refuted, 2026-12-02): Audit omitted-observation signal in the failed symbolic fits. Observation blocks omitted by R-153 contain predictable action residuals that adding more terms over its retained inputs cannot recover.

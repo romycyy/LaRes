@@ -26,7 +26,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "An episode-block interval whose upper bound for the normalized loss reduction is below 0.10 refutes the predicted magnitude; an interval including zero establishes no advantage.",
   "cost_estimate": {
@@ -46,17 +46,133 @@
     "round": 1,
     "note": "This is the highest-information next spend: 0 simulator episodes, 0 LLM calls and approximately 20 GPU minutes to distinguish omitted-input benefit from retained-input expansion. Its weakest point is scope: a matched 512-coefficient comparison can establish an advantage within these dictionaries, no"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-02T03:34:07",
+    "git_sha": "624569dcaa75429aa228aa307269a2f2f23ad6f8",
+    "dirty_worktree": false,
+    "log_dir": "logs/eureka_pen_spin/v4_omitted_observation_audit",
+    "finished_at": "2026-12-02T03:38:08"
+  },
+  "result": {
+    "metrics": {
+      "fitting.validation_loss_end": 0.02531481595927442,
+      "normalised_loss_reduction": 0.02531481595927442,
+      "normalised_loss_reduction_ci95_low": 0.023572791432046904,
+      "normalised_loss_reduction_ci95_high": 0.027056840486501938,
+      "held_out_episodes": 13,
+      "normalised_loss_reduction_without_last_action": 0.021461599163727398,
+      "without_last_action_ci95_low": 0.01967067441877098,
+      "without_last_action_ci95_high": 0.023252523908683816,
+      "affine_only_held_out_normalised_mse": 0.8079771980265026,
+      "baseline_held_out_normalised_mse": 0.16440285641472172,
+      "baseline_train_normalised_mse": 0.1660768442162336,
+      "challenger_held_out_normalised_mse": 0.13908804045544731,
+      "challenger_train_normalised_mse": 0.14083229951677678,
+      "challenger_without_last_action_held_out_normalised_mse": 0.14294125725099432,
+      "coefficients_per_arm": 500,
+      "baseline_candidate_terms": 434,
+      "challenger_candidate_terms": 618,
+      "challenger_selected_share_fingertip_force": 0.172,
+      "challenger_selected_share_fingertip_state": 0.09,
+      "challenger_selected_share_hand_dof_force": 0.088,
+      "challenger_selected_share_hand_dof_vel": 0.104,
+      "challenger_selected_share_last_action": 0.072,
+      "challenger_selected_share_obj_angvel": 0.016,
+      "challenger_selected_share_obj_linvel": 0.01,
+      "challenger_selected_share_obj_rot": 0.016,
+      "challenger_selected_share_rel_rot": 0.006,
+      "challenger_selected_share_retained": 0.426,
+      "only_block_hand_dof_vel_held_out_normalised_mse": 0.15724470256523285,
+      "only_block_hand_dof_force_held_out_normalised_mse": 0.1570239574868553,
+      "only_block_hand_dof_pos_unactuated_held_out_normalised_mse": 0.16460090963803808,
+      "only_block_obj_linvel_held_out_normalised_mse": 0.1621790021250055,
+      "only_block_obj_angvel_held_out_normalised_mse": 0.1613349069352565,
+      "only_block_fingertip_state_held_out_normalised_mse": 0.1557641991615477,
+      "only_block_fingertip_force_held_out_normalised_mse": 0.1565665093883942,
+      "only_block_last_action_held_out_normalised_mse": 0.15686838605939118,
+      "only_block_obj_pos_held_out_normalised_mse": 0.16440285641472172,
+      "only_block_obj_rot_held_out_normalised_mse": 0.1633636113594502,
+      "only_block_rel_rot_held_out_normalised_mse": 0.1676510233702404,
+      "drop_block_hand_dof_vel_held_out_normalised_mse": 0.14043665749266213,
+      "drop_block_hand_dof_force_held_out_normalised_mse": 0.139884798904794,
+      "drop_block_hand_dof_pos_unactuated_held_out_normalised_mse": 0.13908804045544731,
+      "drop_block_obj_linvel_held_out_normalised_mse": 0.13887060627688844,
+      "drop_block_obj_angvel_held_out_normalised_mse": 0.13962488076932783,
+      "drop_block_fingertip_state_held_out_normalised_mse": 0.13955588441368866,
+      "drop_block_fingertip_force_held_out_normalised_mse": 0.13989319401032937,
+      "drop_block_last_action_held_out_normalised_mse": 0.14294125725099432,
+      "drop_block_obj_pos_held_out_normalised_mse": 0.13908804045544731,
+      "drop_block_obj_rot_held_out_normalised_mse": 0.13801075606742044,
+      "drop_block_rel_rot_held_out_normalised_mse": 0.14032559701492692
+    },
+    "controls": {
+      "held_out_episodes_match_R153": true,
+      "affine_state_sha256_matches_R153": true,
+      "equal_coefficients_both_arms": true,
+      "simulator_episodes": 0,
+      "llm_calls": 0,
+      "term_selection_on_training_episodes_only": true
+    },
+    "artifacts": [
+      "logs/eureka_pen_spin/v4_omitted_observation_audit/summary.json"
+    ],
+    "notes": "The registered metric is recorded as the reduction in held-out executed-action MSE normalised by held-out action variance, baseline minus challenger (positive = challenger better): 0.025, t interval over 13 held-out episodes [0.024, 0.027]. The upper bound is below 0.10, so the predicted magnitude is refuted; the effect is real but small. With the previous-action block excluded: 0.021 [0.020, 0.023]. The larger finding is the baseline. With 500 coefficients, an expansion of the inputs R-153 already read (linear, squared and pairwise-product terms of 20 joint positions, pen and goal angle features, angle error, pen offset) reaches a held-out normalised MSE of 0.164, that is about 84% of action variance explained, against 0.808 for the frozen affine controller alone; train 0.166, so no overfitting. R-153's failure to reconstruct was the functional form (no cross-joint or interaction terms), not missing observations. Attribution: the challenger takes 57% of its terms from omitted blocks (fingertip force 17%, joint velocity 10%, fingertip state 9%, joint force 9%, previous action 7%) yet gains only 0.025; any single omitted block alone gives at most 0.008; dropping any one block changes the challenger by at most 0.004. Caveats: a reconstruction diagnostic on teacher states only, nothing about control; joint positions lag the commanded targets, so part of the retained-input signal is the label's own recent history seen through the hand, which a closed-loop policy can use but which can also compound errors. The interval is over 13 episodes of one teacher batch. Dictionaries and budget are these ones only."
+  },
+  "prediction_outcome": {
+    "metric": "fitting.validation_loss_end",
+    "before": null,
+    "after": 0.02531481595927442,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "refuted",
+      "confidence": 0.9,
+      "reasoning": "Predicted a normalised held-out loss reduction of at least 0.10 from letting the sparse fit read the omitted observation blocks; measured 0.025 with an episode interval of [0.024, 0.027], so the registered falsifier is met. The omitted blocks carry a small real signal, not the missing one. What was missing is functional form: the equally sized expansion of the retained inputs alone explains about 84% of held-out action variance where R-153's affine family explained 19%. That redirects the next study: R-156's interaction dictionary over the retained inputs is the right test and its 80% capacity gate looks reachable, with no need to widen inputs first.",
+      "cited_artifacts": [],
+      "next_experiment": "Re-triage R-156 with this result: interaction terms over the retained inputs, capacity gate on reconstruction, then rollouts. State in its protocol that high teacher-state reconstruction did not predict rollout in D-104 and may not here.",
+      "recorded_at": "2026-12-02T03:38:10",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "refuted",
+      "confidence": 0.99,
+      "reasoning": "The named baseline was measured: held-out normalized MSE was 0.164403 versus the challenger's 0.139088, with equal 500-coefficient budgets [logs/eureka_pen_spin/v4_omitted_observation_audit/summary.json]. The baseline-minus-challenger reduction was 0.025315, with a 95% episode-block interval of [0.023573, 0.027057]; its upper bound is below the predicted 0.10, refuting the registered magnitude despite establishing a smaller reconstruction advantage [logs/eureka_pen_spin/v4_omitted_observation_audit/summary.json]. Excluding previous actions preserves that smaller advantage: reduction 0.021462, interval [0.019671, 0.023253] [logs/eureka_pen_spin/v4_omitted_observation_audit/summary.json]. These results concern reconstruction within the tested dictionaries on archived teacher states, not successful control or proof that retained inputs fundamentally lack the omitted information [logs/eureka_pen_spin/v4_omitted_observation_audit/summary.json].",
+      "cited_artifacts": [
+        "logs/eureka_pen_spin/v4_omitted_observation_audit/summary.json"
+      ],
+      "next_experiment": "none",
+      "recorded_at": "2026-12-02T03:38:31",
+      "call_id": "call_00382"
+    }
+  ],
+  "decision_id": "D-105",
   "history": [
     {
       "at": "2026-12-02T03:32:41",
       "from": "proposed",
       "to": "approved",
       "note": "triage round 1: both say approve"
+    },
+    {
+      "at": "2026-12-02T03:34:07",
+      "from": "approved",
+      "to": "running",
+      "note": "git 624569dcaa"
+    },
+    {
+      "at": "2026-12-02T03:38:08",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-02T03:38:32",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-105: refuted"
     }
   ],
   "created_at": "2026-12-02T03:31:17",

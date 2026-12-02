@@ -1,6 +1,6 @@
 # Research state
 
-_Generated 2026-12-02T03:32:43 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
+_Generated 2026-12-02T03:38:32 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
 
 ## Direction
 
@@ -11,18 +11,16 @@ After the current Eureka expert migration qualifies, investigate whether previou
 | escalated | 0 |
 | analysed | 0 |
 | running | 0 |
-| approved | 2 |
+| approved | 1 |
 | proposed | 0 |
 | deferred | 5 |
-| decided | 104 |
+| decided | 105 |
 | rejected | 46 |
 
 ## Needs attention
 
 - **R-148** [approved] Falsify signed-axis capture alignment on the frozen ORIENT endpoints
   - `python scripts/research.py start R-148` then run its command
-- **R-155** [approved] Audit omitted-observation signal in the failed symbolic fits
-  - `python scripts/research.py start R-155` then run its command
 
 ## Deferred (right idea, not now; `triage R-xxx` re-opens one)
 
@@ -34,6 +32,9 @@ After the current Eureka expert migration qualifies, investigate whether previou
 
 ## Last 5 decisions
 
+- D-105 · R-155 · **refuted** · 2026-12-02
+  Archive-only reconstruction audit on R-153's teacher trace (observation_audit.py, --study v4_omitted_observation_audit; no simulator, no LLM call). Letting a 500-coefficient sparse fit read the observation blocks R-153 omitted lowers held-out normalised action error by 0.025 [0.024, 0.027] against an equally sized expansion of the retained inputs: below the predicted 0.10. The retained-input expansion itself (linear, squared and pairwise-product terms) explains about 84% of held-out action variance against 19% for R-153's affine family, so that family's limit was its functional form, not its inputs. A reconstruction diagnostic only.
+  Next: Re-triage R-156 with this result: interaction terms over the retained inputs, capacity gate on reconstruction, then rollouts. State in its protocol that high teacher-state reconstruction did not predict rollout in D-104 and may not here.
 - D-104 · R-153 · **refuted** · 2026-12-02
   Capacity-checked imitation pilot (capacity_parent.py, --study v4_t5_capacity_parent; no LLM call). Two frozen symbolic families (64 and 244 coefficients) fitted to the expert's executed actions and rollout-selected. Neither passes the competence gate (three goals and retention through step 300) on any probe or development case, nor does the hold: paired gate difference 0.000 against a predicted +0.20. No case reaches more than one goal. The families explain 19% and 37% of held-out action variance with no train/held-out gap, so the limit is capacity, not overfitting. The fitted affine controller does rotate the pen more than the hold (1.6 rad against 0.07 per episode) while dropping it more often. Closes these two families only.
   Next: A goal-reaching parent needs much higher capacity than a 244-coefficient hand-chosen feature set. Options: a far richer but still symbolic family with a capacity ladder that reports where reconstruction and rollout begin to work, or an LLM-written controller from the pipeline's search. Both are larger steps than this pilot and the first should state up front what reconstruction level it must reach.
@@ -46,9 +47,6 @@ After the current Eureka expert migration qualifies, investigate whether previou
 - D-101 · R-147 · **supported** · 2026-12-01
   Archive-only comparison on R-137's rotation-only cells (capture_archive_audit.py, --study steep_ppo_feasibility). On the 136 of 512 cases with reset inclination above about 51 degrees, PPO minus frozen JOINT is +0.434 [+0.331, +0.536] (PPO 0.61, JOINT 0.18; four-manifest interval [+0.362, +0.499]): the steep region is feasible for a state-feedback controller, though it is where the expert loses too (1.00 / 1.00 / 0.96 / 0.61 by quartile). Both controllers keep the pen through the first second and finish the episode about equally often; JOINT fails by rolling too slowly afterwards. A feasibility reference only: it does not show that a PPO prefix or teacher hands off to JOINT.
   Next: The steep-reset problem is a rolling problem after a retained but badly posed grasp, not an early-drop problem. A capture that ends at step 60 may simply stop too early for these cases. Any study of that needs simulation and the user's choice about V2; PPO success here does not license a teacher or a hand-off claim.
-- D-100 · R-146 · **refuted** · 2026-12-01
-  Archive-only arithmetic on R-142's frozen ORIENT coefficients (capture_archive_audit.py, --study capture_bound_occupancy). The fraction of the six synergy activations at the module's own limiter is only +0.039 [+0.015, +0.063] higher in the steepest inclination quartile than in the third (registered +0.15), and the reset features are never clipped: the module's limiter is not what stops capture at steep resets. Truncation at the final action clamp is not in the archive and stays unmeasured.
-  Next: No authority-allocation diagnostic is warranted on this evidence. The steep-reset limit of the capture family is more likely what it can command (a linear map to six synergies for one second) than how hard it is clipped.
 
 ## Last 5 triage rounds (full log: `research/triage.jsonl`)
 
