@@ -140,6 +140,23 @@ v4_archived_learner_action_support:
   teacher_dir: "logs/eureka_pen_spin/v4_t5_capacity_parent"
   query_manifest_seed: 6081
 
+# R-151 (approved 2026-12-02 after its parent was changed to the frozen affine controller): expert takeover at step 120
+# against affine continuation and the expert from reset; lares/envs/eureka_pen_spin/takeover.py. No LLM call.
+# 768 episodes (3 arms x 4 x 64) plus 192 for videos afterwards. The parent is pinned by hash.
+#   python scripts/run_eureka_pen_spin.py --study v4_t3_teacher_recovery_gate
+v4_t3_teacher_recovery_gate:
+  log_dir: "logs/eureka_pen_spin/v4_t3_teacher_recovery_gate"
+  parent_dir: "logs/eureka_pen_spin/v4_t5_capacity_parent"
+  parent:
+    source_sha256: "a993a9af1db2cd27c83308d02b3648a15b71f1a6f85f17fc0f98c03a1cb12a5e"
+    state_sha256: "2448f429a7a22148d5bce7c4b1c02a6529d4d9e0efcd549b5b45fc4364dd58f4"
+  switch_step: 120
+  recovery_seeds: [6040, 6041, 6042, 6043]
+  recovery_cases: 64
+  video_seed: 6044
+  val_fraction: 0.2
+  support_reference_states: 20000
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false

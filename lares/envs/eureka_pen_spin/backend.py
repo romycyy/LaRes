@@ -94,6 +94,32 @@ class ReplayActor:
         return {"kind": "replay", "actions_path": self.actions_path, "actions_sha256": self.actions_sha256}
 
 
+class TakeoverActor:
+    """``first`` until ``switch_step``, then ``second``, in one uninterrupted rollout (``expert.TakeoverController``).
+    A symbolic ``first`` or ``second`` has its state written under ``state_dir``. An oracle diagnostic, never a
+    candidate."""
+
+    action_mode = "deterministic"
+    name = "takeover"
+
+    def __init__(self, first, second, switch_step: int, state_dir: str):
+        self.first, self.second, self.switch_step = first, second, int(switch_step)
+        self.state_dir = os.path.abspath(state_dir)
+
+    def _part(self, actor, tag: str) -> dict:
+        spec, state = actor_spec(actor)
+        if state is not None:
+            os.makedirs(self.state_dir, exist_ok=True)
+            spec["state_path"] = os.path.join(self.state_dir, f"takeover_{tag}.state.pt")
+            with open(spec["state_path"], "wb") as f:
+                f.write(state)
+        return spec
+
+    def spec(self) -> dict:
+        return {"kind": "takeover", "first": self._part(self.first, "first"),
+                "second": self._part(self.second, "second"), "switch_step": self.switch_step}
+
+
 def actor_spec(actor) -> tuple[dict, bytes | None]:
     """``(spec, state bytes)`` for a request: a symbolic policy by source and state, or a trusted actor's own spec."""
     if callable(getattr(actor, "spec", None)):
@@ -251,4 +277,5 @@ class EurekaPenSpinStream:
 
 
 __all__ = ["CHILD_MODULE", "DEFAULT_CHECKPOINT", "DEFAULT_EUREKA_ROOT", "DEFAULT_GYM_ENV", "EXECUTION",
-           "EurekaExpertActor", "EurekaPenSpinStream", "HoldActor", "ReplayActor", "actor_spec", "gym_shell"]
+           "EurekaExpertActor", "EurekaPenSpinStream", "HoldActor", "ReplayActor", "TakeoverActor", "actor_spec",
+           "gym_shell"]

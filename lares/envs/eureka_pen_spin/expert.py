@@ -89,6 +89,32 @@ class HoldController:
         return self.action
 
 
+class TakeoverController:
+    """``first`` until ``switch_step``, ``second`` from then on, inside one uninterrupted rollout: nothing is reset or
+    rewritten at the switch. An oracle diagnostic (does the second controller recover from the first one's states),
+    never a candidate."""
+
+    name = "takeover"
+
+    def __init__(self, first, second, switch_step: int):
+        self.first, self.second, self.switch_step = first, second, int(switch_step)
+        self.params = {"switch_step": self.switch_step, "first": getattr(first, "name", None),
+                       "second": getattr(second, "name", None)}
+
+    def attach(self, env):
+        for c in (self.first, self.second):
+            if hasattr(c, "attach"):
+                c.attach(env)
+
+    def reset(self, ctx):
+        for c in (self.first, self.second):
+            if hasattr(c, "reset"):
+                c.reset(ctx)
+
+    def __call__(self, obs, t, ctx):
+        return (self.first if t < self.switch_step else self.second)(obs, t, ctx)
+
+
 class ReplayController:
     """Open-loop replay: case ``i`` is sent row ``i`` of a recorded ``(cases, T, 20)`` action array, step by step,
     whatever it observes. Past the end of the recording the last action is held."""

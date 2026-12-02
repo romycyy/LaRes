@@ -24,9 +24,9 @@ sys.path.insert(0, _PROJECT_ROOT)
 from lares.core.obs_schema import active_schema, get_obs_schema  # noqa: E402
 from lares.core.policy_generation import GENERATED_IMPORTS, TASK_NOTES  # noqa: E402
 from lares.envs.eureka_pen_spin import (  # noqa: E402
-    capacity_parent, cases, child, interaction_parent, layout, learner_disagreement, observation_audit, qualification, symbolic_bootstrap, teacher_signal)
+    capacity_parent, cases, child, interaction_parent, layout, learner_disagreement, observation_audit, takeover, qualification, symbolic_bootstrap, teacher_signal)
 from lares.envs.eureka_pen_spin.backend import (  # noqa: E402
-    EurekaExpertActor, EurekaPenSpinStream, HoldActor, ReplayActor, actor_spec)
+    EurekaExpertActor, EurekaPenSpinStream, HoldActor, ReplayActor, TakeoverActor, actor_spec)
 from lares.eval.manifest import EvaluationManifest  # noqa: E402
 from lares.eval.runner import evaluate_manifest  # noqa: E402
 from lares.repair import eureka_traces  # noqa: E402
@@ -671,6 +671,92 @@ class TestLearnerDisagreement(unittest.TestCase):
         self.assertGreater(out["ci95"][0], 0.5)
         self.assertLessEqual(out["ci95"][0], out["difference"])
         self.assertEqual(out["learner_steps_used"], 210)
+
+
+class TestTakeover(unittest.TestCase):
+    def test_the_controller_switches_once_and_resets_both_parts(self):
+        from lares.envs.eureka_pen_spin.expert import TakeoverController
+
+        calls = []
+
+        class Part:
+            def __init__(self, tag):
+                self.tag = tag
+
+            def reset(self, ctx):
+                calls.append(("reset", self.tag))
+
+            def __call__(self, obs, t, ctx):
+                return self.tag
+
+        ctrl = TakeoverController(Part("a"), Part("b"), 3)
+        ctrl.reset(None)
+        self.assertEqual([ctrl(None, t, None) for t in range(5)], ["a", "a", "a", "b", "b"])
+        self.assertEqual(calls, [("reset", "a"), ("reset", "b")])
+
+    def test_the_actor_spec_carries_both_parts_and_the_symbolic_state(self):
+        from lares.eval.runner import PolicyActor
+
+        with tempfile.TemporaryDirectory() as d:
+            actor = TakeoverActor(PolicyActor(build(), deterministic=True), HoldActor(), 120, d)
+            spec, state = actor_spec(actor)
+            self.assertIsNone(state)
+            self.assertEqual((spec["kind"], spec["switch_step"], spec["second"]["kind"]), ("takeover", 120, "hold"))
+            self.assertTrue(os.path.isfile(spec["first"]["state_path"]))
+            ctrl = child.build_controller(spec, cases.TASK_ID)
+            self.assertEqual(ctrl.switch_step, 120)
+            self.assertEqual(ctrl.first.name, "symbolic_policy")
+
+    def test_after_switch_counts_only_later_steps_and_displacement_ignores_the_pen_head(self):
+        T, n = 200, 2
+        trace = {"goal": np.zeros((T, n), dtype=bool), "spin_rate": np.full((T, n), 2.0), "length": np.array([200, 50])}
+        trace["goal"][150:, 0] = True
+        trace["spin_rate"][50:, 1] = np.nan
+        out = takeover.after_switch(trace, 120)
+        np.testing.assert_array_equal(out["goals"], [50.0, 0.0])
+        np.testing.assert_allclose(out["rotation_rad"], [80 * 2.0 * cases.CONTROL_DT, 0.0])
+        np.testing.assert_array_equal(out["retained"], [True, False])
+        sl = cases.obs_slices()
+        a = np.zeros((1, cases.OBS_DIM))
+        a[:, sl["obj_rot"]] = [0.0, 0.0, 0.0, 1.0]
+        b = a.copy()
+        b[:, sl["obj_rot"]] = [1.0, 0.0, 0.0, 0.0]                      # half a turn about x: the axis is reversed
+        self.assertAlmostEqual(takeover.displacement(b, a)["pen_axis_angle_from_reset_deg_median"], 0.0, places=4)
+
+    def test_the_whole_study_against_a_mocked_simulator(self):
+        with tempfile.TemporaryDirectory() as d:
+            requests = []
+
+            def factory(name, work):
+                return EurekaPenSpinStream(work, name, runner=fake_runner(requests))
+
+            prior = {"log_dir": os.path.join(d, "prior"), "teacher_seed": 61, "teacher_cases": 6, "probe_seed": 62,
+                     "probe_cases": 4, "development_seed": 63, "development_cases": 4, "checkpoints": [2, 1000],
+                     "fit_seeds": {"affine": 0, "gated": 1}, "fit_lr": 0.01, "fit_batch": 64, "val_fraction": 0.2,
+                     "frozen": capacity_parent.family_hashes()}
+            with mock.patch.object(capacity_parent, "fit", lambda family, *a, **k: {
+                    s: capacity_parent.build_policy(family).state_dict() for s in (2, 1000)}):
+                capacity_parent.run(prior, os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
+            from lares.utils.hashing import sha256_file, sha256_text
+
+            block = {"log_dir": os.path.join(d, "out"), "parent_dir": prior["log_dir"], "switch_step": 120,
+                     "parent": {"source_sha256": sha256_text(capacity_parent.SOURCES["affine"]),
+                                "state_sha256": sha256_file(os.path.join(prior["log_dir"], "state_affine_1000.pt"))},
+                     "recovery_seeds": [81, 82], "recovery_cases": 4, "video_seed": 83, "val_fraction": 0.2,
+                     "support_reference_states": 500}
+            n = len(requests)
+            s = takeover.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
+            kinds = [r["actor"]["kind"] for r in requests[n:]]
+            self.assertEqual(kinds, ["symbolic", "takeover", "eureka_expert"] * 2)
+            self.assertEqual(s["episodes_run"], 24)
+            self.assertEqual(s["contrast"]["cases"], 8)
+            self.assertEqual(s["contrast"]["paired_success_difference"], 0.0)       # the mock's takeover never spins
+            self.assertEqual(s["takeover_minus_expert_from_reset"]["paired_success_difference"], -0.75)
+            self.assertEqual(s["retained_at_switch"], 8)
+            self.assertIn("takeover_states_median", s["demonstration_distance"])
+            with self.assertRaises(SystemExit):
+                takeover.run({**block, "parent": {**block["parent"], "state_sha256": "0" * 64}},
+                             os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
 
 
 class TestConfig(unittest.TestCase):

@@ -76,6 +76,9 @@ def build_controller(spec: dict, env_id: str):
         return expert.ReplayController(spec["actions_path"], spec.get("actions_sha256", ""))
     if spec["kind"] == "symbolic":
         return SymbolicController(spec, env_id)
+    if spec["kind"] == "takeover":
+        return expert.TakeoverController(build_controller(spec["first"], env_id), build_controller(spec["second"], env_id),
+                                         spec["switch_step"])
     raise ValueError("unknown actor kind {!r}".format(spec["kind"]))
 
 

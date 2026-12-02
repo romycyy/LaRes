@@ -1,13 +1,13 @@
 {
   "id": "R-151",
   "title": "V4-T3 gate: Verify expert recovery from symbolic learner states",
-  "hypothesis": "The released expert can recover from retained but imperfect grasps produced by a cold symbolic parent, making those learner states eligible for later correction-label studies.",
+  "hypothesis": "The released expert can recover sustained spinning from the states the frozen affine controller reaches while it still retains the pen, making those learner states usable targets for later correction-label studies.",
   "prediction": {
     "metric": "paired_success_difference",
     "direction": "increase",
     "threshold": 0.2,
-    "against": "logs/eureka_pen_spin/v4_t2_bootstrap",
-    "rationale": "Compare the frozen T2 parent continued throughout with the identical parent followed by frozen-expert takeover at step 120. A 20-percentage-point sustained-success gain tests usable recovery rather than action-label availability or imitation loss."
+    "against": "identical frozen-affine continuation on the same recovery manifests",
+    "rationale": "Compare the frozen R-153 affine controller continued throughout with the identical controller followed by frozen-expert takeover at step 120, paired by case over all cases (pre-takeover drops count as failures). A 20-point sustained-success gain tests usable recovery from this controller's retained states, not its competence."
   },
   "protocol": {
     "script": "scripts/run_eureka_pen_spin.py",
@@ -21,30 +21,30 @@
       6044
     ],
     "manifests": [
-      "config/manifests/eureka_pen_spin_v4_t3_recovery_s6040.yaml",
-      "config/manifests/eureka_pen_spin_v4_t3_recovery_s6041.yaml",
-      "config/manifests/eureka_pen_spin_v4_t3_recovery_s6042.yaml",
-      "config/manifests/eureka_pen_spin_v4_t3_recovery_s6043.yaml",
-      "config/manifests/eureka_pen_spin_v4_t3_video_s6044.yaml"
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6040.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6041.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6042.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6043.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_video_s6044.yaml"
     ],
     "episodes": 960,
     "llm_calls": 0,
     "code_changes": [
-      "Extend scripts/run_eureka_pen_spin.py with the v4_t3_teacher_recovery_gate study module, reusing the frozen expert loader and evaluator.",
-      "Do not execute or consume these seeds unless T2 supplies a frozen parent meeting its partial-competence gate; otherwise defer this study rather than substitute another parent.",
-      "Create and commit five fresh 64-case eureka_pen_spin_pool manifests before execution.",
-      "Evaluate three arms on each identical recovery manifest in separate fresh processes: symbolic continuation, symbolic-to-expert takeover at step 120, and expert from reset: 768 episodes.",
-      "Reach takeover states through uninterrupted symbolic rollouts, preserving physical state, goal state and decoder history; never reset the pen or update expert normalization at takeover.",
-      "Use all cases for the primary paired contrast, counting pre-takeover drops as failures; additionally report recovery among cases retained at takeover, post-takeover physical progress and distance from archived T1 demonstration coverage.",
-      "Treat takeover as an oracle diagnostic only, never as a deployed challenger. A positive result authorizes consideration, not automatic execution, of learner-state corrections; prioritize the planned equal-budget trace-repair comparison first.",
-      "After the verdict, produce playable matched videos and telemetry for all three arms on the separate full-batch video manifest: 192 episodes; preserve every original verdict."
+      "Add the study module lares/envs/eureka_pen_spin/takeover.py, registered in scripts/run_eureka_pen_spin.py as v4_t3_teacher_recovery_gate, and a takeover controller in the simulator child (a first controller until a switch step, the pinned expert afterwards, in one uninterrupted rollout: no reset, no change to the pen, goal, decoder history or expert normalisation at the switch).",
+      "Parent: the already-frozen R-153 affine controller (step 1000) that R-156 used as its baseline; its source, state hash and decoder configuration (clamp(mean, -1, 1), fixed action scale) are recorded before execution; no refit and no other checkpoint.",
+      "Create and freeze five 64-case eureka_pen_spin_pool manifests through cases.manifest_path before execution (recovery seeds 6040-6043, video seed 6044).",
+      "Three arms on each identical recovery manifest, each the full batch in its own fresh process: affine continuation, affine-to-expert takeover at step 120, and the expert from reset: 768 episodes.",
+      "Primary contrast over all 256 cases, pre-takeover drops counted as failures; additionally report recovery among cases retained at takeover, post-takeover net rotation about the spin axis and goals, and the arms' agreement before step 120 (identical prefixes).",
+      "Report takeover-state displacement from the reset grasp (joint positions and pen pose) and distance from the archived teacher demonstration states, so success from effectively unchanged reset grasps is not presented as broad learner-state recovery.",
+      "Takeover is an oracle diagnostic only, never a deployed challenger. A positive result authorises consideration of a separately agreed correction study; it neither qualifies the affine controller for trace repair nor displaces the equal-budget trace comparison once an eligible parent exists.",
+      "After the verdict, playable matched videos of all three arms on the separate video manifest (192 episodes)."
     ],
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "deferred",
+  "status": "approved",
   "source": "advisor",
-  "falsified_by": "An upper 95% paired interval bound below 0.20 refutes the predicted recovery gain; an interval including zero cannot open the learner-state correction gate. Recovery is also unverified if takeover trajectories do not survive and resume physical end-over-end progress.",
+  "falsified_by": "An upper 95% paired interval bound below 0.20 refutes the predicted magnitude; an interval including zero cannot establish a recovery benefit; survival without resumed physical end-over-end progress cannot verify usable recovery.",
   "cost_estimate": {
     "episodes": 960,
     "llm_calls": 0,
@@ -55,7 +55,13 @@
   ],
   "briefing_sha256": "77add0f9694d4f5f29e46e38cba6cfec3ba793ad1251371f696bf10f773c27f4",
   "proposal_call_id": "call_00364",
-  "approval": {},
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-02T04:12:45",
+    "advisor_call_id": "call_00392",
+    "round": 4,
+    "note": "The revision tests whether expert takeover provides a recovery target for learner-state corrections; I accept the implementer's distinction between recovery eligibility and trace-repair competence. State novelty remains its weakest point, but displacement and demonstration-coverage reporting address"
+  },
   "run": {},
   "result": {},
   "prediction_outcome": {},
@@ -79,6 +85,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 2: both say defer"
+    },
+    {
+      "at": "2026-12-02T04:09:52",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T04:12:45",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 4: both say approve"
     }
   ],
   "created_at": "2026-12-02T02:40:44",
@@ -122,11 +140,91 @@
           "at": "2026-12-02T03:09:35"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "Expert takeover can determine whether learner-state corrections have a usable recovery target without spending controller-generation calls. I accept the implementer's objection that takeover from the failed cold gait would largely repeat qualification, but the later affine controller's roughly 75% retention and measured physical rotation provide a different diagnostic parent. Requiring that parent to reach goals before testing recovery would conflate trace-repair eligibility with recovery eligibility; this distinction was unresolved in our earlier deferrals. Action disagreement alone establishes neither state novelty nor recoverability, so the parent substitution and recovery criteria must be explicit before spending the 960 episodes and 0 LLM calls.",
+          "suggested_changes": [
+            "Replace the T2-only prerequisite with the already-frozen affine controller used as the baseline in R-156; record its exact artifact, parameter hash and decoder configuration before execution, without refitting or selecting another checkpoint. Rewrite the hypothesis around recovery from this controller's retained states, not its presumed partial competence.",
+            "Update the prediction to paired_success_difference, direction increase, threshold 0.20, against identical frozen-affine continuation on the same recovery manifests. falsified_by: an upper 95% paired interval bound below 0.20 refutes the predicted magnitude; an interval including zero cannot establish recovery benefit, and survival without resumed physical end-over-end progress cannot verify usable recovery.",
+            "Keep the step-120 takeover, all-case primary contrast including pre-takeover drops, retained-case diagnostic, expert-from-reset arm, frozen normalization and uninterrupted physical state. Report takeover-state physical displacement and demonstration coverage so that success from effectively unchanged reset grasps is not presented as broad learner-state recovery.",
+            "Reuse scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml. Retain the finite budget of 960 simulator episodes, 0 LLM calls and approximately 120 minutes, including the three-arm matched playable videos; use only the listed free seeds 6040–6044 after agreement, with identical full-batch manifests across arms and separate fresh processes.",
+            "Remove completion of trace repair as a prerequisite for this oracle diagnostic because no eligible trace-repair parent currently exists. A positive recovery result authorizes only consideration of a separately agreed correction study; it neither qualifies the affine controller for trace repair nor displaces the prioritized equal-budget trace comparison once an eligible parent exists."
+          ],
+          "priority": 1,
+          "call_id": "call_00391",
+          "briefing_sha256": "1ea93c025f1df2cc9d604ff89352e3d7d5a0dc07bf7c71de9cb89c87a3939bf7",
+          "at": "2026-12-02T04:09:52"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed on all five changes. Recovery eligibility and trace-repair eligibility are different questions and the affine controller is the right diagnostic parent for the first: it keeps the pen in about three quarters of cases and moves it, so its step-120 states are not reset grasps. The patch also corrects the manifest paths to config/eureka_pen_spin/manifests.",
+          "changes_applied": [],
+          "at": "2026-12-02T04:10:12"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 4,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "The revision tests whether expert takeover provides a recovery target for learner-state corrections; I accept the implementer's distinction between recovery eligibility and trace-repair competence. State novelty remains its weakest point, but displacement and demonstration-coverage reporting address the earlier near-reset objection, provided conclusions remain specific to the measured step-120 states and require resumed physical end-over-end progress. The prediction is paired_success_difference increasing by at least 0.20 versus identical frozen-affine continuation; falsified_by is an upper 95% paired bound below 0.20, while an interval including zero establishes no recovery benefit. Reuse scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml with free seeds 6040–6044 for 960 simulator episodes, 0 LLM calls and approximately 120 minutes, including post-verdict matched playable videos.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00392",
+          "briefing_sha256": "cbd1d6dee1e14468ef6c454abe50e2378f0bdc9d355c427d85074613b33e9927",
+          "at": "2026-12-02T04:12:40"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol names the frozen affine controller by hash, keeps the all-case contrast and the expert-from-reset arm, and reports takeover-state displacement and demonstration distance. 960 episodes at most, no model calls.",
+          "changes_applied": [],
+          "at": "2026-12-02T04:12:45"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 2
+    "outcome": "approve",
+    "agreed_round": 4
   },
   "escalation": {},
-  "revisions": []
+  "revisions": [
+    {
+      "at": "2026-12-02T04:10:15",
+      "round": 3,
+      "patch": {
+        "hypothesis": "The released expert can recover sustained spinning from the states the frozen affine controller reaches while it still retains the pen, making those learner states usable targets for later correction-label studies.",
+        "prediction": {
+          "metric": "paired_success_difference",
+          "direction": "increase",
+          "threshold": 0.2,
+          "against": "identical frozen-affine continuation on the same recovery manifests",
+          "rationale": "Compare the frozen R-153 affine controller continued throughout with the identical controller followed by frozen-expert takeover at step 120, paired by case over all cases (pre-takeover drops count as failures). A 20-point sustained-success gain tests usable recovery from this controller's retained states, not its competence."
+        },
+        "falsified_by": "An upper 95% paired interval bound below 0.20 refutes the predicted magnitude; an interval including zero cannot establish a recovery benefit; survival without resumed physical end-over-end progress cannot verify usable recovery.",
+        "protocol": {
+          "manifests": [
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6040.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6041.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6042.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6043.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_video_s6044.yaml"
+          ],
+          "code_changes": [
+            "Add the study module lares/envs/eureka_pen_spin/takeover.py, registered in scripts/run_eureka_pen_spin.py as v4_t3_teacher_recovery_gate, and a takeover controller in the simulator child (a first controller until a switch step, the pinned expert afterwards, in one uninterrupted rollout: no reset, no change to the pen, goal, decoder history or expert normalisation at the switch).",
+            "Parent: the already-frozen R-153 affine controller (step 1000) that R-156 used as its baseline; its source, state hash and decoder configuration (clamp(mean, -1, 1), fixed action scale) are recorded before execution; no refit and no other checkpoint.",
+            "Create and freeze five 64-case eureka_pen_spin_pool manifests through cases.manifest_path before execution (recovery seeds 6040-6043, video seed 6044).",
+            "Three arms on each identical recovery manifest, each the full batch in its own fresh process: affine continuation, affine-to-expert takeover at step 120, and the expert from reset: 768 episodes.",
+            "Primary contrast over all 256 cases, pre-takeover drops counted as failures; additionally report recovery among cases retained at takeover, post-takeover net rotation about the spin axis and goals, and the arms' agreement before step 120 (identical prefixes).",
+            "Report takeover-state displacement from the reset grasp (joint positions and pen pose) and distance from the archived teacher demonstration states, so success from effectively unchanged reset grasps is not presented as broad learner-state recovery.",
+            "Takeover is an oracle diagnostic only, never a deployed challenger. A positive result authorises consideration of a separately agreed correction study; it neither qualifies the affine controller for trace repair nor displaces the equal-budget trace comparison once an eligible parent exists.",
+            "After the verdict, playable matched videos of all three arms on the separate video manifest (192 episodes)."
+          ]
+        }
+      },
+      "note": "Round 3 agreed changes applied: frozen affine parent, recovery hypothesis, prediction against affine continuation, displacement and coverage reporting, trace-repair prerequisite removed, manifest paths corrected."
+    }
+  ]
 }
