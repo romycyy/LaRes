@@ -474,6 +474,13 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   rotation over the hold on 128 paired cases against a predicted pi/2, reached no goal anywhere and dropped the pen 39
   times to the hold's 14. A gate of "keeps the pen and rotates the right way" passes without competence: require goals
   reached. These were the first symbolic policies scored on this task. Report: `docs/reports/r150_t2_bootstrap/`.
+- **R-153 result (D-104, refuted; 2026-12-02).** `capacity_parent.py` (`--study v4_t5_capacity_parent`): two frozen
+  families (`SOURCES`: `affine` 64 coefficients, `gated` 244; hashed in the config) fitted to the expert's executed
+  actions by MSE and rollout-selected. Competence gate (3 goals and retention through step 300): 0 of 128 for both
+  finalists and the hold; no case passes one goal. Held-out action variance explained 0.19 and 0.37 with no
+  train/held-out gap (capacity, not overfitting). The fitted affine controller makes 1.6 rad of net rotation against
+  the hold's 0.07, with 47 drops against 14. Deferred behind a goal-reaching parent: R-151 (takeover gate), R-152
+  (packet coverage), R-154 (trace versus no-trace repair, 48 LLM calls). Report: `docs/reports/r153_t3_capacity/`.
 - **Not yet run.** `python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml` (plateau-triggered trace
   repair on this task: development seed 6010, probe 6011, demonstration 6012, all frozen) is implemented and tested
   against a mocked simulator (`tests/test_eureka_pen_spin.py`) but has never run live: it is a gpt-6.1-sol run and

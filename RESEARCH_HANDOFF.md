@@ -50,6 +50,14 @@ holding still. Its nominal eligibility gate (keeps the pen, rotates the right wa
 gate must require goals reached. So the parent for trace repair has to come from the pipeline's own search or from
 imitating the now-informative expert labels, not from a cold library. Report: `docs/reports/r150_t2_bootstrap/report.html`.
 
+**Third V4 result (D-104, refuted).** Fitting two small predeclared symbolic families to the expert's actions does
+not give a goal-reaching parent either. They reproduce only a minority of the expert's action variance, equally on
+training and held-out episodes, so the limit is what the families can express, not how they were fitted. Imitation
+does move behaviour the right way (the fitted controller turns the pen several times more than any cold gait) but no
+case gets past one goal. The trace-repair comparison, the takeover gate and the packet audit all stay deferred behind
+a parent that reaches goals; that parent now needs either a much richer symbolic family, with a stated reconstruction
+target, or the pipeline's own LLM search. Report: `docs/reports/r153_t3_capacity/report.html`.
+
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
 should be next to numerical search and fitting. It began on MetaWorld push, moved to the harder MetaWorld tasks,
@@ -321,3 +329,4 @@ title and hypothesis) and writes the full block to the data file.
 - **D-101** (R-147, supported, 2026-12-01): 2. Test whether archived PPO escapes the steep-reset failure region. PPO's state-dependent acquisition preserves successful rolling at steep physical inclinations where JOINT's acquisition fails, indicating a controller-specific rather than universal task limitation.
 - **D-102** (R-149, supported, 2026-12-02): V4-T1: Audit executed teacher signals and clock-only replay. The expert's state-conditioned action timing limits transfer of successful executed-action sequences as clock-only controls to different reset cases.
 - **D-103** (R-150, refuted, 2026-12-02): V4-T2 pilot: Can a cold symbolic regrasp gait retain and rotate?. A small orientation-triggered finger-release sequence provides enough symbolic control authority to rotate the pen while preserving the reset grasp.
+- **D-104** (R-153, refuted, 2026-12-02): 2. Capacity-checked imitation pilot for a goal-reaching symbolic parent. A fitted phase-conditioned symbolic controller can represent enough of the new teacher's state-dependent action structure to reach goals where R-150's unfitted stateless gaits could not.

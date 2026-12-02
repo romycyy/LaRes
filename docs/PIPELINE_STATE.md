@@ -323,6 +323,10 @@ with Eureka's released `EurekaPenSpinning.pth` as the expert. The pen is spun **
   +0.263 rad [0.019, 0.507] of net rotation over the hold. No trace-repair parent comes from a cold library.
   `docs/reports/r150_t2_bootstrap/report.html`.
 
+- **Fitted symbolic families (R-153 / D-104, 2026-12-02).** Two small frozen families fitted to the expert's actions
+  explain 19% and 37% of held-out action variance and pass the competence gate on no case.
+  `docs/reports/r153_t3_capacity/report.html`.
+
 **Built, mock-tested, never run live:** plateau-triggered trace repair on this task
 (`python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml`; packets from
 `lares/repair/eureka_traces.py`). Only hand-written gaits have been scored on it (R-150); no LLM-written policy has. Open choices to confirm before the first
