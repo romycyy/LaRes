@@ -28,7 +28,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "An upper episode-clustered interval bound below +0.20 refutes the predicted magnitude; an interval including zero provides no evidence of increased disagreement. Disagreement does not establish departure from demonstrated state support or expert recoverability, and neither is claimed.",
   "cost_estimate": {
@@ -48,17 +48,117 @@
     "round": 2,
     "note": "I accept the implementer's revisions: hash-pinned archives, a weaker disagreement hypothesis, explicit elapsed-time matching and episode weighting, and whole-episode resampling address the prior objections. Using scripts/run_eureka_pen_spin.py with config/eureka_pen_spin.yaml, this is the highest-in"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-02T04:07:11",
+    "git_sha": "2651326f2fef6871b8f7820d8aafb12ba1f9f4a0",
+    "dirty_worktree": false,
+    "log_dir": "logs/eureka_pen_spin/v4_archived_learner_action_support",
+    "finished_at": "2026-12-02T04:08:21"
+  },
+  "result": {
+    "metrics": {
+      "gate_statistics": 0.5555500982466194,
+      "gate_statistics_ci95_low": 0.47476476166325315,
+      "gate_statistics_ci95_high": 0.6346640100052575,
+      "interaction_learner_gate_rate": 0.9995743998678539,
+      "interaction_matched_teacher_gate_rate": 0.4440243016212347,
+      "interaction_learner_episodes": 128,
+      "interaction_learner_episodes_used": 128,
+      "interaction_zero_length_episodes_excluded": 0,
+      "interaction_teacher_episodes": 13,
+      "interaction_learner_steps_used": 30026,
+      "interaction_learner_share_of_horizon": 0.39227111204013376,
+      "interaction_learner_mean_disagreement": 0.9216939210891724,
+      "interaction_teacher_mean_disagreement": 0.12175048887729645,
+      "interaction_learner_first_30_steps_mean_disagreement": 0.6967141032218933,
+      "interaction_teacher_first_30_steps_mean_disagreement": 0.31295064091682434,
+      "interaction_difference": 0.5555500982466194,
+      "interaction_teacher_gate_rate_first_99_steps": 0.463869463869464,
+      "interaction_teacher_gate_rate_after_step_99": 0.016317016317016316,
+      "affine_learner_gate_rate": 1.0,
+      "affine_matched_teacher_gate_rate": 1.0,
+      "affine_learner_episodes": 128,
+      "affine_learner_episodes_used": 128,
+      "affine_zero_length_episodes_excluded": 0,
+      "affine_teacher_episodes": 13,
+      "affine_learner_steps_used": 58369,
+      "affine_learner_share_of_horizon": 0.7625548704013378,
+      "affine_learner_mean_disagreement": 0.8677911758422852,
+      "affine_teacher_mean_disagreement": 0.5760955214500427,
+      "affine_learner_first_30_steps_mean_disagreement": 0.8661671280860901,
+      "affine_teacher_first_30_steps_mean_disagreement": 0.5932482481002808,
+      "affine_difference": 0.0,
+      "affine_teacher_gate_rate_first_99_steps": 1.0,
+      "affine_teacher_gate_rate_after_step_99": 1.0
+    },
+    "controls": {
+      "archived_traces_hash_checked": true,
+      "teacher_trace_sha256": "d063fbac25a97f20b46022d966938adf3344c06ba9cef994ee23c373bb89f852",
+      "affine_state_hash_checked": true,
+      "simulator_episodes": 0,
+      "llm_calls": 0,
+      "bootstrap": "whole episodes, both sets, 2000 resamples, seed 0"
+    },
+    "artifacts": [
+      "logs/eureka_pen_spin/v4_archived_learner_action_support/summary.json"
+    ],
+    "notes": "Primary (D-106 interaction controller, cap 2048, scale 1.0): the share of steps with expert/controller disagreement above 0.20 is 1.000 on the controller's own archived development states (128 episodes, 30,026 steps, 39% of the horizon because of drops) against 0.444 on the time-matched held-out teacher states; difference +0.556, whole-episode bootstrap interval [0.475, 0.635], above the predicted +0.20. Mean disagreement 0.92 on learner states against 0.12 on teacher states. On teacher states the controller's disagreement is concentrated at the start: gate rate 0.46 over the first 99 steps and at most 0.02 afterwards (mean disagreement 0.31 over the first 30 steps). Every learner step is over the gate from the first time bin on, and the learner's mean disagreement over its first 30 steps is already 0.70, so the two diverge within the opening transient, where the fit is weakest even on teacher states. Secondary (frozen affine controller): gate rate 1.000 on both state sets, difference 0.000; its mean disagreement is 0.58 on teacher states and 0.87 on its own, so the 0.20 gate saturates for it and the gate statistic cannot distinguish the two there. Scope: disagreement is not evidence of leaving demonstrated state support or of recoverability, and the matched teacher value late in the horizon comes from few learner episodes (most have dropped). One teacher batch of 13 held-out episodes."
+  },
+  "prediction_outcome": {
+    "metric": "gate_statistics",
+    "before": null,
+    "after": 0.5555500982466194,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "supported",
+      "confidence": 0.9,
+      "reasoning": "Predicted a gate-rate increase of at least 0.20 on the controller's own states over time-matched held-out teacher states; measured +0.556 with a whole-episode bootstrap interval of [0.475, 0.635]. The lower bound clears the threshold. Mean disagreement goes from 0.12 on teacher states to 0.92 on learner states, which is near what two unrelated action streams would give. The useful detail is timing: on teacher states the controller is already poor in the opening 100 steps (gate rate 0.46) and near perfect later, and its own rollouts diverge inside that opening, so the 93% reconstruction was earned on steady-state spinning that the learner never reaches. The affine secondary is uninformative because the gate saturates. This says where the fitted controllers go wrong; it does not say the expert could recover from those states.",
+      "cited_artifacts": [],
+      "next_experiment": "Two things follow. The opening transient (reset grasp to first spin) is where imitation data is thin and errors start, so any further fitting should weight or augment that phase. And whether the expert recovers from learner states (R-151) is now the question that decides whether learner-state corrections are worth building; the affine controller, which keeps the pen in 75% of cases, is the natural parent for that gate.",
+      "recorded_at": "2026-12-02T04:08:23",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "supported",
+      "confidence": 0.99,
+      "reasoning": "The named control was measured: the frozen interaction controller's gate rate was 0.9996 on archived learner states versus 0.4440 on elapsed-time-matched held-out teacher states [logs/eureka_pen_spin/v4_archived_learner_action_support/summary.json]. The gate_statistics increase was +0.5556, with a whole-episode bootstrap 95% interval of [0.4748, 0.6347], entirely above the predicted +0.20 threshold [logs/eureka_pen_spin/v4_archived_learner_action_support/summary.json]. Coverage comprised all 128 learner episodes and 30,026 in-play steps, representing 39.2% of the horizon, against 13 held-out teacher episodes; the conclusion therefore concerns the retained, time-matched occupancy rather than full-horizon learner behavior [logs/eureka_pen_spin/v4_archived_learner_action_support/summary.json]. This supports greater executed-action disagreement on learner occupancy, not departure from demonstrated state support, expert recoverability, or improved task success [logs/eureka_pen_spin/v4_archived_learner_action_support/summary.json].",
+      "cited_artifacts": [
+        "logs/eureka_pen_spin/v4_archived_learner_action_support/summary.json"
+      ],
+      "next_experiment": "none",
+      "recorded_at": "2026-12-02T04:08:42",
+      "call_id": "call_00390"
+    }
+  ],
+  "decision_id": "D-107",
   "history": [
     {
       "at": "2026-12-02T04:06:06",
       "from": "proposed",
       "to": "approved",
       "note": "triage round 2: both say approve"
+    },
+    {
+      "at": "2026-12-02T04:07:11",
+      "from": "approved",
+      "to": "running",
+      "note": "git 2651326f2f"
+    },
+    {
+      "at": "2026-12-02T04:08:21",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-02T04:08:43",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-107: supported"
     }
   ],
   "created_at": "2026-12-02T04:02:56",

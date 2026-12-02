@@ -72,6 +72,12 @@ teacher's own states is closed as a route to a parent for these families. What t
 correction on the learner's own states (does the expert recover from them, and do its labels there help), or an
 LLM-written parent. Report: `docs/reports/r156_interaction/report.html`.
 
+**Sixth V4 result (D-107, supported).** The fitted interaction controller and the expert agree closely on the
+expert's states and almost not at all on the controller's own. On the expert's states the controller is weak only in
+the opening of an episode, from the reset grasp to the first turns, and its own rollouts go wrong inside that opening;
+the high reconstruction was earned on steady spinning the learner never reaches. Open: whether the expert can recover
+from the learner's states (the takeover gate), which decides whether learner-state corrections are worth building.
+
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
 should be next to numerical search and fitting. It began on MetaWorld push, moved to the harder MetaWorld tasks,
@@ -346,3 +352,4 @@ title and hypothesis) and writes the full block to the data file.
 - **D-104** (R-153, refuted, 2026-12-02): 2. Capacity-checked imitation pilot for a goal-reaching symbolic parent. A fitted phase-conditioned symbolic controller can represent enough of the new teacher's state-dependent action structure to reach goals where R-150's unfitted stateless gaits could not.
 - **D-105** (R-155, refuted, 2026-12-02): Audit omitted-observation signal in the failed symbolic fits. Observation blocks omitted by R-153 contain predictable action residuals that adding more terms over its retained inputs cannot recover.
 - **D-106** (R-156, refuted, 2026-12-02): Capacity-gated imitation with explicit state interactions. Multiplicative interactions between hand configuration and pen-goal geometry can represent mode-dependent expert actions that the two R-153 families cannot express.
+- **D-107** (R-158, supported, 2026-12-02): Audit executed-action disagreement on archived learner states. Closed-loop learner occupancy exposes executed-action disagreement that teacher-state evaluation understates.

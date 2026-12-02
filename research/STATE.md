@@ -1,6 +1,6 @@
 # Research state
 
-_Generated 2026-12-02T04:06:08 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
+_Generated 2026-12-02T04:08:43 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
 
 ## Direction
 
@@ -11,18 +11,16 @@ After the current Eureka expert migration qualifies, investigate whether previou
 | escalated | 0 |
 | analysed | 0 |
 | running | 0 |
-| approved | 2 |
+| approved | 1 |
 | proposed | 0 |
 | deferred | 6 |
-| decided | 106 |
+| decided | 107 |
 | rejected | 46 |
 
 ## Needs attention
 
 - **R-148** [approved] Falsify signed-axis capture alignment on the frozen ORIENT endpoints
   - `python scripts/research.py start R-148` then run its command
-- **R-158** [approved] Audit executed-action disagreement on archived learner states
-  - `python scripts/research.py start R-158` then run its command
 
 ## Deferred (right idea, not now; `triage R-xxx` re-opens one)
 
@@ -35,6 +33,9 @@ After the current Eureka expert migration qualifies, investigate whether previou
 
 ## Last 5 decisions
 
+- D-107 · R-158 · **supported** · 2026-12-02
+  Archive-only audit of expert/controller action disagreement (learner_disagreement.py, --study v4_archived_learner_action_support; no rollout, no LLM call). On D-106's interaction controller the share of steps with disagreement above 0.20 is 1.000 on its own archived states against 0.444 on time-matched held-out teacher states: +0.556 [0.475, 0.635], above the predicted +0.20; mean disagreement 0.92 against 0.12. On teacher states the controller is poor only in the opening hundred steps and near exact afterwards; its own rollouts diverge inside that opening. The affine controller saturates the gate on both state sets. Disagreement is not evidence of leaving state support or of recoverability.
+  Next: Two things follow. The opening transient (reset grasp to first spin) is where imitation data is thin and errors start, so any further fitting should weight or augment that phase. And whether the expert recovers from learner states (R-151) is now the question that decides whether learner-state corrections are worth building; the affine controller, which keeps the pen in 75% of cases, is the natural parent for that gate.
 - D-106 · R-156 · **refuted** · 2026-12-02
   Interaction dictionary against an additive control, both sparse corrections on the frozen affine controller (interaction_parent.py, --study v4_interaction_capacity_parent; no LLM call). The interaction arm passes its reconstruction gate (83.6% and 92.8% of held-out action variance at 512 and 2048 coefficients; additive 79.4% and 91.7%), but no controller of either arm passes the competence gate on any probe or development case: paired difference 0.000 against a predicted +0.10. Control worsens as reconstruction improves: the 93% interaction controller drops the pen in 88 of 128 cases, the additive control in 66, the 19% affine controller in 34, and both sparse arms rotate the pen backward on average. Reconstruction on teacher states does not transfer to closed loop for these families.
   Next: Offline imitation on teacher states is exhausted for now. What remains in the direction: corrections on learner states (the expert labels the learner's own states; needs R-151's takeover evidence first and its parent condition re-argued, since the affine controller keeps the pen in 75% of cases and turns it), or the LLM parent search R-157. A cheap first step: measure how far the learner's visited states are from the teacher's and whether the expert recovers from them.
@@ -47,9 +48,6 @@ After the current Eureka expert migration qualifies, investigate whether previou
 - D-103 · R-150 · **refuted** · 2026-12-02
   Cold hand-authored symbolic gaits as a trace-repair parent (symbolic_bootstrap.py, --study v4_t2_symbolic_bootstrap; no LLM call, no fitting). Four stateless gaits, frozen and hashed with their selection rule before the screen. The selected gait (goal_chaser) added +0.263 rad [0.019, 0.507] of net rotation about the spin axis over the reset-grasp hold on 128 paired cases, against a predicted pi/2: the magnitude is refuted, a small directional effect remains. No gait reached a goal on any case, and the selected gait dropped the pen more often than the hold. The registered eligibility gate (retention and positive rotation) passes nominally but was too weak to mean partial competence; a later gate should require goals reached. Scope: this library only.
   Next: The parent for trace-versus-no-trace repair must come from elsewhere: the pipeline's own searched exploration slot (an LLM run needing agreed triage), or dense imitation of the now-informative expert labels (V4 T3) to produce a partially competent symbolic controller. Tighten any future eligibility gate to require goals reached.
-- D-102 · R-149 · **supported** · 2026-12-02
-  Teacher-signal audit of the frozen Eureka expert (teacher_signal.py, --study v4_t1_teacher_signal; no LLM call). Registered contrast: closed-loop expert minus other-episode open-loop replay on four fresh 64-case manifests, +0.930 [0.898, 0.961] (238 vs 0 of 256; the replay drops the pen in 255). Successful executed sequences do not transfer across reset cases as clock-only controls; this does not separate online feedback from sensitivity to initial conditions. Unlike the archived bang-bang rolling expert, 46% of executed action components are interior, sign switches occur on 16% of joint-steps, and block-swap shadow queries move the executed action about as much for the pen and hand blocks as swapping the whole observation (off-distribution, so sensitivity only). Goal credit overstates physical rotation: 10.9 goal-turns against 3.1 net turns about the spin axis per completed episode, and the frozen episode rule can be met with no net rotation in its tail window.
-  Next: Re-triage R-150 with the rotation accounting fixed to the net spin-axis integral; render the matched expert/replay videos on the reserved manifest; flag the tail-window finding about the episode rule to the user without changing the rule.
 
 ## Last 5 triage rounds (full log: `research/triage.jsonl`)
 

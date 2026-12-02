@@ -494,6 +494,12 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   arm. **Control worsens as reconstruction improves:** drops 88 (interaction), 66 (additive), 34 (affine) of 128, and
   both sparse arms rotate the pen backward. Teacher-state reconstruction does not transfer to closed loop here.
   Report: `docs/reports/r156_interaction/`.
+- **R-158 result (D-107, supported; 2026-12-02).** `learner_disagreement.py` (`--study
+  v4_archived_learner_action_support`; archive-only, the expert queried at archived observations). Share of steps
+  with expert/controller disagreement above 0.20: 1.000 on the interaction controller's own states against 0.444 on
+  time-matched held-out teacher states (+0.556 [0.475, 0.635]); mean disagreement 0.92 against 0.12. On teacher
+  states the controller is poor only in the first hundred steps (gate rate 0.46, then at most 0.02): the opening
+  transient is where the fit is thin and where its rollouts diverge. The 0.20 gate saturates for the affine controller.
 - **Not yet run.** `python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml` (plateau-triggered trace
   repair on this task: development seed 6010, probe 6011, demonstration 6012, all frozen) is implemented and tested
   against a mocked simulator (`tests/test_eureka_pen_spin.py`) but has never run live: it is a gpt-6.1-sol run and
