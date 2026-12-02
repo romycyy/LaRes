@@ -1,6 +1,6 @@
 # Research state
 
-_Generated 2026-12-02T04:19:17 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
+_Generated 2026-12-02T04:30:26 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
 
 ## Direction
 
@@ -11,7 +11,7 @@ After the current Eureka expert migration qualifies, investigate whether previou
 | escalated | 0 |
 | analysed | 0 |
 | running | 0 |
-| approved | 1 |
+| approved | 2 |
 | proposed | 0 |
 | deferred | 5 |
 | decided | 108 |
@@ -21,6 +21,8 @@ After the current Eureka expert migration qualifies, investigate whether previou
 
 - **R-148** [approved] Falsify signed-axis capture alignment on the frozen ORIENT endpoints
   - `python scripts/research.py start R-148` then run its command
+- **R-161** [approved] Fit symbolic corrections only at verified-recoverable learner states
+  - `python scripts/research.py start R-161` then run its command
 
 ## Deferred (right idea, not now; `triage R-xxx` re-opens one)
 
@@ -50,11 +52,11 @@ After the current Eureka expert migration qualifies, investigate whether previou
 
 ## Last 5 triage rounds (full log: `research/triage.jsonl`)
 
+- R-161 round 3 · advisor approve / implementer approve → agreed (approved)
+- R-161 round 2 · advisor revise / implementer revise → agreed (proposed)
+- R-161 round 1 · advisor revise / implementer revise → agreed (proposed)
 - R-151 round 4 · advisor approve / implementer approve → agreed (approved)
 - R-151 round 3 · advisor revise / implementer revise → agreed (proposed)
-- R-158 round 2 · advisor approve / implementer approve → agreed (approved)
-- R-158 round 1 · advisor revise / implementer revise → agreed (proposed)
-- R-160 round 1 · advisor defer / implementer defer → agreed (deferred)
 
 ## Standing constraints
 

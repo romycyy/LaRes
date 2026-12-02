@@ -24,7 +24,8 @@ sys.path.insert(0, _PROJECT_ROOT)
 from lares.core.obs_schema import active_schema, get_obs_schema  # noqa: E402
 from lares.core.policy_generation import GENERATED_IMPORTS, TASK_NOTES  # noqa: E402
 from lares.envs.eureka_pen_spin import (  # noqa: E402
-    capacity_parent, cases, child, interaction_parent, layout, learner_disagreement, observation_audit, takeover, qualification, symbolic_bootstrap, teacher_signal)
+    capacity_parent, cases, child, interaction_parent, layout, learner_corrections, learner_disagreement,
+    observation_audit, takeover, qualification, symbolic_bootstrap, teacher_signal)
 from lares.envs.eureka_pen_spin.backend import (  # noqa: E402
     EurekaExpertActor, EurekaPenSpinStream, HoldActor, ReplayActor, TakeoverActor, actor_spec)
 from lares.eval.manifest import EvaluationManifest  # noqa: E402
@@ -68,7 +69,7 @@ def fake_trace(manifest, spinning) -> dict:
             "actions": np.clip(rng.normal(size=(n, T, cases.NUM_ACTIONS)), -1, 1).astype(np.float32)}
 
 
-def fake_runner(requests: list):
+def fake_runner(requests: list, spinning_kinds=("eureka_expert",)):
     """Stands in for the IsaacGym child: the expert spins, everything else holds still."""
     def run(request_path):
         with open(request_path, encoding="utf-8") as f:
@@ -84,7 +85,7 @@ def fake_runner(requests: list):
         if req["mode"] == "query":
             return child.write_queried_actions(req, cases.TASK_ID)
         manifest = EvaluationManifest.load(req["manifest_path"])
-        trace = fake_trace(manifest, spinning=req["actor"]["kind"] == "eureka_expert")
+        trace = fake_trace(manifest, spinning=req["actor"]["kind"] in spinning_kinds)
         response = {"manifest_id": manifest.manifest_id, "episodes": cases.reduce_episodes(trace)}
         if req["record"]:
             path = req["response_path"].replace(".response.json", ".trace.npz")
@@ -757,6 +758,97 @@ class TestTakeover(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 takeover.run({**block, "parent": {**block["parent"], "state_sha256": "0" * 64}},
                              os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
+
+
+class TestLearnerCorrections(unittest.TestCase):
+    def _trace(self, n=3, T=300):
+        rng = np.random.default_rng(0)
+        return {"obs": rng.normal(size=(n, T, cases.OBS_DIM)).astype(np.float32),
+                "actions": rng.uniform(-1, 1, size=(n, T, 20)).astype(np.float32), "length": np.array([T, T, 100])}
+
+    def test_recovery_windows_come_only_from_verified_takeovers(self):
+        tr = self._trace()
+        rows = [{"sustained": True}, {"sustained": False}, {"sustained": True}]
+        rec = learner_corrections.recovery_labels({48: tr, 120: tr}, {48: rows, 120: rows})
+        self.assertEqual(rec["windows"], 3)                       # case 0 twice; case 2 only where its episode reaches
+        self.assertEqual(len(rec["obs"]), 120 + 52 + 120)         # case 2's window from 48 is cut at its length
+        self.assertEqual(set(rec["group"]), {0, 2})
+        self.assertEqual(int(rec["anchor"].sum()), 3)
+        np.testing.assert_array_equal(rec["obs"][0], tr["obs"][0, 48])
+        self.assertEqual(learner_corrections.recovery_labels({48: tr}, {48: [{"sustained": False}] * 3})["windows"], 0)
+
+    def test_the_control_matches_steps_and_keeps_the_source_groups(self):
+        tr = self._trace()
+        rows = [{"sustained": True}] * 3
+        rec = learner_corrections.recovery_labels({48: tr}, {48: rows})
+        teacher = self._trace(n=4, T=200)
+        m = learner_corrections.step_matched_teacher_labels(rec, teacher["obs"], teacher["actions"],
+                                                            np.array([200, 200, 60, 200]), [1, 2])
+        np.testing.assert_array_equal(m["group"], rec["group"])
+        first = np.flatnonzero(rec["group"] == 0)[0]
+        np.testing.assert_array_equal(m["obs"][first], teacher["obs"][1, 48])       # case 0 -> success index 0
+        late = np.flatnonzero((rec["group"] == 1) & (rec["step"] == 100))[0]
+        np.testing.assert_array_equal(m["obs"][late], teacher["obs"][2, 59])        # clipped to that episode's length
+        reh = learner_corrections.rehearsal_labels(tr, [{"sustained": True}, {"sustained": False},
+                                                        {"sustained": True}], 50, seed=0)
+        self.assertEqual(len(reh["obs"]), 50)
+        self.assertFalse(set(reh["group"]) - {0, 2})
+
+    def test_the_capacity_rule_and_selection(self):
+        self.assertTrue(learner_corrections.passes({"target": 0.9, "anchors": 0.81}, "learner"))
+        self.assertFalse(learner_corrections.passes({"target": 0.9, "anchors": 0.5}, "learner"))
+        self.assertFalse(learner_corrections.passes({"target": 0.9, "anchors": None}, "learner"))
+        self.assertTrue(learner_corrections.passes({"target": 0.9, "anchors": None}, "teacher_state_only"))
+
+        def cell(su, g):
+            return {"sustained": su, "gate_rate": g, "net_rotation_rad_mean": 0.0}
+
+        probe = {arm: {(512, 0.5): cell(0, 0.3), (2048, 1.0): cell(1, 0.0)} for arm in learner_corrections.ARMS}
+        self.assertEqual(learner_corrections.select(probe)["learner"], {"cap": 2048, "scale": 1.0})
+
+    def test_the_whole_study_against_a_mocked_simulator(self):
+        with tempfile.TemporaryDirectory() as d:
+            requests = []
+
+            def factory(name, work):
+                return EurekaPenSpinStream(work, name, runner=fake_runner(requests, ("eureka_expert", "takeover")))
+
+            def quiet(name, work):
+                return EurekaPenSpinStream(work, name, runner=fake_runner(requests))
+
+            prior = {"log_dir": os.path.join(d, "prior"), "teacher_seed": 61, "teacher_cases": 6, "probe_seed": 62,
+                     "probe_cases": 4, "development_seed": 63, "development_cases": 4, "checkpoints": [2, 1000],
+                     "fit_seeds": {"affine": 0, "gated": 1}, "fit_lr": 0.01, "fit_batch": 64, "val_fraction": 0.2,
+                     "frozen": capacity_parent.family_hashes()}
+            with mock.patch.object(capacity_parent, "fit", lambda family, *a, **k: {
+                    s: capacity_parent.build_policy(family).state_dict() for s in (2, 1000)}):
+                capacity_parent.run(prior, os.path.join(d, "manifests"), quiet, EurekaExpertActor(), HoldActor())
+            from lares.utils.hashing import sha256_file, sha256_text
+
+            block = {"log_dir": os.path.join(d, "none"), "parent_dir": prior["log_dir"],
+                     "parent": {"source_sha256": sha256_text(capacity_parent.SOURCES["affine"]),
+                                "state_sha256": sha256_file(os.path.join(prior["log_dir"], "state_affine_1000.pt"))},
+                     "labels_seed": 91, "labels_cases": 6, "probe_seed": 92, "probe_cases": 4, "confirmation_seed": 93,
+                     "confirmation_cases": 4, "video_seed": 94, "video_cases": 2, "val_fraction": 0.2,
+                     "rehearsal_seed": 0}
+            stopped = learner_corrections.run(block, os.path.join(d, "manifests"), quiet, EurekaExpertActor(),
+                                              HoldActor())
+            self.assertIn("no verified recovery window", stopped["stopped"])
+            self.assertEqual(stopped["episodes_run"], 30)
+            block["log_dir"] = os.path.join(d, "out")
+            n = len(requests)
+            with mock.patch.object(interaction_parent, "CAPS", {512: 2, 2048: 3}):
+                gated = learner_corrections.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(),
+                                                HoldActor())
+                self.assertIn("capacity", gated["stopped"])                 # mock labels are noise
+                self.assertEqual(len(requests) - n, 5)
+                self.assertEqual(gated["labels"]["recovery_windows"], 4 * 5)
+                with mock.patch.object(learner_corrections, "passes", lambda rec, arm: True):
+                    s = learner_corrections.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(),
+                                                HoldActor())
+            self.assertEqual(len(requests) - n, 5 + 13 + 3)
+            self.assertEqual(s["episodes_run"], 30 + 13 * 4 + 3 * 4)
+            self.assertEqual(s["confirmation"]["contrast"]["gate"]["cases"], 4)
 
 
 class TestConfig(unittest.TestCase):

@@ -1,0 +1,199 @@
+{
+  "id": "R-161",
+  "title": "Fit symbolic corrections only at verified-recoverable learner states",
+  "hypothesis": "Executed expert labels from verified learner-recovery trajectories correct state-distribution errors that time-matched teacher-state labels miss.",
+  "prediction": {
+    "metric": "gate_statistics",
+    "direction": "increase",
+    "threshold": 0.1,
+    "against": "v4_verified_learner_corrections/teacher_state_only",
+    "rationale": "gate_statistics is the fraction of confirmation cases reaching at least three goals while retaining the pen through step 300. The rollout-selected learner-recovery candidate must exceed the rollout-selected teacher-state-only candidate by at least 0.10, paired by case. Sustained success is reported separately; tied success is not improvement and nothing is installed."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python scripts/run_eureka_pen_spin.py --study v4_verified_learner_corrections'",
+    "seeds": [
+      6140,
+      6141,
+      6142,
+      6143
+    ],
+    "manifests": [
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_labels_s6140.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_probe_s6141.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_confirmation_s6142.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_video_s6143.yaml"
+    ],
+    "episodes": 1600,
+    "llm_calls": 0,
+    "code_changes": [
+      "Add the study module lares/envs/eureka_pen_spin/learner_corrections.py, registered in scripts/run_eureka_pen_spin.py as v4_verified_learner_corrections, with its block in config/eureka_pen_spin.yaml; reuse the frozen affine controller (by hash), the takeover actor and the checked interaction fitting. Freeze the four listed manifests through cases.manifest_path before execution (labels 64 cases, probe 64, confirmation 128, video 16). Pinned expert, normalisation, executed-action clamp, task, horizon and success rule unchanged.",
+      "Collection on the labels manifest, each cell the full batch in a fresh process: affine-to-expert takeover at steps 48, 72, 96 and 120, plus the expert from reset: 320 episodes. A recovery window is the takeover action and the following expert actions for 120 steps, with their observations, kept only when that exact continuation achieves sustained success. The takeover-step states are the anchors.",
+      "Learner arm: 50:50 recovery-window labels and teacher rehearsal labels (states and executed actions of the expert-from-reset batch, equal count, seeded uniform draw over in-play steps of its successful episodes). Teacher-state-only control: each recovery label replaced by a label at the same absolute control step from an independent expert-from-reset episode (R-153's archived teacher trace, hash checked), same count, same rehearsal labels. All windows, takeovers and labels deriving from one source reset case are grouped into one fitting or held-out partition (20 percent of cases held out); adjacent labels are never treated as independent.",
+      "Both arms fit the frozen affine controller's residual with the existing interaction dictionary and forward selection at coefficient caps 512 and 2048, deployed at residual scales 0.5, 0.75 and 1.0: six candidates per arm, affine as the reference. Deployment is a stateless symbolic residual acting wherever its observation features activate; there is no clock and no step-limited authority.",
+      "Capacity checks on held-out cases, using the deployed clamped controller at scale 1.0: at least 80 percent of executed-action variance explained on the arm's target distribution and, for the learner arm, separately on the takeover anchors. Recovery-window and rehearsal reconstruction are reported separately. Only learner caps passing both checks enter the probe; the control enters at both caps with its reconstruction reported. If no learner cap passes, stop before any candidate rollout. Reconstruction never selects a rollout winner or establishes competence.",
+      "Probe (64 cases): the passing learner candidates, the six control candidates and the affine reference, each the full batch in a fresh process: at most 832 episodes. Per arm, select by sustained success, then competence-gate rate, then mean net rotation about the spin axis, then the smaller cap, then the smaller scale. Freeze one candidate per arm before confirmation; no confirmation-driven refitting or reselection.",
+      "Confirmation (128 cases): the two frozen candidates and the affine reference on the identical batch, fresh process each: 384 episodes. Report the paired competence-gate interval (learner minus control) and the paired sustained-success interval separately, plus goals, net rotation and drops.",
+      "After the decision, playable matched videos of both selected candidates, the affine reference and the pinned expert on the 16-case video manifest (64 episodes), one complete manifest per fresh process. On an early stop, matched affine and expert videos within the same allowance.",
+      "Ceiling 1600 simulator episodes, zero LLM calls. Append the verdict and report link to docs/research_data/v4_retry_audit.md without changing historical results."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "After the capacity checks pass, an upper paired confidence bound below +0.10 refutes the predicted gain; an interval including zero supplies no evidence of benefit. Failure of the capacity checks leaves the mechanism untested and stops the study before candidate rollouts.",
+  "cost_estimate": {
+    "episodes": 1600,
+    "llm_calls": 0,
+    "wall_time_minutes": 120
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "71106ed032ff4d1cc9b44f227725f59f133867f2b8381f081545f201561ccbf0",
+  "proposal_call_id": "call_00394",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-02T04:30:24",
+    "advisor_call_id": "call_00397",
+    "round": 3,
+    "note": "D-108 opens a learner-state correction test that D-106's teacher-state fitting did not settle. I accept the implementer's clock-free recovery-window design, corrected seeds, and independent archived teacher labels with shared rehearsal; retaining all six control candidates avoids weakening the compa"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T04:30:24",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 3: both say approve"
+    }
+  ],
+  "created_at": "2026-12-02T04:25:41",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "D-108 opens this learner-state intervention, which D-106's teacher-state-only result does not settle, making its staged ceiling of 1600 episodes and zero LLM calls a justified next parent-acquisition study. Its weakest point is attribution: additional opening-phase labels could help independently of their learner-state origin, while aggregate reconstruction could conceal poor capacity on the verified learner anchors. Tighten those controls before spending, retaining the existing script, config, symbolic deployment restrictions, and released expert.",
+          "suggested_changes": [
+            "Match the teacher-state-only control to the mixture arm's label timestamps and opening-phase weighting, not merely its total label count; replace each learner anchor with an independent teacher-state label at the same control step. Keep identical rehearsal allocation, family sizes, regularization choices, and fitting budgets.",
+            "Evaluate held-out reconstruction using the deployed clamped residual controller within its first-180-step authority window. Require at least 80 percent explained executed-action variance on verified learner anchors separately, as well as on each arm's declared target distribution; report rehearsal reconstruction separately and stop before candidate rollouts if the learner-anchor capacity check fails.",
+            "Explicitly designate seed 6091's 64-case manifest as the fitting/regularization rollout-selection probe and seed 6092's 128-case manifest as the disjoint frozen-candidate screen/confirmation. Freeze one candidate per arm before confirmation, with no confirmation-driven refitting or reselection; retain the 1600-episode ceiling, zero LLM calls, and proposed free seeds 6090–6093.",
+            "Retain the prediction: gate_statistics increases by at least 0.10 versus v4_verified_learner_corrections/teacher_state_only, where the gate requires three goals and retention through step 300. State falsified_by as an upper paired confidence bound below +0.10; an interval containing zero provides no evidence, and capacity failure leaves the mechanism untested. Define an early-stop visual-report branch using affine and the pinned expert when selected challengers do not exist, within the reserved video budget."
+          ],
+          "priority": 1,
+          "call_id": "call_00395",
+          "briefing_sha256": "737ffe37e0a19cee82d23261f7b916fdb57a65c7d47bbaf7b839784f960a574b",
+          "at": "2026-12-02T04:27:06"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Right study and I accept the advisor's four changes (step-matched teacher control, separate capacity check on learner anchors, probe and confirmation named, early-stop report branch). Four further problems make the written protocol unrunnable or uninformative. (1) A step-limited correction cannot be built: a symbolic policy is stateless and the observation carries no step counter, so correction authority restricted to the first 180 steps has no implementation; either drop the window or accept that the correction acts wherever its state features take it. I propose dropping it and saying so. (2) Label volume: one label per takeover gives at most 256 states, of which about 40 percent verify, roughly 100 labels against families of 512 and 2048 coefficients; the 80 percent held-out check would fail for lack of data, not capacity, and the mechanism would go untested. The standard and still verified alternative: use every state and executed expert action along a verified-recovering continuation for a fixed recovery window after the takeover (120 steps), so each verified takeover contributes 120 labels on the path from a learner state back to spinning, all from an episode whose sustained success was observed. The step-matched teacher control then replaces each such label with a teacher-state label at the same control step from an independent teacher episode. (3) Seeds 6090 to 6093 are declared by deferred R-157; use 6140 labels, 6141 probe, 6142 confirmation, 6143 video. Manifests go under config/eureka_pen_spin/manifests through cases.manifest_path. (4) Families and regularisation, to reuse checked code exactly: both arms fit the interaction dictionary on the frozen affine controller's residual by D-105's forward selection at caps 512 and 2048, and the regularisation settings are the residual scales 0.5, 0.75 and 1.0: six candidates per arm, 13 probe arms with the affine reference, 832 episodes as budgeted. The 64-coefficient family is the affine reference itself. Budget unchanged at 1600 episodes, 0 model calls.",
+          "changes_applied": [],
+          "at": "2026-12-02T04:27:19"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "D-108 justifies this learner-state intervention, which D-106's teacher-state-only failure does not settle. I accept removing the unimplementable clock restriction and collecting 120-step verified-recovery windows; their correlated labels make case-grouped capacity checks essential. I also accept the corrected seed allocation, manifest location, and reuse of checked interaction fitting with residual-scale candidates rather than calling those scales regularization. These changes remain unapplied, so the written protocol cannot yet spend its 1600-episode, zero-LLM-call budget.",
+          "suggested_changes": [
+            "Replace the hypothesis with: Executed expert labels from verified learner-recovery trajectories correct state-distribution errors that time-matched teacher-state labels miss. Remove the first-180-step authority restriction explicitly: deployment is a stateless symbolic residual acting wherever its observation features activate, without an added clock.",
+            "Reuse scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml. At takeover steps 48, 72, 96, and 120, retain the takeover action and following expert actions for a fixed 120-step window only when that exact expert continuation achieves frozen sustained success. Preserve the pinned expert, normalization, executed-action clamp, task, horizon, and success rule.",
+            "Retain the 50:50 recovery-label/teacher-rehearsal allocation. For the teacher-only control, replace recovery labels with labels from independent expert-from-reset episodes at the same absolute control steps, matching label counts, temporal weights, and rehearsal allocation. Group all windows, takeovers, and associated labels from each source reset case into one fitting or held-out partition; do not treat adjacent labels as independent cases.",
+            "Use the existing interaction dictionary and forward selection at coefficient caps 512 and 2048, each with residual scales 0.5, 0.75, and 1.0: six candidates per arm, with affine as the reference. Evaluate reconstruction using each deployed clamped controller. Require at least 80 percent held-out executed-action variance explained on each arm's target distribution and, separately for the learner arm, on the original takeover anchors; report recovery-window and rehearsal reconstruction separately. Stop before candidate rollouts if no learner candidate passes; reconstruction never selects the rollout winner or establishes competence.",
+            "Replace seeds 6090–6093 with available seeds 6140 for labels, 6141 for the 64-case rollout-selection probe, 6142 for the disjoint 128-case confirmation, and 6143 for videos. Put declared manifests under config/eureka_pen_spin/manifests and reference them through cases.manifest_path. Freeze one rollout-selected candidate per arm before confirmation, with no confirmation-driven refitting or reselection.",
+            "Retain the prediction: gate_statistics increases by at least 0.10 against v4_verified_learner_corrections/teacher_state_only, defining the gate as at least three goals and pen retention through step 300. Set falsified_by to an upper paired confidence bound below +0.10 after passing capacity checks; an interval including zero supplies no evidence of benefit, and capacity failure leaves the mechanism untested. Report sustained success separately; tied success is not improvement and this study installs no incumbent.",
+            "Retain the ceiling of 1600 simulator episodes and zero controller-generation LLM calls: 320 collection, at most 832 probe, 384 confirmation, and 64 matched-video episodes. Use identical complete manifests across compared arms and one fresh process per manifest, including rendering. On an early stop, produce matched affine/expert videos and telemetry within the reserved allowance. Append the new study verdict and playable report link without changing historical results."
+          ],
+          "priority": 1,
+          "call_id": "call_00396",
+          "briefing_sha256": "43421a804785670b485186b40f74579eee01a73abcd288c027e21a3ad0ca4b3d",
+          "at": "2026-12-02T04:28:06"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed on all seven changes; applying them. Two implementation precisions inside the agreed text: rehearsal labels are a seeded uniform draw from the labels manifest's own expert-from-reset batch, and the control's step-matched labels come from R-153's archived teacher trace so they are independent of that rehearsal source.",
+          "changes_applied": [],
+          "at": "2026-12-02T04:28:41"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "D-108 opens a learner-state correction test that D-106's teacher-state fitting did not settle. I accept the implementer's clock-free recovery-window design, corrected seeds, and independent archived teacher labels with shared rehearsal; retaining all six control candidates avoids weakening the comparator. The remaining risk is that reconstruction will not transfer to closed loop, but the capacity stop and disjoint rollout-selection/confirmation stages justify the ceiling of 1600 simulator episodes and zero LLM calls. The predicted gate_statistics increase of at least 0.10 against v4_verified_learner_corrections/teacher_state_only is falsified by an upper paired confidence bound below +0.10 after capacity passes; an interval including zero supplies no evidence of benefit, and capacity failure leaves the mechanism untested.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00397",
+          "briefing_sha256": "aeac7143ea19a92e1d18984bd0b8fd8da618184ac2611afa5c6ecb77a2750583",
+          "at": "2026-12-02T04:29:15"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The canonical protocol now carries the agreed design: verified 120-step recovery windows, a step-matched teacher-only control with case-grouped partitions, capacity checks including the takeover anchors, rollout selection on a named probe and a frozen confirmation. 1600 episodes at most, no model calls.",
+          "changes_applied": [],
+          "at": "2026-12-02T04:30:24"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 3
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-02T04:28:44",
+      "round": 2,
+      "patch": {
+        "hypothesis": "Executed expert labels from verified learner-recovery trajectories correct state-distribution errors that time-matched teacher-state labels miss.",
+        "prediction": {
+          "metric": "gate_statistics",
+          "direction": "increase",
+          "threshold": 0.1,
+          "against": "v4_verified_learner_corrections/teacher_state_only",
+          "rationale": "gate_statistics is the fraction of confirmation cases reaching at least three goals while retaining the pen through step 300. The rollout-selected learner-recovery candidate must exceed the rollout-selected teacher-state-only candidate by at least 0.10, paired by case. Sustained success is reported separately; tied success is not improvement and nothing is installed."
+        },
+        "falsified_by": "After the capacity checks pass, an upper paired confidence bound below +0.10 refutes the predicted gain; an interval including zero supplies no evidence of benefit. Failure of the capacity checks leaves the mechanism untested and stops the study before candidate rollouts.",
+        "protocol": {
+          "seeds": [
+            6140,
+            6141,
+            6142,
+            6143
+          ],
+          "manifests": [
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_labels_s6140.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_probe_s6141.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_confirmation_s6142.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_video_s6143.yaml"
+          ],
+          "code_changes": [
+            "Add the study module lares/envs/eureka_pen_spin/learner_corrections.py, registered in scripts/run_eureka_pen_spin.py as v4_verified_learner_corrections, with its block in config/eureka_pen_spin.yaml; reuse the frozen affine controller (by hash), the takeover actor and the checked interaction fitting. Freeze the four listed manifests through cases.manifest_path before execution (labels 64 cases, probe 64, confirmation 128, video 16). Pinned expert, normalisation, executed-action clamp, task, horizon and success rule unchanged.",
+            "Collection on the labels manifest, each cell the full batch in a fresh process: affine-to-expert takeover at steps 48, 72, 96 and 120, plus the expert from reset: 320 episodes. A recovery window is the takeover action and the following expert actions for 120 steps, with their observations, kept only when that exact continuation achieves sustained success. The takeover-step states are the anchors.",
+            "Learner arm: 50:50 recovery-window labels and teacher rehearsal labels (states and executed actions of the expert-from-reset batch, equal count, seeded uniform draw over in-play steps of its successful episodes). Teacher-state-only control: each recovery label replaced by a label at the same absolute control step from an independent expert-from-reset episode (R-153's archived teacher trace, hash checked), same count, same rehearsal labels. All windows, takeovers and labels deriving from one source reset case are grouped into one fitting or held-out partition (20 percent of cases held out); adjacent labels are never treated as independent.",
+            "Both arms fit the frozen affine controller's residual with the existing interaction dictionary and forward selection at coefficient caps 512 and 2048, deployed at residual scales 0.5, 0.75 and 1.0: six candidates per arm, affine as the reference. Deployment is a stateless symbolic residual acting wherever its observation features activate; there is no clock and no step-limited authority.",
+            "Capacity checks on held-out cases, using the deployed clamped controller at scale 1.0: at least 80 percent of executed-action variance explained on the arm's target distribution and, for the learner arm, separately on the takeover anchors. Recovery-window and rehearsal reconstruction are reported separately. Only learner caps passing both checks enter the probe; the control enters at both caps with its reconstruction reported. If no learner cap passes, stop before any candidate rollout. Reconstruction never selects a rollout winner or establishes competence.",
+            "Probe (64 cases): the passing learner candidates, the six control candidates and the affine reference, each the full batch in a fresh process: at most 832 episodes. Per arm, select by sustained success, then competence-gate rate, then mean net rotation about the spin axis, then the smaller cap, then the smaller scale. Freeze one candidate per arm before confirmation; no confirmation-driven refitting or reselection.",
+            "Confirmation (128 cases): the two frozen candidates and the affine reference on the identical batch, fresh process each: 384 episodes. Report the paired competence-gate interval (learner minus control) and the paired sustained-success interval separately, plus goals, net rotation and drops.",
+            "After the decision, playable matched videos of both selected candidates, the affine reference and the pinned expert on the 16-case video manifest (64 episodes), one complete manifest per fresh process. On an early stop, matched affine and expert videos within the same allowance.",
+            "Ceiling 1600 simulator episodes, zero LLM calls. Append the verdict and report link to docs/research_data/v4_retry_audit.md without changing historical results."
+          ]
+        }
+      },
+      "note": "Round 2 agreed changes applied."
+    }
+  ]
+}

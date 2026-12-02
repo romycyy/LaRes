@@ -157,6 +157,28 @@ v4_t3_teacher_recovery_gate:
   val_fraction: 0.2
   support_reference_states: 20000
 
+# R-161 (approved 2026-12-02 after two revision rounds): symbolic corrections fitted on verified learner-recovery
+# windows against a step-matched teacher-state-only control; lares/envs/eureka_pen_spin/learner_corrections.py.
+# No LLM call. At most 1600 episodes: 320 collection, 832 probe, 384 confirmation, 64 video afterwards.
+# rehearsal_seed is a numpy stream for the rehearsal draw, not a pool seed.
+#   python scripts/run_eureka_pen_spin.py --study v4_verified_learner_corrections
+v4_verified_learner_corrections:
+  log_dir: "logs/eureka_pen_spin/v4_verified_learner_corrections"
+  parent_dir: "logs/eureka_pen_spin/v4_t5_capacity_parent"
+  parent:
+    source_sha256: "a993a9af1db2cd27c83308d02b3648a15b71f1a6f85f17fc0f98c03a1cb12a5e"
+    state_sha256: "2448f429a7a22148d5bce7c4b1c02a6529d4d9e0efcd549b5b45fc4364dd58f4"
+  labels_seed: 6140
+  labels_cases: 64
+  probe_seed: 6141
+  probe_cases: 64
+  confirmation_seed: 6142
+  confirmation_cases: 128
+  video_seed: 6143
+  video_cases: 16
+  val_fraction: 0.2
+  rehearsal_seed: 0
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false
