@@ -487,6 +487,13 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   retained inputs (predicted 0.10). That retained-input expansion (linear, squared, pairwise products; forward
   selection per joint) explains about 84% of held-out action variance against 19% for the affine family: R-153's
   limit was functional form, not inputs. Reconstruction only; it has not predicted rollout here.
+- **R-156 result (D-106, refuted; 2026-12-02).** `interaction_parent.py` (`--study v4_interaction_capacity_parent`):
+  sparse corrections on the frozen affine controller, emitted as checked `GeneratedPolicy` sources (`source`,
+  `fit_arm`; `spec_hashes` must equal the config's `frozen` block). Interaction dictionary 83.6% / 92.8% of held-out
+  action variance at 512 / 2048 coefficients, additive control 79.4% / 91.7%, yet competence gate 0 of 128 for every
+  arm. **Control worsens as reconstruction improves:** drops 88 (interaction), 66 (additive), 34 (affine) of 128, and
+  both sparse arms rotate the pen backward. Teacher-state reconstruction does not transfer to closed loop here.
+  Report: `docs/reports/r156_interaction/`.
 - **Not yet run.** `python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml` (plateau-triggered trace
   repair on this task: development seed 6010, probe 6011, demonstration 6012, all frozen) is implemented and tested
   against a mocked simulator (`tests/test_eureka_pen_spin.py`) but has never run live: it is a gpt-6.1-sol run and

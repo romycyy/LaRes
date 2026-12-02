@@ -64,6 +64,14 @@ products, reproduces most of the expert's action variance on held-out episodes. 
 interaction family over the same inputs (R-156), not wider inputs. Caution carried forward: this is reconstruction on
 teacher states, and reconstruction has not predicted rollout on this task before.
 
+**Fifth V4 result (D-106, refuted).** That caution was the result. An interaction family reproduces nearly all of the
+expert's action variance on held-out teacher states and controls the pen worse than the crude affine fit: the better
+the reconstruction, the more drops, and the pen turns the wrong way. The lesson from the rolling studies (imitation
+loss does not track success) now holds on the right task with an informative teacher. Offline fitting on the
+teacher's own states is closed as a route to a parent for these families. What the direction still offers is
+correction on the learner's own states (does the expert recover from them, and do its labels there help), or an
+LLM-written parent. Report: `docs/reports/r156_interaction/report.html`.
+
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
 should be next to numerical search and fitting. It began on MetaWorld push, moved to the harder MetaWorld tasks,
@@ -337,3 +345,4 @@ title and hypothesis) and writes the full block to the data file.
 - **D-103** (R-150, refuted, 2026-12-02): V4-T2 pilot: Can a cold symbolic regrasp gait retain and rotate?. A small orientation-triggered finger-release sequence provides enough symbolic control authority to rotate the pen while preserving the reset grasp.
 - **D-104** (R-153, refuted, 2026-12-02): 2. Capacity-checked imitation pilot for a goal-reaching symbolic parent. A fitted phase-conditioned symbolic controller can represent enough of the new teacher's state-dependent action structure to reach goals where R-150's unfitted stateless gaits could not.
 - **D-105** (R-155, refuted, 2026-12-02): Audit omitted-observation signal in the failed symbolic fits. Observation blocks omitted by R-153 contain predictable action residuals that adding more terms over its retained inputs cannot recover.
+- **D-106** (R-156, refuted, 2026-12-02): Capacity-gated imitation with explicit state interactions. Multiplicative interactions between hand configuration and pen-goal geometry can represent mode-dependent expert actions that the two R-153 families cannot express.

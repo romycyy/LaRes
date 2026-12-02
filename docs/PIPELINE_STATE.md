@@ -327,6 +327,11 @@ with Eureka's released `EurekaPenSpinning.pth` as the expert. The pen is spun **
   explain 19% and 37% of held-out action variance and pass the competence gate on no case.
   `docs/reports/r153_t3_capacity/report.html`.
 
+- **Reconstruction is not control (R-155 / D-105, R-156 / D-106, 2026-12-02).** The omitted observation blocks add
+  little; an interaction expansion of the retained inputs reproduces up to 93% of held-out expert action variance,
+  and in closed loop it passes the competence gate on no case and drops the pen more than the 19% affine fit.
+  `docs/reports/r156_interaction/report.html`.
+
 **Built, mock-tested, never run live:** plateau-triggered trace repair on this task
 (`python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml`; packets from
 `lares/repair/eureka_traces.py`). Only hand-written gaits have been scored on it (R-150); no LLM-written policy has. Open choices to confirm before the first
