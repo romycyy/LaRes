@@ -24,7 +24,7 @@ sys.path.insert(0, _PROJECT_ROOT)
 from lares.core.obs_schema import active_schema, get_obs_schema  # noqa: E402
 from lares.core.policy_generation import GENERATED_IMPORTS, TASK_NOTES  # noqa: E402
 from lares.envs.eureka_pen_spin import (  # noqa: E402
-    capacity_parent, cases, child, interaction_parent, layout, observation_audit, qualification, symbolic_bootstrap, teacher_signal)
+    capacity_parent, cases, child, interaction_parent, layout, learner_disagreement, observation_audit, qualification, symbolic_bootstrap, teacher_signal)
 from lares.envs.eureka_pen_spin.backend import (  # noqa: E402
     EurekaExpertActor, EurekaPenSpinStream, HoldActor, ReplayActor, actor_spec)
 from lares.eval.manifest import EvaluationManifest  # noqa: E402
@@ -645,6 +645,32 @@ class TestInteractionParent(unittest.TestCase):
             self.assertEqual(s["episodes_run"], 14 * 4 + 3 * 8)
             self.assertEqual(s["development"]["contrast"]["cases"], 8)
             self.assertLess(s["source_matches_fit_max_abs_error"], 1e-3)
+
+
+class TestLearnerDisagreement(unittest.TestCase):
+    def test_disagreement_is_the_mean_absolute_difference_of_clamped_actions(self):
+        a, b = np.full((3, 20), 5.0), np.full((3, 20), -0.5)
+        np.testing.assert_allclose(learner_disagreement.disagreement(a, b), 1.5)
+
+    def test_matching_uses_the_same_step_indices_and_weights_episodes_equally(self):
+        early, late = np.ones(10, dtype=bool), np.zeros(90, dtype=bool)
+        teacher = [np.concatenate([early, late]), np.concatenate([early, late])[:50]]   # over the gate early only
+        learner = [np.ones(10, dtype=bool), np.zeros(100, dtype=bool), np.zeros(0, dtype=bool)]
+        s = learner_disagreement.statistic(learner, teacher, 100)
+        self.assertAlmostEqual(s["learner_gate_rate"], 0.5)                 # two used episodes, equal weight
+        self.assertAlmostEqual(s["matched_teacher_gate_rate"], (1.0 + 0.1) / 2)
+        self.assertAlmostEqual(s["difference"], 0.5 - 0.55)
+
+    def test_compare_reports_coverage_and_an_interval(self):
+        rng = np.random.default_rng(0)
+        teacher = [rng.uniform(0.0, 0.25, size=100) for _ in range(8)]
+        learner = [rng.uniform(0.3, 0.9, size=n) for n in (100, 40, 0, 70)]
+        out = learner_disagreement.compare(learner, teacher, 100)
+        self.assertEqual((out["learner_episodes"], out["learner_episodes_used"], out["zero_length_episodes_excluded"]),
+                         (4, 3, 1))
+        self.assertGreater(out["ci95"][0], 0.5)
+        self.assertLessEqual(out["ci95"][0], out["difference"])
+        self.assertEqual(out["learner_steps_used"], 210)
 
 
 class TestConfig(unittest.TestCase):

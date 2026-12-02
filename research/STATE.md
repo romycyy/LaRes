@@ -1,6 +1,6 @@
 # Research state
 
-_Generated 2026-12-02T03:57:07 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
+_Generated 2026-12-02T04:06:08 by `python scripts/research.py state` from `research/ideas/`, `research/decisions.jsonl`, `research/direction.json`. Do not edit by hand._
 
 ## Direction
 
@@ -11,9 +11,9 @@ After the current Eureka expert migration qualifies, investigate whether previou
 | escalated | 0 |
 | analysed | 0 |
 | running | 0 |
-| approved | 1 |
+| approved | 2 |
 | proposed | 0 |
-| deferred | 4 |
+| deferred | 6 |
 | decided | 106 |
 | rejected | 46 |
 
@@ -21,6 +21,8 @@ After the current Eureka expert migration qualifies, investigate whether previou
 
 - **R-148** [approved] Falsify signed-axis capture alignment on the frozen ORIENT endpoints
   - `python scripts/research.py start R-148` then run its command
+- **R-158** [approved] Audit executed-action disagreement on archived learner states
+  - `python scripts/research.py start R-158` then run its command
 
 ## Deferred (right idea, not now; `triage R-xxx` re-opens one)
 
@@ -28,6 +30,8 @@ After the current Eureka expert migration qualifies, investigate whether previou
 - R-152 1. Audit whether compact expert packets cover regrasp states: Switch-stratified packets could improve compact demonstration coverage at 0 simulator episodes and 0 LLM calls, but teacher goal-transition coverage is only a s
 - R-154 3. Gated expert-trace repair versus equal-budget no-trace repair: This is the priority causal comparison under V4, but its 4544 simulator episodes and 48 LLM calls are not justified until R-153 produces an independently screen
 - R-157 Bounded no-trace LLM search for a goal-reaching symbolic parent: This is a justified fallback for obtaining a parent, distinct from the frozen hand-authored gait library, but its own opening condition remains unresolved until
+- R-159 Measure whether expert-aligned local action feedback helps: This is a legitimate local-signal diagnostic rather than correction training, but its 576 simulator episodes and 0 LLM calls should follow the archive audit and
+- R-160 Rollout-calibrate the frozen affine teacher fit: Rollout optimization is genuinely different from D-104/D-106's teacher-state fitting and is a plausible route to the parent blocking trace repair, but complete 
 
 ## Last 5 decisions
 
@@ -49,11 +53,11 @@ After the current Eureka expert migration qualifies, investigate whether previou
 
 ## Last 5 triage rounds (full log: `research/triage.jsonl`)
 
+- R-158 round 2 · advisor approve / implementer approve → agreed (approved)
+- R-158 round 1 · advisor revise / implementer revise → agreed (proposed)
+- R-160 round 1 · advisor defer / implementer defer → agreed (deferred)
+- R-159 round 1 · advisor defer / implementer defer → agreed (deferred)
 - R-156 round 4 · advisor approve / implementer approve → agreed (approved)
-- R-156 round 3 · advisor revise / implementer revise → agreed (proposed)
-- R-156 round 2 · advisor approve / implementer revise → disagreed (proposed)
-- R-155 round 1 · advisor approve / implementer approve → agreed (approved)
-- R-157 round 1 · advisor defer / implementer defer → agreed (deferred)
 
 ## Standing constraints
 

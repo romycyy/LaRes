@@ -130,6 +130,16 @@ v4_interaction_capacity_parent:
   video_cases: 16
   frozen: {"template_sha256": "94c4bb795303b7d7657919a3d48c631989baf0b443d499e0282f1255efe97583", "selection_rule_sha256": "06b5b161aa368e86453ca75ecb2a076ef289fc23f00aad38c8ce1d8fe4905314", "knots": [-0.6, -0.3, 0.0, 0.3, 0.6], "caps": {"512": 25, "2048": 102}, "scales": [0.5, 0.75, 1.0], "variance_floor": 0.8, "gap_ceiling": 0.1, "gate_goals": 3, "gate_step": 300}
 
+# R-158 (approved 2026-12-02 after one revision round): archive-only audit of expert/controller action disagreement on
+# the controller's own archived states against held-out teacher states; learner_disagreement.py. No rollout, no seed
+# spent (query_manifest_seed only names the task for the expert query; no episode runs).
+#   python scripts/run_eureka_pen_spin.py --study v4_archived_learner_action_support
+v4_archived_learner_action_support:
+  log_dir: "logs/eureka_pen_spin/v4_archived_learner_action_support"
+  learner_dir: "logs/eureka_pen_spin/v4_interaction_capacity_parent"
+  teacher_dir: "logs/eureka_pen_spin/v4_t5_capacity_parent"
+  query_manifest_seed: 6081
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false

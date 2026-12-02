@@ -1,0 +1,136 @@
+{
+  "id": "R-158",
+  "title": "Audit executed-action disagreement on archived learner states",
+  "hypothesis": "Closed-loop learner occupancy exposes executed-action disagreement that teacher-state evaluation understates.",
+  "prediction": {
+    "metric": "gate_statistics",
+    "direction": "increase",
+    "threshold": 0.2,
+    "against": "D-106 frozen interaction controller evaluated on held-out teacher states",
+    "rationale": "Define the gate as executed-action mean absolute disagreement above 0.20, with both actions clamped exactly as deployed. Predict a 20-percentage-point higher gate rate on archived interaction-controller states, using equal episode weights and elapsed-time matching. Query the unchanged expert with its released normalization. This measures label extrapolation, not success. Unlike R-152's teacher-packet coverage audit, it measures the learner's actual occupancy; unlike D-105, it changes neither inputs nor fitting capacity. D-106 now supplies the relevant failed learner trajectories."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_archived_learner_action_support'",
+    "seeds": [],
+    "manifests": [],
+    "episodes": 0,
+    "llm_calls": 0,
+    "code_changes": [
+      "Add the archive-only study module lares/envs/eureka_pen_spin/learner_disagreement.py, registered in scripts/run_eureka_pen_spin.py as v4_archived_learner_action_support, with its block in config/eureka_pen_spin.yaml. No simulator rollout: the pinned expert is queried, unchanged and with its released normalisation, at archived observations only.",
+      "Primary endpoint, pinned by provenance and hash: D-106's selected interaction controller (cap 2048, residual scale 1.0), its four archived development cells (128 episodes: recorded observations and executed actions, trace sha256 checked against each cell file). Teacher reference: the 13 held-out episodes of R-153's archived teacher trace (sha256 checked), on which the same frozen controller is evaluated. The frozen affine controller's archived development cells are a secondary result, reported separately.",
+      "Disagreement at a state is the mean absolute difference across the 20 executed action components, both actions clamped to [-1, 1] as deployed. The gate is disagreement above 0.20.",
+      "Predeclared matching and weighting: a learner episode contributes its in-play steps up to its drop or the horizon; its gate rate is the share of those steps over the gate. Its matched teacher value is the gate rate of the held-out teacher episodes over the same step indices (teacher episodes in play at each step, equal weight per step index). The statistic is the mean over learner episodes, equal weight per episode, of learner gate rate minus matched teacher gate rate; zero-length episodes are excluded and counted. The interval is a whole-episode bootstrap resampling learner episodes and teacher episodes (2000 resamples, numpy seed 0, percentile 95%).",
+      "Report retained episode and time coverage (episodes used, steps used, share of the horizon), mean disagreement on both state sets, and the gate rate by elapsed-time bin. Stop with zero episodes if any archived observation file is missing or fails its hash.",
+      "New-study report that links the existing matched D-104 and D-106 videos; all earlier verdicts preserved."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "An upper episode-clustered interval bound below +0.20 refutes the predicted magnitude; an interval including zero provides no evidence of increased disagreement. Disagreement does not establish departure from demonstrated state support or expert recoverability, and neither is claimed.",
+  "cost_estimate": {
+    "episodes": 0,
+    "llm_calls": 0,
+    "wall_time_minutes": 25
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "31e48a3370d419da9f68d27580b93a7c5c480ddd983315d2f7ed13f81d9d65db",
+  "proposal_call_id": "call_00387",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-02T04:06:06",
+    "advisor_call_id": "call_00389",
+    "round": 2,
+    "note": "I accept the implementer's revisions: hash-pinned archives, a weaker disagreement hypothesis, explicit elapsed-time matching and episode weighting, and whole-episode resampling address the prior objections. Using scripts/run_eureka_pen_spin.py with config/eureka_pen_spin.yaml, this is the highest-in"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T04:06:06",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 2: both say approve"
+    }
+  ],
+  "created_at": "2026-12-02T04:02:56",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "At 0 simulator episodes and 0 LLM calls, this is the highest-information next audit and examines learner occupancy rather than repeating teacher-state reconstruction. Its weakest point is that action disagreement does not establish departure from demonstrated state support, and the proposed first support departure has no operational definition. Retain the gate_statistics increase prediction of 0.20 against time-matched held-out teacher states; an upper episode-clustered interval bound below +0.20 falsifies its magnitude, while an interval containing zero establishes no increase.",
+          "suggested_changes": [
+            "Replace the hypothesis with: 'Closed-loop learner occupancy exposes executed-action disagreement that teacher-state evaluation understates.' Remove the undefined before/after-support-departure analysis and any inference that disagreement establishes state-support departure or expert recoverability.",
+            "In scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml, pin the primary D-106 endpoint and held-out teacher archive by provenance and hash; define disagreement as the mean absolute difference across the 20 executed action components. Keep affine results secondary.",
+            "Predeclare elapsed-time matching, treatment of dropped episodes, and episode weighting so survival differences cannot silently change the comparison; bootstrap whole episodes and report retained episode/time coverage. Preserve the zero-episode stop on missing observations, frozen expert normalization, and existing-video report."
+          ],
+          "priority": 1,
+          "call_id": "call_00388",
+          "briefing_sha256": "8add69165d1b0e39c0649f8d143d636d80f9b97c7fc4154d507ecddcd9fd5092",
+          "at": "2026-12-02T04:05:02"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed on all three changes. The patch states the weaker hypothesis, pins the D-106 endpoint and the held-out teacher episodes by hash, defines disagreement as the mean absolute difference over the 20 clamped components, and predeclares matching (same step indices), dropped episodes (in-play steps only, zero-length excluded and counted), equal episode weights and a whole-episode bootstrap over both sets.",
+          "changes_applied": [],
+          "at": "2026-12-02T04:05:34"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "I accept the implementer's revisions: hash-pinned archives, a weaker disagreement hypothesis, explicit elapsed-time matching and episode weighting, and whole-episode resampling address the prior objections. Using scripts/run_eureka_pen_spin.py with config/eureka_pen_spin.yaml, this is the highest-information next audit at 0 simulator episodes, 0 LLM calls and an estimated 25 GPU minutes. Retain the prediction that gate_statistics increases by at least 0.20 against the same frozen D-106 controller on time-matched held-out teacher states; an upper interval bound below +0.20 falsifies that magnitude, while an interval including zero supplies no evidence of an increase. Its remaining limitation is interpretive: executed-action disagreement measures neither demonstrated-state support nor expert recoverability and cannot authorize learner-state correction training.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00389",
+          "briefing_sha256": "6c33197aee297f2ba0a4292788155e7f25bd18236e757f302189ec9427b005ff",
+          "at": "2026-12-02T04:05:57"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol is the one agreed: zero episodes, pinned archives, predeclared matching and bootstrap.",
+          "changes_applied": [],
+          "at": "2026-12-02T04:06:06"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 2
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-02T04:05:37",
+      "round": 1,
+      "patch": {
+        "hypothesis": "Closed-loop learner occupancy exposes executed-action disagreement that teacher-state evaluation understates.",
+        "falsified_by": "An upper episode-clustered interval bound below +0.20 refutes the predicted magnitude; an interval including zero provides no evidence of increased disagreement. Disagreement does not establish departure from demonstrated state support or expert recoverability, and neither is claimed.",
+        "protocol": {
+          "code_changes": [
+            "Add the archive-only study module lares/envs/eureka_pen_spin/learner_disagreement.py, registered in scripts/run_eureka_pen_spin.py as v4_archived_learner_action_support, with its block in config/eureka_pen_spin.yaml. No simulator rollout: the pinned expert is queried, unchanged and with its released normalisation, at archived observations only.",
+            "Primary endpoint, pinned by provenance and hash: D-106's selected interaction controller (cap 2048, residual scale 1.0), its four archived development cells (128 episodes: recorded observations and executed actions, trace sha256 checked against each cell file). Teacher reference: the 13 held-out episodes of R-153's archived teacher trace (sha256 checked), on which the same frozen controller is evaluated. The frozen affine controller's archived development cells are a secondary result, reported separately.",
+            "Disagreement at a state is the mean absolute difference across the 20 executed action components, both actions clamped to [-1, 1] as deployed. The gate is disagreement above 0.20.",
+            "Predeclared matching and weighting: a learner episode contributes its in-play steps up to its drop or the horizon; its gate rate is the share of those steps over the gate. Its matched teacher value is the gate rate of the held-out teacher episodes over the same step indices (teacher episodes in play at each step, equal weight per step index). The statistic is the mean over learner episodes, equal weight per episode, of learner gate rate minus matched teacher gate rate; zero-length episodes are excluded and counted. The interval is a whole-episode bootstrap resampling learner episodes and teacher episodes (2000 resamples, numpy seed 0, percentile 95%).",
+            "Report retained episode and time coverage (episodes used, steps used, share of the horizon), mean disagreement on both state sets, and the gate rate by elapsed-time bin. Stop with zero episodes if any archived observation file is missing or fails its hash.",
+            "New-study report that links the existing matched D-104 and D-106 videos; all earlier verdicts preserved."
+          ]
+        }
+      },
+      "note": "Round 1 agreed changes applied."
+    }
+  ]
+}

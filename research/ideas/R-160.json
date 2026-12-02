@@ -1,0 +1,111 @@
+{
+  "id": "R-160",
+  "title": "Rollout-calibrate the frozen affine teacher fit",
+  "hypothesis": "Adaptive rollout-based parameter search can repair the affine teacher fit's closed-loop behavior more efficiently than independent coefficient perturbations.",
+  "prediction": {
+    "metric": "gate_statistics",
+    "direction": "increase",
+    "threshold": 0.1,
+    "against": "Equal-budget independent coefficient perturbations around the same D-104 frozen affine controller",
+    "rationale": "Use D-104's competence gate: at least three goals and retention through step 300. Predict a 10-point development gate advantage for adaptive search. Both arms keep the exact affine structure, start from its frozen coefficients, use the same bounded parameterization and perturbation scale, and select only by the task's unchanged rollout mean return. This is a bounded parent-acquisition prerequisite for R-154, not another teacher-state imitation study: D-106 did not test rollout optimization, and R-157 instead proposes LLM structure generation. One lineage tests feasibility only, not algorithmic reproducibility."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_affine_rollout_calibration'",
+    "seeds": [
+      6120,
+      6121,
+      6122,
+      6123,
+      6124,
+      6125,
+      6126,
+      6127,
+      6128,
+      6129,
+      6130,
+      6131,
+      6132
+    ],
+    "manifests": [
+      "config/manifests/eureka_pen_spin_v4_affine_train_s6120.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_train_s6121.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_train_s6122.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_train_s6123.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_train_s6124.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_train_s6125.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_train_s6126.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_train_s6127.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_probe_s6128.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_development_s6129.yaml",
+      "config/manifests/eureka_pen_spin_v4_affine_video_s6130.yaml"
+    ],
+    "episodes": 2576,
+    "llm_calls": 0,
+    "code_changes": [
+      "scripts/run_eureka_pen_spin.py: add fixed-family parameter search with eight rounds of 16 candidates per arm on shared eight-case training manifests. Use antithetic adaptive updates versus independent perturbations around the original coefficients, with identical candidate budgets and predeclared bounds; no structure edits, imitation fitting, or expert updates.",
+      "config/eureka_pen_spin.yaml: freeze parameter bounds and search settings before running; allocate 2048 training episodes, 144 probe episodes for four frozen checkpoints per arm plus the original controller, 192 development episodes, and 192 matched video episodes. Reserve seeds 6131 and 6132 for optimizer randomness. Select checkpoints on probe rollout return only.",
+      "scripts/run_eureka_pen_spin.py: evaluate the two selected endpoints and original controller on identical fresh development batches; apply the existing strict paired success promotion rule separately from the competence diagnostic, with no automatic installation or trace-repair launch.",
+      "docs/reports/v4_affine_rollout_calibration/report.html: record this as a new study and produce playable matched endpoint/control videos, including failures."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "deferred",
+  "source": "advisor",
+  "falsified_by": "An upper paired interval bound below +0.10 refutes the predicted advantage; an interval including zero is not evidence of a difference. If neither endpoint passes the independently evaluated competence gate, this study has not supplied a trace-repair parent, regardless of return gains. Gate success alone never promotes a controller.",
+  "cost_estimate": {
+    "episodes": 2576,
+    "llm_calls": 0,
+    "wall_time_minutes": 180
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "31e48a3370d419da9f68d27580b93a7c5c480ddd983315d2f7ed13f81d9d65db",
+  "proposal_call_id": "call_00387",
+  "approval": {},
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T04:05:18",
+      "from": "proposed",
+      "to": "deferred",
+      "note": "triage round 1: both say defer"
+    }
+  ],
+  "created_at": "2026-12-02T04:02:56",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "defer",
+          "reasoning": "Rollout optimization is genuinely different from D-104/D-106's teacher-state fitting and is a plausible route to the parent blocking trace repair, but complete the zero-episode occupancy audit before committing its 2576 simulator episodes and 0 LLM calls. Its weakest point is one search lineage, which can establish bounded feasibility but not optimizer reliability; it should be reconsidered immediately after R-158, ahead of local-feedback spending. Retain the gate_statistics increase prediction of 0.10 against equal-budget independent perturbations: an upper paired bound below +0.10 falsifies the magnitude, an interval containing zero establishes no advantage, and failure of both endpoints to meet the competence gate supplies no eligible parent.",
+          "suggested_changes": [],
+          "priority": 2,
+          "call_id": "call_00388",
+          "briefing_sha256": "8add69165d1b0e39c0649f8d143d636d80f9b97c7fc4154d507ecddcd9fd5092",
+          "at": "2026-12-02T04:05:02"
+        },
+        "implementer": {
+          "position": "defer",
+          "reasoning": "Agreed to defer. Beyond the advisor's points: it is the largest spend proposed so far (2576 episodes), it is not expert-guided, which is what the direction asks about, and its eight-case training batches run into the measured batch dependence of case outcomes on this simulator, so its design needs revision before any approval.",
+          "changes_applied": [],
+          "at": "2026-12-02T04:05:18"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "defer",
+    "agreed_round": 1
+  },
+  "escalation": {},
+  "revisions": []
+}

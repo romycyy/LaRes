@@ -1,0 +1,92 @@
+{
+  "id": "R-159",
+  "title": "Measure whether expert-aligned local action feedback helps",
+  "hypothesis": "An expert-aligned action pulse at an affine learner state improves subsequent retained goal progress relative to an equal-magnitude opposite pulse.",
+  "prediction": {
+    "metric": "gate_statistics",
+    "direction": "increase",
+    "threshold": 0.1,
+    "against": "Equal-magnitude expert-opposed pulse on the same frozen affine learner prefixes",
+    "rationale": "The gate is retention through step 180 with at least one additional goal after step 60. At step 60, query the frozen expert once and construct an eight-step fixed pulse toward its executed action, versus its negative. Use a common per-component bound so the two pulses have identical magnitudes and neither clips; cap each component at 0.10. Resume the unchanged affine controller afterwards and complete all 598 steps. A 10-point advantage would justify reopening local-feedback methods, not learner-state correction training. Unlike R-151, this tests local directional information, not sustained expert takeover or recovery."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_local_label_direction'",
+    "seeds": [
+      6100,
+      6101,
+      6102
+    ],
+    "manifests": [
+      "config/manifests/eureka_pen_spin_v4_local_label_diagnostic_s6100.yaml",
+      "config/manifests/eureka_pen_spin_v4_local_label_diagnostic_s6101.yaml",
+      "config/manifests/eureka_pen_spin_v4_local_label_video_s6102.yaml"
+    ],
+    "episodes": 576,
+    "llm_calls": 0,
+    "code_changes": [
+      "scripts/run_eureka_pen_spin.py: add three diagnostic arms—aligned pulse, opposed pulse, and untouched affine controller—on two fresh 64-case manifests, each arm in a fresh process with identical batch composition. Verify identical prefixes, preserve expert checkpoint and normalization hashes, and record feasible pulse magnitudes. These interventions are diagnostics, not deployable challengers.",
+      "config/eureka_pen_spin.yaml: register the fixed pulse schedule, gate, 384 diagnostic episodes, and 192 video episodes; freeze settings before simulation.",
+      "docs/reports/v4_local_label_direction/report.html: produce playable synchronized three-arm videos on the fresh 64-case video manifest, with frozen task success and physical rotation reported separately from the diagnostic gate."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "deferred",
+  "source": "advisor",
+  "falsified_by": "An upper paired interval bound below +0.10 refutes the predicted magnitude; an interval including zero supplies no evidence that the local label is useful. Near-zero feasible pulse magnitudes make the measurement inconclusive rather than negative. No correction learner is authorized by this diagnostic, even if its prediction holds.",
+  "cost_estimate": {
+    "episodes": 576,
+    "llm_calls": 0,
+    "wall_time_minutes": 75
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "31e48a3370d419da9f68d27580b93a7c5c480ddd983315d2f7ed13f81d9d65db",
+  "proposal_call_id": "call_00387",
+  "approval": {},
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T04:05:15",
+      "from": "proposed",
+      "to": "deferred",
+      "note": "triage round 1: both say defer"
+    }
+  ],
+  "created_at": "2026-12-02T04:02:56",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "defer",
+          "reasoning": "This is a legitimate local-signal diagnostic rather than correction training, but its 576 simulator episodes and 0 LLM calls should follow the archive audit and the parent-acquisition decision. Its weakest point is unverified symmetric pulse authority: a null result could reflect negligible intervention, and superiority to an opposed pulse would not alone establish improvement over the untouched controller. The gate_statistics prediction remains an increase of 0.10 against opposed pulses; an upper paired bound below +0.10 falsifies its magnitude, an interval containing zero supplies no evidence of an increase, and negligible authority makes it inconclusive.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00388",
+          "briefing_sha256": "8add69165d1b0e39c0649f8d143d636d80f9b97c7fc4154d507ecddcd9fd5092",
+          "at": "2026-12-02T04:05:02"
+        },
+        "implementer": {
+          "position": "defer",
+          "reasoning": "Agreed. It needs a composite controller in the simulator child and its null would be ambiguous without a pulse-authority check; the free occupancy audit comes first.",
+          "changes_applied": [],
+          "at": "2026-12-02T04:05:15"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "defer",
+    "agreed_round": 1
+  },
+  "escalation": {},
+  "revisions": []
+}
