@@ -314,6 +314,11 @@ with Eureka's released `EurekaPenSpinning.pth` as the expert. The pen is spun **
   cases in a 64-env batch and inside the 256-env batch agree on 62 of 64 outcomes (step-identical in 37): **a case's
   outcome depends on its batch, so arms must be compared on identical manifests.** The hold pose scores 0/256.
 
+- **Teacher signal (R-149 / D-102, 2026-12-02).** The expert's actions are informative (46% of executed components
+  interior, frequent switching, strong dependence on pen and hand state in off-distribution shadow queries) and do
+  not transfer open loop to another reset case (expert minus other-episode replay +0.930 [0.898, 0.961]). Goal credit
+  is about 3.5 times the net physical rotation about the spin axis. `docs/reports/r149_t1/report.html`.
+
 **Built, mock-tested, never run live:** plateau-triggered trace repair on this task
 (`python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml`; packets from
 `lares/repair/eureka_traces.py`). No symbolic policy has been scored on it. Open choices to confirm before the first

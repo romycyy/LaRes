@@ -45,7 +45,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "An upper 95% paired interval bound below 0.20 refutes the predicted magnitude; an interval including zero provides no evidence of a feedback advantage. Teacher sensitivity measurements alone cannot establish that feedback is necessary.",
   "cost_estimate": {
@@ -65,17 +65,153 @@
     "round": 3,
     "note": "This is the required first teacher-signal audit before symbolic trace repair, reusing scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml for 768 simulator episodes, 0 LLM calls and an estimated 90 minutes on free seeds 6020–6025. I accept the implementer's corrections, now applied: genui"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-02T02:48:22",
+    "git_sha": "9e91b0dce587b04b8398b1f81326927acef67f42",
+    "dirty_worktree": false,
+    "log_dir": "logs/eureka_pen_spin/r149_teacher_signal",
+    "finished_at": "2026-12-02T02:52:53"
+  },
+  "result": {
+    "metrics": {
+      "paired_success_difference": 0.9296875,
+      "paired_success_difference_ci95_low": 0.8981571430435492,
+      "paired_success_difference_ci95_high": 0.9612178569564508,
+      "pairs": 256,
+      "expert_successes": 238,
+      "replay_successes": 0,
+      "manifest_differences": [
+        0.9375,
+        0.9375,
+        0.953125,
+        0.890625
+      ],
+      "replay_dropped": 255,
+      "replay_goals_median": 0.0,
+      "calibration_successes": 112,
+      "calibration_cases": 128,
+      "raw_saturated_share": 0.5395169502782,
+      "executed_saturated_share": 0.5447031303038801,
+      "executed_interior_share": 0.45529686969611993,
+      "executed_saturated_by_joint_min": 0.20335906253228447,
+      "executed_saturated_by_joint_max": 0.8113552843248668,
+      "sign_flip_rate_per_step": 0.1563419538955182,
+      "bound_to_bound_switch_rate": 0.018031465791302548,
+      "mean_abs_step_change": 0.2935100495815277,
+      "action_components_for_90_percent_variance": 13,
+      "action_variance_top3": 0.4750602802191733,
+      "pc1_period_seconds": 0.9060606060606061,
+      "goal_turns_median": 10.888888888888888,
+      "net_spin_axis_turns_median": 3.116922565482682,
+      "net_spin_axis_turns_min": 0.7034771853056383,
+      "unsigned_transverse_turns_median": 20.746813055885546,
+      "axial_turns_median": -3.5233129521951545,
+      "goal_turns_per_net_turn_median": 3.4609862113812593,
+      "share_of_steps_rotating_backward_median": 0.26421404682274247,
+      "tail_goal_turns_median": 2.194444444444444,
+      "tail_net_spin_axis_turns_median": 0.7470480852078131,
+      "tail_net_spin_axis_turns_min": -0.017688839090697177,
+      "correlation_goals_vs_net_turns": 0.7674421366349816,
+      "share_of_steps_within_goal_tolerance": 0.6493203654234987,
+      "calibration_drops_before_step_60": 15,
+      "calibration_drops": 15,
+      "sensitivity_pen_executed_mean_abs_change": 0.6607000231742859,
+      "sensitivity_hand_executed_mean_abs_change": 0.5512676239013672,
+      "sensitivity_goal_executed_mean_abs_change": 0.3804251551628113,
+      "sensitivity_last_action_executed_mean_abs_change": 0.1318061798810959,
+      "sensitivity_whole_executed_mean_abs_change": 0.6251871585845947,
+      "sensitivity_pen_sign_flip_share": 0.3544875,
+      "sensitivity_hand_sign_flip_share": 0.290825,
+      "sensitivity_goal_sign_flip_share": 0.2154875,
+      "sensitivity_last_action_sign_flip_share": 0.06325,
+      "sensitivity_whole_sign_flip_share": 0.3347875,
+      "sensitivity_pen_support_distance": 0.28749174167771685,
+      "sensitivity_hand_support_distance": 0.47047114174389937,
+      "sensitivity_goal_support_distance": 0.10484162727367075,
+      "sensitivity_last_action_support_distance": 0.3812890060724733,
+      "real_state_support_distance": 0.018699879978344387
+    },
+    "controls": {
+      "expert_on_diagnostic_success_rate": 0.9296875,
+      "requery_matches_executed_max_abs_error": 1.2040138244628906e-05,
+      "rel_rot_identity_max_error": 4.021994008951424e-07,
+      "assignment_frozen_before_diagnostics": true,
+      "K": 112,
+      "replay_actions_sha256": "8a28fdcedec56d9abcf2a2b9c0ea553492a8c96d0876801bd4ecfa69047efa8b",
+      "episodes_run": 640,
+      "llm_calls": 0,
+      "each_arm_full_batch_fresh_process": true
+    },
+    "artifacts": [
+      "logs/eureka_pen_spin/r149_teacher_signal/summary.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/assignment.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/calibration_expert.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/diagnostic_s6021_expert.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/diagnostic_s6021_replay.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/diagnostic_s6022_expert.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/diagnostic_s6022_replay.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/diagnostic_s6023_expert.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/diagnostic_s6023_replay.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/diagnostic_s6024_expert.json",
+      "logs/eureka_pen_spin/r149_teacher_signal/diagnostic_s6024_replay.json"
+    ],
+    "notes": "Registered contrast: closed-loop expert minus other-episode open-loop replay on four fresh 64-case manifests, each arm the full batch in its own process: +0.930, paired t interval [0.898, 0.961], 238 vs 0 of 256; the replay drops the pen in 255 of 256 cases and reaches 0 goals at the median. This shows the expert's successful executed sequences do not transfer across reset cases as clock-only controls; it does not show online feedback is necessary (sensitivity to initial conditions would produce the same result). Signal audit on 128 calibration episodes (112 successes, 15 drops all before step 60, 1 completed non-success): 54% of executed action components are at the bounds and 46% are interior (the archived PPO rolling expert: 99.98% at the bounds); by joint the saturated share runs 0.20 to 0.81. Sign flips on 16% of joint-steps; the action stream needs 13 principal components for 90% of its variance (top 3: 48%); first component period about 0.9 s (FFT bin resolution: the IQR is one bin). Shadow queries (4000 states x block swaps from another successful episode at the same step; never executed): executed action changes by 0.66 (pen block), 0.55 (hand), 0.38 (goal), 0.13 (previous action), against 0.63 for swapping the whole observation; the hybrids are off the demonstration distribution (support distance 0.10 to 0.47 in per-coordinate spread units against 0.019 for real held-out states), so these are sensitivities, not causal necessity. Rotation accounting, completed episodes: goal credit 10.9 turns at the median against 3.1 net turns about the spin axis (ratio 3.5) and 20.7 unsigned transverse turns; the pen rotates backward about the spin axis on 26% of steps; net rotation is positive in every completed episode (minimum 0.70 turns) and goals correlate with net turns at 0.77. In the rule's tail window the median is 2.2 goal-turns against 0.75 net turns, and the minimum net tail rotation among completed episodes is -0.02 turns: the frozen episode rule (60 goals in the final 120 steps) can be met with no net physical rotation in that window. Scoring was not changed. Deviations: the video manifest (seed 6025) is not yet run; videos follow the verdict. The mock-only test tolerance and the replay kind in scripts/eureka/record_gif.py are outside the listed code_changes. Each arm ran once; 640 of the 768 budgeted episodes used so far."
+  },
+  "prediction_outcome": {
+    "metric": "paired_success_difference",
+    "before": null,
+    "after": 0.9296875,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "supported",
+      "confidence": 0.9,
+      "reasoning": "The registered prediction was a paired success difference of at least 0.20 for the closed-loop expert over other-episode replay. Measured +0.930 with a paired interval of [0.898, 0.961] on 256 cases, all four manifests between +0.89 and +0.95, replay 0 of 256 with 255 drops. The lower bound is far above the threshold, so the hypothesis as narrowed (successful executed sequences do not transfer across reset cases as clock-only controls) is supported. What it does not show: that online feedback is necessary, since chaotic sensitivity to the initial state gives the same outcome; the shadow sensitivities point the same way but are off-distribution. The secondary findings matter more for what comes next: about half of the executed action components are interior, unlike the old bang-bang teacher, so labels carry magnitude information; and goal credit overstates net rotation about 3.5 times, with at least one success whose tail has no net rotation, so R-150's progress metric must be the angular-velocity integral, and the episode rule's meaning should be stated as goal-tracking rate, not revolutions.",
+      "cited_artifacts": [],
+      "next_experiment": "Re-triage R-150 with the rotation accounting fixed to the net spin-axis integral; render the matched expert/replay videos on the reserved manifest; flag the tail-window finding about the episode rule to the user without changing the rule.",
+      "recorded_at": "2026-12-02T02:52:56",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "supported",
+      "confidence": 0.99,
+      "reasoning": "The named other-episode replay control was measured with assignment frozen before diagnostics and identical full-batch, fresh-process arms [logs/eureka_pen_spin/r149_teacher_signal/summary.json]. Expert success was 238/256 versus replay's 0/256, giving paired_success_difference +0.9297 with 95% interval [0.8982, 0.9612], entirely above the predicted +0.20 threshold [logs/eureka_pen_spin/r149_teacher_signal/summary.json]. Every manifest contrast was positive, ranging from +0.890625 to +0.953125 [logs/eureka_pen_spin/r149_teacher_signal/summary.json]. This supports limited cross-reset transfer of the assigned successful action sequences, but does not distinguish sensitivity to initial conditions from a causal need for online feedback or state-conditioned timing [logs/eureka_pen_spin/r149_teacher_signal/summary.json].",
+      "cited_artifacts": [
+        "logs/eureka_pen_spin/r149_teacher_signal/summary.json"
+      ],
+      "next_experiment": "Complete the already-approved matched expert/replay recordings through scripts/run_eureka_pen_spin.py with config/eureka_pen_spin.yaml on reserved video seed 6025, using the remaining 128 episodes and 0 LLM calls, excluded from the primary estimate.",
+      "recorded_at": "2026-12-02T02:53:18",
+      "call_id": "call_00368"
+    }
+  ],
+  "decision_id": "D-102",
   "history": [
     {
       "at": "2026-12-02T02:44:06",
       "from": "proposed",
       "to": "approved",
       "note": "triage round 3: both say approve"
+    },
+    {
+      "at": "2026-12-02T02:48:22",
+      "from": "approved",
+      "to": "running",
+      "note": "git 9e91b0dce5"
+    },
+    {
+      "at": "2026-12-02T02:52:53",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-02T02:53:24",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-102: supported"
     }
   ],
   "created_at": "2026-12-02T02:40:44",

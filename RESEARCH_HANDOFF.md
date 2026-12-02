@@ -37,6 +37,17 @@ no-trace control from a parent with measured partial competence; dense imitation
 gated on capacity and takeover-compatibility evidence. No expert is trained. The old backlog is consolidated: all 30
 deferred rolling ideas were re-triaged and rejected as written by agreement.
 
+**First V4 result (D-102, supported).** The new teacher is informative where the old one was not: about half of its
+executed action components are inside the bounds, it switches often, and its actions respond strongly to the pen and
+hand state. Its successful action sequences do not transfer open loop to another reset case (the replay drops the pen
+almost every time), which says timing depends on the state or the motion is sensitive to its start, not which of the
+two. Two things a later study must respect: the action stream is not low-dimensional (a compact symbolic family will
+not copy it wholesale), and goal credit overstates physical rotation several times over, because the task accepts
+the goal turned half a turn; the frozen episode rule measures goal-tracking rate in its tail window and can be met
+there without net rotation. Report with videos: `docs/reports/r149_t1/report.html`. Next: a cold symbolic parent
+(R-150, deferred until its progress metric is the physical-rotation integral), then trace repair against a no-trace
+control.
+
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
 should be next to numerical search and fitting. It began on MetaWorld push, moved to the harder MetaWorld tasks,
@@ -270,8 +281,9 @@ where no symbolic controller worked at the start. From 2026-12-02 the hand task 
 
 0. **Open under direction V4 (the loop's own work, no user decision needed):** whether the Eureka expert's executed
    actions, switches and state dependence are informative enough to teach from; whether any symbolic parent keeps the
-   pen and makes goal progress on the new task (trace repair needs one); whether the frozen episode rule tracks
-   physical end-over-end rotation, given that the expert's goal credit includes half-turn flips.
+   pen and makes goal progress on the new task (trace repair needs one); whether the frozen episode rule should also
+   require net physical rotation (D-102: it currently measures goal-tracking rate; changing it is a contract change,
+   so the rule stays as frozen unless the user says otherwise).
 0b. **R-148 (the user's ruling).** Approved on the archived task, run but never recorded, and its script can no longer
    start. `python scripts/research.py rule R-148 --outcome reject --note "..."` withdraws it; Claude does not rule.
 1. **Incumbent installation (archived task; moot unless rolling is resumed).** Candidates: `config/pen_spin/r121_joint_finalist` (best, confirmed
@@ -305,3 +317,4 @@ title and hypothesis) and writes the full block to the data file.
 - **D-099** (R-144, inconclusive, 2026-12-01): 2. Locate orientation-specific benefit along physical inclination. ORIENT compensates physical long-axis inclination rather than merely adding generic capture support, making its advantage over TIME larger at higher inclination within equal-quaternion-rotation strata.
 - **D-100** (R-146, refuted, 2026-12-01): Frozen capture-limiter occupancy audit. Steep reset-axis features drive more of ORIENT's six frozen synergy activations into their module limiter than third-quartile features.
 - **D-101** (R-147, supported, 2026-12-01): 2. Test whether archived PPO escapes the steep-reset failure region. PPO's state-dependent acquisition preserves successful rolling at steep physical inclinations where JOINT's acquisition fails, indicating a controller-specific rather than universal task limitation.
+- **D-102** (R-149, supported, 2026-12-02): V4-T1: Audit executed teacher signals and clock-only replay. The expert's state-conditioned action timing limits transfer of successful executed-action sequences as clock-only controls to different reset cases.

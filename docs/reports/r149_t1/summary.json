@@ -1,0 +1,511 @@
+{
+  "study": "v4_t1_teacher_signal",
+  "rule": "per step: a goal is reached when the pen is within 0.2 rad of the goal orientation (the goal then turns 10 degrees about the pen's transverse axis); episode: sustained = time-out without the pen moving 0.24 m from the goal position, and at least 60 goals reached in the final 120 steps",
+  "expert": {
+    "kind": "eureka_expert",
+    "checkpoint": "~/Eureka/isaacgymenvs/isaacgymenvs/checkpoints/EurekaPenSpinning.pth",
+    "checkpoint_sha256": "d90b6ac8611bf64ce67ae0b4c1220bd7e82d55823468f12a52b4c53b667ba262"
+  },
+  "manifests": {
+    "calibration": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_calibration_s6020.yaml",
+      "id": "eureka-pen-spin:v4_t1_calibration:s6020:n128"
+    },
+    "diagnostic_s6021": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6021.yaml",
+      "id": "eureka-pen-spin:v4_t1_diagnostic:s6021:n64"
+    },
+    "diagnostic_s6022": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6022.yaml",
+      "id": "eureka-pen-spin:v4_t1_diagnostic:s6022:n64"
+    },
+    "diagnostic_s6023": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6023.yaml",
+      "id": "eureka-pen-spin:v4_t1_diagnostic:s6023:n64"
+    },
+    "diagnostic_s6024": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6024.yaml",
+      "id": "eureka-pen-spin:v4_t1_diagnostic:s6024:n64"
+    },
+    "video": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_video_s6025.yaml",
+      "id": "eureka-pen-spin:v4_t1_video:s6025:n64"
+    }
+  },
+  "calibration": {
+    "cases": 128,
+    "sustained": 112,
+    "success_rate": 0.875,
+    "wilson95": [
+      0.8065737291824853,
+      0.9215735536123834
+    ],
+    "dropped": 15,
+    "outcomes": {
+      "success": 112,
+      "dropped": 15,
+      "no_spin": 1
+    },
+    "goals_median": 391.0,
+    "tail_goals_median": 79.0,
+    "tail_goals_min_completed": 0,
+    "about_spin_axis_turns_median": 3.116922565482682,
+    "transverse_turns_median": 20.746813055885546,
+    "axial_turns_median": -3.5233129521951545,
+    "action_saturation_median": 0.5428929765886288
+  },
+  "assignment": {
+    "K": 112,
+    "replay_actions_sha256": "8a28fdcedec56d9abcf2a2b9c0ea553492a8c96d0876801bd4ecfa69047efa8b"
+  },
+  "signal": {
+    "actions": {
+      "steps": 67757,
+      "joints": [
+        "WRJ1",
+        "WRJ0",
+        "FFJ3",
+        "FFJ2",
+        "FFJ1",
+        "MFJ3",
+        "MFJ2",
+        "MFJ1",
+        "RFJ3",
+        "RFJ2",
+        "RFJ1",
+        "LFJ4",
+        "LFJ3",
+        "LFJ2",
+        "LFJ1",
+        "THJ4",
+        "THJ3",
+        "THJ2",
+        "THJ1",
+        "THJ0"
+      ],
+      "raw_saturated": 0.5395169502782,
+      "executed_saturated": 0.5447031303038801,
+      "executed_at_exact_bound": 0.5395169502782,
+      "raw_saturated_by_joint": [
+        0.6203344303909559,
+        0.3638295674247679,
+        0.6130141535191936,
+        0.4713461339787771,
+        0.577947665923816,
+        0.6213380167362782,
+        0.2957037649246572,
+        0.2500258275897693,
+        0.6657762297622386,
+        0.19766223416030815,
+        0.32650501055241526,
+        0.3892586743805068,
+        0.6252047758903139,
+        0.5563705594993875,
+        0.5807370456189028,
+        0.6534232625411397,
+        0.7916820402320055,
+        0.6983632687397612,
+        0.6828371976327169,
+        0.8089791460660891
+      ],
+      "executed_saturated_by_joint": [
+        0.6252047758903139,
+        0.3714302581283115,
+        0.6171170506368345,
+        0.47600985875998053,
+        0.5827884941777234,
+        0.6241569136768157,
+        0.3048393523916348,
+        0.2553684490163378,
+        0.6690231267618106,
+        0.20335906253228447,
+        0.3330283217970099,
+        0.39836474460203375,
+        0.6281269831899288,
+        0.5644878019983175,
+        0.584530011659312,
+        0.6593267116312705,
+        0.7941172129816846,
+        0.7031303038800419,
+        0.688297888041088,
+        0.8113552843248668
+      ],
+      "raw_abs_quantiles": {
+        "0.5": 1.0637152194976807,
+        "0.9": 2.0551984310150146,
+        "0.99": 3.5935657191276573
+      },
+      "sign_flip_rate_per_step": 0.1563419538955182,
+      "sign_flip_rate_by_joint": [
+        0.13891969421402062,
+        0.09930651052063463,
+        0.14934421623859587,
+        0.1804994898638158,
+        0.11949015954693992,
+        0.1698235963861657,
+        0.22166526194384065,
+        0.2279791213828387,
+        0.12346774312794807,
+        0.17071078974995935,
+        0.16726552218722737,
+        0.16662970027650859,
+        0.17958272338789572,
+        0.11063301246506677,
+        0.11713909713288678,
+        0.143237368584483,
+        0.1403687767082169,
+        0.1837968918659155,
+        0.16791613065400937,
+        0.14906327167339456
+      ],
+      "bound_to_bound_switch_rate": 0.018031465791302548,
+      "mean_abs_step_change": 0.2935100495815277,
+      "mean_abs_step_change_by_joint": [
+        0.2918764650821686,
+        0.24987131357192993,
+        0.297563761472702,
+        0.31245577335357666,
+        0.19063052535057068,
+        0.34516432881355286,
+        0.35755181312561035,
+        0.30400770902633667,
+        0.22808603942394257,
+        0.27885544300079346,
+        0.36180579662323,
+        0.3501136004924774,
+        0.3321765065193176,
+        0.2355891466140747,
+        0.23718120157718658,
+        0.2689373791217804,
+        0.2532469630241394,
+        0.35924386978149414,
+        0.31863731145858765,
+        0.29720550775527954
+      ],
+      "executed_std_by_joint": [
+        0.871943473815918,
+        0.6727696061134338,
+        0.8227208852767944,
+        0.8109385967254639,
+        0.8255046010017395,
+        0.8626247048377991,
+        0.6773644685745239,
+        0.5745701193809509,
+        0.8696702122688293,
+        0.5928934812545776,
+        0.6666616797447205,
+        0.7653964161872864,
+        0.7563507556915283,
+        0.6997963190078735,
+        0.7268684506416321,
+        0.6569435000419617,
+        0.9222062230110168,
+        0.8146068453788757,
+        0.8829472661018372,
+        0.8957570195198059
+      ],
+      "interior_share": 0.45529686969611993,
+      "decoded_target_range_rad_by_joint": [
+        0.629,
+        1.1869999999999998,
+        0.698,
+        1.571,
+        1.571,
+        0.698,
+        1.571,
+        1.571,
+        0.698,
+        1.571,
+        1.571,
+        0.785,
+        0.698,
+        1.571,
+        1.571,
+        2.094,
+        1.222,
+        0.418,
+        1.048,
+        1.571
+      ],
+      "decoded_target_std_rad_by_joint": [
+        0.27422622422330084,
+        0.39928874069874487,
+        0.2871295829820875,
+        0.6369922750050472,
+        0.6484338444648317,
+        0.30105603783802537,
+        0.5320697654667758,
+        0.4513248297804984,
+        0.30351489071377075,
+        0.46571786903838663,
+        0.5236627375947377,
+        0.30041809452115215,
+        0.2639664286947217,
+        0.549690008744916,
+        0.5709551929799838,
+        0.6878198589329243,
+        0.5634680129306359,
+        0.17025281428152075,
+        0.46266435411514534,
+        0.7036171740827607
+      ]
+    },
+    "requery_matches_executed_max_abs_error": 1.2040138244628906e-05,
+    "structure": {
+      "episodes": 112,
+      "variance_explained_top": {
+        "1": 0.2455935779675655,
+        "2": 0.3879855447929514,
+        "3": 0.4750602802191733,
+        "5": 0.6319371933036491,
+        "8": 0.7794223474178479
+      },
+      "components_for_90_percent": 13,
+      "pc1_dominant_period_steps_median": 54.36363636363637,
+      "pc1_dominant_period_seconds_median": 0.9060606060606061,
+      "pc1_dominant_period_steps_iqr": [
+        54.36363636363637,
+        54.36363636363637
+      ]
+    },
+    "rotation": {
+      "completed": 113,
+      "goal_turns_median": 10.888888888888888,
+      "net_spin_axis_turns_median": 3.116922565482682,
+      "net_spin_axis_turns_min": 0.7034771853056383,
+      "unsigned_transverse_turns_median": 20.746813055885546,
+      "axial_turns_median": -3.5233129521951545,
+      "goal_turns_per_net_turn_median": 3.4609862113812593,
+      "share_of_steps_rotating_backward_median": 0.26421404682274247,
+      "net_rotation_positive_share": 1.0,
+      "tail_goal_turns_median": 2.194444444444444,
+      "tail_net_spin_axis_turns_median": 0.7470480852078131,
+      "tail_net_spin_axis_turns_min": -0.017688839090697177,
+      "rule_threshold_goal_turns_in_tail": 1.6666666666666665,
+      "correlation_goals_vs_net_turns": 0.7674421366349816
+    },
+    "coverage": {
+      "episodes": 128,
+      "successes": 112,
+      "drops": 15,
+      "drop_steps": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        11,
+        12,
+        16,
+        36,
+        53
+      ],
+      "drops_before_step_60": 15,
+      "orientation_error_rad_quantiles": {
+        "0.1": 0.06323340281430832,
+        "0.5": 0.11700969307873846,
+        "0.9": 2.442695579325314
+      },
+      "share_of_steps_within_goal_tolerance": 0.6493203654234987,
+      "goals_per_second_by_third_of_episode": [
+        35.85267857142857,
+        39.05330222541278,
+        41.95800430725054
+      ],
+      "joint_range_used_share_by_dof": [
+        2.9663920895283855,
+        1.4525097583459041,
+        2.6178920781373294,
+        1.167292024283406,
+        1.2075875732718115,
+        1.1363877800905653,
+        2.7909533205551544,
+        0.7260035163350048,
+        0.8992171082657513,
+        0.8586980490681475,
+        2.6012550725636308,
+        0.7996409528199311,
+        0.8992191433982437,
+        0.8267024085447335,
+        2.4579054322212364,
+        2.1324456728631924,
+        0.9624750913137997,
+        0.9944906605041235,
+        0.9364735647647139,
+        0.6292627414523018,
+        1.6164488156376415,
+        3.7940433378995384,
+        1.812342396219268,
+        1.1138845916616926
+      ],
+      "dof_names": [
+        "WRJ1",
+        "WRJ0",
+        "FFJ3",
+        "FFJ2",
+        "FFJ1",
+        "FFJ0",
+        "MFJ3",
+        "MFJ2",
+        "MFJ1",
+        "MFJ0",
+        "RFJ3",
+        "RFJ2",
+        "RFJ1",
+        "RFJ0",
+        "LFJ4",
+        "LFJ3",
+        "LFJ2",
+        "LFJ1",
+        "LFJ0",
+        "THJ4",
+        "THJ3",
+        "THJ2",
+        "THJ1",
+        "THJ0"
+      ]
+    },
+    "rel_rot_identity_max_error": 4.021994008951424e-07,
+    "sensitivity": {
+      "queries_per_block": 4000,
+      "pen": {
+        "raw_mean_abs_change": 1.676925778388977,
+        "executed_mean_abs_change": 0.6607000231742859,
+        "executed_components_changed_share": 0.7119125,
+        "executed_sign_flip_share": 0.3544875,
+        "bound_to_bound_flip_share": 0.10015,
+        "support_distance_median": 0.28749174167771685,
+        "executed_change_relative_to_whole_swap": 1.0568035733012995
+      },
+      "hand": {
+        "raw_mean_abs_change": 1.5710071325302124,
+        "executed_mean_abs_change": 0.5512676239013672,
+        "executed_components_changed_share": 0.6620875,
+        "executed_sign_flip_share": 0.290825,
+        "bound_to_bound_flip_share": 0.0752125,
+        "support_distance_median": 0.47047114174389937,
+        "executed_change_relative_to_whole_swap": 0.8817641506735692
+      },
+      "goal": {
+        "raw_mean_abs_change": 0.6280452609062195,
+        "executed_mean_abs_change": 0.3804251551628113,
+        "executed_components_changed_share": 0.5255625,
+        "executed_sign_flip_share": 0.2154875,
+        "bound_to_bound_flip_share": 0.0282625,
+        "support_distance_median": 0.10484162727367075,
+        "executed_change_relative_to_whole_swap": 0.6084980312520856
+      },
+      "last_action": {
+        "raw_mean_abs_change": 0.2617070972919464,
+        "executed_mean_abs_change": 0.1318061798810959,
+        "executed_components_changed_share": 0.4383,
+        "executed_sign_flip_share": 0.06325,
+        "bound_to_bound_flip_share": 0.0002875,
+        "support_distance_median": 0.3812890060724733,
+        "executed_change_relative_to_whole_swap": 0.21082675495047146
+      },
+      "whole": {
+        "raw_mean_abs_change": 1.036453366279602,
+        "executed_mean_abs_change": 0.6251871585845947,
+        "executed_components_changed_share": 0.6809125,
+        "executed_sign_flip_share": 0.3347875,
+        "bound_to_bound_flip_share": 0.0906625,
+        "support_distance_median": 0.011023583452831139
+      },
+      "real_state_support_distance_median": 0.018699879978344387
+    }
+  },
+  "contrast": {
+    "cases": 256,
+    "paired_success_difference": 0.9296875,
+    "ci95": [
+      0.8981571430435492,
+      0.9612178569564508
+    ],
+    "p_value": 5.135666447832102e-149,
+    "expert_successes": 238,
+    "replay_successes": 0,
+    "by_manifest": {
+      "diagnostic_s6021": {
+        "cases": 64,
+        "expert": 60,
+        "replay": 0,
+        "difference": 0.9375
+      },
+      "diagnostic_s6022": {
+        "cases": 64,
+        "expert": 60,
+        "replay": 0,
+        "difference": 0.9375
+      },
+      "diagnostic_s6023": {
+        "cases": 64,
+        "expert": 61,
+        "replay": 0,
+        "difference": 0.953125
+      },
+      "diagnostic_s6024": {
+        "cases": 64,
+        "expert": 57,
+        "replay": 0,
+        "difference": 0.890625
+      }
+    },
+    "manifest_differences": [
+      0.9375,
+      0.9375,
+      0.953125,
+      0.890625
+    ]
+  },
+  "expert_diagnostic": {
+    "cases": 256,
+    "sustained": 238,
+    "success_rate": 0.9296875,
+    "wilson95": [
+      0.8916056708459876,
+      0.9550644525380291
+    ],
+    "dropped": 18,
+    "outcomes": {
+      "success": 238,
+      "dropped": 18
+    },
+    "goals_median": 392.0,
+    "tail_goals_median": 79.0,
+    "tail_goals_min_completed": 75,
+    "about_spin_axis_turns_median": 3.1143757043073705,
+    "transverse_turns_median": 20.754079162906585,
+    "axial_turns_median": -3.479530286072313,
+    "action_saturation_median": 0.5423076923076923
+  },
+  "replay_diagnostic": {
+    "cases": 256,
+    "sustained": 0,
+    "success_rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.01478385642587143
+    ],
+    "dropped": 255,
+    "outcomes": {
+      "dropped": 255,
+      "no_spin": 1
+    },
+    "goals_median": 0.0,
+    "tail_goals_median": 0.0,
+    "tail_goals_min_completed": 0,
+    "about_spin_axis_turns_median": 0.8286190410619176,
+    "transverse_turns_median": 13.680604280710098,
+    "axial_turns_median": -4.530691663739451,
+    "action_saturation_median": 0.501804207119741
+  },
+  "replay_goals_share_of_source": 0.0,
+  "episodes_run": 640,
+  "qualified": true
+}

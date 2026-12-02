@@ -455,6 +455,19 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   against 3.5 axial. A second fresh process reproduces all 256 episodes exactly. **A case's outcome depends on its
   batch:** the first 64 cases alone agree with the 256-batch on 62 of 64 outcomes and are step-identical in only 37.
   Holding the reset posture scores 0/256 (33 drops). About 22 s per 256-case process on the T4.
+- **R-149 result (D-102, supported; direction V4 T1, 2026-12-02).** `teacher_signal.py` (`--study v4_t1_teacher_signal`;
+  `expert.ReplayController` / `backend.ReplayActor` send a recorded `(cases, T, 20)` action array open loop). Closed-loop
+  expert minus other-episode replay on four fresh 64-case manifests: +0.930 [0.898, 0.961] (238 vs 0 of 256; the replay
+  drops the pen in 255). 46% of the expert's executed action components are interior (the old PPO expert: 0.02%),
+  sign flips on 16% of joint-steps, 13 principal components for 90% of action variance. Block-swap shadow queries
+  (`swap_queries`, never executed, off-distribution) move the executed action by 0.66 (pen), 0.55 (hand), 0.38 (goal),
+  0.13 (previous action) against 0.63 for a whole-observation swap. **Goal credit is about 3.5 times the net rotation
+  about the spin axis** (10.9 goal-turns against 3.1 net turns per episode; 26% of steps rotate backward), and the
+  episode rule's tail condition can be met with no net rotation in that window; the rule was not changed. Report with
+  videos: `docs/reports/r149_t1/`. **Bites:** a seed-ledger entry marks a seed *spent*, so `research.py start` refuses
+  an idea whose own seeds were entered before the run (a frozen manifest listed in `protocol.manifests` is the
+  reservation; add ledger entries after the run); a same-case replay is step-identical on this backend, so an
+  open-loop control must replay another case's actions.
 - **Not yet run.** `python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml` (plateau-triggered trace
   repair on this task: development seed 6010, probe 6011, demonstration 6012, all frozen) is implemented and tested
   against a mocked simulator (`tests/test_eureka_pen_spin.py`) but has never run live: it is a gpt-6.1-sol run and

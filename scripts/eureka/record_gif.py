@@ -11,8 +11,8 @@ environment, from the project root:
         --env-index 0 1 2 --out-dir logs/eureka_pen_spin/gifs/expert
     python scripts/eureka/record_gif.py --actor <policy_source.py>:<state.pt> --manifest <frozen.yaml> --out-dir <dir>
 
-``--actor``: ``expert`` (the frozen Eureka checkpoint), ``hold`` (the reset posture), or a generated policy as
-``<source.py>:<state.pt>``. The translucent pen beside the hand is the env's goal marker.
+``--actor``: ``expert`` (the frozen Eureka checkpoint), ``hold`` (the reset posture), ``replay:<actions.npz>`` (an
+open-loop replay, row ``i`` to case ``i``), or a generated policy as ``<source.py>:<state.pt>``. The translucent pen beside the hand is the env's goal marker.
 """
 
 import argparse
@@ -39,6 +39,9 @@ def actor_spec(name: str) -> dict:
         return {"kind": "eureka_expert", "checkpoint": DEFAULT_CHECKPOINT, "checkpoint_sha256": CHECKPOINT_SHA256}
     if name == "hold":
         return {"kind": "hold"}
+    if name.startswith("replay:"):   # open-loop replay of a recorded (cases, T, 20) action array (a control arm)
+        path = name.split(":", 1)[1]
+        return {"kind": "replay", "actions_path": path, "actions_sha256": sha256_file(path)}
     source, state = name.split(":")
     sd = torch.load(state, weights_only=True)
     return {"kind": "symbolic", "source": open(source, encoding="utf-8").read(), "state_path": state,
