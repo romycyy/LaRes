@@ -42,7 +42,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "An upper 95% paired interval bound below 1.5707963267948966 rad refutes the predicted magnitude; an interval including zero establishes no directional improvement. Independently, the library supplies no partial-competence parent unless the selected gait retains the pen through step 120 on at least half of the confirmation cases and its mean net rotation about the spin axis is positive.",
   "cost_estimate": {
@@ -62,11 +62,102 @@
     "round": 3,
     "note": "With R-149 decided, this bounded orientation-triggered release study is the right next spend to find a parent for prioritized trace repair; its limitation is that four hand-authored gaits cannot settle symbolic capacity generally. I accept the implementer's unit correction, disclosed expert-video ex"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-02T03:02:14",
+    "git_sha": "700340b5000aed29283078152224980e4c37262e",
+    "dirty_worktree": false,
+    "log_dir": "logs/eureka_pen_spin/v4_t2_bootstrap",
+    "finished_at": "2026-12-02T03:05:51"
+  },
+  "result": {
+    "metrics": {
+      "object_displacement": 0.26311240942838293,
+      "object_displacement_ci95_low": 0.01895525713644236,
+      "object_displacement_ci95_high": 0.5072695617203236,
+      "object_displacement_unit": "radians of net rotation about the spin axis, selected gait minus hold, paired over 128 cases",
+      "pairs": 128,
+      "p_value": 0.03489500461702583,
+      "manifest_differences": [
+        0.2777558648958802,
+        0.24846895396088559
+      ],
+      "selected": "goal_chaser",
+      "screen_gate": "passed",
+      "gait_retention_through_step_120": 0.6953125,
+      "hold_retention_through_step_120": 0.890625,
+      "gait_drops": 39,
+      "hold_drops": 14,
+      "gait_net_rotation_rad_mean": 0.22968815776209034,
+      "hold_net_rotation_rad_mean": -0.03342425166629254,
+      "gait_goals_mean": 0.0,
+      "gait_sustained": 0,
+      "signed_goal_progress": 0.0,
+      "parent_eligible_by_registered_gate": true,
+      "screen_phase_wave_retention_through_step_120": 0.84375,
+      "screen_phase_wave_net_rotation_rad_mean": -0.037083375702301635,
+      "screen_phase_wave_drops": 5,
+      "screen_phase_wave_goals_mean": 0.0,
+      "screen_ring_oscillator_retention_through_step_120": 0.59375,
+      "screen_ring_oscillator_net_rotation_rad_mean": -0.003181931252280862,
+      "screen_ring_oscillator_drops": 13,
+      "screen_ring_oscillator_goals_mean": 0.0,
+      "screen_wrist_swirl_retention_through_step_120": 0.84375,
+      "screen_wrist_swirl_net_rotation_rad_mean": 0.05613728864118458,
+      "screen_wrist_swirl_drops": 5,
+      "screen_wrist_swirl_goals_mean": 0.0,
+      "screen_goal_chaser_retention_through_step_120": 0.625,
+      "screen_goal_chaser_net_rotation_rad_mean": 0.30668706695238745,
+      "screen_goal_chaser_drops": 12,
+      "screen_goal_chaser_goals_mean": 0.0,
+      "screen_hold_net_rotation_rad_mean": 0.21552921204517284,
+      "screen_hold_retention": 0.84375
+    },
+    "controls": {
+      "library_hashes_match_config": true,
+      "selected_source_sha256": "205b272e2e6d7cd23c07577e7a2c702bdd9bfe43f78be5b609f4654d765cd0a3",
+      "episodes_run": 416,
+      "llm_calls": 0,
+      "each_cell_full_batch_fresh_process": true,
+      "expert_net_rotation_rad_median_R149": 19.58
+    },
+    "artifacts": [
+      "logs/eureka_pen_spin/v4_t2_bootstrap/summary.json",
+      "logs/eureka_pen_spin/v4_t2_bootstrap/selection.json",
+      "logs/eureka_pen_spin/v4_t2_bootstrap/selected_goal_chaser.py"
+    ],
+    "notes": "Selected gait goal_chaser minus reset-grasp hold on two fresh 64-case manifests: +0.263 rad net rotation about the spin axis, paired interval [0.019, 0.507]; the upper bound is below the predicted pi/2 (1.571), so the predicted magnitude is refuted. The interval excludes zero, so there is a small directional effect: about 15 degrees per episode, against roughly 19.6 rad for the expert. No gait reached a single goal on any screen or confirmation case (goals 0, sustained 0). The selected gait drops the pen more than the hold (39 vs 14 of 128; retention through step 120 0.695 vs 0.891). The registered parent-eligibility gate (retention at least 0.50 and positive mean net rotation) is nominally met (0.695, +0.230 rad), but the gate was too weak: a controller that never reaches a goal is not a partially competent parent in the sense trace repair needs. Screen: phase_wave -0.04 rad, ring_oscillator -0.00, wrist_swirl +0.06, goal_chaser +0.31; the hold itself averaged +0.22 on the screen (median 0.03), so screen differences of this size are within the hold's own spread. Scope: four hand-authored stateless gaits at their declared parameter values, written by the implementer with knowledge of the expert's videos; this says nothing general about symbolic capacity. Video manifest 6033 rendered after the verdict."
+  },
+  "prediction_outcome": {
+    "metric": "object_displacement",
+    "before": null,
+    "after": 0.26311240942838293,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "refuted",
+      "confidence": 0.9,
+      "reasoning": "Predicted an increase of at least pi/2 rad of net rotation over the hold. Measured +0.263 rad, paired interval [0.019, 0.507] over 128 cases; the upper bound is a third of the threshold, so the registered falsifier is met. No gait reached one goal anywhere. The nominal eligibility gate passes (retention 0.695, positive rotation) but only because the gate was weak: 15 degrees per episode with zero goals and 2.8 times the hold's drops is not partial competence. So the hand-authored cold library does not supply a trace-repair parent. This is a statement about four stateless gaits at fixed parameters, not about symbolic capacity.",
+      "cited_artifacts": [],
+      "next_experiment": "The parent for trace-versus-no-trace repair must come from elsewhere: the pipeline's own searched exploration slot (an LLM run needing agreed triage), or dense imitation of the now-informative expert labels (V4 T3) to produce a partially competent symbolic controller. Tighten any future eligibility gate to require goals reached.",
+      "recorded_at": "2026-12-02T03:05:54",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "refuted",
+      "confidence": 0.99,
+      "reasoning": "The selected gait increased object_displacement versus the measured reset-grasp hold by 0.2631 rad, with a paired 95% interval of [0.0190, 0.5073] over 128 cases [logs/eureka_pen_spin/v4_t2_bootstrap/summary.json]. The upper bound is below the predicted 1.5708-rad increase, directly satisfying the registered magnitude-refutation criterion [logs/eureka_pen_spin/v4_t2_bootstrap/summary.json]. The interval excludes zero, so there is evidence of a small directional improvement, not the predicted magnitude [logs/eureka_pen_spin/v4_t2_bootstrap/summary.json]. Separately, the registered parent-eligibility gate passed: retention was 0.6953 against the 0.50 minimum, and mean gait rotation was positive at 0.2297 rad; the absence of goals does not retroactively invalidate that gate [logs/eureka_pen_spin/v4_t2_bootstrap/summary.json]. Reported goals and sustained successes were zero, so task success was not demonstrated, and this library's failure to meet the prediction does not establish a general symbolic-capacity limit [logs/eureka_pen_spin/v4_t2_bootstrap/summary.json].",
+      "cited_artifacts": [
+        "logs/eureka_pen_spin/v4_t2_bootstrap/summary.json"
+      ],
+      "next_experiment": "none",
+      "recorded_at": "2026-12-02T03:06:18",
+      "call_id": "call_00371"
+    }
+  ],
+  "decision_id": "D-103",
   "history": [
     {
       "at": "2026-12-02T02:42:17",
@@ -85,6 +176,24 @@
       "from": "proposed",
       "to": "approved",
       "note": "triage round 3: both say approve"
+    },
+    {
+      "at": "2026-12-02T03:02:14",
+      "from": "approved",
+      "to": "running",
+      "note": "git 700340b500"
+    },
+    {
+      "at": "2026-12-02T03:05:51",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-02T03:06:27",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-103: refuted"
     }
   ],
   "created_at": "2026-12-02T02:40:44",

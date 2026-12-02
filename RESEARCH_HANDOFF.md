@@ -44,9 +44,11 @@ almost every time), which says timing depends on the state or the motion is sens
 two. Two things a later study must respect: the action stream is not low-dimensional (a compact symbolic family will
 not copy it wholesale), and goal credit overstates physical rotation several times over, because the task accepts
 the goal turned half a turn; the frozen episode rule measures goal-tracking rate in its tail window and can be met
-there without net rotation. Report with videos: `docs/reports/r149_t1/report.html`. Next: a cold symbolic parent
-(R-150, deferred until its progress metric is the physical-rotation integral), then trace repair against a no-trace
-control.
+there without net rotation. Report with videos: `docs/reports/r149_t1/report.html`. **Second V4 result (D-103, refuted).** Four hand-written stateless gaits do not give a partially competent parent:
+the best turns the pen a small fraction of what was predicted, reaches no goal, and drops the pen more often than
+holding still. Its nominal eligibility gate (keeps the pen, rotates the right way) passed and meant nothing; a future
+gate must require goals reached. So the parent for trace repair has to come from the pipeline's own search or from
+imitating the now-informative expert labels, not from a cold library. Report: `docs/reports/r150_t2_bootstrap/report.html`.
 
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
@@ -318,3 +320,4 @@ title and hypothesis) and writes the full block to the data file.
 - **D-100** (R-146, refuted, 2026-12-01): Frozen capture-limiter occupancy audit. Steep reset-axis features drive more of ORIENT's six frozen synergy activations into their module limiter than third-quartile features.
 - **D-101** (R-147, supported, 2026-12-01): 2. Test whether archived PPO escapes the steep-reset failure region. PPO's state-dependent acquisition preserves successful rolling at steep physical inclinations where JOINT's acquisition fails, indicating a controller-specific rather than universal task limitation.
 - **D-102** (R-149, supported, 2026-12-02): V4-T1: Audit executed teacher signals and clock-only replay. The expert's state-conditioned action timing limits transfer of successful executed-action sequences as clock-only controls to different reset cases.
+- **D-103** (R-150, refuted, 2026-12-02): V4-T2 pilot: Can a cold symbolic regrasp gait retain and rotate?. A small orientation-triggered finger-release sequence provides enough symbolic control authority to rotate the pen while preserving the reset grasp.

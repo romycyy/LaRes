@@ -319,6 +319,10 @@ with Eureka's released `EurekaPenSpinning.pth` as the expert. The pen is spun **
   not transfer open loop to another reset case (expert minus other-episode replay +0.930 [0.898, 0.961]). Goal credit
   is about 3.5 times the net physical rotation about the spin axis. `docs/reports/r149_t1/report.html`.
 
+- **Cold symbolic gaits (R-150 / D-103, 2026-12-02).** Four hand-written stateless gaits reach no goal; the best adds
+  +0.263 rad [0.019, 0.507] of net rotation over the hold. No trace-repair parent comes from a cold library.
+  `docs/reports/r150_t2_bootstrap/report.html`.
+
 **Built, mock-tested, never run live:** plateau-triggered trace repair on this task
 (`python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml`; packets from
 `lares/repair/eureka_traces.py`). No symbolic policy has been scored on it. Open choices to confirm before the first

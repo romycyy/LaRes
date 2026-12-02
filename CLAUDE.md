@@ -468,10 +468,16 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   an idea whose own seeds were entered before the run (a frozen manifest listed in `protocol.manifests` is the
   reservation; add ledger entries after the run); a same-case replay is step-identical on this backend, so an
   open-loop control must replay another case's actions.
+- **R-150 result (D-103, refuted; 2026-12-02).** `symbolic_bootstrap.py` (`--study v4_t2_symbolic_bootstrap`): four
+  hand-authored stateless gaits (`LIBRARY`, hashed into the config's `frozen` block with the selection rule;
+  `require_frozen` refuses a mismatch). The selected one (`goal_chaser`) added +0.263 rad [0.019, 0.507] of net
+  rotation over the hold on 128 paired cases against a predicted pi/2, reached no goal anywhere and dropped the pen 39
+  times to the hold's 14. A gate of "keeps the pen and rotates the right way" passes without competence: require goals
+  reached. These were the first symbolic policies scored on this task. Report: `docs/reports/r150_t2_bootstrap/`.
 - **Not yet run.** `python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml` (plateau-triggered trace
   repair on this task: development seed 6010, probe 6011, demonstration 6012, all frozen) is implemented and tested
   against a mocked simulator (`tests/test_eureka_pen_spin.py`) but has never run live: it is a gpt-6.1-sol run and
-  needs approval and a ledger idea. No symbolic policy has been scored on this task yet.
+  needs approval and a ledger idea. No LLM-written policy has been scored on this task yet.
 - **Looking at it.** `scripts/eureka/record_gif.py` renders a manifest rollout of the expert, the hold pose or a
   generated policy to GIF and MP4 (`logs/eureka_pen_spin/gifs/`). `scripts/eureka/expert_check.py` is the audit's
   standalone instrument (Eureka's own env and reset stream, no manifest); `spin_geometry.spin_summary` is the numpy-only
