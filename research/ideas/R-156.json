@@ -6,8 +6,8 @@
     "metric": "gate_statistics",
     "direction": "increase",
     "threshold": 0.1,
-    "against": "baseline",
-    "rationale": "The primary statistic is the fraction reaching at least three goals while retaining the pen through step 300; require a 0.10 increase over a parameter-matched additive symbolic control, with a paired interval excluding zero."
+    "against": "the probe-selected additive symbolic control at the same coefficient cap and fitting procedure",
+    "rationale": "gate_statistics is the fraction of development cases reaching at least three goals while retaining the pen through step 300. The probe-selected interaction controller must exceed the cap-matched, identically fitted additive control by at least 0.10, paired by case, with an interval excluding zero. Reconstruction is a capacity gate only."
   },
   "protocol": {
     "script": "scripts/run_eureka_pen_spin.py",
@@ -22,28 +22,32 @@
       6085
     ],
     "manifests": [
-      "config/manifests/eureka_pen_spin/v4_interaction_probe_s6080.yaml",
-      "config/manifests/eureka_pen_spin/v4_interaction_development_s6081.yaml",
-      "config/manifests/eureka_pen_spin/v4_interaction_development_s6082.yaml",
-      "config/manifests/eureka_pen_spin/v4_interaction_development_s6083.yaml",
-      "config/manifests/eureka_pen_spin/v4_interaction_development_s6084.yaml",
-      "config/manifests/eureka_pen_spin/v4_interaction_video_s6085.yaml"
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_probe_s6080.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_development_s6081.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_development_s6082.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_development_s6083.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_development_s6084.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_video_s6085.yaml"
     ],
     "episodes": 896,
     "llm_calls": 0,
     "code_changes": [
-      "scripts/run_eureka_pen_spin.py: add a new capacity study with readable sparse expressions at 512- and 2048-coefficient caps. Challenger permits products between named hand-state and pen-goal features; baseline uses additive univariate terms over the same inputs, matched coefficient caps and fitting budgets. Freeze the feature dictionary before fitting.",
-      "config/eureka_pen_spin.yaml: reuse archived expert traces and unchanged normalization; register checkpoints at 250, 500 and 1000 fitting steps. Require at least 80% training and episode-held-out action variance explained, with a gap no greater than 0.10, before spending rollout episodes. Reconstruction is only a capacity gate, never a success proxy or checkpoint-ranking criterion.",
-      "Rollout-select each arm exclusively on the separate 32-case probe. Budget at most 12 checkpoint evaluations plus the frozen R-153 affine controller and hold: 448 episodes. Evaluate the two selected policies and frozen affine controller on four identical 32-case development batches: 384 episodes. Do not substitute smaller batches or fit on development outcomes.",
-      "Render all three frozen symbolic controllers and the released expert on the same 16-case video manifest: 64 episodes. Publish playable matched videos and a new report even after a negative result; stop before rollouts if neither family passes the capacity gate.",
-      "Unlike D-104, this explicitly tests cross-state interaction capacity against an equal-capacity additive control. It neither reopens R-154 nor installs an incumbent: any eligible parent returns to the deferred packet and trace-control prerequisites, and any promotion still requires the existing strict paired sustained-success rule."
+      "Add the study module lares/envs/eureka_pen_spin/interaction_parent.py, registered in scripts/run_eureka_pen_spin.py as v4_interaction_capacity_parent, with its block in config/eureka_pen_spin.yaml. Freeze the six listed manifests through cases.manifest_path before execution (probe 32 cases, four development manifests of 32, video 16).",
+      "Reuse R-153's archived teacher trace, episode split and frozen affine controller (step 1000), with unchanged expert normalisation. Both arms fit that controller's residual on the executed actions by D-105's deterministic procedure: per joint, forward selection on the training episodes and least-squares refits.",
+      "Dictionaries and hinge knots frozen in code before fitting: interaction = the 28 retained inputs and all their pairwise products including squares (434 terms); additive = per input x, x squared, x cubed and five fixed-knot hinge terms (224 terms). Caps of 512 and 2048 coefficients mean 25 and 102 selected terms per joint in both arms; the shared frozen affine coefficients are reported separately.",
+      "Each fitted controller is emitted as a checked GeneratedPolicy source (frozen affine part plus the sparse correction times a residual scale) and must pass the live validator.",
+      "Reconstruction gate, interaction arm only, at residual scale 1.0: at least 80% of training and of held-out executed-action variance explained, gap at most 0.10. Only passing interaction caps enter the probe; the additive control enters at both caps whatever its reconstruction, which is reported. If no interaction cap passes, stop before any simulator rollout.",
+      "Probe (32 cases, each arm the full batch in a fresh process): residual scales 0.5, 0.75 and 1.0 at each cap for both arms (at most 12 candidates), plus the frozen R-153 affine controller and the hold: at most 448 episodes. Select the interaction candidate by competence-gate rate, then sustained successes, then mean net rotation about the spin axis, then the smaller cap, then the smaller scale; select the additive control's scale by the same rule at the interaction candidate's cap. Reconstruction never ranks a candidate.",
+      "Development: the selected interaction controller, the selected additive control and the frozen affine controller on four identical 32-case manifests, each cell a full batch in a fresh process: 384 episodes. Report the paired gate difference over 128 cases with manifest-level contrasts, plus goals, net rotation, drops and sustained success.",
+      "After the verdict, render the three development controllers and the released expert on the 16-case video manifest (64 episodes) as playable matched videos in a new report. For a reconstruction-only stop, link the existing matched baseline and expert videos and state that no challenger rollout was authorised.",
+      "A new study: no historical verdict altered, trace repair not reopened automatically, no incumbent installed. Any eligible parent returns to the deferred packet and trace-control prerequisites."
     ],
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "deferred",
+  "status": "approved",
   "source": "advisor",
-  "falsified_by": "Failure to explain at least 80% of both training and held-out executed-action variance within the declared capacity cap refutes the proposed representation's reconstruction adequacy; after that gate passes, an upper paired interval bound below +0.10 refutes the predicted competence gain.",
+  "falsified_by": "Failure of both interaction caps to pass the reconstruction gate (at residual scale 1.0, at least 80% of training and of episode-held-out executed-action variance explained, gap at most 0.10) refutes the representation's adequacy and stops the study before any rollout. After a pass, a paired interval upper bound below +0.10 refutes the predicted competence gain; an interval including zero establishes no improvement.",
   "cost_estimate": {
     "episodes": 896,
     "llm_calls": 0,
@@ -54,7 +58,13 @@
   ],
   "briefing_sha256": "869bbbf1fa8412dff8e5315ca87d0dd8ef41b1387525770c4637c5d35871095e",
   "proposal_call_id": "call_00380",
-  "approval": {},
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-02T03:42:30",
+    "advisor_call_id": "call_00385",
+    "round": 4,
+    "note": "D-105 motivates testing multiplicative interactions rather than repeating D-104's smaller families, and the revised protocol is worth at most 896 simulator episodes and 0 LLM calls as a prerequisite to trace repair. I accept the implementer's applied revisions, including selecting the additive contr"
+  },
   "run": {},
   "result": {},
   "prediction_outcome": {},
@@ -66,6 +76,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T03:39:08",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T03:42:30",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 4: both say approve"
     }
   ],
   "created_at": "2026-12-02T03:31:17",
@@ -90,11 +112,112 @@
           "at": "2026-12-02T03:32:37"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "I accept the implementer's diagnostic-first argument, and D-105 now satisfies it: retained-input interactions explain about 84% of held-out action variance, making this comparison distinct from D-104's smaller families. The weakest link remains transfer from teacher-state reconstruction to closed-loop behaviour; reconstruction must remain only a capacity gate. Approve the existing runner/config protocol for at most 896 simulator episodes and 0 LLM calls: predict gate_statistics will increase by at least 0.10 versus the parameter-matched additive control, with a paired interval excluding zero. Reconstruction adequacy is falsified below the declared 80% training or held-out variance threshold; the competence prediction is falsified by an upper paired interval bound below +0.10, while an interval including zero establishes no improvement.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00383",
+          "briefing_sha256": "9faf8c36f25a4585e45baa3500ff188fe4fe1b76d93af387be360706e2e21677",
+          "at": "2026-12-02T03:39:08"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Right study and now well motivated, but four things in the written protocol need fixing before it can run. (1) Manifest paths: they must be config/eureka_pen_spin/manifests/eureka_pen_spin_<label>_s<seed>.yaml through cases.manifest_path (labels v4_interaction_probe, v4_interaction_development, v4_interaction_video). (2) Fitting procedure: D-105's result came from deterministic forward selection with least-squares refits on the residual of the frozen R-153 affine controller, not from gradient steps; Adam for 250 to 1000 steps on a 2048-term correlated dictionary would under-fit and could fail the capacity gate for an optimiser reason. Proposed: use the D-105 procedure for both arms, and make the three checkpoints per arm and cap three residual scales, 0.5, 0.75 and 1.0, applied to the fitted sparse correction on top of the frozen affine controller (scale 0 is that controller, already an arm). That keeps exactly 12 rollout-selected checkpoint arms and gives the selection a meaningful conservative-to-full axis, which D-104 suggests matters because more fitting brought more drops. The capacity gate is evaluated at scale 1.0. (3) Dictionaries, frozen before fitting: interaction arm = linear and all pairwise products of the 28 retained inputs (434 terms); additive control = univariate terms only over the same 28 inputs (x, x squared, x cubed, and five hinge terms per input at fixed knots: 224 terms). Caps 512 and 2048 mean 25 and 102 terms per joint. (4) The gate and the control: the 80 percent gate applies to the interaction arm, whose representation is the hypothesis; the additive control is rolled out whatever its reconstruction, with that figure reported, otherwise the comparison loses its control exactly when the hypothesis is most right. If no interaction cap passes the gate, stop before any rollout. Budget unchanged at 896 episodes, 0 model calls.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:39:41"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "D-105 makes this the right next parent study: interaction capacity remains untested by D-104's smaller families. I accept all four implementer objections: correct manifest registration, diagnostic-matched fitting, frozen explicit dictionaries, and an interaction-only reconstruction gate remove avoidable confounds without increasing the budget. The weakest link remains transfer from teacher-state reconstruction to closed-loop competence, so reconstruction must not rank checkpoints or establish success. Because these changes have not yet been applied, the written protocol is not ready to spend its maximum 896 simulator episodes and 0 LLM calls.",
+          "suggested_changes": [
+            "Keep scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml; register manifests through cases.manifest_path as config/eureka_pen_spin/manifests/eureka_pen_spin_<label>_s<seed>.yaml, using the proposed labels and free seeds 6080–6085.",
+            "Replace gradient-step checkpoints with D-105's deterministic forward selection and least-squares residual refits atop the frozen R-153 affine controller, identically for both arms. Evaluate residual scales 0.5, 0.75 and 1.0 at each cap, giving at most 12 probe candidates; preserve rollout-only selection on the disjoint probe.",
+            "Freeze the dictionaries and hinge knots before fitting: interaction uses the 28 retained linear inputs and all pairwise products, including squares, for 434 terms; additive uses linear, squared, cubed and five fixed-knot hinge terms per input, for 224 terms. Match residual caps at 25 or 102 selected terms per joint and report the shared frozen affine coefficients separately.",
+            "Apply the reconstruction gate at residual scale 1.0 to the interaction arm: at least 80% training and episode-held-out executed-action variance explained, with gap at most 0.10. Only passing interaction caps enter probe selection; retain the additive control regardless of its reconstruction and report its capacity results. If neither interaction cap passes, stop before new simulator rollouts.",
+            "Replace the ambiguous prediction control 'baseline' with the probe-selected, coefficient-cap- and fitting-budget-matched additive symbolic control. Predict gate_statistics, defined as the fraction reaching at least three goals while retaining the pen through step 300, will increase by at least 0.10 on development; require a paired interval excluding zero. Set falsified_by to failure of both interaction caps to pass the reconstruction gate, or, after passing, a paired interval upper bound below +0.10; an interval including zero establishes no improvement.",
+            "Retain the 896-episode ceiling: at most 448 probe, 384 development and 64 matched-video episodes, with 0 LLM calls and unchanged expert normalization. Preserve playable matched videos after a rollout result; for a reconstruction-only stop, link existing playable matched baseline/expert videos and explicitly state that no challenger rollout was authorized. Record a new study without altering historical verdicts, reopening trace repair automatically or installing an incumbent."
+          ],
+          "priority": 1,
+          "call_id": "call_00384",
+          "briefing_sha256": "256b58dc8150b427702f099252ee9c931aceaf2c76fe32718be65f92f09fd117",
+          "at": "2026-12-02T03:40:16"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed on all six changes; applying them. One precision on the matched control: the additive control's scale is probe-selected at the same cap as the selected interaction controller.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:40:38"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 4,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "D-105 motivates testing multiplicative interactions rather than repeating D-104's smaller families, and the revised protocol is worth at most 896 simulator episodes and 0 LLM calls as a prerequisite to trace repair. I accept the implementer's applied revisions, including selecting the additive control's residual scale at the selected interaction controller's cap. The weakest link remains teacher-state reconstruction transferring to closed-loop competence: the prediction is a gate_statistics increase of at least 0.10 versus that cap-matched, identically fitted additive control, with a paired interval excluding zero. Failure of both interaction caps to meet the declared reconstruction gate falsifies this tested family's adequacy; after passing, an upper paired interval bound below +0.10 falsifies the predicted gain, while an interval including zero establishes no improvement.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00385",
+          "briefing_sha256": "aebeb280a41847b024af51ef7159f1f56df0b42cb284108c0d42e8fc0b91dc32",
+          "at": "2026-12-02T03:41:06"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The canonical protocol now carries the agreed changes: correct manifests, D-105's fitting procedure with residual scales as the rollout-selected axis, frozen dictionaries, an interaction-only reconstruction gate and a cap-matched additive control. 896 episodes at most, no model calls.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:42:30"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "approve",
+    "agreed_round": 4
   },
   "escalation": {},
-  "revisions": []
+  "revisions": [
+    {
+      "at": "2026-12-02T03:40:40",
+      "round": 3,
+      "patch": {
+        "prediction": {
+          "metric": "gate_statistics",
+          "direction": "increase",
+          "threshold": 0.1,
+          "against": "the probe-selected additive symbolic control at the same coefficient cap and fitting procedure",
+          "rationale": "gate_statistics is the fraction of development cases reaching at least three goals while retaining the pen through step 300. The probe-selected interaction controller must exceed the cap-matched, identically fitted additive control by at least 0.10, paired by case, with an interval excluding zero. Reconstruction is a capacity gate only."
+        },
+        "falsified_by": "Failure of both interaction caps to pass the reconstruction gate (at residual scale 1.0, at least 80% of training and of episode-held-out executed-action variance explained, gap at most 0.10) refutes the representation's adequacy and stops the study before any rollout. After a pass, a paired interval upper bound below +0.10 refutes the predicted competence gain; an interval including zero establishes no improvement.",
+        "protocol": {
+          "manifests": [
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_probe_s6080.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_development_s6081.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_development_s6082.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_development_s6083.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_development_s6084.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_interaction_video_s6085.yaml"
+          ],
+          "code_changes": [
+            "Add the study module lares/envs/eureka_pen_spin/interaction_parent.py, registered in scripts/run_eureka_pen_spin.py as v4_interaction_capacity_parent, with its block in config/eureka_pen_spin.yaml. Freeze the six listed manifests through cases.manifest_path before execution (probe 32 cases, four development manifests of 32, video 16).",
+            "Reuse R-153's archived teacher trace, episode split and frozen affine controller (step 1000), with unchanged expert normalisation. Both arms fit that controller's residual on the executed actions by D-105's deterministic procedure: per joint, forward selection on the training episodes and least-squares refits.",
+            "Dictionaries and hinge knots frozen in code before fitting: interaction = the 28 retained inputs and all their pairwise products including squares (434 terms); additive = per input x, x squared, x cubed and five fixed-knot hinge terms (224 terms). Caps of 512 and 2048 coefficients mean 25 and 102 selected terms per joint in both arms; the shared frozen affine coefficients are reported separately.",
+            "Each fitted controller is emitted as a checked GeneratedPolicy source (frozen affine part plus the sparse correction times a residual scale) and must pass the live validator.",
+            "Reconstruction gate, interaction arm only, at residual scale 1.0: at least 80% of training and of held-out executed-action variance explained, gap at most 0.10. Only passing interaction caps enter the probe; the additive control enters at both caps whatever its reconstruction, which is reported. If no interaction cap passes, stop before any simulator rollout.",
+            "Probe (32 cases, each arm the full batch in a fresh process): residual scales 0.5, 0.75 and 1.0 at each cap for both arms (at most 12 candidates), plus the frozen R-153 affine controller and the hold: at most 448 episodes. Select the interaction candidate by competence-gate rate, then sustained successes, then mean net rotation about the spin axis, then the smaller cap, then the smaller scale; select the additive control's scale by the same rule at the interaction candidate's cap. Reconstruction never ranks a candidate.",
+            "Development: the selected interaction controller, the selected additive control and the frozen affine controller on four identical 32-case manifests, each cell a full batch in a fresh process: 384 episodes. Report the paired gate difference over 128 cases with manifest-level contrasts, plus goals, net rotation, drops and sustained success.",
+            "After the verdict, render the three development controllers and the released expert on the 16-case video manifest (64 episodes) as playable matched videos in a new report. For a reconstruction-only stop, link the existing matched baseline and expert videos and state that no challenger rollout was authorised.",
+            "A new study: no historical verdict altered, trace repair not reopened automatically, no incumbent installed. Any eligible parent returns to the deferred packet and trace-control prerequisites."
+          ]
+        }
+      },
+      "note": "Round 3 agreed changes applied: manifest paths, D-105 fitting with residual scales as checkpoints, frozen dictionaries, interaction-only reconstruction gate, cap-matched additive control named in the prediction."
+    }
+  ]
 }

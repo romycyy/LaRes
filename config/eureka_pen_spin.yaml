@@ -113,6 +113,23 @@ v4_omitted_observation_audit:
   terms_per_joint: 25                # 20 joints x 25 = 500 fitted coefficients (plus an intercept per joint)
   coefficient_cap: 512
 
+# R-156 (approved 2026-12-02 after two revision rounds): interaction dictionary against an additive control, both
+# sparse corrections on the frozen R-153 affine controller; lares/envs/eureka_pen_spin/interaction_parent.py. No LLM
+# call. At most 896 episodes (448 probe, 384 development, 64 video afterwards); zero if no interaction cap passes the
+# reconstruction gate. The frozen block must equal interaction_parent.spec_hashes().
+#   python scripts/run_eureka_pen_spin.py --study v4_interaction_capacity_parent
+v4_interaction_capacity_parent:
+  log_dir: "logs/eureka_pen_spin/v4_interaction_capacity_parent"
+  source_dir: "logs/eureka_pen_spin/v4_t5_capacity_parent"
+  val_fraction: 0.2
+  probe_seed: 6080
+  probe_cases: 32
+  development_seeds: [6081, 6082, 6083, 6084]
+  development_cases: 32
+  video_seed: 6085
+  video_cases: 16
+  frozen: {"template_sha256": "94c4bb795303b7d7657919a3d48c631989baf0b443d499e0282f1255efe97583", "selection_rule_sha256": "06b5b161aa368e86453ca75ecb2a076ef289fc23f00aad38c8ce1d8fe4905314", "knots": [-0.6, -0.3, 0.0, 0.3, 0.6], "caps": {"512": 25, "2048": 102}, "scales": [0.5, 0.75, 1.0], "variance_floor": 0.8, "gap_ceiling": 0.1, "gate_goals": 3, "gate_step": 300}
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false

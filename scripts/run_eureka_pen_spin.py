@@ -24,7 +24,8 @@ DEFAULT_CONFIG = os.path.join("config", "eureka_pen_spin.yaml")
 #: study name -> module under ``lares.envs.eureka_pen_spin`` (imported lazily, so ``--help`` imports none)
 STUDIES = {"expert_qualification": "qualification", "v4_t1_teacher_signal": "teacher_signal",
            "v4_t2_symbolic_bootstrap": "symbolic_bootstrap", "v4_t5_capacity_parent": "capacity_parent",
-           "v4_omitted_observation_audit": "observation_audit"}
+           "v4_omitted_observation_audit": "observation_audit",
+           "v4_interaction_capacity_parent": "interaction_parent"}
 
 
 def main() -> None:

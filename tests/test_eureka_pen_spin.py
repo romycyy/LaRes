@@ -11,6 +11,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import yaml
 
@@ -23,7 +24,7 @@ sys.path.insert(0, _PROJECT_ROOT)
 from lares.core.obs_schema import active_schema, get_obs_schema  # noqa: E402
 from lares.core.policy_generation import GENERATED_IMPORTS, TASK_NOTES  # noqa: E402
 from lares.envs.eureka_pen_spin import (  # noqa: E402
-    capacity_parent, cases, child, layout, observation_audit, qualification, symbolic_bootstrap, teacher_signal)
+    capacity_parent, cases, child, interaction_parent, layout, observation_audit, qualification, symbolic_bootstrap, teacher_signal)
 from lares.envs.eureka_pen_spin.backend import (  # noqa: E402
     EurekaExpertActor, EurekaPenSpinStream, HoldActor, ReplayActor, actor_spec)
 from lares.eval.manifest import EvaluationManifest  # noqa: E402
@@ -550,6 +551,100 @@ class TestObservationAudit(unittest.TestCase):
         self.assertGreater(out["challenger"]["selected_share_by_block"]["hand_dof_vel"], 0.3)
         self.assertGreater(out["drop_one_block"]["hand_dof_vel"], out["challenger"]["held_out_normalised_mse"] + 0.05)
         self.assertLess(out["only_one_block"]["hand_dof_vel"], out["baseline"]["held_out_normalised_mse"])
+
+
+class TestInteractionParent(unittest.TestCase):
+    def _fit(self, arm, k=3):
+        rng = np.random.default_rng(3)
+        obs = rng.normal(size=(1500, cases.OBS_DIM)).astype(np.float32)
+        base = observation_audit.retained_inputs(obs)
+        resid = np.stack([0.4 * base[:, j] * base[:, 21] - 0.2 * base[:, 24] + 0.05 for j in range(20)], axis=1)
+        return obs, base, resid, interaction_parent.fit_arm(arm, base, resid, k)
+
+    def test_the_emitted_source_computes_the_fit_and_passes_the_validator(self):
+        from lares.core.obs_schema import get_obs_schema
+        from lares.core.policy_validator import validate_policy
+
+        state = capacity_parent.build_policy("affine").state_dict()
+        affine = capacity_parent.build_policy("affine", state)
+        for arm in interaction_parent.ARMS:
+            obs, base, resid, model = self._fit(arm)
+            src = interaction_parent.source(arm, model, 0.75, state)
+            policy = interaction_parent.build_policy(src)
+            report = validate_policy(policy, cases.OBS_DIM, cases.NUM_ACTIONS, source=src,
+                                     schema=get_obs_schema(cases.TASK_ID), forbid_scale_parameters=True)
+            self.assertTrue(report.ok, (arm, [str(e) for e in report.errors]))
+            with torch.no_grad():
+                got = policy(torch.as_tensor(obs))[0].numpy()
+                want = affine(torch.as_tensor(obs))[0].numpy() + 0.75 * interaction_parent.correction(arm, model, base)
+            np.testing.assert_allclose(got, want, atol=2e-4)
+
+    def test_the_interaction_arm_recovers_a_product_the_additive_arm_cannot(self):
+        _, base, resid, inter = self._fit("interaction")
+        _, _, _, add = self._fit("additive")
+        err_i = np.abs(interaction_parent.correction("interaction", inter, base) - resid).max()
+        err_a = np.abs(interaction_parent.correction("additive", add, base) - resid).mean()
+        self.assertLess(err_i, 1e-6)
+        self.assertGreater(err_a, 0.05)
+
+    def test_dictionary_sizes_and_the_frozen_config(self):
+        base = np.random.default_rng(0).normal(size=(5, 28))
+        self.assertEqual(interaction_parent.dictionary("interaction", base).shape[1], 434)
+        self.assertEqual(interaction_parent.dictionary("additive", base).shape[1], 224)
+        with open(os.path.join(_PROJECT_ROOT, "config", "eureka_pen_spin.yaml"), encoding="utf-8") as f:
+            block = yaml.safe_load(f)["v4_interaction_capacity_parent"]
+        self.assertEqual(interaction_parent.require_frozen(block), interaction_parent.spec_hashes())
+
+    def test_the_reconstruction_gate_and_selection(self):
+        self.assertTrue(interaction_parent.passes_gate({"train": 0.85, "held_out": 0.81}))
+        self.assertFalse(interaction_parent.passes_gate({"train": 0.85, "held_out": 0.79}))
+        self.assertFalse(interaction_parent.passes_gate({"train": 0.95, "held_out": 0.82}))
+
+        def cell(g, r=0.0):
+            return {"gate_rate": g, "sustained": 0, "net_rotation_rad_mean": r}
+
+        probe = {arm: {(c, s): cell(0.0) for c in (512, 2048) for s in interaction_parent.SCALES}
+                 for arm in interaction_parent.ARMS}
+        probe["interaction"][(2048, 0.75)] = cell(0.2)
+        probe["additive"][(512, 1.0)] = cell(0.9)
+        probe["additive"][(2048, 0.5)] = cell(0.0, r=1.0)
+        chosen = interaction_parent.select(probe, [512, 2048])
+        self.assertEqual(chosen, {"interaction": {"cap": 2048, "scale": 0.75}, "additive": {"cap": 2048, "scale": 0.5}})
+        self.assertEqual(interaction_parent.select({**probe, "interaction": {k: cell(0.0) for k in probe["interaction"]}},
+                                                   [512, 2048])["interaction"], {"cap": 512, "scale": 0.5})
+
+    def test_the_whole_study_against_a_mocked_simulator(self):
+        with tempfile.TemporaryDirectory() as d:
+            requests = []
+
+            def factory(name, work):
+                return EurekaPenSpinStream(work, name, runner=fake_runner(requests))
+
+            prior = {"log_dir": os.path.join(d, "prior"), "teacher_seed": 61, "teacher_cases": 6, "probe_seed": 62,
+                     "probe_cases": 4, "development_seed": 63, "development_cases": 4, "checkpoints": [2, 1000],
+                     "fit_seeds": {"affine": 0, "gated": 1}, "fit_lr": 0.01, "fit_batch": 64, "val_fraction": 0.2,
+                     "frozen": capacity_parent.family_hashes()}
+            with mock.patch.object(capacity_parent, "fit", lambda family, *a, **k: {
+                    s: capacity_parent.build_policy(family).state_dict() for s in (2, 1000)}):
+                capacity_parent.run(prior, os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
+            block = {"log_dir": os.path.join(d, "out"), "source_dir": prior["log_dir"], "val_fraction": 0.2,
+                     "probe_seed": 71, "probe_cases": 4, "development_seeds": [72, 73], "development_cases": 4,
+                     "video_seed": 74, "video_cases": 2, "frozen": interaction_parent.spec_hashes()}
+            n = len(requests)
+            with mock.patch.object(interaction_parent, "CAPS", {512: 2, 2048: 3}):
+                block["frozen"] = interaction_parent.spec_hashes()
+                stopped = interaction_parent.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(),
+                                                 HoldActor())
+                self.assertEqual(len(requests), n)                    # mock labels are noise: the gate stops it
+                self.assertIn("stopped", stopped)
+                self.assertEqual(stopped["episodes_run"], 0)
+                with mock.patch.object(interaction_parent, "passes_gate", lambda rec: True):
+                    s = interaction_parent.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(),
+                                               HoldActor())
+            self.assertEqual(len(requests) - n, 14 + 6)               # 12 candidates, affine, hold; 3 arms x 2
+            self.assertEqual(s["episodes_run"], 14 * 4 + 3 * 8)
+            self.assertEqual(s["development"]["contrast"]["cases"], 8)
+            self.assertLess(s["source_matches_fit_max_abs_error"], 1e-3)
 
 
 class TestConfig(unittest.TestCase):
