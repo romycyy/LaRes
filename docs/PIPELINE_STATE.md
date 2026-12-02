@@ -332,6 +332,11 @@ with Eureka's released `EurekaPenSpinning.pth` as the expert. The pen is spun **
   and in closed loop it passes the competence gate on no case and drops the pen more than the 19% affine fit.
   `docs/reports/r156_interaction/report.html`.
 
+- **Learner states (R-158 / D-107, R-151 / D-108, 2026-12-02).** The expert and a fitted controller disagree on
+  nearly every step of the controller's own rollouts. Taking over from the affine controller at step 120, the expert
+  restores sustained spinning in 42.5% of the cases still holding the pen (+0.309 [0.252, 0.366] over continuation).
+  `docs/reports/r151_takeover/report.html`.
+
 **Built, mock-tested, never run live:** plateau-triggered trace repair on this task
 (`python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml`; packets from
 `lares/repair/eureka_traces.py`). Only hand-written gaits have been scored on it (R-150); no LLM-written policy has. Open choices to confirm before the first

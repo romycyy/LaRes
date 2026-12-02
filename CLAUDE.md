@@ -500,6 +500,13 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   time-matched held-out teacher states (+0.556 [0.475, 0.635]); mean disagreement 0.92 against 0.12. On teacher
   states the controller is poor only in the first hundred steps (gate rate 0.46, then at most 0.02): the opening
   transient is where the fit is thin and where its rollouts diverge. The 0.20 gate saturates for the affine controller.
+- **R-151 result (D-108, supported; 2026-12-02).** `takeover.py` (`--study v4_t3_teacher_recovery_gate`;
+  `expert.TakeoverController`, `backend.TakeoverActor(first, second, switch_step, state_dir)`, child kind `takeover`;
+  `record_gif.py --actor takeover:<step>:<actor>`). Frozen affine controller to step 120, then the expert in the same
+  rollout: sustained success +0.309 [0.252, 0.366] over affine continuation (79 vs 0 of 256), identical prefixes. The
+  expert recovers 42.5% of the 186 cases still holding the pen (98.4% from reset on the same cases) and drops more
+  pens than continuation (158 vs 84). Takeover states are 0.94 from the nearest demonstration (teacher's own: 0.027).
+  An oracle diagnostic only. Report: `docs/reports/r151_takeover/`.
 - **Not yet run.** `python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml` (plateau-triggered trace
   repair on this task: development seed 6010, probe 6011, demonstration 6012, all frozen) is implemented and tested
   against a mocked simulator (`tests/test_eureka_pen_spin.py`) but has never run live: it is a gpt-6.1-sol run and

@@ -75,8 +75,14 @@ LLM-written parent. Report: `docs/reports/r156_interaction/report.html`.
 **Sixth V4 result (D-107, supported).** The fitted interaction controller and the expert agree closely on the
 expert's states and almost not at all on the controller's own. On the expert's states the controller is weak only in
 the opening of an episode, from the reset grasp to the first turns, and its own rollouts go wrong inside that opening;
-the high reconstruction was earned on steady spinning the learner never reaches. Open: whether the expert can recover
-from the learner's states (the takeover gate), which decides whether learner-state corrections are worth building.
+the high reconstruction was earned on steady spinning the learner never reaches. 
+
+**Seventh V4 result (D-108, supported).** The expert does recover from a learner's states, partly. Handed the pen
+after the affine controller has moved it well away from the reset grasp and far from anything demonstrated, it
+restores sustained spinning in somewhat under half the cases that still hold the pen, and loses the rest, including
+pens the passive controller would have kept. So the expert's actions at learner states are a usable target often
+enough to justify a learner-state correction study, and unreliable often enough that such a study should not treat
+every label there as good. Report: `docs/reports/r151_takeover/report.html`.
 
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
@@ -353,3 +359,4 @@ title and hypothesis) and writes the full block to the data file.
 - **D-105** (R-155, refuted, 2026-12-02): Audit omitted-observation signal in the failed symbolic fits. Observation blocks omitted by R-153 contain predictable action residuals that adding more terms over its retained inputs cannot recover.
 - **D-106** (R-156, refuted, 2026-12-02): Capacity-gated imitation with explicit state interactions. Multiplicative interactions between hand configuration and pen-goal geometry can represent mode-dependent expert actions that the two R-153 families cannot express.
 - **D-107** (R-158, supported, 2026-12-02): Audit executed-action disagreement on archived learner states. Closed-loop learner occupancy exposes executed-action disagreement that teacher-state evaluation understates.
+- **D-108** (R-151, supported, 2026-12-02): V4-T3 gate: Verify expert recovery from symbolic learner states. The released expert can recover sustained spinning from the states the frozen affine controller reaches while it still retains the pen, making those learner states usable targets for later correction-label studies.

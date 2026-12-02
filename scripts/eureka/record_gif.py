@@ -12,7 +12,7 @@ environment, from the project root:
     python scripts/eureka/record_gif.py --actor <policy_source.py>:<state.pt> --manifest <frozen.yaml> --out-dir <dir>
 
 ``--actor``: ``expert`` (the frozen Eureka checkpoint), ``hold`` (the reset posture), ``replay:<actions.npz>`` (an
-open-loop replay, row ``i`` to case ``i``), or a generated policy as ``<source.py>:<state.pt>``. The translucent pen beside the hand is the env's goal marker.
+open-loop replay, row ``i`` to case ``i``), ``takeover:<step>:<actor>`` (that actor, then the expert), or a generated policy as ``<source.py>:<state.pt>``. The translucent pen beside the hand is the env's goal marker.
 """
 
 import argparse
@@ -42,6 +42,10 @@ def actor_spec(name: str) -> dict:
     if name.startswith("replay:"):   # open-loop replay of a recorded (cases, T, 20) action array (a control arm)
         path = name.split(":", 1)[1]
         return {"kind": "replay", "actions_path": path, "actions_sha256": sha256_file(path)}
+    if name.startswith("takeover:"):  # takeover:<switch step>:<first actor>, the expert from the switch step on
+        _, step, first = name.split(":", 2)
+        return {"kind": "takeover", "first": actor_spec(first), "second": actor_spec("expert"),
+                "switch_step": int(step)}
     source, state = name.split(":")
     sd = torch.load(state, weights_only=True)
     return {"kind": "symbolic", "source": open(source, encoding="utf-8").read(), "state_path": state,

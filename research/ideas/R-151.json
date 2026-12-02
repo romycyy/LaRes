@@ -42,7 +42,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "An upper 95% paired interval bound below 0.20 refutes the predicted magnitude; an interval including zero cannot establish a recovery benefit; survival without resumed physical end-over-end progress cannot verify usable recovery.",
   "cost_estimate": {
@@ -62,11 +62,105 @@
     "round": 4,
     "note": "The revision tests whether expert takeover provides a recovery target for learner-state corrections; I accept the implementer's distinction between recovery eligibility and trace-repair competence. State novelty remains its weakest point, but displacement and demonstration-coverage reporting address"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-02T04:13:25",
+    "git_sha": "f6c891006681b98eab1c13ead19f414961c219bb",
+    "dirty_worktree": false,
+    "log_dir": "logs/eureka_pen_spin/v4_t3_teacher_recovery_gate",
+    "finished_at": "2026-12-02T04:18:40"
+  },
+  "result": {
+    "metrics": {
+      "paired_success_difference": 0.30859375,
+      "paired_success_difference_ci95_low": 0.2516292440411659,
+      "paired_success_difference_ci95_high": 0.3655582559588341,
+      "pairs": 256,
+      "manifest_differences": [
+        0.296875,
+        0.3125,
+        0.328125,
+        0.296875
+      ],
+      "takeover_minus_expert_from_reset": -0.61328125,
+      "takeover_minus_expert_ci95_low": -0.6752861615742584,
+      "takeover_minus_expert_ci95_high": -0.5512763384257416,
+      "retained_at_switch": 186,
+      "recovery_rate_among_retained": 0.42473118279569894,
+      "expert_from_reset_rate_on_the_same_retained_cases": 0.9838709677419355,
+      "affine_sustained": 0,
+      "affine_dropped": 84,
+      "affine_goals_after_switch_mean_among_retained": 0.03225806451612903,
+      "affine_net_rotation_after_switch_rad_mean_among_retained": 0.5037308628207714,
+      "affine_goals_after_switch_mean": 0.0234375,
+      "affine_net_rotation_after_switch_rad_mean": 0.3659919550182167,
+      "takeover_sustained": 79,
+      "takeover_dropped": 158,
+      "takeover_goals_after_switch_mean_among_retained": 123.13440860215054,
+      "takeover_net_rotation_after_switch_rad_mean_among_retained": 6.025430115210193,
+      "takeover_goals_after_switch_mean": 89.46484375,
+      "takeover_net_rotation_after_switch_rad_mean": 4.377851568082406,
+      "expert_sustained": 236,
+      "expert_dropped": 17,
+      "expert_goals_after_switch_mean_among_retained": 316.5376344086022,
+      "expert_net_rotation_after_switch_rad_mean_among_retained": 17.07511938323257,
+      "expert_goals_after_switch_mean": 296.35546875,
+      "expert_net_rotation_after_switch_rad_mean": 15.85444169578841,
+      "takeover_state_cases": 186,
+      "takeover_state_joint_position_mean_abs_change_normalised": 0.6146540107308274,
+      "takeover_state_joints_moved_more_than_0.1_share": 0.9121863799283154,
+      "takeover_state_pen_axis_angle_from_reset_deg_median": 26.607243449241388,
+      "takeover_state_pen_position_change_m_median": 0.06115906256471729,
+      "demonstration_distance_teacher_held_out_same_step_median": 0.026984188051285166,
+      "demonstration_distance_teacher_held_out_any_step_median": 0.018741900563149165,
+      "demonstration_distance_takeover_states_median": 0.9390448816649009
+    },
+    "controls": {
+      "prefix_lengths_agree": true,
+      "prefix_max_abs_action_difference": 0.0,
+      "prefix_max_abs_observation_difference": 0.0,
+      "parent_source_sha256": "a993a9af1db2cd27c83308d02b3648a15b71f1a6f85f17fc0f98c03a1cb12a5e",
+      "parent_state_sha256": "2448f429a7a22148d5bce7c4b1c02a6529d4d9e0efcd549b5b45fc4364dd58f4",
+      "switch_step": 120,
+      "episodes_run": 768,
+      "llm_calls": 0,
+      "each_arm_full_batch_fresh_process": true
+    },
+    "artifacts": [
+      "logs/eureka_pen_spin/v4_t3_teacher_recovery_gate/summary.json"
+    ],
+    "notes": "Registered contrast, all 256 cases, pre-takeover drops counted as failures: expert takeover at step 120 minus affine continuation, sustained success +0.309, paired interval [0.252, 0.366], every manifest between +0.30 and +0.33 (79 against 0 successes). The lower bound is above the predicted +0.20. The two arms' first 120 steps are identical (action and observation difference 0.0, same lengths). 186 of 256 cases still hold the pen at the takeover; the expert recovers sustained spinning in 79 of them (42.5%), and after the takeover those retained cases average 123 goals and 6.0 rad of net rotation against 0.03 goals and 0.5 rad for affine continuation, so the survivors resume physical end-over-end progress. Recovery is partial: the expert from reset succeeds on 183 of the same 186 cases (98.4%) and takeover is 0.613 [0.551, 0.675] below the expert from reset over all cases; the takeover arm drops the pen in 158 of 256 cases, more than affine continuation's 84, so the expert often loses a pen the passive controller would have kept. The takeover states are real learner states, not reset grasps: 91% of joint coordinates moved by more than 0.1 of their range, the pen axis is a median 27 degrees from its reset direction and the pen has moved a median 6 cm; their nearest-demonstration distance is 0.94 in per-coordinate spread units against 0.027 for the teacher's own held-out states at the same step. Scope: one parent (the frozen affine controller), one switch step. Takeover is an oracle diagnostic, not a candidate; this neither qualifies the affine controller for trace repair nor shows that labels at these states help a learner. Videos follow the verdict."
+  },
+  "prediction_outcome": {
+    "metric": "paired_success_difference",
+    "before": null,
+    "after": 0.30859375,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "supported",
+      "confidence": 0.88,
+      "reasoning": "Predicted a sustained-success gain of at least 0.20 for expert takeover at step 120 over affine continuation; measured +0.309 with a paired interval of [0.252, 0.366] on 256 cases, consistent across the four manifests, with identical prefixes. The falsifier's second clause is also answered: the recovered cases resume end-over-end progress (123 goals and 6 rad after the takeover among retained cases). The takeover states are far from the demonstrations (0.94 against 0.027) and well displaced from the reset grasp, so this is recovery from genuine learner states. It is partial recovery: 42.5% of retained cases against 98.4% for the expert from reset on the same cases, and the expert drops more pens than the passive controller keeps. So the expert's actions at learner states are usable about half the time, which is enough to make a learner-state correction study worth designing and not enough to assume its labels are reliable there.",
+      "cited_artifacts": [],
+      "next_experiment": "Design the learner-state correction study the direction lists last: collect expert labels on the affine controller's own states, refit within a declared family, and compare against the same fit on teacher states only, with rollout selection. Weight or filter labels by whether takeover from that state recovered, since half do not.",
+      "recorded_at": "2026-12-02T04:18:43",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "supported",
+      "confidence": 0.99,
+      "reasoning": "The predicted paired_success_difference increase of at least 0.20 versus identical frozen-affine continuation held: the gain was 0.3086, with a 95% paired interval [0.2516, 0.3656] across all 256 cases [logs/eureka_pen_spin/v4_t3_teacher_recovery_gate/summary.json]. Pre-switch actions and observations matched exactly, supporting the registered paired comparison [logs/eureka_pen_spin/v4_t3_teacher_recovery_gate/summary.json]. Recovery included physical progress: retained cases averaged 6.025 rad of post-switch net rotation and 123.13 goals under takeover, versus 0.504 rad and 0.032 goals under continuation [logs/eureka_pen_spin/v4_t3_teacher_recovery_gate/summary.json]. The takeover states were displaced from reset, with median pen translation of 0.0612 m and axis change of 26.6 degrees, but recovery was partial: 79 of 186 retained cases succeeded, and takeover produced 158 drops versus continuation's 84 [logs/eureka_pen_spin/v4_t3_teacher_recovery_gate/summary.json]. This establishes a recovery target for the measured parent and switch point, not that correction labels improve a symbolic learner or that the affine controller qualifies for trace repair [logs/eureka_pen_spin/v4_t3_teacher_recovery_gate/summary.json].",
+      "cited_artifacts": [
+        "logs/eureka_pen_spin/v4_t3_teacher_recovery_gate/summary.json"
+      ],
+      "next_experiment": "Complete the approved matched-video diagnostic using scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml on reserved video seed 6044 (192 episodes, 0 LLM calls) before considering a separately agreed learner-state correction study.",
+      "recorded_at": "2026-12-02T04:19:16",
+      "call_id": "call_00393"
+    }
+  ],
+  "decision_id": "D-108",
   "history": [
     {
       "at": "2026-12-02T02:42:19",
@@ -97,6 +191,24 @@
       "from": "proposed",
       "to": "approved",
       "note": "triage round 4: both say approve"
+    },
+    {
+      "at": "2026-12-02T04:13:25",
+      "from": "approved",
+      "to": "running",
+      "note": "git f6c8910066"
+    },
+    {
+      "at": "2026-12-02T04:18:40",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-02T04:19:17",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-108: supported"
     }
   ],
   "created_at": "2026-12-02T02:40:44",
