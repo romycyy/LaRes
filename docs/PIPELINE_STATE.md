@@ -337,6 +337,10 @@ with Eureka's released `EurekaPenSpinning.pth` as the expert. The pen is spun **
   restores sustained spinning in 42.5% of the cases still holding the pen (+0.309 [0.252, 0.366] over continuation).
   `docs/reports/r151_takeover/report.html`.
 
+- **Learner-state corrections (R-161 / D-109, 2026-12-02): untested.** The study stopped at its capacity check (the
+  fit does not reproduce the expert's action at takeover states) and rolled out no challenger.
+  `docs/reports/r161_corrections/report.html`.
+
 **Built, mock-tested, never run live:** plateau-triggered trace repair on this task
 (`python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml`; packets from
 `lares/repair/eureka_traces.py`). Only hand-written gaits have been scored on it (R-150); no LLM-written policy has. Open choices to confirm before the first

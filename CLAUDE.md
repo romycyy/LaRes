@@ -507,6 +507,13 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   expert recovers 42.5% of the 186 cases still holding the pen (98.4% from reset on the same cases) and drops more
   pens than continuation (158 vs 84). Takeover states are 0.94 from the nearest demonstration (teacher's own: 0.027).
   An oracle diagnostic only. Report: `docs/reports/r151_takeover/`.
+- **R-161 result (D-109, inconclusive; 2026-12-02).** `learner_corrections.py` (`--study
+  v4_verified_learner_corrections`): 120-step expert windows after takeovers that verifiably recovered (steps 48, 72,
+  96, 120; about 45% recover at each) against step-matched teacher labels, partitions grouped by source reset case.
+  **Stopped at the capacity check, no candidate rollout:** the 2048-cap learner fit explains 0.82 of its held-out
+  target but 0.15 of the takeover-state actions (required 0.80). Recovery labels raise held-out recovery-window
+  reconstruction from 0.50 to 0.76. Manifests for seeds 6141 (probe) and 6142 (confirmation) are frozen and unrun.
+  Still deferred: R-152, R-154, R-157 (12 LLM calls), R-159, R-160. Report: `docs/reports/r161_corrections/`.
 - **Not yet run.** `python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml` (plateau-triggered trace
   repair on this task: development seed 6010, probe 6011, demonstration 6012, all frozen) is implemented and tested
   against a mocked simulator (`tests/test_eureka_pen_spin.py`) but has never run live: it is a gpt-6.1-sol run and

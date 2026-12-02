@@ -41,7 +41,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "approved",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "After the capacity checks pass, an upper paired confidence bound below +0.10 refutes the predicted gain; an interval including zero supplies no evidence of benefit. Failure of the capacity checks leaves the mechanism untested and stops the study before candidate rollouts.",
   "cost_estimate": {
@@ -61,17 +61,115 @@
     "round": 3,
     "note": "D-108 opens a learner-state correction test that D-106's teacher-state fitting did not settle. I accept the implementer's clock-free recovery-window design, corrected seeds, and independent archived teacher labels with shared rehearsal; retaining all six control candidates avoids weakening the compa"
   },
-  "run": {},
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "run": {
+    "started_at": "2026-12-02T04:32:20",
+    "git_sha": "7a3c2e05bc8ff4b8452e1264f55da31255347f17",
+    "dirty_worktree": false,
+    "log_dir": "logs/eureka_pen_spin/v4_verified_learner_corrections",
+    "finished_at": "2026-12-02T04:37:31"
+  },
+  "result": {
+    "metrics": {
+      "gate_statistics": null,
+      "capacity_checks_passed": false,
+      "candidate_rollouts": 0,
+      "recovery_windows": 115,
+      "recovery_labels": 13800,
+      "held_out_anchors": 21,
+      "takeover_sustained_step_48": 31,
+      "takeover_sustained_step_72": 30,
+      "takeover_sustained_step_96": 25,
+      "takeover_sustained_step_120": 29,
+      "expert_sustained": 60,
+      "collection_cases": 64,
+      "learner_512_held_out_variance_explained_target": 0.7278404829449054,
+      "learner_512_held_out_variance_explained_recovery": 0.6668473892854543,
+      "learner_512_held_out_variance_explained_rehearsal": 0.774708998241325,
+      "learner_512_held_out_variance_explained_step_matched_teacher": 0.8163041881480212,
+      "learner_512_held_out_variance_explained_anchors": -0.329920016091668,
+      "learner_2048_held_out_variance_explained_target": 0.8225016532862695,
+      "learner_2048_held_out_variance_explained_recovery": 0.7581143050810805,
+      "learner_2048_held_out_variance_explained_rehearsal": 0.8724224500139903,
+      "learner_2048_held_out_variance_explained_step_matched_teacher": 0.9156374716723626,
+      "learner_2048_held_out_variance_explained_anchors": 0.1529246491375129,
+      "teacher_state_only_512_held_out_variance_explained_target": 0.8187218083576275,
+      "teacher_state_only_512_held_out_variance_explained_recovery": 0.4186233921977811,
+      "teacher_state_only_512_held_out_variance_explained_rehearsal": 0.7816616602306201,
+      "teacher_state_only_512_held_out_variance_explained_step_matched_teacher": 0.8638041949085591,
+      "teacher_state_only_512_held_out_variance_explained_anchors": -3.889539887703447,
+      "teacher_state_only_2048_held_out_variance_explained_target": 0.909060390596639,
+      "teacher_state_only_2048_held_out_variance_explained_recovery": 0.500060542200883,
+      "teacher_state_only_2048_held_out_variance_explained_rehearsal": 0.8740211121313979,
+      "teacher_state_only_2048_held_out_variance_explained_step_matched_teacher": 0.951723858559229,
+      "teacher_state_only_2048_held_out_variance_explained_anchors": -3.6299230749588727
+    },
+    "controls": {
+      "parent_hashes_checked": true,
+      "episodes_run": 320,
+      "llm_calls": 0,
+      "partition_grouped_by_source_reset_case": true,
+      "held_out_cases": 13
+    },
+    "artifacts": [
+      "logs/eureka_pen_spin/v4_verified_learner_corrections/summary.json"
+    ],
+    "notes": "The study stopped at its predeclared capacity check, before any candidate rollout: gate_statistics was not measured and the mechanism is untested. 320 collection episodes were run; the 1216 probe and confirmation episodes were not spent. Collection: takeover from the frozen affine controller recovered sustained spinning in 31, 30, 25 and 29 of 64 cases at steps 48, 72, 96 and 120 (expert from reset 60 of 64), giving 115 verified recovery windows and 13,800 recovery labels. Capacity, held-out cases, deployed clamped controller at scale 1.0. Learner arm: target distribution 0.728 (512 coefficients) and 0.823 (2048); recovery windows 0.667 and 0.758; takeover anchors -0.33 and 0.153, against a required 0.80, so both caps fail on the anchors (the 2048 cap passes the target check). Control arm: its own target 0.819 and 0.909. Cross-evaluation, which is diagnostic only: the teacher-state-only fit explains 0.42 and 0.50 of held-out recovery-window action variance, the learner fit 0.67 and 0.76; on the anchors the teacher-state-only fit is far below a constant (-3.9, -3.6) and the learner fit reaches 0.15. So recovery labels do teach the family something about recovery states that step-matched teacher labels do not, at held-out reset cases; the expert's first action at the handover state is what the family cannot reproduce. That check rests on 21 held-out anchor states. Why the anchors are hard, as far as measured: a recovery window has one anchor in 120 labels, so anchors carry under 1 percent of the fitting weight, and D-108 showed the handover states are far from any demonstration. Whether the anchor requirement is the right bar (the first action may matter less than the following hundred) is a design question for a new study, not something this one can answer. Early-stop videos: affine and expert on the video manifest."
+  },
+  "prediction_outcome": {
+    "metric": "gate_statistics",
+    "before": null,
+    "after": null,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "inconclusive",
+      "confidence": 0.9,
+      "reasoning": "The protocol's own rule decides this: no learner cap passed the capacity checks (takeover anchors 0.153 at best against a required 0.80), so no candidate was rolled out, the registered metric was never measured and the mechanism is untested. That is neither support nor refutation. What was measured is worth keeping: takeover recovers about 45 percent of cases at every handover step from 48 to 120; and on held-out reset cases the fit trained with recovery labels explains 0.76 of recovery-window action variance where the step-matched teacher-only fit explains 0.50, so the labels carry information the teacher states do not. The anchor check failed on 21 held-out states that carry under one percent of the fitting weight; I would not change the bar after the fact.",
+      "cited_artifacts": [],
+      "next_experiment": "If this is pursued, a new study should decide before any data whether the handover-state action must be reproduced at all, and if so give the anchors real weight (more takeover steps, or weighting). Otherwise the parent question goes to the LLM search (R-157), which needs the user's direction given the model calls.",
+      "recorded_at": "2026-12-02T04:37:42",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "inconclusive",
+      "confidence": 0.99,
+      "reasoning": "The predicted gate_statistics gain is untested: neither the learner candidate nor the named teacher_state_only control received candidate rollouts, so their confirmation contrast was not measured [logs/eureka_pen_spin/v4_verified_learner_corrections/summary.json]. Held-out anchor variance explained was -0.330 at the smaller cap and 0.153 at the larger cap, both below the required 0.80; the larger cap's target-distribution score of 0.823 therefore did not qualify it [logs/eureka_pen_spin/v4_verified_learner_corrections/summary.json]. The predeclared capacity stop was triggered, leaving the behavioral mechanism neither supported nor refuted; reconstruction differences cannot establish a success or competence-gate benefit [logs/eureka_pen_spin/v4_verified_learner_corrections/summary.json]. Recorded expenditure was 320 simulator episodes and zero LLM calls [logs/eureka_pen_spin/v4_verified_learner_corrections/summary.json].",
+      "cited_artifacts": [
+        "logs/eureka_pen_spin/v4_verified_learner_corrections/summary.json"
+      ],
+      "next_experiment": "none",
+      "recorded_at": "2026-12-02T04:38:02",
+      "call_id": "call_00398"
+    }
+  ],
+  "decision_id": "D-109",
   "history": [
     {
       "at": "2026-12-02T04:30:24",
       "from": "proposed",
       "to": "approved",
       "note": "triage round 3: both say approve"
+    },
+    {
+      "at": "2026-12-02T04:32:20",
+      "from": "approved",
+      "to": "running",
+      "note": "git 7a3c2e05bc"
+    },
+    {
+      "at": "2026-12-02T04:37:31",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-02T04:38:03",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-109: inconclusive"
     }
   ],
   "created_at": "2026-12-02T04:25:41",

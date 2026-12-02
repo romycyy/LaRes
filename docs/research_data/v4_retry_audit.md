@@ -49,3 +49,19 @@ All 30 deferred ideas named the archived rolling task and were re-triaged; advis
 each as written (advisor calls `call_00362`, `call_00363`; rounds in `research/triage.jsonl`). R-148 (approved, run
 complete, never recorded) cannot start because its script is archived; `research.py rule R-148 --outcome reject` can
 now withdraw an approved idea that never started, and that ruling is the user's.
+
+## Outcomes of the V4 retry (2026-12-02)
+
+| Step | Idea | Decision | Outcome in one line | Report |
+|---|---|---|---|---|
+| T1 teacher signal | R-149 | D-102 supported | Closed-loop expert minus other-episode replay +0.930; actions half interior; goal credit about 3.5 times net rotation | `docs/reports/r149_t1/` |
+| T2 cold parent | R-150 | D-103 refuted | Best hand-written gait adds +0.263 rad over the hold; no goal reached | `docs/reports/r150_t2_bootstrap/` |
+| T3 imitation, small families | R-153 | D-104 refuted | 64 and 244 coefficients: competence gate 0 of 128; 19% and 37% of action variance | `docs/reports/r153_t3_capacity/` |
+| T3 inputs | R-155 | D-105 refuted | Omitted observation blocks add 0.025; an interaction expansion of the retained inputs explains about 84% | none (archive audit) |
+| T3 imitation, interactions | R-156 | D-106 refuted | Up to 93% of action variance reproduced, competence gate 0 of 128, more drops than the affine fit | `docs/reports/r156_interaction/` |
+| Learner states | R-158 | D-107 supported | Expert and controller disagree on every step of the controller's own rollouts | none (archive audit) |
+| T4 gate, takeover | R-151 | D-108 supported | Expert takeover at step 120: +0.309 over continuation; recovers 42.5% of retained cases | `docs/reports/r151_takeover/` |
+| T4 corrections | R-161 | D-109 inconclusive | Stopped at the capacity check; no challenger rolled out | `docs/reports/r161_corrections/` |
+
+Deferred by agreement and not run: R-152 (packet coverage), R-154 (trace against no-trace repair, 48 LLM calls), R-157
+(LLM parent search, 12 calls), R-159 (local pulse), R-160 (rollout calibration). R-148 awaits the user's ruling.

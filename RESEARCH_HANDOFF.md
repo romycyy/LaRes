@@ -84,6 +84,16 @@ pens the passive controller would have kept. So the expert's actions at learner 
 enough to justify a learner-state correction study, and unreliable often enough that such a study should not treat
 every label there as good. Report: `docs/reports/r151_takeover/report.html`.
 
+**Eighth V4 result (D-109, inconclusive).** The learner-state correction study stopped at its own capacity check and
+rolled out no challenger. Labels from verified recoveries do teach the symbolic family about recovery states that
+teacher-state labels at the same steps do not, on held-out reset cases; what the family cannot reproduce is the
+expert's first action at the handover state. Whether that first action needs reproducing at all is a design choice
+for a new study to make before it sees data. With that, every step the V4 direction listed has been attempted: the
+teacher is informative, cold and fitted symbolic parents do not reach goals, reconstruction does not transfer to
+control, the expert recovers from about half of a learner's states, and corrections remain untested. The probe and
+confirmation manifests of this study (seeds 6141, 6142) were frozen but never run. Report:
+`docs/reports/r161_corrections/report.html`.
+
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
 should be next to numerical search and fitting. It began on MetaWorld push, moved to the harder MetaWorld tasks,
@@ -360,3 +370,4 @@ title and hypothesis) and writes the full block to the data file.
 - **D-106** (R-156, refuted, 2026-12-02): Capacity-gated imitation with explicit state interactions. Multiplicative interactions between hand configuration and pen-goal geometry can represent mode-dependent expert actions that the two R-153 families cannot express.
 - **D-107** (R-158, supported, 2026-12-02): Audit executed-action disagreement on archived learner states. Closed-loop learner occupancy exposes executed-action disagreement that teacher-state evaluation understates.
 - **D-108** (R-151, supported, 2026-12-02): V4-T3 gate: Verify expert recovery from symbolic learner states. The released expert can recover sustained spinning from the states the frozen affine controller reaches while it still retains the pen, making those learner states usable targets for later correction-label studies.
+- **D-109** (R-161, inconclusive, 2026-12-02): Fit symbolic corrections only at verified-recoverable learner states. Executed expert labels from verified learner-recovery trajectories correct state-distribution errors that time-matched teacher-state labels miss.
