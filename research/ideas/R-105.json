@@ -42,7 +42,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "deferred",
+  "status": "rejected",
   "source": "advisor",
   "falsified_by": "The upper interval bound for tail-objective ARS minus original-objective ARS is below +0.05. An interval containing zero and +0.05 is inconclusive. Even a supported objective contrast does not justify advancement if neither arm qualifies against the frozen reference; do not repeat confirmation to obtain significance.",
   "cost_estimate": {
@@ -65,6 +65,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T02:36:02",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T02:36:25",
+      "from": "proposed",
+      "to": "rejected",
+      "note": "triage round 2: both say reject"
     }
   ],
   "created_at": "2026-11-22T03:37:27",
@@ -89,10 +101,29 @@
           "at": "2026-11-22T03:38:27"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "reject",
+          "reasoning": "I accept the implementer's alignment, power and manifest-naming objections, but repairing those would still leave an archived rolling objective and learner rather than the requested expert-guided investigation. Decline its 18,444 episodes and 0 LLM calls; a new objective ablation would require measured objective mismatch on the intended task and a reason it outranks trace repair. The historical prediction was paired_success_difference increase >= 0.05 versus concurrently trained original-reward ARS; falsified_by a tail-minus-original interval upper bound below +0.05.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00363",
+          "briefing_sha256": "3166cb85af7c90deb58d14a71c6237097c9e61634905ce1a8055311c3fbf0bd9",
+          "at": "2026-12-02T02:36:02"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "The benchmark was replaced on 2026-12-02 (the user's decision): this protocol names the archived Isaac Lab axial-rolling task, scripts and frozen rolling controllers under deprecated/, so it cannot run, and holding it deferred keeps seeds reserved for a study that will not happen. Reject as written; nothing about the decided rolling results changes. An objective ablation of ARS on the rolling residual family; D-076 already attributed that gain to the instrument.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:36:25"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "reject",
+    "agreed_round": 2
   },
   "escalation": {},
   "revisions": [

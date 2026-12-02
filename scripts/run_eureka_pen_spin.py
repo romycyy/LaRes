@@ -3,6 +3,7 @@
 
     python scripts/run_eureka_pen_spin.py --study expert_qualification
     python scripts/run_eureka_pen_spin.py --study expert_qualification --freeze-manifests   # no episode
+    python scripts/run_eureka_pen_spin.py --study v4_t1_teacher_signal                      # R-149
 
 Each study is one module under ``lares/envs/eureka_pen_spin`` exposing ``run(...)``; this script builds the stream
 factory (one fresh IsaacGym process per evaluation, ``lares/envs/eureka_pen_spin/backend.py``) and dispatches. LLM
@@ -21,7 +22,7 @@ from lares.utils.cli import load_yaml  # noqa: E402
 
 DEFAULT_CONFIG = os.path.join("config", "eureka_pen_spin.yaml")
 #: study name -> module under ``lares.envs.eureka_pen_spin`` (imported lazily, so ``--help`` imports none)
-STUDIES = {"expert_qualification": "qualification"}
+STUDIES = {"expert_qualification": "qualification", "v4_t1_teacher_signal": "teacher_signal"}
 
 
 def main() -> None:

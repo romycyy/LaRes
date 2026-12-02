@@ -614,11 +614,16 @@ def apply_revision(idea: ResearchIdea, patch: dict, note: str = "", root: str = 
 
 
 def rule_triage(idea: ResearchIdea, outcome: str, note: str, root: str = RESEARCH_ROOT) -> ResearchIdea:
-    """The user's override for an idea stuck in triage (escalated, proposed or deferred)."""
+    """The user's override for an idea stuck in triage (escalated, proposed or deferred), or the user's withdrawal
+    (reject / defer) of an approved idea that has not started."""
     _require(outcome in TRIAGE_FINAL_STATUS, f"outcome must be one of {sorted(TRIAGE_FINAL_STATUS)}")
     _require(note and note.strip(), "a ruling needs a note")
-    _require(idea.status in (STATUS_PROPOSED, STATUS_DEFERRED, STATUS_ESCALATED),
-             f"{idea.id} is {idea.status}; a ruling applies to a proposed, deferred or escalated idea")
+    # An approved idea that never started can be withdrawn (reject or defer) by the user and by nobody else: without
+    # this, an approval whose protocol can no longer start (R-148: its script was archived) has no exit at all.
+    withdrawing = idea.status == STATUS_APPROVED and outcome != TRIAGE_APPROVE
+    _require(idea.status in (STATUS_PROPOSED, STATUS_DEFERRED, STATUS_ESCALATED) or withdrawing,
+             f"{idea.id} is {idea.status}; a ruling applies to a proposed, deferred or escalated idea, or withdraws "
+             f"an approved one that has not started")
     if idea.status == STATUS_ESCALATED:
         _require(idea.escalation.get("stage") == STAGE_TRIAGE, f"{idea.id} is escalated at the verdict stage; use decide --ruling")
     idea.triage["outcome"] = outcome

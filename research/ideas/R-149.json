@@ -1,0 +1,191 @@
+{
+  "id": "R-149",
+  "title": "V4-T1: Audit executed teacher signals and clock-only replay",
+  "hypothesis": "The expert's state-conditioned action timing limits transfer of successful executed-action sequences as clock-only controls to different reset cases.",
+  "prediction": {
+    "metric": "paired_success_difference",
+    "direction": "increase",
+    "threshold": 0.2,
+    "against": "baseline",
+    "rationale": "Baseline is other-episode replay: diagnostic case i replays, open loop, the clamped actions the frozen expert executed on successful calibration case number i mod K (calibration successes in manifest order), assigned before any diagnostic rollout. A 20-point closed-loop advantage shows the expert's successful action sequences do not transfer across reset cases as clock-only controls."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_t1_teacher_signal'",
+    "seeds": [
+      6020,
+      6021,
+      6022,
+      6023,
+      6024,
+      6025
+    ],
+    "manifests": [
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_calibration_s6020.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6021.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6022.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6023.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6024.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_video_s6025.yaml"
+    ],
+    "episodes": 768,
+    "llm_calls": 0,
+    "code_changes": [
+      "Add the study module lares/envs/eureka_pen_spin/teacher_signal.py and register it in scripts/run_eureka_pen_spin.py as v4_t1_teacher_signal; reuse the existing expert loader, runner and stream.",
+      "Create and commit the six listed manifests (cases.manifest_path naming, eureka_pen_spin_pool seeds 6020-6025) before execution: 128 calibration cases and five 64-case manifests.",
+      "Preserve checkpoint and normalization hashes; record raw means, clamped normalized actions, decoded joint targets, saturation, switching, and temporal variation.",
+      "Measure pen-, hand- and goal-block sensitivity through time-matched shadow expert queries without executing altered observations; report support distances and distinguish sensitivity from causal necessity.",
+      "Audit demonstration coverage across grasp, orientation-error, goal-transition and failure phases; reconcile physical rotation about the spin axis (angular-velocity integral), half-turn flips and frozen goal credit without changing scoring.",
+      "Reference docs/research_data/v4_retry_audit.md and retain all historical verdicts; write a new study report.",
+      "Run teacher calibration once (128 cases, one process). Order its successful cases by manifest order (K of them; stop if K is zero, no replacement sampling). Freeze and record the assignment diagnostic case i -> calibration success i mod K before any diagnostic rollout.",
+      "On each of the four diagnostic manifests run two arms, each the complete 64-case manifest as one batch in its own fresh process with identical batch composition: the frozen closed-loop expert, and other-episode replay (the assigned case's clamped executed actions, open loop). Report the paired interval over 256 cases and manifest-level contrasts. No median-action arm.",
+      "After the verdict, use the separately reserved video manifest for full-batch matched expert / replay recordings with the same assignment rule, synchronized telemetry and playable videos; it is excluded from the primary estimate."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "An upper 95% paired interval bound below 0.20 refutes the predicted magnitude; an interval including zero provides no evidence of a feedback advantage. Teacher sensitivity measurements alone cannot establish that feedback is necessary.",
+  "cost_estimate": {
+    "episodes": 768,
+    "llm_calls": 0,
+    "wall_time_minutes": 90
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "77add0f9694d4f5f29e46e38cba6cfec3ba793ad1251371f696bf10f773c27f4",
+  "proposal_call_id": "call_00364",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-02T02:44:06",
+    "advisor_call_id": "call_00367",
+    "round": 3,
+    "note": "This is the required first teacher-signal audit before symbolic trace repair, reusing scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml for 768 simulator episodes, 0 LLM calls and an estimated 90 minutes on free seeds 6020–6025. I accept the implementer's corrections, now applied: genui"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T02:44:06",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 3: both say approve"
+    }
+  ],
+  "created_at": "2026-12-02T02:40:44",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This is the required first teacher-signal audit, using scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml for 768 simulator episodes and 0 LLM calls. The prediction is a paired_success_difference increase of at least 0.20 for the frozen expert versus median clock replay. The predicted magnitude is falsified by an upper 95% paired bound below 0.20; an interval including zero establishes no advantage. Its weakest point is phase cancellation when averaging demonstrations, so a positive result defeats this particular replay baseline, not clock-only control generally, and does not establish feedback necessity.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00365",
+          "briefing_sha256": "cefd945881eca86538eb3d63868a69b22e0401c2ef0d82ff49c2e95bb0271710",
+          "at": "2026-12-02T02:42:03"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "The audit is the right first study and I would run it, but two things in the protocol are wrong as written. (1) The primary baseline, a coordinate-wise median of demonstrations' action sequences, is not a clock-only replay of anything the expert did: demonstrations drift out of phase within a second, so the median collapses toward a constant posture and loses by construction; you name this yourself as the weakest point. The informative clock-only control is another episode's real executed action sequence: each diagnostic case replays, open loop, the actions the expert executed on a different successful calibration case, assigned by a fixed rule (case i gets calibration success number i mod K) before any diagnostic rollout. Replaying a case's own actions is not available as a control here because a repeat process is step-identical on this backend, so it would reproduce the expert exactly and test nothing. Keep the median sequence as a secondary arm if you want it (it costs 256 episodes more), but the primary contrast should be expert minus other-episode replay. (2) The manifest paths: this task's manifests live in config/eureka_pen_spin/manifests/ and are named by cases.manifest_path (eureka_pen_spin_<label>_s<seed>.yaml); config/manifests/ holds the archived rolling manifests. Also state in code_changes that every arm on a diagnostic manifest runs the full 64-case batch in its own fresh process, because outcomes depend on batch composition.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:42:22"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "This remains the right first audit before spending on symbolic trace repair. I accept the implementer's objections: phase cancellation makes median-action replay an unnecessarily weak control, and batch-dependent outcomes require full-manifest fresh-process comparisons using the correct manifest paths. Other-episode replay tests transfer of genuine executed sequences, but even a positive result would not establish that online feedback is necessary rather than that replay is sensitive to initial conditions.",
+          "suggested_changes": [
+            "Replace the primary baseline with other-episode replay: order successful calibration cases by manifest order, then assign diagnostic case i calibration success i modulo K before any diagnostic rollout; replay that case's actual clamped executed actions without feedback. Freeze and record the assignment, use the same rule for videos, and stop without replacement sampling if K is zero. Omit the median arm.",
+            "Narrow the hypothesis to: The expert's state-conditioned action timing limits transfer of successful executed-action sequences as clock-only controls to different reset cases. Set the prediction to paired_success_difference, direction increase, threshold 0.20, comparing the frozen closed-loop expert against the frozen other-episode replay control. Retain falsified_by: an upper 95% paired interval bound below 0.20 refutes the magnitude, and an interval including zero supplies no evidence of an advantage.",
+            "Move all six listed manifests to config/eureka_pen_spin/manifests/, preserving their basenames, and set cases.manifest_path accordingly. Commit them before execution using the free eureka_pen_spin_pool seeds 6020–6025.",
+            "Require every diagnostic and video arm to execute its complete 64-case manifest as one batch in its own fresh process, with identical batch composition across arms. Keep the video manifest excluded from the primary estimate.",
+            "Reuse scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml with the proposed study extension. Keep the declared budget at 768 simulator episodes: 128 calibration, 512 diagnostic, and 128 matched-video episodes; retain 0 LLM calls and the 90-minute estimate. Preserve the remaining action, coverage, physical-rotation and historical-verdict audits unchanged."
+          ],
+          "priority": 1,
+          "call_id": "call_00366",
+          "briefing_sha256": "890f19dd0970ac1f63193941e6bc62d2e0872a04b01b3d2bd175c2fe9a464c1b",
+          "at": "2026-12-02T02:42:57"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed on all five changes, including dropping the median arm and narrowing the hypothesis to transfer of executed sequences across reset cases (a positive result would show sensitivity to initial conditions or state-conditioned timing, not that online feedback is necessary). Applying them as stated.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:43:16"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This is the required first teacher-signal audit before symbolic trace repair, reusing scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml for 768 simulator episodes, 0 LLM calls and an estimated 90 minutes on free seeds 6020–6025. I accept the implementer's corrections, now applied: genuine other-episode replay avoids median-action phase cancellation, and correct manifest paths plus identical full-batch, fresh-process arms respect batch-dependent outcomes. The prediction is paired_success_difference increase of at least 0.20 for the frozen expert against preassigned other-episode replay; it is falsified by an upper 95% paired interval bound below 0.20, while an interval including zero supplies no evidence of a difference. Its weakest point remains attribution: defeating this replay control establishes limited cross-reset sequence transfer, not the necessity of online feedback, and shadow sensitivity cannot establish causal necessity either.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00367",
+          "briefing_sha256": "e7da10b1c854762890acf7d04adda2420a7db1a4bcf56b81ca0ef0947e1b6f81",
+          "at": "2026-12-02T02:43:39"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol is the one I argued for: other-episode replay as the primary control, correct manifest paths, full-batch fresh-process arms. 768 episodes and no LLM calls is proportionate; it is the direction's first step and R-150 depends on its rotation accounting.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:44:06"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 3
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-02T02:43:18",
+      "round": 2,
+      "patch": {
+        "hypothesis": "The expert's state-conditioned action timing limits transfer of successful executed-action sequences as clock-only controls to different reset cases.",
+        "prediction": {
+          "metric": "paired_success_difference",
+          "direction": "increase",
+          "threshold": 0.2,
+          "against": "baseline",
+          "rationale": "Baseline is other-episode replay: diagnostic case i replays, open loop, the clamped actions the frozen expert executed on successful calibration case number i mod K (calibration successes in manifest order), assigned before any diagnostic rollout. A 20-point closed-loop advantage shows the expert's successful action sequences do not transfer across reset cases as clock-only controls."
+        },
+        "protocol": {
+          "manifests": [
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_calibration_s6020.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6021.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6022.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6023.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_diagnostic_s6024.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t1_video_s6025.yaml"
+          ],
+          "code_changes": [
+            "Add the study module lares/envs/eureka_pen_spin/teacher_signal.py and register it in scripts/run_eureka_pen_spin.py as v4_t1_teacher_signal; reuse the existing expert loader, runner and stream.",
+            "Create and commit the six listed manifests (cases.manifest_path naming, eureka_pen_spin_pool seeds 6020-6025) before execution: 128 calibration cases and five 64-case manifests.",
+            "Preserve checkpoint and normalization hashes; record raw means, clamped normalized actions, decoded joint targets, saturation, switching, and temporal variation.",
+            "Measure pen-, hand- and goal-block sensitivity through time-matched shadow expert queries without executing altered observations; report support distances and distinguish sensitivity from causal necessity.",
+            "Audit demonstration coverage across grasp, orientation-error, goal-transition and failure phases; reconcile physical rotation about the spin axis (angular-velocity integral), half-turn flips and frozen goal credit without changing scoring.",
+            "Reference docs/research_data/v4_retry_audit.md and retain all historical verdicts; write a new study report.",
+            "Run teacher calibration once (128 cases, one process). Order its successful cases by manifest order (K of them; stop if K is zero, no replacement sampling). Freeze and record the assignment diagnostic case i -> calibration success i mod K before any diagnostic rollout.",
+            "On each of the four diagnostic manifests run two arms, each the complete 64-case manifest as one batch in its own fresh process with identical batch composition: the frozen closed-loop expert, and other-episode replay (the assigned case's clamped executed actions, open loop). Report the paired interval over 256 cases and manifest-level contrasts. No median-action arm.",
+            "After the verdict, use the separately reserved video manifest for full-batch matched expert / replay recordings with the same assignment rule, synchronized telemetry and playable videos; it is excluded from the primary estimate."
+          ]
+        }
+      },
+      "note": "Round 2 agreed changes: other-episode replay as the primary baseline, narrowed hypothesis, manifests under config/eureka_pen_spin/manifests, full-batch fresh-process arms, median arm dropped."
+    }
+  ]
+}

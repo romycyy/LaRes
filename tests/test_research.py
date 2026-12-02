@@ -325,6 +325,18 @@ class TestTriage(unittest.TestCase):
             self.assertEqual(idea.approval["by"], "user")
             self.assertIn("user ruling", render_state(root))
 
+    def test_the_user_can_withdraw_an_approved_idea_that_never_started(self):
+        with tempfile.TemporaryDirectory() as root:
+            idea = self._proposed(root)
+            record_triage_advice(idea, {"decision": "approve", "reasoning": "ok"}, "call_1")
+            record_triage_position(idea, "approve", "agreed", root=root)
+            self.assertEqual(idea.status, STATUS_APPROVED)
+            with self.assertRaises(ResearchSchemaError):
+                rule_triage(idea, "approve", "already approved", root=root)
+            rule_triage(idea, "reject", "its script was archived; it cannot start", root=root)
+            self.assertEqual(idea.status, STATUS_REJECTED)
+            self.assertEqual(idea.triage["user_ruling"]["outcome"], "reject")
+
     def test_advisor_changing_its_mind_in_round_two_agrees(self):
         with tempfile.TemporaryDirectory() as root:
             idea = self._proposed(root)

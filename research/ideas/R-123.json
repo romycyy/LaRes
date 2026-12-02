@@ -57,7 +57,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "deferred",
+  "status": "rejected",
   "source": "advisor",
   "falsified_by": "The registered magnitude is refuted if the trained-trigger-minus-continuation interval upper bound is below +0.05; an upper bound at or below zero refutes useful earlier state-conditioned onset. An interval containing zero is inconclusive. Do not claim a learning contribution without a positive trained-minus-untrained contrast. Preserve strict paired promotion and one-sided 95% drop upper bounds <= +0.05 against JOINT and D-072. Record the full shared result contract, including trigger times, remaining slow failures, recovery-associated drops, manifest uncertainty and costs. Apply existing escalation/exhaustion rules rather than automatically extending training.",
   "cost_estimate": {
@@ -80,6 +80,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T02:36:02",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T02:36:41",
+      "from": "proposed",
+      "to": "rejected",
+      "note": "triage round 2: both say reject"
     }
   ],
   "created_at": "2026-11-22T13:22:14",
@@ -104,10 +116,29 @@
           "at": "2026-11-22T13:23:45"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "reject",
+          "reasoning": "I accept the implementer's one-shot and reset-check requirements, but this expensive learning protocol was already explicitly revised into the cheaper R-125 authority gate and both use archived rolling recovery. Decline its 402,176 episodes and 0 LLM calls; reconsider early recovery only through a new-task authority test after a symbolic recovery mechanism and eligible failure population are established. The historical prediction was paired_success_difference increase >= 0.05 versus matched JOINT continuation; falsified_by a trained-trigger-minus-continuation interval upper bound below +0.05, with learning credit additionally requiring a positive trained-minus-untrained contrast.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00363",
+          "briefing_sha256": "3166cb85af7c90deb58d14a71c6237097c9e61634905ce1a8055311c3fbf0bd9",
+          "at": "2026-12-02T02:36:02"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "The benchmark was replaced on 2026-12-02 (the user's decision): this protocol names the archived Isaac Lab axial-rolling task, scripts and frozen rolling controllers under deprecated/, so it cannot run, and holding it deferred keeps seeds reserved for a study that will not happen. Reject as written; nothing about the decided rolling results changes. Revised into R-125; both use the rolling slow-mode latch.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:36:41"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "reject",
+    "agreed_round": 2
   },
   "escalation": {},
   "revisions": []

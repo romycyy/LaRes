@@ -51,7 +51,7 @@
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "deferred",
+  "status": "rejected",
   "source": "advisor",
   "falsified_by": "The paired interval's upper bound is below +0.15. If it includes zero, the repair advantage is inconclusive; the resolving measurement is additional fresh paired repair blocks under the unchanged protocol. Failure of either prerequisite stops the experiment without a repair verdict.",
   "cost_estimate": {
@@ -78,6 +78,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T02:36:02",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T02:36:47",
+      "from": "proposed",
+      "to": "rejected",
+      "note": "triage round 2: both say reject"
     }
   ],
   "created_at": "2026-10-27T21:56:14",
@@ -102,10 +114,29 @@
           "at": "2026-10-27T21:58:51"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "reject",
+          "reasoning": "I accept the implementer's recovery-basin prerequisite, but the old teacher's saturated labels cannot establish anything about the released Eureka teacher, and this protocol uses an archived parent and evidence comparison. Decline its 1,860 episodes and up to 128 LLM calls: learner-state corrections remain relevant, but must return as a new study only after faithful branching and recovery are verified on the intended task, following the audit and prioritized trace-versus-no-trace comparison. The historical prediction was paired_success_difference increase >= 0.15 versus expert-demonstration-evidence repair; falsified_by a recovery-evidence-minus-demonstration-evidence paired interval upper bound below +0.15, while failed recovery qualification prevents a repair verdict.",
+          "suggested_changes": [],
+          "priority": 2,
+          "call_id": "call_00363",
+          "briefing_sha256": "3166cb85af7c90deb58d14a71c6237097c9e61634905ce1a8055311c3fbf0bd9",
+          "at": "2026-12-02T02:36:02"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "The benchmark was replaced on 2026-12-02 (the user's decision): this protocol names the archived Isaac Lab axial-rolling task, scripts and frozen rolling controllers under deprecated/, so it cannot run, and holding it deferred keeps seeds reserved for a study that will not happen. Reject as written; nothing about the decided rolling results changes. The method question stays open and is V4's T4: verified learner-state corrections from the Eureka expert. It has to come back as a new idea, after a competent symbolic parent exists on the new task and expert takeover from its states has been shown to help rather than break its grasp (D-045 is the warning). This record's parent, evidence packets and seeds are all rolling-specific.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:36:47"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "reject",
+    "agreed_round": 2
   },
   "escalation": {},
   "revisions": []

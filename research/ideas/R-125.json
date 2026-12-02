@@ -51,7 +51,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "deferred",
+  "status": "rejected",
   "source": "advisor",
   "falsified_by": "The upper 95% paired bound for EARLY_LATCH minus JOINT is below +0.05; an interval spanning +0.05 is inconclusive about that magnitude, and no memory-specific benefit is established unless LATCH minus INSTANT also has a positive paired lower bound.",
   "cost_estimate": {
@@ -74,6 +74,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T02:36:02",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T02:36:43",
+      "from": "proposed",
+      "to": "rejected",
+      "note": "triage round 2: both say reject"
     }
   ],
   "created_at": "2026-11-22T14:20:05",
@@ -98,10 +110,29 @@
           "at": "2026-11-22T14:21:00"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "reject",
+          "reasoning": "I accept the implementer's eligible-failure-mass gate and the preference for a frozen authority test over immediate training, but its slow-roll latch and recovery waveform are specific to the archived task. Decline its 6,144 episodes and 0 LLM calls; a new proposal would need an end-over-end symbolic recovery controller, a prospectively defined eligible cohort and evidence that earlier onset could repair it. The historical prediction was paired_success_difference increase >= 0.05 versus unchanged JOINT; falsified_by an EARLY_LATCH-minus-JOINT interval upper bound below +0.05, with persistence credit requiring a positive LATCH-minus-INSTANT lower bound.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00363",
+          "briefing_sha256": "3166cb85af7c90deb58d14a71c6237097c9e61634905ce1a8055311c3fbf0bd9",
+          "at": "2026-12-02T02:36:02"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "The benchmark was replaced on 2026-12-02 (the user's decision): this protocol names the archived Isaac Lab axial-rolling task, scripts and frozen rolling controllers under deprecated/, so it cannot run, and holding it deferred keeps seeds reserved for a study that will not happen. Reject as written; nothing about the decided rolling results changes. Failed its own precondition on the rolling task and has no object on the new one.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:36:43"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "reject",
+    "agreed_round": 2
   },
   "escalation": {},
   "revisions": []

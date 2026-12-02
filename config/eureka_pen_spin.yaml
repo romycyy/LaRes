@@ -37,6 +37,21 @@ expert_qualification:
   batch_check_cases: 64              # the first 64 cases of the first manifest, alone in a smaller batch
   min_success_rate: 0.85             # the expert qualifies as a teacher only at or above this on both manifests
 
+# R-149 (direction V4, T1; approved 2026-12-02, advisor call_00367 after two revision rounds): the teacher-signal audit
+# and the other-episode replay control; lares/envs/eureka_pen_spin/teacher_signal.py. No LLM call. 768 episodes at
+# most: 128 calibration, 4 x 64 x 2 diagnostic, 2 x 64 video (rendered after the verdict, never in the estimate).
+#   python scripts/run_eureka_pen_spin.py --study v4_t1_teacher_signal
+v4_t1_teacher_signal:
+  log_dir: "logs/eureka_pen_spin/r149_teacher_signal"
+  calibration_seed: 6020
+  calibration_cases: 128
+  diagnostic_seeds: [6021, 6022, 6023, 6024]
+  diagnostic_cases: 64
+  video_seed: 6025
+  sensitivity_queries: 4000          # sampled (episode, step) states; each queried as-is, whole-swapped and per block
+  sensitivity_seed: 6020             # numpy stream for the sample (not a pool seed)
+  support_reference_states: 20000
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false

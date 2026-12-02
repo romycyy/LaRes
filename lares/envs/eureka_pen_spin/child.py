@@ -72,6 +72,8 @@ def build_controller(spec: dict, env_id: str):
         return expert.EurekaExpertController(os.path.expanduser(spec["checkpoint"]), spec["checkpoint_sha256"])
     if spec["kind"] == "hold":
         return expert.HoldController()
+    if spec["kind"] == "replay":
+        return expert.ReplayController(spec["actions_path"], spec.get("actions_sha256", ""))
     if spec["kind"] == "symbolic":
         return SymbolicController(spec, env_id)
     raise ValueError("unknown actor kind {!r}".format(spec["kind"]))

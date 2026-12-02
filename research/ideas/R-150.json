@@ -1,0 +1,99 @@
+{
+  "id": "R-150",
+  "title": "V4-T2 pilot: Can a cold symbolic regrasp gait retain and rotate?",
+  "hypothesis": "A small orientation-triggered finger-release sequence provides enough symbolic control authority to rotate the pen while preserving the reset grasp.",
+  "prediction": {
+    "metric": "signed_goal_progress",
+    "direction": "increase",
+    "threshold": 1.5707963267948966,
+    "against": "baseline",
+    "rationale": "Baseline holds the reset joint targets through the unchanged action decoder. The selected cold symbolic gait must add at least pi/2 radians of physically verified signed transverse progress over the full episode, counting every case including drops; retention is a separate mandatory eligibility gate."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_t2_symbolic_bootstrap'",
+    "seeds": [
+      6030,
+      6031,
+      6032,
+      6033
+    ],
+    "manifests": [
+      "config/manifests/eureka_pen_spin_v4_t2_screen_s6030.yaml",
+      "config/manifests/eureka_pen_spin_v4_t2_confirmation_s6031.yaml",
+      "config/manifests/eureka_pen_spin_v4_t2_confirmation_s6032.yaml",
+      "config/manifests/eureka_pen_spin_v4_t2_video_s6033.yaml"
+    ],
+    "episodes": 544,
+    "llm_calls": 0,
+    "code_changes": [
+      "Extend scripts/run_eureka_pen_spin.py with the v4_t2_symbolic_bootstrap study module and checked, fully symbolic policies.",
+      "Create and commit the listed eureka_pen_spin_pool manifests: 32 screen cases and three 64-case manifests.",
+      "Prerecord four cold, bounded gait controllers using current-task joint anatomy, reset-grasp targets and pen/goal orientation-triggered finger release; use no expert action labels, fitting, archived controllers or LLM generation.",
+      "Run only after T1 establishes the physical-progress accounting. Screen four gaits plus reset-grasp hold: 160 episodes.",
+      "Select one gait by a preregistered retention-first, physical-progress-second rule; freeze it before two confirmation manifests comparing it with reset-grasp hold: 256 episodes.",
+      "Require confirmation retention through step 120 of at least 0.50 and positive physical progress before declaring a parent eligible for trace-repair planning; separately report timeout, frozen success and paired progress intervals. Do not claim unrestricted symbolic capacity from this finite-library test.",
+      "Archive the selected readable controller and hashes under logs/eureka_pen_spin/v4_t2_bootstrap; do not install or promote it on partial-progress evidence.",
+      "After the verdict, record both frozen controllers on the separate full-batch video manifest: 128 episodes, with playable matched videos and telemetry."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "deferred",
+  "source": "advisor",
+  "falsified_by": "An upper 95% paired interval bound below pi/2 refutes the predicted progress gain. If no candidate retains the pen through step 120 on at least half of confirmation cases while making positive physical goal progress, this library supplies no partial-competence parent, regardless of its progress estimate.",
+  "cost_estimate": {
+    "episodes": 544,
+    "llm_calls": 0,
+    "wall_time_minutes": 90
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "77add0f9694d4f5f29e46e38cba6cfec3ba793ad1251371f696bf10f773c27f4",
+  "proposal_call_id": "call_00364",
+  "approval": {},
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T02:42:17",
+      "from": "proposed",
+      "to": "deferred",
+      "note": "triage round 1: both say defer"
+    }
+  ],
+  "created_at": "2026-12-02T02:40:44",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "defer",
+          "reasoning": "This bounded symbolic bootstrap could supply the partially competent parent needed for trace repair, but its physical-progress accounting must first be established by R-149. Reuse scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml at the declared cost of 544 simulator episodes and 0 LLM calls; failure would concern this four-controller library, not symbolic capacity generally. The prediction is a signed_goal_progress increase of at least 1.5707963267948966 radians versus reset-grasp hold, falsified by an upper 95% paired bound below that threshold. Independently, the parent is ineligible if confirmation retention through step 120 is below 0.50 or physical progress is not positive.",
+          "suggested_changes": [],
+          "priority": 2,
+          "call_id": "call_00365",
+          "briefing_sha256": "cefd945881eca86538eb3d63868a69b22e0401c2ef0d82ff49c2e95bb0271710",
+          "at": "2026-12-02T02:42:03"
+        },
+        "implementer": {
+          "position": "defer",
+          "reasoning": "Agreed: it needs R-149's physical-progress accounting first. Two things to fix when it is re-triaged: (1) the ledger metric signed_goal_progress is goals/598 on this task (a fraction), so a pi/2-radian threshold must name the net rotation about the spin axis from the angular-velocity integral, in radians, as its own recorded quantity; (2) the four gaits would be written by the implementer, who has seen the expert's videos and statistics, so they must be frozen and hashed before the screen manifest is run, and the result described as this library's, which the protocol already says. Manifests belong under config/eureka_pen_spin/manifests/ with the cases.manifest_path naming, not config/manifests/.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:42:17"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "defer",
+    "agreed_round": 1
+  },
+  "escalation": {},
+  "revisions": []
+}

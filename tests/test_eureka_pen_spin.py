@@ -20,9 +20,9 @@ sys.path.insert(0, _PROJECT_ROOT)
 
 from lares.core.obs_schema import active_schema, get_obs_schema  # noqa: E402
 from lares.core.policy_generation import GENERATED_IMPORTS, TASK_NOTES  # noqa: E402
-from lares.envs.eureka_pen_spin import cases, child, layout, qualification  # noqa: E402
+from lares.envs.eureka_pen_spin import cases, child, layout, qualification, teacher_signal  # noqa: E402
 from lares.envs.eureka_pen_spin.backend import (  # noqa: E402
-    EurekaExpertActor, EurekaPenSpinStream, HoldActor, actor_spec)
+    EurekaExpertActor, EurekaPenSpinStream, HoldActor, ReplayActor, actor_spec)
 from lares.eval.manifest import EvaluationManifest  # noqa: E402
 from lares.eval.runner import evaluate_manifest  # noqa: E402
 from lares.repair import eureka_traces  # noqa: E402
@@ -70,6 +70,13 @@ def fake_runner(requests: list):
         with open(request_path, encoding="utf-8") as f:
             req = json.load(f)
         requests.append(req)
+        if req["mode"] == "query" and req["actor"]["kind"] == "eureka_expert":   # no checkpoint here: a stand-in map
+            obs = np.load(req["query_path"])["obs"]
+            path = req["response_path"].replace(".response.json", ".actions.npz")
+            np.savez_compressed(path, actions=3.0 * np.tanh(obs[:, :20] + obs[:, 72:73]))
+            with open(req["response_path"], "w", encoding="utf-8") as f:
+                json.dump({"actions_path": path, "episodes": []}, f)
+            return
         if req["mode"] == "query":
             return child.write_queried_actions(req, cases.TASK_ID)
         manifest = EvaluationManifest.load(req["manifest_path"])
@@ -77,7 +84,8 @@ def fake_runner(requests: list):
         response = {"manifest_id": manifest.manifest_id, "episodes": cases.reduce_episodes(trace)}
         if req["record"]:
             path = req["response_path"].replace(".response.json", ".trace.npz")
-            np.savez_compressed(path, **{k: trace[k] for k in ("obs", "actions", "length", "completed", "goal")})
+            np.savez_compressed(path, **{k: trace[k] for k in ("obs", "actions", "length", "completed", "goal",
+                                                               "spin_rate")})
             response["trace_path"] = path
         with open(req["response_path"], "w", encoding="utf-8") as f:
             json.dump(response, f, default=float)
@@ -242,6 +250,123 @@ class TestQualification(unittest.TestCase):
             block["min_success_rate"] = 0.9
             self.assertFalse(qualification.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(),
                                                HoldActor())["qualified"])
+
+
+class TestTeacherSignal(unittest.TestCase):
+    def test_rel_rot_matches_a_rotation_composed_by_hand(self):
+        rng = np.random.default_rng(0)
+        a, b = rng.normal(size=(50, 4)), rng.normal(size=(50, 4))
+        a, b = a / np.linalg.norm(a, axis=1, keepdims=True), b / np.linalg.norm(b, axis=1, keepdims=True)
+        rel = teacher_signal.rel_rot(a, b)
+        np.testing.assert_allclose(teacher_signal.quat_mul(rel, b), a, atol=1e-12)     # rel * b == a for unit b
+        np.testing.assert_allclose(teacher_signal.orientation_error(teacher_signal.rel_rot(a, a)), 0.0, atol=1e-6)
+        scaled = teacher_signal.rel_rot(a, 1.281 * b)                                  # the env's unnormalised goal
+        np.testing.assert_allclose(scaled, 1.281 * rel, atol=1e-12)
+
+    def test_assignment_cycles_through_the_successes_in_manifest_order(self):
+        rows = [{"sustained": s} for s in (False, True, True, False, True)]
+        self.assertEqual(teacher_signal.assignment(rows, 7), [1, 2, 4, 1, 2, 4, 1])
+        with self.assertRaises(SystemExit):
+            teacher_signal.assignment([{"sustained": False}], 3)
+
+    def test_a_frozen_assignment_cannot_change(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "assignment.json")
+            teacher_signal.freeze_assignment(path, {"calibration_case_index": [1, 2]})
+            teacher_signal.freeze_assignment(path, {"calibration_case_index": [1, 2]})
+            with self.assertRaises(SystemExit):
+                teacher_signal.freeze_assignment(path, {"calibration_case_index": [2, 1]})
+
+    def test_action_statistics_on_a_bang_bang_and_a_smooth_joint(self):
+        T = 200
+        raw = np.zeros((2, T, 20))
+        raw[:, :, 0] = np.where(np.arange(T) % 20 < 10, 4.0, -4.0)        # bang-bang, a switch every 10 steps
+        raw[:, :, 1] = 0.5 * np.sin(np.arange(T) / 10.0)                  # interior
+        ex = np.clip(raw, -1, 1)
+        s = teacher_signal.action_statistics(raw, ex, np.array([T, 100]))
+        self.assertEqual(s["steps"], 300)
+        self.assertAlmostEqual(s["raw_saturated_by_joint"][0], 1.0)
+        self.assertAlmostEqual(s["executed_saturated_by_joint"][1], 0.0)
+        self.assertAlmostEqual(s["sign_flip_rate_by_joint"][0], 0.1, delta=0.01)
+        self.assertGreater(s["bound_to_bound_switch_rate"], 0.0)
+
+    def test_a_block_swap_changes_only_its_block_and_keeps_rel_rot_consistent(self):
+        rng = np.random.default_rng(2)
+        obs = rng.uniform(-1, 1, size=(4, 50, 211))
+        sl = cases.obs_slices()
+        obs[..., sl["rel_rot"]] = teacher_signal.rel_rot(obs[..., sl["obj_rot"]], obs[..., sl["goal_rot"]])
+        q = teacher_signal.swap_queries(obs, np.full(4, 50), [0, 1, 3], 40, seed=5)
+        self.assertTrue((q["episode"] != q["donor"]).all())
+        self.assertFalse(set(q["episode"]) - {0, 1, 3})
+        changed = np.abs(q["hand"] - q["base"]).sum(0) > 0
+        expected = np.zeros(211, dtype=bool)
+        for f in teacher_signal.BLOCKS["hand"]:
+            expected[sl[f]] = True
+        np.testing.assert_array_equal(changed, expected)
+        np.testing.assert_allclose(q["pen"][:, sl["rel_rot"]],
+                                   np.clip(teacher_signal.rel_rot(q["pen"][:, sl["obj_rot"]], q["pen"][:, sl["goal_rot"]]), -5, 5))
+        np.testing.assert_array_equal(q["pen"][:, sl["hand_dof_pos"]], q["base"][:, sl["hand_dof_pos"]])
+        self.assertLess(teacher_signal.rel_rot_identity_error(obs, np.full(4, 50)), 1e-9)
+
+    def test_support_distance_is_zero_on_the_reference_and_grows_off_it(self):
+        ref = np.random.default_rng(0).normal(size=(200, 211))
+        scale = np.ones(211)
+        self.assertLess(teacher_signal.support_distance(ref[:5], ref, scale).max(), 1e-5)
+        self.assertGreater(teacher_signal.support_distance(ref[:5] + 3.0, ref, scale).min(), 1.0)
+
+    def test_paired_contrast_refuses_misaligned_cells(self):
+        a = {"m": [{"case_id": "c0", "sustained": True}, {"case_id": "c1", "sustained": True}]}
+        b = {"m": [{"case_id": "c0", "sustained": False}, {"case_id": "c1", "sustained": True}]}
+        c = teacher_signal.paired_contrast(a, b)
+        self.assertEqual((c["cases"], c["paired_success_difference"]), (2, 0.5))
+        with self.assertRaises(ValueError):
+            teacher_signal.paired_contrast(a, {"m": list(reversed(b["m"]))})
+
+    def test_the_whole_study_against_a_mocked_simulator(self):
+        with tempfile.TemporaryDirectory() as d:
+            block = {"log_dir": os.path.join(d, "out"), "calibration_seed": 41, "calibration_cases": 6,
+                     "diagnostic_seeds": [42, 43], "diagnostic_cases": 4, "video_seed": 44,
+                     "sensitivity_queries": 30, "sensitivity_seed": 1, "support_reference_states": 500}
+            requests = []
+
+            def factory(name, work):
+                return EurekaPenSpinStream(work, name, runner=fake_runner(requests))
+
+            s = teacher_signal.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
+            kinds = [(r["mode"], r["actor"]["kind"]) for r in requests]
+            self.assertEqual(kinds.count(("evaluate", "eureka_expert")), 3)       # calibration + two diagnostics
+            self.assertEqual(kinds.count(("evaluate", "replay")), 2)
+            self.assertEqual(kinds.count(("query", "eureka_expert")), 2)
+            self.assertLess(kinds.index(("evaluate", "eureka_expert")), kinds.index(("evaluate", "replay")))
+            self.assertEqual(s["assignment"]["K"], 5)                             # the mock drops the last case
+            self.assertEqual(s["contrast"]["cases"], 8)
+            self.assertEqual(s["contrast"]["paired_success_difference"], 0.75)    # mock: replay never spins
+            self.assertEqual(s["episodes_run"], 6 + 16)
+            self.assertEqual(set(s["signal"]["sensitivity"]) >= set(teacher_signal.BLOCKS), True)
+            with open(os.path.join(block["log_dir"], "assignment.json")) as f:
+                self.assertEqual(json.load(f)["calibration_case_index"], [0, 1, 2, 3])
+            replay = np.load(os.path.join(block["log_dir"], "replay_actions.npz"))
+            self.assertEqual(replay["actions"].shape, (4, cases.HORIZON, 20))
+            n = len(requests)
+            teacher_signal.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
+            self.assertEqual(len(requests), n)                                    # every cell and query is reloaded
+
+    def test_the_replay_controller_sends_recorded_rows_whatever_it_observes(self):
+        from lares.envs.eureka_pen_spin.expert import ReplayController
+        from lares.utils.hashing import sha256_file
+
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "a.npz")
+            acts = np.random.default_rng(0).uniform(-1, 1, size=(3, 5, 20)).astype(np.float32)
+            np.savez_compressed(path, actions=acts)
+            spec = ReplayActor(path, sha256_file(path)).spec()
+            ctrl = child.build_controller(spec, cases.TASK_ID)
+            np.testing.assert_array_equal(ctrl(torch.zeros(3, 211), 2, None).numpy(), acts[:, 2])
+            np.testing.assert_array_equal(ctrl(torch.ones(3, 211), 9, None).numpy(), acts[:, 4])   # held past the end
+            with self.assertRaises(ValueError):
+                ctrl(torch.zeros(2, 211), 0, None)
+            with self.assertRaises(SystemExit):
+                child.build_controller({**spec, "actions_sha256": "0" * 64}, cases.TASK_ID)
 
 
 class TestConfig(unittest.TestCase):

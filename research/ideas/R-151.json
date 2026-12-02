@@ -1,0 +1,101 @@
+{
+  "id": "R-151",
+  "title": "V4-T3 gate: Verify expert recovery from symbolic learner states",
+  "hypothesis": "The released expert can recover from retained but imperfect grasps produced by a cold symbolic parent, making those learner states eligible for later correction-label studies.",
+  "prediction": {
+    "metric": "paired_success_difference",
+    "direction": "increase",
+    "threshold": 0.2,
+    "against": "logs/eureka_pen_spin/v4_t2_bootstrap",
+    "rationale": "Compare the frozen T2 parent continued throughout with the identical parent followed by frozen-expert takeover at step 120. A 20-percentage-point sustained-success gain tests usable recovery rather than action-label availability or imitation loss."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_t3_teacher_recovery_gate'",
+    "seeds": [
+      6040,
+      6041,
+      6042,
+      6043,
+      6044
+    ],
+    "manifests": [
+      "config/manifests/eureka_pen_spin_v4_t3_recovery_s6040.yaml",
+      "config/manifests/eureka_pen_spin_v4_t3_recovery_s6041.yaml",
+      "config/manifests/eureka_pen_spin_v4_t3_recovery_s6042.yaml",
+      "config/manifests/eureka_pen_spin_v4_t3_recovery_s6043.yaml",
+      "config/manifests/eureka_pen_spin_v4_t3_video_s6044.yaml"
+    ],
+    "episodes": 960,
+    "llm_calls": 0,
+    "code_changes": [
+      "Extend scripts/run_eureka_pen_spin.py with the v4_t3_teacher_recovery_gate study module, reusing the frozen expert loader and evaluator.",
+      "Do not execute or consume these seeds unless T2 supplies a frozen parent meeting its partial-competence gate; otherwise defer this study rather than substitute another parent.",
+      "Create and commit five fresh 64-case eureka_pen_spin_pool manifests before execution.",
+      "Evaluate three arms on each identical recovery manifest in separate fresh processes: symbolic continuation, symbolic-to-expert takeover at step 120, and expert from reset: 768 episodes.",
+      "Reach takeover states through uninterrupted symbolic rollouts, preserving physical state, goal state and decoder history; never reset the pen or update expert normalization at takeover.",
+      "Use all cases for the primary paired contrast, counting pre-takeover drops as failures; additionally report recovery among cases retained at takeover, post-takeover physical progress and distance from archived T1 demonstration coverage.",
+      "Treat takeover as an oracle diagnostic only, never as a deployed challenger. A positive result authorizes consideration, not automatic execution, of learner-state corrections; prioritize the planned equal-budget trace-repair comparison first.",
+      "After the verdict, produce playable matched videos and telemetry for all three arms on the separate full-batch video manifest: 192 episodes; preserve every original verdict."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "deferred",
+  "source": "advisor",
+  "falsified_by": "An upper 95% paired interval bound below 0.20 refutes the predicted recovery gain; an interval including zero cannot open the learner-state correction gate. Recovery is also unverified if takeover trajectories do not survive and resume physical end-over-end progress.",
+  "cost_estimate": {
+    "episodes": 960,
+    "llm_calls": 0,
+    "wall_time_minutes": 120
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "77add0f9694d4f5f29e46e38cba6cfec3ba793ad1251371f696bf10f773c27f4",
+  "proposal_call_id": "call_00364",
+  "approval": {},
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T02:42:19",
+      "from": "proposed",
+      "to": "deferred",
+      "note": "triage round 1: both say defer"
+    }
+  ],
+  "created_at": "2026-12-02T02:40:44",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "defer",
+          "reasoning": "Expert takeover is the correct gate before learner-state corrections, but it requires an eligible frozen R-150 parent and should follow the prioritized equal-budget trace-repair comparison, which does not require takeover evidence. Reuse scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml; its 960 simulator episodes and 0 LLM calls are premature while neither prerequisite is settled. The prediction is a paired_success_difference increase of at least 0.20 versus frozen T2 parent continuation, falsified by an upper 95% paired bound below 0.20; an interval including zero cannot establish recovery benefit. Its weakest point is treating improved terminal success as sufficient recovery evidence, which the protocol appropriately guards against by also requiring survival and resumed physical end-over-end progress.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00365",
+          "briefing_sha256": "cefd945881eca86538eb3d63868a69b22e0401c2ef0d82ff49c2e95bb0271710",
+          "at": "2026-12-02T02:42:03"
+        },
+        "implementer": {
+          "position": "defer",
+          "reasoning": "Agreed: no parent exists yet, and the direction puts trace repair before learner-state work. The takeover itself is cheap on this backend (one composite controller in one process: symbolic until step 120, then the expert, no branching or replay needed, since the expert's normalisation is frozen and it carries no recurrent state), so the cost objection disappears once R-150 supplies a parent.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:42:19"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "defer",
+    "agreed_round": 1
+  },
+  "escalation": {},
+  "revisions": []
+}

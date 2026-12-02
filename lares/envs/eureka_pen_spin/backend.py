@@ -79,6 +79,21 @@ class HoldActor:
         return {"kind": "hold"}
 
 
+class ReplayActor:
+    """Open-loop replay of a recorded ``(cases, T, 20)`` action array saved as ``actions`` in an ``.npz``: case ``i``
+    of the manifest is sent row ``i``. A control arm, never a candidate."""
+
+    action_mode = "deterministic"
+    name = "replay"
+
+    def __init__(self, actions_path: str, actions_sha256: str):
+        self.actions_path = os.path.abspath(actions_path)
+        self.actions_sha256 = actions_sha256
+
+    def spec(self) -> dict:
+        return {"kind": "replay", "actions_path": self.actions_path, "actions_sha256": self.actions_sha256}
+
+
 def actor_spec(actor) -> tuple[dict, bytes | None]:
     """``(spec, state bytes)`` for a request: a symbolic policy by source and state, or a trusted actor's own spec."""
     if callable(getattr(actor, "spec", None)):
@@ -236,4 +251,4 @@ class EurekaPenSpinStream:
 
 
 __all__ = ["CHILD_MODULE", "DEFAULT_CHECKPOINT", "DEFAULT_EUREKA_ROOT", "DEFAULT_GYM_ENV", "EXECUTION",
-           "EurekaExpertActor", "EurekaPenSpinStream", "HoldActor", "actor_spec", "gym_shell"]
+           "EurekaExpertActor", "EurekaPenSpinStream", "HoldActor", "ReplayActor", "actor_spec", "gym_shell"]

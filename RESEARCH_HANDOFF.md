@@ -30,8 +30,12 @@ in its own simulator (IsaacGym) behind the same manifest and promotion contract.
 teacher under a frozen episode rule on two fresh manifests, and a held pose scores nothing. **No symbolic policy and
 no LLM study has run on the new benchmark.** Everything below about a best controller, its weakness and direction V3
 describes the archived rolling task; the code and frozen controllers for it are under `deprecated/`, and the paths
-this file gives as `config/pen_spin/...` are now `deprecated/config/pen_spin/...`. Direction V3 cannot continue as
-written, and the loop needs a new direction from the user before the advisor proposes anything.
+this file gives as `config/pen_spin/...` are now `deprecated/config/pen_spin/...`. **Direction V4** (`docs/NEXT_RESEARCH_DIRECTION_V4.md`, set 2026-12-02) replaces V3: retry the expert-dependent ideas on
+the new benchmark, in order: audit what the old conclusions support (done, `docs/research_data/v4_retry_audit.md`),
+measure whether the new teacher's actions carry usable signal, then expert-trace repair against an equal-budget
+no-trace control from a parent with measured partial competence; dense imitation and learner-state corrections stay
+gated on capacity and takeover-compatibility evidence. No expert is trained. The old backlog is consolidated: all 30
+deferred rolling ideas were re-triaged and rejected as written by agreement.
 
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
@@ -264,12 +268,12 @@ where no symbolic controller worked at the start. From 2026-12-02 the hand task 
 
 ## Questions requiring a research decision
 
-0. **The first direction on the new benchmark (the user's call; nothing is proposed until it is set).** Claude's
-   order of preference: (a) confirm the episode rule and look at the rendered expert; (b) the cold base rate: does
-   single-phase generation plus rollout search ever spin the pen, and how often does the plateau trigger fire; (c) if
-   it plateaus, the trace-repair retest with this expert, with the packet design treated as a variable because the
-   expert's cycle is faster than a sparse packet can show; (d) whether this expert's labels are informative where the
-   old one's were saturated. The plateau-repair run is built and mock-tested; it has never run live.
+0. **Open under direction V4 (the loop's own work, no user decision needed):** whether the Eureka expert's executed
+   actions, switches and state dependence are informative enough to teach from; whether any symbolic parent keeps the
+   pen and makes goal progress on the new task (trace repair needs one); whether the frozen episode rule tracks
+   physical end-over-end rotation, given that the expert's goal credit includes half-turn flips.
+0b. **R-148 (the user's ruling).** Approved on the archived task, run but never recorded, and its script can no longer
+   start. `python scripts/research.py rule R-148 --outcome reject --note "..."` withdraws it; Claude does not rule.
 1. **Incumbent installation (archived task; moot unless rolling is resumed).** Candidates: `config/pen_spin/r121_joint_finalist` (best, confirmed
    repeatedly, robust) or `config/pen_spin/r126_transplant_finalist` (the same module on the unchanged R-106
    residual; fewer trained coordinates, matches JOINT within noise in every robustness condition). Claude's
@@ -282,16 +286,12 @@ where no symbolic controller worked at the start. From 2026-12-02 the hand task 
      neither capture arm moved. The direction's V2 (a locally trained capture option or optimised short prefixes)
      is the natural candidate, but its registered opening condition was that both arms fail, and they did not;
      opening it for the steep cases only, and any new teacher, is the user's call.
-   - *How to close R-148.* Its script is archived, so it can no longer be started. It is still `approved` in the
-     ledger with a complete but unrecorded run; rejecting it with that note is the clean close (the user's call;
-     Claude will not hand-edit an approved idea).
    - *A selection instrument for structure search*, before any further LLM-versus-grammar comparison: more updates
      before ranking, larger panels, noise-scaled tolerances.
    - *Method generality*: the residual-then-re-capture recipe on another stage or object, to test the method rather
      than one controller.
 3. **Parked, needing the user:** the MetaWorld Phase 7 freeze and final-test evaluation (never run; the final-test
-   split is locked); 30 deferred ideas whose seeds are held (`research/STATE.md` lists them). Almost all are about the rolling task and
-   name archived scripts; they cannot run as written and should be rejected or rewritten for the new benchmark.
+   split is locked); (The 30 deferred rolling ideas were rejected by agreement on 2026-12-02; nothing is deferred.)
 
 ## Decision log
 

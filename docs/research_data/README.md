@@ -5,6 +5,7 @@ Where the numbers live. `RESEARCH_HANDOFF.md` at the root holds ideas and proces
 | File or directory | What it holds | Written by |
 |---|---|---|
 | `decision_blocks.md` | One block per decision, D-001 onward: direction, hypothesis, prediction, protocol command and git SHA, the recorded `metrics` and `controls`, the decision summary, the next step | `python scripts/research.py decide --handoff` (appends); D-001 to D-095 moved verbatim from the old handoff |
+| `v4_retry_audit.md` | Direction V4's T0: which earlier conclusions depended on the old teacher or task, what each supports, and the smallest new test on the Eureka benchmark | By hand, 2026-12-02 |
 | `evidence_pre_ledger.md` | The evidence log from before the ledger (2026-08 to 2026-10-13): MetaWorld push phases 0-7, the debug cycle, Stage E and Stage F, with every table | Frozen; moved verbatim from the old handoff |
 | `../../research/ideas/R-*.json`, `../../research/decisions.jsonl` | The structured ledger: each idea's protocol, triage rounds, result, both verdicts, decision | `scripts/research.py` |
 | `../../research/STATE.md` | Generated one-page loop state | `research.py state` (and every mutating command) |

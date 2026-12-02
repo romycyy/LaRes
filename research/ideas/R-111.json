@@ -27,7 +27,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "deferred",
+  "status": "rejected",
   "source": "advisor",
   "falsified_by": "A confirmation interval whose upper bound is below +0.05 refutes the predicted incremental advantage; an interval containing both zero and +0.05 is inconclusive. Failure to improve over the frozen R-106 root or failure of drop qualification prevents adoption regardless of the incremental-versus-simultaneous contrast.",
   "cost_estimate": {
@@ -50,6 +50,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T02:36:02",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T02:36:29",
+      "from": "proposed",
+      "to": "rejected",
+      "note": "triage round 2: both say reject"
     }
   ],
   "created_at": "2026-11-22T09:02:12",
@@ -74,10 +86,29 @@
           "at": "2026-11-22T09:03:19"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "reject",
+          "reasoning": "I accept the implementer's unresolved component-list and bounds objections, but this older native-component proposal also overlaps its explicit revision R-115 and depends on archived rolling components. Decline its estimated 270,000 starts, 280,000-start ceiling and 0 LLM calls; any future capacity or construction study must be a new end-over-end study motivated by the teacher audit, not another queued version of this protocol. The historical prediction was paired_success_difference increase >= 0.05 versus simultaneous native-component fitting; falsified_by a confirmation interval upper bound below +0.05.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00363",
+          "briefing_sha256": "3166cb85af7c90deb58d14a71c6237097c9e61634905ce1a8055311c3fbf0bd9",
+          "at": "2026-12-02T02:36:02"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "The benchmark was replaced on 2026-12-02 (the user's decision): this protocol names the archived Isaac Lab axial-rolling task, scripts and frozen rolling controllers under deprecated/, so it cannot run, and holding it deferred keeps seeds reserved for a study that will not happen. Reject as written; nothing about the decided rolling results changes. Superseded by R-115 and built on rolling posture and stroke components.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:36:29"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "reject",
+    "agreed_round": 2
   },
   "escalation": {},
   "revisions": []

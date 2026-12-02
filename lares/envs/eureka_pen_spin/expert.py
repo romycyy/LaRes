@@ -87,3 +87,30 @@ class HoldController:
 
     def __call__(self, obs, t, ctx):
         return self.action
+
+
+class ReplayController:
+    """Open-loop replay: case ``i`` is sent row ``i`` of a recorded ``(cases, T, 20)`` action array, step by step,
+    whatever it observes. Past the end of the recording the last action is held."""
+
+    name = "replay"
+
+    def __init__(self, actions_path: str, expected_sha256: str = ""):
+        import numpy as np
+
+        got = sha256_file(actions_path)
+        if expected_sha256 and got != expected_sha256:
+            raise SystemExit("replay actions {} hash {} != recorded {}".format(actions_path, got, expected_sha256))
+        self.actions = torch.as_tensor(np.load(actions_path)["actions"], dtype=torch.float)
+        self.params = {"actions_path": actions_path, "actions_sha256": got}
+
+    def attach(self, env):
+        self.actions = self.actions.to(env.device)
+
+    def raw(self, obs):
+        raise SystemExit("a replay has no response to an observation; it cannot be queried")
+
+    def __call__(self, obs, t, ctx):
+        if self.actions.shape[0] != obs.shape[0]:
+            raise ValueError("replay holds {} cases, the batch has {}".format(self.actions.shape[0], obs.shape[0]))
+        return self.actions[:, min(int(t), self.actions.shape[1] - 1)].to(obs.device)

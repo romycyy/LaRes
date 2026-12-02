@@ -47,7 +47,7 @@
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "deferred",
+  "status": "rejected",
   "source": "advisor",
   "falsified_by": "The paired interval's upper bound for anatomical-minus-direct final-incumbent success is below +0.15; ties are not improvements. Additional drops block adoption. If R-056 does not establish feedback activation without a demonstrated success gain, the conditional hypothesis remains untested.",
   "cost_estimate": {
@@ -72,6 +72,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T02:33:58",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T02:34:15",
+      "from": "proposed",
+      "to": "rejected",
+      "note": "triage round 2: both say reject"
     }
   ],
   "created_at": "2026-11-04T02:45:32",
@@ -96,10 +108,29 @@
           "at": "2026-11-04T02:49:48"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "reject",
+          "reasoning": "I accept the implementer's concerns about the missing activation prerequisite and one-candidate sampling, but the archived parent and task are now decisive blockers. This compares residual representations rather than testing whether the new teacher makes expert guidance useful; reject 1680 episodes and 32 calls, spending zero now. Reproposal requires a new Eureka repair study with evidence of an action-expression bottleneck after the audit-first trace comparison, not a renamed rolling protocol. Historical prediction: paired_success_difference increase of at least 0.15 against direct-joint bounded repair; falsified_by: its paired interval upper bound below +0.15.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00362",
+          "briefing_sha256": "4e8ede1141419c114354a295d27ebe5a9c0953a932b5ebc9dae1fa5b6d28bed4",
+          "at": "2026-12-02T02:33:58"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "The benchmark was replaced on 2026-12-02 (the user's decision): this protocol names the archived Isaac Lab axial-rolling task, scripts and frozen rolling controllers under deprecated/, so it cannot run, and holding it deferred keeps seeds reserved for a study that will not happen. Reject as written; nothing about the decided rolling results changes. Its parent (the R-058 tuned rolling winner) and its activation prerequisite are both rolling artefacts.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:34:15"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "reject",
+    "agreed_round": 2
   },
   "escalation": {},
   "revisions": []

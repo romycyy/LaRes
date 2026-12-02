@@ -35,7 +35,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "deferred",
+  "status": "rejected",
   "source": "advisor",
   "falsified_by": "The fresh paired interval's upper bound is below +0.10. An interval including zero is not evidence of improvement; any increased fresh drop rate disqualifies the controller as a repair parent even if success increases.",
   "cost_estimate": {
@@ -58,6 +58,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T02:33:58",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T02:34:20",
+      "from": "proposed",
+      "to": "rejected",
+      "note": "triage round 2: both say reject"
     }
   ],
   "created_at": "2026-11-04T05:18:13",
@@ -82,10 +94,29 @@
           "at": "2026-11-04T05:20:32"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "reject",
+          "reasoning": "I accept the implementer's request to calibrate prediction horizons against measured velocity, but that cannot rescue a centering edit to an archived rolling parent. This would test anticipatory retention feedback, not whether expert guidance becomes useful on the intended task; reject 380 episodes and zero calls, spending zero now. Reproposal requires Eureka evidence that delayed centering is a repairable failure mechanism after the teacher audits and trace comparison. Historical prediction: paired_success_difference increase of at least 0.10 against the frozen rolling parent; falsified_by: its fresh paired interval upper bound below +0.10.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00362",
+          "briefing_sha256": "4e8ede1141419c114354a295d27ebe5a9c0953a932b5ebc9dae1fa5b6d28bed4",
+          "at": "2026-12-02T02:33:58"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "The benchmark was replaced on 2026-12-02 (the user's decision): this protocol names the archived Isaac Lab axial-rolling task, scripts and frozen rolling controllers under deprecated/, so it cannot run, and holding it deferred keeps seeds reserved for a study that will not happen. Reject as written; nothing about the decided rolling results changes. Anticipatory centering edits the frozen rolling learner; off-centre failure is not a recorded failure mode of the new task (the expert fails only by drops).",
+          "changes_applied": [],
+          "at": "2026-12-02T02:34:20"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "reject",
+    "agreed_round": 2
   },
   "escalation": {},
   "revisions": []

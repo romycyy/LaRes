@@ -56,7 +56,7 @@
     "needs_gpu": true,
     "needs_llm": false
   },
-  "status": "deferred",
+  "status": "rejected",
   "source": "advisor",
   "falsified_by": "An EVENT-minus-TIME confirmation interval with upper bound below +0.05 refutes the predicted magnitude; an interval including zero is inconclusive. EVENT must also beat the inherited module under the strict paired rule and satisfy the drop bound against root and D-072 to count as a useful extension.",
   "cost_estimate": {
@@ -79,6 +79,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-02T02:36:02",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-02T02:36:36",
+      "from": "proposed",
+      "to": "rejected",
+      "note": "triage round 2: both say reject"
     }
   ],
   "created_at": "2026-11-22T10:16:40",
@@ -103,10 +115,29 @@
           "at": "2026-11-22T10:17:49"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "reject",
+          "reasoning": "I accept the implementer's requirement for a useful recovery module and observed hand-back failures, but those prerequisites concern an archived rolling module, not a controller on the intended task. Decline its 226,304 episodes and 0 LLM calls; a new event-handoff study would require verified end-over-end recovery followed by measured failures attributable to support termination. The historical prediction was paired_success_difference increase >= 0.05 versus matched timer-terminated support; falsified_by an EVENT-minus-TIME interval upper bound below +0.05.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00363",
+          "briefing_sha256": "3166cb85af7c90deb58d14a71c6237097c9e61634905ce1a8055311c3fbf0bd9",
+          "at": "2026-12-02T02:36:02"
+        },
+        "implementer": {
+          "position": "reject",
+          "reasoning": "The benchmark was replaced on 2026-12-02 (the user's decision): this protocol names the archived Isaac Lab axial-rolling task, scripts and frozen rolling controllers under deprecated/, so it cannot run, and holding it deferred keeps seeds reserved for a study that will not happen. Reject as written; nothing about the decided rolling results changes. Event-terminated support for the rolling re-capture module; D-090 closed the hand-back question for it.",
+          "changes_applied": [],
+          "at": "2026-12-02T02:36:36"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "reject",
+    "agreed_round": 2
   },
   "escalation": {},
   "revisions": []
