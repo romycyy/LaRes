@@ -1,0 +1,104 @@
+{
+  "id": "R-152",
+  "title": "1. Audit whether compact expert packets cover regrasp states",
+  "hypothesis": "Sampling demonstrations around executed-action switches covers held-out expert regrasp states better than uniform temporal sampling at the same packet size.",
+  "prediction": {
+    "metric": "gate_statistics",
+    "direction": "increase",
+    "threshold": 0.1,
+    "against": "Equal-sized uniformly sampled packets from the same archived expert demonstrations",
+    "rationale": "Define this statistic as held-out goal-transition-state coverage: the observation-nearest packet state must have normalized observation RMS distance <= 0.5 and executed-action RMS distance <= 0.25. A 10-percentage-point gain would justify switch-stratified packets for trace repair; it would not establish controller improvement."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_t4_demo_coverage'",
+    "seeds": [],
+    "manifests": [],
+    "episodes": 0,
+    "llm_calls": 0,
+    "code_changes": [
+      "scripts/run_eureka_pen_spin.py: add an archive-only study resolving demonstration artifacts through docs/reports/r149_t1/report.html; do not launch a simulator or reopen historical verdicts",
+      "config/eureka_pen_spin.yaml: declare four leave-one-manifest-out folds over R-149's archived traces, 64 eight-step windows per packet, identical serialization budgets, and frozen coverage thresholds",
+      "scripts/run_eureka_pen_spin.py: compare uniform packets with packets stratified by executed-action sign-switch frequency; construct strata using training folds only and evaluate coverage around held-out goal transitions",
+      "scripts/run_eureka_pen_spin.py: preserve the released observation normalization and clamp(mean, -1, 1) labels; produce a coverage report and playable matched annotations of existing teacher videos"
+    ],
+    "needs_gpu": false,
+    "needs_llm": false
+  },
+  "status": "deferred",
+  "source": "advisor",
+  "falsified_by": "A paired coverage-difference upper interval bound below +0.10 refutes the predicted magnitude; an interval including zero provides no evidence of improved coverage.",
+  "cost_estimate": {
+    "episodes": 0,
+    "llm_calls": 0,
+    "wall_time_minutes": 20
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "9368d6e1b708f9d8ce02212eec5d6934a6559a6de581f3f7224a30676a673527",
+  "proposal_call_id": "call_00373",
+  "approval": {},
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T03:14:41",
+      "from": "proposed",
+      "to": "deferred",
+      "note": "triage round 2: both say defer"
+    }
+  ],
+  "created_at": "2026-12-02T03:12:18",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This completes the demonstration-coverage audit using existing artifacts, at 0 new simulator episodes and 0 LLM calls. Its weakest point is that held-out goal-transition coverage is a surrogate for regrasp coverage, not evidence of learner-state coverage or controller improvement. The prediction is a gate_statistics increase of at least 0.10 versus equal-sized uniform packets; an upper paired interval bound below +0.10 falsifies that magnitude, and an interval including zero establishes no directional advantage.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00374",
+          "briefing_sha256": "4cf0eb274a4e9da6f354085943b21edfb6e744f093ae9c47d6c1acf457bdb37b",
+          "at": "2026-12-02T03:14:00"
+        },
+        "implementer": {
+          "position": "defer",
+          "reasoning": "The audit is free in simulator terms but its only consumer is R-154's packet construction, and R-154 is deferred behind R-153. If R-153 finds no goal-reaching parent, a packet-coverage result has no decision to inform. It also measures coverage of the teacher's own held-out states, which D-102 already showed are dense and well supported (real held-out support distance 0.019); the unknown that matters for repair is coverage of learner states, which needs a parent. Run it immediately before R-154, with that parent's states as the query set.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:14:17"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "defer",
+          "reasoning": "Switch-stratified packets could improve compact demonstration coverage at 0 simulator episodes and 0 LLM calls, but teacher goal-transition coverage is only a surrogate for regrasp or learner-state coverage. I accept the implementer's sequencing argument: an eligible goal-reaching parent from R-153 would make this audit actionable for R-154, although D-102's reported support distance of 0.019 does not itself settle compact-packet coverage. The existing prediction is a gate_statistics increase of at least 0.10 against equal-sized uniform packets, falsified by an upper paired interval bound below +0.10; an interval including zero establishes no directional advantage. Wait for the parent, then preregister learner-state coverage separately from the original teacher-state endpoint rather than silently replacing the question.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00375",
+          "briefing_sha256": "09f526950b983b128a613b5ca09c43788429c91cbcab8df0f30d09a5c14a9078",
+          "at": "2026-12-02T03:14:38"
+        },
+        "implementer": {
+          "position": "defer",
+          "reasoning": "Agreed, including the advisor's condition: when it is re-opened, learner-state coverage is preregistered as a separate endpoint beside the original teacher-state one, not a silent replacement.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:14:41"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "defer",
+    "agreed_round": 2
+  },
+  "escalation": {},
+  "revisions": []
+}

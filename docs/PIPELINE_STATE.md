@@ -325,7 +325,7 @@ with Eureka's released `EurekaPenSpinning.pth` as the expert. The pen is spun **
 
 **Built, mock-tested, never run live:** plateau-triggered trace repair on this task
 (`python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml`; packets from
-`lares/repair/eureka_traces.py`). No symbolic policy has been scored on it. Open choices to confirm before the first
+`lares/repair/eureka_traces.py`). Only hand-written gaits have been scored on it (R-150); no LLM-written policy has. Open choices to confirm before the first
 study: the episode rule's thresholds (60 goals in 120 steps is about three quarters of the expert's tail rate), and the
 16-uniform-keyframe trace packet, which aliases the expert's roughly 0.6 s cycle.
 

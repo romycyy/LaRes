@@ -1,0 +1,108 @@
+{
+  "id": "R-154",
+  "title": "3. Gated expert-trace repair versus equal-budget no-trace repair",
+  "hypothesis": "Successful Eureka state-action traces let symbolic code edits repair missing regrasp transitions more effectively than the same editing budget supplied only with learner failures.",
+  "prediction": {
+    "metric": "paired_success_difference",
+    "direction": "increase",
+    "threshold": 0.05,
+    "against": "Equal-budget no-expert-trace repair from the identical frozen partially competent symbolic parent",
+    "rationale": "A five-percentage-point sustained-success gain directly tests the priority V4 question. D-102 establishes a different teacher signal from the archived rolling studies, while D-103 explains why this test must wait for a stronger parent."
+  },
+  "protocol": {
+    "script": "scripts/run_full_evolution.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml'",
+    "seeds": [
+      6050,
+      6051,
+      6052,
+      6053,
+      6054,
+      6055,
+      6056,
+      6057
+    ],
+    "manifests": [
+      "config/manifests/eureka_pen_spin_v4_t6_screen_s6050.yaml",
+      "config/manifests/eureka_pen_spin_v4_t6_screen_s6051.yaml",
+      "config/manifests/eureka_pen_spin_v4_t6_screen_s6052.yaml",
+      "config/manifests/eureka_pen_spin_v4_t6_screen_s6053.yaml",
+      "config/manifests/eureka_pen_spin_v4_t6_development_s6054.yaml",
+      "config/manifests/eureka_pen_spin_v4_t6_development_s6055.yaml",
+      "config/manifests/eureka_pen_spin_v4_t6_development_s6056.yaml",
+      "config/manifests/eureka_pen_spin_v4_t6_development_s6057.yaml"
+    ],
+    "episodes": 4544,
+    "llm_calls": 48,
+    "code_changes": [
+      "config/eureka_pen_spin.yaml: freeze a new trace-repair study profile; run only after the preceding pilot supplies a parent passing its goal-reaching gate, otherwise defer without consuming seeds or calls",
+      "scripts/run_full_evolution.py: use four paired search replicates, identical parent and learner feedback within each pair, six model calls per arm including invalid-output corrections, identical token caps, and identical numerical-search budgets of zero",
+      "config/eureka_pen_spin.yaml: use gpt-6.1-sol with reasoning_effort high and temperature 1; keep bc_steps 0; permit only checked, fully symbolic controller edits",
+      "scripts/run_full_evolution.py: give the treatment archived successful nominal expert traces and the control no expert traces; freeze packet construction using the coverage audit before search, without learner-state expert queries or takeover corrections",
+      "scripts/run_full_evolution.py: screen each attempted candidate on its replicate's fixed 32-case manifest, include the parent, and freeze one finalist per arm using sustained success followed by the predeclared competence gate and net rotation",
+      "scripts/run_full_evolution.py: evaluate all eight finalists and the parent on four fresh 64-case development manifests, one identical full manifest per fresh process; predeclare paired analysis across search replicates and manifest blocks, preserving batch composition",
+      "scripts/run_full_evolution.py: retain the strict positive paired-success lower-bound promotion rule on development cases 10-39, report the study contrast separately, and install nothing automatically",
+      "scripts/run_full_evolution.py: reserve 576 episodes for playable matched full-batch rerenders of all nine frozen controllers on one predeclared confirmation manifest; preserve original historical verdicts and register this as a new study",
+      "config/manifests/: create and freeze the eight named v4_t6 manifests before execution"
+    ],
+    "needs_gpu": true,
+    "needs_llm": true
+  },
+  "status": "deferred",
+  "source": "advisor",
+  "falsified_by": "An upper paired interval bound below +0.05 refutes the predicted magnitude; an interval including zero is inconclusive about a directional advantage. Tied success is not improvement.",
+  "cost_estimate": {
+    "episodes": 4544,
+    "llm_calls": 48,
+    "wall_time_minutes": 240
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "9368d6e1b708f9d8ce02212eec5d6934a6559a6de581f3f7224a30676a673527",
+  "proposal_call_id": "call_00373",
+  "approval": {},
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T03:14:12",
+      "from": "proposed",
+      "to": "deferred",
+      "note": "triage round 1: both say defer"
+    }
+  ],
+  "created_at": "2026-12-02T03:12:18",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "defer",
+          "reasoning": "This is the priority causal comparison under V4, but its 4544 simulator episodes and 48 LLM calls are not justified until R-153 produces an independently screened eligible parent and R-152 fixes packet construction. The weakest point is the currently unavailable parent, not the equal-budget trace ablation; nominal teacher traces require no learner-state recovery claim. The prediction is a paired_success_difference increase of at least 0.05 versus equal-budget no-trace repair from the identical parent. An upper paired interval bound below +0.05 falsifies that magnitude, while an interval including zero is inconclusive about directional benefit and tied success cannot promote.",
+          "suggested_changes": [],
+          "priority": 3,
+          "call_id": "call_00374",
+          "briefing_sha256": "4cf0eb274a4e9da6f354085943b21edfb6e744f093ae9c47d6c1acf457bdb37b",
+          "at": "2026-12-02T03:14:00"
+        },
+        "implementer": {
+          "position": "defer",
+          "reasoning": "Agreed: 48 model calls and 4544 episodes are not justified without a parent that reaches goals. Re-open if R-153 produces one.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:14:12"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "defer",
+    "agreed_round": 1
+  },
+  "escalation": {},
+  "revisions": []
+}

@@ -23,7 +23,7 @@ sys.path.insert(0, _PROJECT_ROOT)
 from lares.core.obs_schema import active_schema, get_obs_schema  # noqa: E402
 from lares.core.policy_generation import GENERATED_IMPORTS, TASK_NOTES  # noqa: E402
 from lares.envs.eureka_pen_spin import (  # noqa: E402
-    cases, child, layout, qualification, symbolic_bootstrap, teacher_signal)
+    capacity_parent, cases, child, layout, qualification, symbolic_bootstrap, teacher_signal)
 from lares.envs.eureka_pen_spin.backend import (  # noqa: E402
     EurekaExpertActor, EurekaPenSpinStream, HoldActor, ReplayActor, actor_spec)
 from lares.eval.manifest import EvaluationManifest  # noqa: E402
@@ -432,6 +432,91 @@ class TestSymbolicBootstrap(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 symbolic_bootstrap.run({**block, "frozen": {}}, os.path.join(d, "manifests"), factory,
                                        EurekaExpertActor(), HoldActor())
+
+
+class TestCapacityParent(unittest.TestCase):
+    def test_both_families_pass_the_validator_within_their_coefficient_caps(self):
+        from lares.core.obs_schema import get_obs_schema
+        from lares.core.policy_validator import validate_policy
+
+        for family, cap in (("affine", 64), ("gated", 256)):
+            policy = capacity_parent.build_policy(family)
+            report = validate_policy(policy, cases.OBS_DIM, cases.NUM_ACTIONS, source=capacity_parent.SOURCES[family],
+                                     schema=get_obs_schema(cases.TASK_ID), forbid_scale_parameters=True)
+            self.assertTrue(report.ok, (family, [str(e) for e in report.errors]))
+            self.assertLessEqual(capacity_parent.coefficient_count(family), cap)
+
+    def test_the_families_are_nested_at_their_initial_values(self):
+        obs = torch.randn(16, cases.OBS_DIM)
+        a, _ = capacity_parent.build_policy("affine")(obs)
+        g, _ = capacity_parent.build_policy("gated")(obs)
+        np.testing.assert_allclose(a.detach().numpy(), g.detach().numpy(), atol=1e-5)
+
+    def test_the_config_freezes_the_families(self):
+        with open(os.path.join(_PROJECT_ROOT, "config", "eureka_pen_spin.yaml"), encoding="utf-8") as f:
+            block = yaml.safe_load(f)["v4_t5_capacity_parent"]
+        self.assertEqual(capacity_parent.require_frozen(block), capacity_parent.family_hashes())
+        with self.assertRaises(SystemExit):
+            capacity_parent.require_frozen({**block, "frozen": {**block["frozen"], "gate_goals": 1}})
+
+    def test_fitting_recovers_a_member_of_the_family_and_stays_in_range(self):
+        torch.manual_seed(0)
+        target = capacity_parent.build_policy("affine")
+        with torch.no_grad():
+            target.push.add_(0.5 * torch.randn(20))
+            target.bias.add_(0.2 * torch.randn(20)).clamp_(-1.5, 1.5)
+        obs = torch.randn(4000, cases.OBS_DIM)
+        with torch.no_grad():
+            act = target(obs)[0].numpy()
+        states = capacity_parent.fit("affine", obs.numpy(), act, [50, 400], seed=0, lr=0.02, batch=512)
+        first = capacity_parent.reconstruction("affine", states[50], obs.numpy(), np.clip(act, -1, 1))
+        last = capacity_parent.reconstruction("affine", states[400], obs.numpy(), np.clip(act, -1, 1))
+        self.assertLess(last["mse"], first["mse"])
+        self.assertGreater(last["variance_explained"], 0.9)
+        fitted = capacity_parent.build_policy("affine", states[400])
+        for name, (lo, hi) in fitted.get_param_ranges().items():
+            value = dict(fitted.named_parameters())[name]
+            self.assertTrue(bool(((value >= lo) & (value <= hi)).all()), name)
+
+    def test_the_gate_and_the_selection_rule(self):
+        rows = [{"goals": 3, "length": 300}, {"goals": 2, "length": 598}, {"goals": 40, "length": 299}]
+        np.testing.assert_array_equal(capacity_parent.gate(rows), [1.0, 0.0, 0.0])
+
+        def cell(g, s, r):
+            return {"gate_rate": g, "sustained": s, "net_rotation_rad_mean": r}
+
+        self.assertEqual(capacity_parent.select_checkpoint({100: cell(0.1, 0, 1.0), 300: cell(0.1, 0, 1.0),
+                                                            1000: cell(0.0, 0, 9.0)}), 100)      # tie: earlier
+        self.assertEqual(capacity_parent.select_checkpoint({100: cell(0.1, 0, 1.0), 300: cell(0.1, 1, 0.0)}), 300)
+        self.assertEqual(capacity_parent.nominate({"affine": cell(0.2, 0, 0), "gated": cell(0.2, 5, 9)}), "affine")
+        self.assertEqual(capacity_parent.nominate({"affine": cell(0.2, 0, 0), "gated": cell(0.3, 0, 0)}), "gated")
+
+    def test_held_out_episodes_are_disjoint_from_training(self):
+        train, held = capacity_parent.split_episodes(64, 0.2)
+        self.assertEqual((len(train), len(held)), (51, 13))
+        self.assertFalse(set(train) & set(held))
+
+    def test_the_whole_study_against_a_mocked_simulator(self):
+        with tempfile.TemporaryDirectory() as d:
+            block = {"log_dir": os.path.join(d, "out"), "teacher_seed": 61, "teacher_cases": 6, "probe_seed": 62,
+                     "probe_cases": 4, "development_seed": 63, "development_cases": 4, "checkpoints": [2, 4, 6],
+                     "fit_seeds": {"affine": 0, "gated": 1}, "fit_lr": 0.01, "fit_batch": 64, "val_fraction": 0.2,
+                     "frozen": capacity_parent.family_hashes()}
+            requests = []
+
+            def factory(name, work):
+                return EurekaPenSpinStream(work, name, runner=fake_runner(requests))
+
+            s = capacity_parent.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
+            self.assertEqual(len(requests), 1 + 7 + 3)             # teacher, seven probe cells, three development
+            self.assertEqual(requests[0]["actor"]["kind"], "eureka_expert")
+            self.assertEqual(s["episodes_run"], 6 + 7 * 4 + 3 * 4)
+            self.assertIn(s["parent"], capacity_parent.FAMILIES)
+            self.assertEqual(set(s["fitting"]["families"]["gated"]["checkpoints"]), {"2", "4", "6"})
+            self.assertEqual(s["development"]["contrast"]["cases"], 4)
+            n = len(requests)
+            capacity_parent.run(block, os.path.join(d, "manifests"), factory, EurekaExpertActor(), HoldActor())
+            self.assertEqual(len(requests), n)
 
 
 class TestConfig(unittest.TestCase):

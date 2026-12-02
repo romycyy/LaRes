@@ -1,0 +1,208 @@
+{
+  "id": "R-153",
+  "title": "2. Capacity-checked imitation pilot for a goal-reaching symbolic parent",
+  "hypothesis": "A fitted phase-conditioned symbolic controller can represent enough of the new teacher's state-dependent action structure to reach goals where R-150's unfitted stateless gaits could not.",
+  "prediction": {
+    "metric": "gate_statistics",
+    "direction": "increase",
+    "threshold": 0.2,
+    "against": "Reset-grasp hold evaluated on the identical fresh development manifest",
+    "rationale": "Define partial competence as reaching at least three goals and retaining the pen through step 300; gate_statistics is the fraction meeting both conditions. A 20-percentage-point gain tests a materially stronger parent gate than D-103's retention-plus-small-rotation gate."
+  },
+  "protocol": {
+    "script": "scripts/run_eureka_pen_spin.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'python -u scripts/run_eureka_pen_spin.py --study v4_t5_capacity_parent'",
+    "seeds": [
+      6060,
+      6061,
+      6062,
+      6063
+    ],
+    "manifests": [
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_teacher_s6060.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_probe_s6061.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_development_s6062.yaml"
+    ],
+    "episodes": 1280,
+    "llm_calls": 0,
+    "code_changes": [
+      "Add the study module lares/envs/eureka_pen_spin/capacity_parent.py and register it in scripts/run_eureka_pen_spin.py as v4_t5_capacity_parent; the pinned expert is used unchanged.",
+      "Create and freeze the three listed manifests through cases.manifest_path before execution (eureka_pen_spin_pool seeds 6060 teacher 64 cases, 6061 probe 64, 6062 development 128). Seed 6063 is reserved for video bookkeeping only; matched rerenders reuse the development batch unchanged.",
+      "Predeclare two nested symbolic families as checked GeneratedPolicy sources, hashed into the config before any label from this study is collected: sparse affine feedback with at most 64 fitted coefficients, and the same with four schema-derived phase gates and at most 256 fitted coefficients. Disclosure: expressions, feature lists and gates are frozen before these new labels, but their design is informed by the implementer's inspection of R-149's teacher statistics.",
+      "Collect 64 teacher episodes on the teacher manifest in one fresh process (observations and clamp(mean, -1, 1) executed actions); fit both families to the executed actions by deterministic MSE with clip_params after each step. Initialisation seeds are fitting seeds 0 (affine family) and 1 (gated family) in a separate fitting namespace, not simulator pool seeds.",
+      "Record train and held-out (by episode) executed-action reconstruction by phase for both capacities as a representability diagnostic, never as a success proxy or checkpoint-selection criterion.",
+      "Checkpoints at 100, 300 and 1000 steps for each family: six checkpoint arms plus the reset-grasp hold on the 64-case probe manifest, each the full batch in its own fresh process (448 episodes). Rollout-select each family's checkpoint by the competence gate rate (at least three goals and retention through step 300), then sustained success, then mean net rotation about the spin axis, then the earlier checkpoint.",
+      "Nominate the parent (the finalist with the higher probe gate rate; ties to the smaller family) and freeze it before development. Evaluate both finalists and the hold on the 128-case development manifest, each the full batch in its own fresh process (384 episodes). The nominated parent is eligible only with a development gate rate of at least 0.20 and a positive paired lower bound against the hold.",
+      "Report goals, net spin-axis rotation and sustained success separately; passing the gate is partial competence, not spinning. Make no incumbent change.",
+      "After the verdict, matched full-batch video rerenders of the three development arms on the development manifest (384 episodes), never part of the estimate.",
+      "This study does not depend on R-152: dense-transition imitation needs no compact packets."
+    ],
+    "needs_gpu": true,
+    "needs_llm": false
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "An upper paired interval bound below +0.20 refutes the predicted competence gain. Failure of both capacity levels would close only these declared symbolic families, not imitation generally.",
+  "cost_estimate": {
+    "episodes": 1280,
+    "llm_calls": 0,
+    "wall_time_minutes": 120
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "9368d6e1b708f9d8ce02212eec5d6934a6559a6de581f3f7224a30676a673527",
+  "proposal_call_id": "call_00373",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-02T03:17:05",
+    "advisor_call_id": "call_00378",
+    "round": 4,
+    "note": "Nested symbolic capacities with rollout-selected checkpoints test whether imitation can supply the goal-reaching parent needed for trace repair, unlike the unfitted gait library. I accept the implementer's ledger explanation: the canonical protocol now contains the agreed seed, manifest, fitting-nam"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-02T03:17:05",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 4: both say approve"
+    }
+  ],
+  "created_at": "2026-12-02T03:12:18",
+  "direction": "After the current Eureka expert migration qualifies, investigate whether previously unsuccessful expert-guided symbolic-policy methods become useful on the intended pen-spinning task. Preserve the released expert and its normalization. First audit historical conclusions and the new teacher's executed actions, feedback, and demonstration coverage. Prioritize expert-trace repair against an equal-budget no-trace control. Revisit dense imitation only with an explicit controller-capacity check, and learner-state corrections only after verified recovery from those states. Reopen local-feedback evidence only if its signal is informative. Keep every deployed challenger fully symbolic. Do not train or fine-tune another expert. Preserve historical rolling results and all original verdicts; record retries as new studies. Produce playable matched videos after each decided study. Continue through the existing research workflow with finite, declared study budgets and no new global budget ceiling. (docs/NEXT_RESEARCH_DIRECTION_V4.md; the migration qualified on 2026-12-02. User, same day: consolidate the previous ideas before moving on.)",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "The nested symbolic capacities and rollout-selected checkpoints make this a justified parent-building prerequisite, distinct from D-103's unfitted gait library, at 1280 simulator episodes and 0 LLM calls. Its weakest point is that three goals plus retention through step 300 establishes only partial competence, so neither reconstruction accuracy nor passing this gate should be called sustained spinning success. The prediction is a gate_statistics increase of at least 0.20 versus reset-grasp hold on the identical development batch; an upper paired interval bound below +0.20 falsifies that magnitude. Failure closes only the declared families and fitting procedure, while an interval including zero provides no evidence of a competence advantage.",
+          "suggested_changes": [],
+          "priority": 2,
+          "call_id": "call_00374",
+          "briefing_sha256": "4cf0eb274a4e9da6f354085943b21edfb6e744f093ae9c47d6c1acf457bdb37b",
+          "at": "2026-12-02T03:14:00"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Right study, and the stronger gate (three goals and retention through step 300) fixes what D-103 exposed. But the protocol cannot start as written: seeds 6040-6044 are declared by deferred R-151, the manifests are under config/manifests instead of config/eureka_pen_spin/manifests, and pool seeds 6043 and 6044 are used as fitting initialisation seeds, which belong in a separate namespace. It also should not depend on R-152: imitation fitting uses dense teacher transitions, not compact packets. Changes: pool seeds 6060 (teacher), 6061 (probe), 6062 (development), 6063 (video); initialisation seeds as plain fitting seeds 0 and 1; manifest paths through cases.manifest_path; drop the R-152 dependency. One disclosure to write in: the families are frozen before these labels are collected, but the implementer has seen R-149's teacher statistics, so the feature lists are not label-naive.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:14:14"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "This capacity-checked imitation pilot is a justified prerequisite for trace repair, distinct from D-103's unfitted gait library, at 1280 simulator episodes and 0 LLM calls. I accept the implementer's seed-ownership, manifest-path, initialization-namespace and dependency corrections, including disclosure that feature design follows inspection of R-149 statistics. Those corrections have not been applied, so the written protocol cannot yet be approved. Its weakest point remains that the competence gate establishes partial goal-reaching ability, not sustained spinning success.",
+          "suggested_changes": [
+            "Replace pool seeds 6040–6044 with 6060 for teacher collection, 6061 for probe selection and 6062 for development; reserve 6063 for video work without changing the development cases or their full-batch composition during matched rerenders.",
+            "Place manifests under config/eureka_pen_spin/manifests/ and load them through cases.manifest_path; freeze and register them before execution using the existing scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml.",
+            "Use initialization seeds 0 and 1 only in an explicitly separate fitting namespace, not as simulator-pool seeds; predeclare their allocation while retaining six total checkpoint arms. Preserve the budget breakdown: 64 teacher episodes, 448 probe episodes, 384 development episodes and 384 matched video-rerender episodes.",
+            "Remove any R-152 dependency: dense-transition imitation does not require compact packets. Disclose that expressions, features and gates are frozen before these new labels, but their design is informed by R-149's teacher statistics.",
+            "Retain the prediction: gate_statistics will increase by at least 0.20 versus reset-grasp hold on the identical development manifest, where the gate requires at least three goals and retention through step 300. Retain falsified_by: an upper paired interval bound below +0.20 refutes that magnitude; an interval including zero supplies no evidence of an advantage, and failure closes only the declared families and fitting procedure."
+          ],
+          "priority": 1,
+          "call_id": "call_00376",
+          "briefing_sha256": "6f8fc1fb380bb0ca47bf3a2f9b37485efced1cd8903bf8af4f232768120b83d1",
+          "at": "2026-12-02T03:15:18"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agreed on all five changes; applying them as written. Budget stays 64 + 448 + 384 + 384 = 1280 episodes, 0 LLM calls.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:15:36"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 3,
+        "advisor": {
+          "decision": "revise",
+          "reasoning": "The nested symbolic capacities would test whether fitted feedback can supply the goal-reaching parent that D-103's unfitted gaits did not. I accept all implementer corrections, but the canonical protocol still contains the conflicting seeds and incorrect manifest paths, and changes_applied remains empty; agreement to revise does not authorize execution. The weakest point remains that its gate establishes partial competence, not sustained spinning success; the agreed spend is 1280 simulator episodes and 0 LLM calls.",
+          "suggested_changes": [
+            "Apply the agreed seed replacement to the canonical protocol: eureka_pen_spin_pool seeds 6060 for teacher collection, 6061 for probe and 6062 for development; reserve 6063 for video bookkeeping without resampling or changing the development batch during matched rerenders.",
+            "Replace the manifest paths with config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_teacher_s6060.yaml, config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_probe_s6061.yaml and config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_development_s6062.yaml; freeze and register them before execution and load through cases.manifest_path using the existing script and config.",
+            "Move fitting initialization seeds 0 and 1 into an explicitly separate namespace and predeclare their per-family allocation while retaining six checkpoint arms total. Preserve the budget breakdown of 64 teacher, 448 probe, 384 development and 384 matched video-rerender episodes, with 0 LLM calls and an estimated 120 minutes.",
+            "Explicitly remove any R-152 dependency and disclose that the frozen expressions, features and phase gates are informed by R-149 statistics, although frozen before collection of these new labels. Preserve the released expert and its normalization unchanged.",
+            "Retain the prediction that gate_statistics increases by at least 0.20 versus reset-grasp hold on the identical development manifest, with the gate requiring at least three goals and retention through step 300. Retain falsified_by: an upper paired interval bound below +0.20 refutes the predicted magnitude; an interval including zero provides no evidence of an advantage, and failure closes only these declared families and fitting procedure."
+          ],
+          "priority": 1,
+          "call_id": "call_00377",
+          "briefing_sha256": "5c3510e2b705dedf1017d1f8b8311f9a451fd76fb7891cbe1764c843faa6e483",
+          "at": "2026-12-02T03:16:01"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "The earlier patch was refused by the ledger because it also touched depends_on, which is not a revisable field, so nothing was applied. Re-applying the same agreed changes inside the protocol, with the independence from R-152 stated in code_changes.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:16:11"
+        },
+        "outcome": "agreed"
+      },
+      {
+        "round": 4,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "Nested symbolic capacities with rollout-selected checkpoints test whether imitation can supply the goal-reaching parent needed for trace repair, unlike the unfitted gait library. I accept the implementer's ledger explanation: the canonical protocol now contains the agreed seed, manifest, fitting-namespace and dependency corrections and the R-149 design disclosure. Its weakest point is that partial competence is not sustained spinning: the predicted gate_statistics increase of at least 0.20 versus reset-grasp hold on the identical development manifest is falsified by an upper paired interval bound below +0.20, while an interval including zero establishes no advantage. The bounded spend of 1280 simulator episodes and 0 LLM calls through scripts/run_eureka_pen_spin.py and config/eureka_pen_spin.yaml is justified as a prerequisite, without changing the incumbent.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00378",
+          "briefing_sha256": "702d3cb0641f250836065f1f915fba500c7aadaf10a3a5c59a412c8b08468761",
+          "at": "2026-12-02T03:16:40"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The canonical protocol now carries every agreed correction. 1280 episodes, no model calls; the gate requires goals reached, so a pass means something D-103's gate did not.",
+          "changes_applied": [],
+          "at": "2026-12-02T03:17:05"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 4
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-02T03:16:13",
+      "round": 3,
+      "patch": {
+        "protocol": {
+          "seeds": [
+            6060,
+            6061,
+            6062,
+            6063
+          ],
+          "manifests": [
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_teacher_s6060.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_probe_s6061.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_development_s6062.yaml"
+          ],
+          "code_changes": [
+            "Add the study module lares/envs/eureka_pen_spin/capacity_parent.py and register it in scripts/run_eureka_pen_spin.py as v4_t5_capacity_parent; the pinned expert is used unchanged.",
+            "Create and freeze the three listed manifests through cases.manifest_path before execution (eureka_pen_spin_pool seeds 6060 teacher 64 cases, 6061 probe 64, 6062 development 128). Seed 6063 is reserved for video bookkeeping only; matched rerenders reuse the development batch unchanged.",
+            "Predeclare two nested symbolic families as checked GeneratedPolicy sources, hashed into the config before any label from this study is collected: sparse affine feedback with at most 64 fitted coefficients, and the same with four schema-derived phase gates and at most 256 fitted coefficients. Disclosure: expressions, feature lists and gates are frozen before these new labels, but their design is informed by the implementer's inspection of R-149's teacher statistics.",
+            "Collect 64 teacher episodes on the teacher manifest in one fresh process (observations and clamp(mean, -1, 1) executed actions); fit both families to the executed actions by deterministic MSE with clip_params after each step. Initialisation seeds are fitting seeds 0 (affine family) and 1 (gated family) in a separate fitting namespace, not simulator pool seeds.",
+            "Record train and held-out (by episode) executed-action reconstruction by phase for both capacities as a representability diagnostic, never as a success proxy or checkpoint-selection criterion.",
+            "Checkpoints at 100, 300 and 1000 steps for each family: six checkpoint arms plus the reset-grasp hold on the 64-case probe manifest, each the full batch in its own fresh process (448 episodes). Rollout-select each family's checkpoint by the competence gate rate (at least three goals and retention through step 300), then sustained success, then mean net rotation about the spin axis, then the earlier checkpoint.",
+            "Nominate the parent (the finalist with the higher probe gate rate; ties to the smaller family) and freeze it before development. Evaluate both finalists and the hold on the 128-case development manifest, each the full batch in its own fresh process (384 episodes). The nominated parent is eligible only with a development gate rate of at least 0.20 and a positive paired lower bound against the hold.",
+            "Report goals, net spin-axis rotation and sustained success separately; passing the gate is partial competence, not spinning. Make no incumbent change.",
+            "After the verdict, matched full-batch video rerenders of the three development arms on the development manifest (384 episodes), never part of the estimate.",
+            "This study does not depend on R-152: dense-transition imitation needs no compact packets."
+          ]
+        }
+      },
+      "note": "Round 3: agreed changes applied to the canonical protocol (seeds 6060-6063, manifest paths, fitting-seed namespace, no R-152 dependency, R-149 exposure disclosed)."
+    }
+  ]
+}

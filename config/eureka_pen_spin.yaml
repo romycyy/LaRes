@@ -74,6 +74,34 @@ v4_t2_symbolic_bootstrap:
     retention_step: 120
     retention_floor: 0.5
 
+# R-153 (direction V4, T3 pilot; approved 2026-12-02 after three revision rounds): two frozen symbolic families fitted
+# to the expert's executed actions, checkpoints rollout-selected on the probe manifest, the nominated parent against
+# the hold on the development manifest; lares/envs/eureka_pen_spin/capacity_parent.py. No LLM call. Fitting is enabled
+# for this study only. 896 episodes (64 teacher, 7 x 64 probe, 3 x 128 development) plus 384 for videos afterwards.
+# fit_seeds are a fitting namespace (minibatch stream), not simulator pool seeds.
+#   python scripts/run_eureka_pen_spin.py --study v4_t5_capacity_parent
+v4_t5_capacity_parent:
+  log_dir: "logs/eureka_pen_spin/v4_t5_capacity_parent"
+  teacher_seed: 6060
+  teacher_cases: 64
+  probe_seed: 6061
+  probe_cases: 64
+  development_seed: 6062
+  development_cases: 128
+  checkpoints: [100, 300, 1000]
+  fit_seeds: {affine: 0, gated: 1}
+  fit_lr: 0.01
+  fit_batch: 4096
+  val_fraction: 0.2
+  frozen:
+    sources:
+      affine: "a993a9af1db2cd27c83308d02b3648a15b71f1a6f85f17fc0f98c03a1cb12a5e"
+      gated: "c69e76c8cf9fbe7e3929cb4f78cfc1ca3f08ae5f61045596788f1e362bb86148"
+    selection_rule_sha256: "18b0a684b8062e180a35b13c2c57bde054222a5aef44a5f909bb710d991e2ba1"
+    gate_goals: 3
+    gate_step: 300
+    eligible_rate: 0.2
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false
