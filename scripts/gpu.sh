@@ -70,7 +70,12 @@ do_sync() {
   # Removed locally = in the server's HEAD (or the index) but no longer on disk here. `git ls-files -d` alone
   # misses a staged rename or deletion, which left archived tests and scripts behind on the server.
   local deleted
-  deleted="$({ git ls-files -d; git diff --no-renames --name-only --diff-filter=D "$remote_head"; } \
+  # A file committed after the server's HEAD and removed since is in neither of those: the diff against the local
+  # HEAD and the deletions in the commits between the two HEADs cover it (archived pen-spin tests stayed on the
+  # server and failed `gpu test` on 2026-12-02). Never-tracked files are still the open gap.
+  deleted="$({ git ls-files -d; git diff --no-renames --name-only --diff-filter=D "$remote_head";
+               git diff --no-renames --name-only --diff-filter=D HEAD;
+               git log --no-renames --diff-filter=D --name-only --format= "$remote_head"..HEAD; } \
              | sort -u | while IFS= read -r f; do [ -e "$f" ] || printf '%s\n' "$f"; done)"
   if [ -n "$deleted" ]; then
     printf '%s\n' "$deleted" | r "cd $REMOTE_DIR && xargs -d '\n' rm -f --"

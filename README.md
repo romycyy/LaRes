@@ -82,37 +82,39 @@ Outputs under `log_dir` include `demo_<task>.pkl`, JSONL training logs, `best_po
 | Script | Purpose |
 |--------|---------|
 | [`scripts/plot_training_dynamics.py`](scripts/plot_training_dynamics.py) | Plot BC/RL/evolution metrics from JSONL logs |
-| [`scripts/isaac/record_pen_spin_gif.py`](scripts/isaac/record_pen_spin_gif.py) | Render pen-spin rollouts of a controller to GIFs |
-| [`scripts/run_shadowhand_spin_stages.py`](scripts/run_shadowhand_spin_stages.py) | Isaac-only pen-spin studies and protocols (`--study <name>`; config `config/shadowhand_spin_stages.yaml`) |
+| [`scripts/eureka/record_gif.py`](scripts/eureka/record_gif.py) | Render pen-spin rollouts (expert, hold pose or a generated policy) to GIF and MP4 |
+| [`scripts/run_eureka_pen_spin.py`](scripts/run_eureka_pen_spin.py) | Simulator-only pen-spin studies (`--study expert_qualification`; config `config/eureka_pen_spin.yaml`) |
 
 Finished studies' scripts are archived in [`deprecated/`](deprecated/README.md).
 
-## Isaac Lab pipeline
+## Pen spinning (IsaacGym)
 
-The Shadow Hand pen-spin stack (`lares/envs/isaac_pen_spin/`) runs on Isaac Lab. It needs a CUDA machine with
-Isaac Lab installed at the config's `isaaclab_root`. Isaac-only studies run through:
+The pen-spin benchmark is [Eureka](https://github.com/eureka-research/Eureka)'s `ShadowHandSpin` task with its released
+`EurekaPenSpinning.pth` expert, run unchanged in IsaacGym Preview 4 (`lares/envs/eureka_pen_spin/`). It needs a CUDA
+machine with IsaacGym, a clone of Eureka, and a Python 3.8 environment holding both (`~/isaacgym`, `~/Eureka`,
+`~/isaacgym_env` by default; paths are set in `config/eureka_pen_spin.yaml`). The pipeline itself runs in the ordinary
+environment and starts one IsaacGym process per evaluation.
 
 ```bash
-python scripts/run_shadowhand_spin_stages.py --study <name>     # names: PEN_SPIN_STUDIES in the script
+python scripts/run_eureka_pen_spin.py --study expert_qualification           # no LLM call
+python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml    # LLM search + trace repair
 ```
 
-LLM studies on pen spin run through `scripts/run_full_evolution.py --config config/pen_spin_plateau_repair.yaml --study <name>`.
-The old three-stage BC + GRPO smoke run and `IsaacLabSingleEnvAdapter` were archived on 2026-11-15
-(see [`deprecated/README.md`](deprecated/README.md)); [`lares/envs/isaac_lab_adapter.py`](lares/envs/isaac_lab_adapter.py)
-now only launches and closes the Isaac app.
+The earlier Isaac Lab stack scored rolling the pen about its long axis, not spinning it; it was archived on 2026-12-02
+(see [`deprecated/README.md`](deprecated/README.md) and `docs/EXPERT_TASK_MISMATCH_AUDIT.md`).
 
 ## Project Structure
 
 ```
 LaRes/
 ├── scripts/
-│   ├── run_full_evolution.py       # Main entry (MetaWorld)
-│   ├── run_shadowhand_spin_stages.py  # Isaac-only pen-spin studies
+│   ├── run_full_evolution.py       # Main entry (MetaWorld, pen spinning)
+│   ├── run_eureka_pen_spin.py      # Simulator-only pen-spin studies
 │   ├── plot_training_dynamics.py
-│   └── isaac/                      # pen-spin incumbent tools (adopt_fixed_stroke, record_pen_spin_gif)
+│   └── eureka/                     # pen-spin rendering and the expert audit instrument
 ├── config/
 │   ├── run_full_evolution.yaml
-│   ├── shadowhand_spin_stages.yaml
+│   ├── eureka_pen_spin.yaml        # pen-spin pipeline config (manifests in eureka_pen_spin/)
 │   └── environment.yaml
 ├── lares/
 │   ├── core/                       # training_pipeline, policy_generation,
@@ -126,8 +128,7 @@ LaRes/
 │   │   ├── metaworld_env.py        # MetaWorld env factory + wrapper
 │   │   └── policy_prompts/         # LLM prompt templates
 │   └── envs/
-│       ├── isaac_lab_adapter.py    # Isaac app launch/close      
-│       ├── isaac_pen_spin/         # Shadow Hand pen-spin env, protocols, studies
+│       ├── eureka_pen_spin/        # Eureka ShadowHandSpin in IsaacGym: cases, runner, stream, expert
 │       └── rlkit/                  # Gym wrappers
 ├── tests/
 ├── deprecated/                     # archived scripts, modules and tests (see its README)

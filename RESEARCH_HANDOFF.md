@@ -11,7 +11,8 @@ record:
 | Structured ledger: one idea per file, triage rounds, verdicts, decisions | `research/ideas/R-*.json`, `research/decisions.jsonl` |
 | Generated loop state (never hand-edited) | `research/STATE.md` |
 | Per-session summaries | `docs/SESSION_*_SUMMARY.md` |
-| Per-study summaries; frozen controllers; manifests | `logs/pen_spin/<study>/`, `config/pen_spin/`, `config/manifests/` |
+| Per-study summaries; manifests (pen spinning, from 2026-12-02) | `logs/eureka_pen_spin/<study>/`, `config/eureka_pen_spin/manifests/` |
+| Per-study summaries; frozen controllers; manifests (archived axial rolling) | `logs/pen_spin/<study>/`, `deprecated/config/pen_spin/`, `config/manifests/` |
 
 An index of the data, and which older documents point where, is `docs/research_data/README.md`.
 `research.py decide --handoff` writes each new decision block to the data file and adds one idea-level line to the
@@ -19,13 +20,24 @@ decision log at the end of this file.
 
 ## Where this stands
 
-*Updated 2026-12-01, after D-101; R-148 is run but unrecorded.*
+*Updated 2026-12-02: the pen-spin benchmark was replaced; no decision has been made on the new one. Before that:
+D-101; R-148 run but unrecorded.*
+
+**Benchmark change (2026-12-02, the user's decision).** What this file calls pen rolling was the project's "pen
+spinning" benchmark until the user looked at the expert and rejected it: the task rewarded roll about the pen's own
+long axis. The benchmark is now Eureka's end-over-end pen-spinning task with Eureka's released expert, run unchanged
+in its own simulator (IsaacGym) behind the same manifest and promotion contract. The expert has been qualified as a
+teacher under a frozen episode rule on two fresh manifests, and a held pose scores nothing. **No symbolic policy and
+no LLM study has run on the new benchmark.** Everything below about a best controller, its weakness and direction V3
+describes the archived rolling task; the code and frozen controllers for it are under `deprecated/`, and the paths
+this file gives as `config/pen_spin/...` are now `deprecated/config/pen_spin/...`. Direction V3 cannot continue as
+written, and the loop needs a new direction from the user before the advisor proposes anything.
 
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
 should be next to numerical search and fitting. It began on MetaWorld push, moved to the harder MetaWorld tasks,
-and since 2026-10-27 has worked on Shadow Hand pen rolling about the pen's long axis in Isaac Lab (Stage 3), where
-no symbolic controller worked at the start.
+and from 2026-10-27 to 2026-12-01 worked on Shadow Hand pen rolling about the pen's long axis in Isaac Lab (Stage 3),
+where no symbolic controller worked at the start. From 2026-12-02 the hand task is end-over-end pen spinning.
 
 - **Best controller.** R-121 JOINT: the saved incumbent's stroke, a learned 32-coefficient residual and a learned
   11-parameter single-decision re-capture module. It roughly doubles sustained success over the saved incumbent
@@ -69,6 +81,14 @@ no symbolic controller worked at the start.
   the start because the protocol named its seeds and not its manifest files, and the launch went ahead anyway. It
   needs the user's choice on how to record it. Until then it has no verdict; do not cite its numbers as decided. The
   MetaWorld final-test split has never been opened.
+- **Expert/task mismatch (audit 2026-12-02, `docs/EXPERT_TASK_MISMATCH_AUDIT.md`).** The old benchmark rewarded
+  roll about the pen's own long axis, and the PPO expert did exactly that, so every decision from D-034 to D-101 is
+  about axial rolling. Those results stand as stated for rolling. Two refutations were confounded by the teacher
+  (trace repair; the closure of expert-label evidence because the expert was bang-bang) and are the natural first
+  retests on the new benchmark. Until then, "LLM edits that see successful expert traces unlock a plateau" is
+  supported on MetaWorld assembly and untested on pen spinning. Known properties of the new expert that a study must
+  respect: it spins end over end with a periodic flip the task's goal metric accepts; it fails only by dropping the
+  pen; a case's outcome depends on which other cases share its batch, so arms are compared on identical manifests.
 - **Replay caveat (D-096).** Two fresh unrendered processes of one configuration are bit-identical for the simpler
   controllers but not always for the module controllers or for PPO under rotated resets; outcomes almost always
   agree, traces do not. Treat a single cell as a sample, not as an exact replay.
@@ -244,11 +264,17 @@ no symbolic controller worked at the start.
 
 ## Questions requiring a research decision
 
-1. **Incumbent installation (the user's call).** Candidates: `config/pen_spin/r121_joint_finalist` (best, confirmed
+0. **The first direction on the new benchmark (the user's call; nothing is proposed until it is set).** Claude's
+   order of preference: (a) confirm the episode rule and look at the rendered expert; (b) the cold base rate: does
+   single-phase generation plus rollout search ever spin the pen, and how often does the plateau trigger fire; (c) if
+   it plateaus, the trace-repair retest with this expert, with the packet design treated as a variable because the
+   expert's cycle is faster than a sparse packet can show; (d) whether this expert's labels are informative where the
+   old one's were saturated. The plateau-repair run is built and mock-tested; it has never run live.
+1. **Incumbent installation (archived task; moot unless rolling is resumed).** Candidates: `config/pen_spin/r121_joint_finalist` (best, confirmed
    repeatedly, robust) or `config/pen_spin/r126_transplant_finalist` (the same module on the unchanged R-106
    residual; fewer trained coordinates, matches JOINT within noise in every robustness condition). Claude's
    recommendation: install JOINT and keep the transplant as the parsimonious reference.
-2. **A new direction (the user's call).** What the record supports, in Claude's order of preference:
+2. **Directions that were open on the rolling task (archived; listed for the record).**
    - *Capture from tilted resets.* Partly answered by D-097: an orientation-conditioned capture module helps on
      rotated and nominal resets. Open under it: whether the nominal gain replicates as a registered superiority
      test; whether a capture endpoint should become the best controller (the user's call, with installation);
@@ -256,15 +282,16 @@ no symbolic controller worked at the start.
      neither capture arm moved. The direction's V2 (a locally trained capture option or optimised short prefixes)
      is the natural candidate, but its registered opening condition was that both arms fail, and they did not;
      opening it for the steep cases only, and any new teacher, is the user's call.
-   - *How to record R-148.* Either add its eight manifest paths to the idea's protocol so the ledger can start and
-     record it (Claude will not hand-edit an approved idea), or reject it and re-register the same study.
+   - *How to close R-148.* Its script is archived, so it can no longer be started. It is still `approved` in the
+     ledger with a complete but unrecorded run; rejecting it with that note is the clean close (the user's call;
+     Claude will not hand-edit an approved idea).
    - *A selection instrument for structure search*, before any further LLM-versus-grammar comparison: more updates
      before ranking, larger panels, noise-scaled tolerances.
    - *Method generality*: the residual-then-re-capture recipe on another stage or object, to test the method rather
      than one controller.
 3. **Parked, needing the user:** the MetaWorld Phase 7 freeze and final-test evaluation (never run; the final-test
-   split is locked); 30 deferred ideas whose seeds are held (`research/STATE.md` lists them; R-125 and R-127 failed
-   their own preconditions and should not run as written).
+   split is locked); 30 deferred ideas whose seeds are held (`research/STATE.md` lists them). Almost all are about the rolling task and
+   name archived scripts; they cannot run as written and should be rejected or rewritten for the new benchmark.
 
 ## Decision log
 

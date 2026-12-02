@@ -1,0 +1,88 @@
+# ============================================================
+#  Eureka pen spinning (end over end) in IsaacGym: the pen-spin benchmark since 2026-12-02.
+#
+#  Task, simulator and expert are Eureka's (github.com/eureka-research/Eureka @ 9eee428, IsaacGym Preview 4,
+#  EurekaPenSpinning.pth). The orchestrator runs in .venv-metaworld; every evaluation is one fresh IsaacGym process
+#  under ~/isaacgym_env (lares/envs/eureka_pen_spin/backend.py). Episode rule: lares/envs/eureka_pen_spin/cases.py.
+#
+#  Expert qualification (no LLM call):
+#    python scripts/run_eureka_pen_spin.py --study expert_qualification
+#  Plateau-triggered trace repair, one block (LIVE gpt-6.1-sol run; needs approval):
+#    python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml --freeze-manifests
+#    python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml --seed 6020 --log-dir <dir>
+#    python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml --seed 6021 --repair disabled --log-dir <dir>
+# ============================================================
+
+env_name: "Eureka-ShadowHandSpin-v0"
+seed: 6020
+log_dir: "logs/eureka_pen_spin/plateau_repair"
+
+eureka_pen_spin:
+  gym_env: "~/isaacgym_env"          # Python 3.8 venv: IsaacGym Preview 4, Eureka's rl_games and isaacgymenvs
+  eureka_root: "~/Eureka"
+  expert:
+    checkpoint: "~/Eureka/isaacgymenvs/isaacgymenvs/checkpoints/EurekaPenSpinning.pth"
+    checkpoint_sha256: "d90b6ac8611bf64ce67ae0b4c1220bd7e82d55823468f12a52b4c53b667ba262"
+  manifest_dir: "config/eureka_pen_spin/manifests"
+  development_seed: 6010             # 40 cases: screen 0-9, promotion 10-39
+  probe_seed: 6011                   # 4 cases: the 24-setting rollout search
+  demonstration_seed: 6012
+  demonstration_cases: 10
+
+# Expert qualification: scripts/run_eureka_pen_spin.py --study expert_qualification
+expert_qualification:
+  log_dir: "logs/eureka_pen_spin/expert_qualification"
+  manifest_seeds: [6001, 6002]       # two fresh manifests, scored once each (plus one repeat of the first)
+  cases: 256
+  batch_check_cases: 64              # the first 64 cases of the first manifest, alone in a smaller batch
+  min_success_rate: 0.85             # the expert qualifies as a teacher only at or above this on both manifests
+
+eval_max_steps: 598
+expert_baseline: false
+record_demo_gif: false
+
+# ---------- No imitation fitting ----------
+dataset_episodes: 0
+bc_steps: 0
+rl_iterations: 0
+rl_episodes: 0
+objective: deterministic_mse
+fixed_action_scale: 0.1
+checkpoint_steps: []
+rollout_checkpoint_probes: 0
+probe_episodes: 4
+max_repair_per_candidate: 1          # one linked validity correction per slot
+max_llm_calls_per_generation: 4      # two slots, each one generation call + one correction
+max_llm_tokens_per_generation: null
+param_budget: [6, 10]
+
+# ---------- Screening and promotion (unchanged) ----------
+screen_episodes: 10
+expanded_episodes: 30
+promotion_challengers: 1
+eval_episodes: 30
+
+# ---------- LLM ----------
+model: "gpt-6.1-sol"
+reasoning_effort: high
+policy_gen_two_phase: true
+policy_impl_mode: per_idea
+num_generations: 1
+pop_size: 2
+elite_num: 1
+
+# ---------- Plateau-triggered trace repair ----------
+plateau_repair:
+  structure_slots: 2
+  repair: enabled
+  fittable_lane: disabled
+  exploration_lane:
+    generator: single_phase
+    treatment: rollout_search
+    search_candidates: 24
+  operation: whole_controller_edit
+  max_triggers: 1
+  demonstrations:
+    episodes: 10
+    min_successes: 8
+    traces_shown: 2

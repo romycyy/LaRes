@@ -91,14 +91,8 @@ EXPERT_POLICY_MAP = {
 }
 
 TASK_DESCRIPTIONS = {
-    "Isaac-ShadowHandSpin-Stage3-Direct-v0": "Control a Shadow Hand to keep a pen in the palm and roll it continuously about its long axis",
-    "Isaac-ShadowHandSpin-Stage1-Direct-v0": "Control a Shadow Hand to keep a pen in the palm and roll it continuously about its long axis",
-    "Isaac-ShadowHandSpin-Stage2-Direct-v0": "Control a Shadow Hand to keep a pen in the palm and roll it continuously about its long axis",
-    "Isaac-ShadowHandSpin-Stage3-GaitScaffold-v0": ("Correct a frozen scripted finger gait so that a Shadow Hand keeps a pen "
-                                                    "in the palm and rolls it continuously about its long axis"),
-    "Isaac-ShadowHandSpin-Stage3-ParentScaffold-v0": ("Write a bounded correction to a frozen parent controller so that a "
-                                                       "Shadow Hand keeps a pen in the palm and rolls it faster about its "
-                                                       "long axis"),
+    "Eureka-ShadowHandSpin-v0": ("Control a Shadow Hand to keep a pen in the hand and spin it end over end, reaching "
+                                 "an advancing goal orientation again and again"),
     "window-close-v2": "Control the robotic arm to close the window",
     "window-open-v2": "Control the robotic arm to open the window",
     "button-press-v2": "Control the robotic arm to press the button",
@@ -2458,10 +2452,16 @@ class EvolutionOrchestrator:
                       f"{plan.min_demo_successes}): the run stops as inconclusive; the continuation is not spent")
             else:
                 continuation = lanes.CONTINUATION_TRACE_REPAIR
-                parent = next(r["code"] for r in r0 if r["candidate_id"] == edited["candidate_id"])
-                request = trace_source.repair_request(self.env_name, parent, demos["successes"], demos["episodes"],
-                                                      demos["selected"])
-                meta = plan.repair_metadata(edited, trigger, log["demonstrations"], demos["rule"])
+                best = next(r for r in r0 if r["candidate_id"] == edited["candidate_id"])
+                parent, rule = best["code"], demos["rule"]
+                stream_request = getattr(self.demonstration_env, "repair_request", None)
+                if callable(stream_request):  # a manifest stream (Eureka pen spin) renders its own trace packet
+                    request, packet = stream_request(parent, demos, parameters=parameter_values(best["policy"]))
+                    rule, log["packet"] = {**rule, **packet}, packet
+                else:
+                    request = trace_source.repair_request(self.env_name, parent, demos["successes"], demos["episodes"],
+                                                          demos["selected"])
+                meta = plan.repair_metadata(edited, trigger, log["demonstrations"], rule)
                 meta["request_sha256"] = sha256_text(request)
                 produce = lambda: generator.trace_repair(1, edited, request, meta)  # noqa: E731
         log["continuation"] = continuation
@@ -2475,9 +2475,14 @@ class EvolutionOrchestrator:
         return c0 + c1, r0 + r1, d0 + d1, f0 + f1
 
     def _plateau_continuation(self, generator, log, run_slot, fork):
-        """R-042: slot 1 alone, in a copy of a prefix run whose trigger fired and whose incumbent is still null."""
-        from lares.repair import pen_spin_traces as pst
+        """R-042: slot 1 alone, in a copy of a prefix run whose trigger fired and whose incumbent is still null.
+
+        The trace packet comes from the module the fork names (``trace_module``, default the Eureka pen-spin one)."""
+        import importlib
+
         from lares.search import lanes
+
+        pst = importlib.import_module(fork.get("trace_module", "lares.repair.eureka_traces"))
 
         path = os.path.join(self.log_dir, PREFIX_STATE)
         with open(path, encoding="utf-8") as f:
@@ -2499,7 +2504,7 @@ class EvolutionOrchestrator:
                                                  demos["selected"], arm, parameters=state["selected_parameters"])
             log["demonstrations"] = {k: v for k, v in demos.items() if k not in ("selected", "all_episodes")}
             meta = self.lane_plan.repair_metadata(state["edited_candidate"], state["trigger"], log["demonstrations"],
-                                                  {"extraction": "pen_spin_keyframes", **packet})
+                                                  {"extraction": pst.EXTRACTION, **packet})
             meta["request_sha256"] = sha256_text(request)
             log["packet"] = packet
             self._artifact(os.path.join("gen_0", f"repair_request_{arm}.txt"), request)
@@ -2525,6 +2530,15 @@ class EvolutionOrchestrator:
 
         plan = self.lane_plan
         started = time.time()
+        stream_demos = getattr(self.demonstration_env, "demonstrations", None)
+        if callable(stream_demos):  # a manifest stream (Eureka pen spin) runs its own expert in one process
+            demos = stream_demos(self.demonstration_manifest, plan.min_demo_successes, plan.trace_episodes)
+            self.run_resources.add_wall_time("evaluation", time.time() - started)
+            self._artifact(os.path.join("gen_0", "demonstrations.json"),
+                           json.dumps({k: v for k, v in demos.items() if k != "selected"}, indent=2, default=str))
+            print(f"  Expert demonstrations: {demos['successes']}/{demos['episodes']} successful on "
+                  f"{self.demonstration_manifest.manifest_id}")
+            return demos
         traces = trace_source.collect_expert_traces(
             self.env_name, self.demonstration_manifest, self.demonstration_env, get_obs_schema(self.env_name),
             max_steps=self.eval_max_steps,

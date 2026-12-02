@@ -210,55 +210,27 @@ OBS_SCHEMAS: dict[str, ObsSchema] = {
 OBS_SCHEMAS["hammer-v2"] = ObsSchema("hammer-v2", 39, _HAMMER_V3)
 
 
-def _pen_spin_schema(stage: int) -> ObsSchema:
-    """R-042: the Shadow Hand pen-spin task's 157-d "full" observation, from ``cases.OBS_LAYOUT``.
+def _eureka_pen_spin_schema() -> ObsSchema:
+    """Eureka's ``ShadowHandSpin`` task: its 211-d ``full_state`` observation, from ``eureka_pen_spin.layout``.
 
-    Not checked by :meth:`ObsSchema.check_against_env` (that reads MetaWorld accessors); the layout is the env's
-    own ``compute_full_observations`` order, and ``tests/test_pen_spin_pipeline`` checks these slices against it.
-    The required fields are the ones a spinning controller cannot do without: the pen's position, orientation and
-    angular velocity, and the hand's joint positions.
+    Not checked by :meth:`ObsSchema.check_against_env` (that reads MetaWorld accessors); the layout is the env's own
+    ``compute_full_state`` order, and the runner refuses a simulator whose observation size or joint order differs.
+    The required fields are the ones a spinning controller cannot do without: the pen's position and orientation and
+    the hand's joint positions.
     """
-    from lares.envs.isaac_pen_spin.layout import OBS_LAYOUT, STAGE_TASK_IDS
+    from lares.envs.eureka_pen_spin.layout import OBS_LAYOUT, TASK_ID
 
-    required = {"obj_pos", "obj_rot", "obj_angvel", "hand_dof_pos"}
+    required = {"obj_pos", "obj_rot", "hand_dof_pos"}
     fields, start = [], 0
     for name, size, description in OBS_LAYOUT:
         fields.append(ObsField(name, start, start + size, description, required=name in required))
         start += size
-    return ObsSchema(STAGE_TASK_IDS[stage], start, tuple(fields))
+    return ObsSchema(TASK_ID, start, tuple(fields))
 
 
-def _register_scaffold_schemas() -> None:
-    """The 177-d layouts: Stage 3 plus one readable, not required, action field (R-046 ``gait_action``, R-084
-    ``parent_action``)."""
-    from lares.envs.isaac_pen_spin.layout import (
-        GAIT_FIELD, GAIT_SCAFFOLD_TASK_ID, PARENT_FIELD, PARENT_SCAFFOLD_TASK_ID, STAGE_TASK_IDS,
-    )
-
-    base = OBS_SCHEMAS[STAGE_TASK_IDS[3]]
-    for (name, size, description), task_id in ((GAIT_FIELD, GAIT_SCAFFOLD_TASK_ID), (PARENT_FIELD, PARENT_SCAFFOLD_TASK_ID)):
-        extra = ObsField(name, base.obs_dim, base.obs_dim + size, description, required=False)
-        OBS_SCHEMAS[task_id] = ObsSchema(task_id, base.obs_dim + size, tuple(base.fields) + (extra,))
-
-
-def _register_contact_frame_schema() -> None:
-    """R-094's 182-d layout: Stage 3 plus the trusted per-fingertip contact-frame features (readable, not required)."""
-    from lares.envs.isaac_pen_spin.layout import CONTACT_FIELDS, CONTACT_FRAME_TASK_ID, STAGE_TASK_IDS
-
-    base = OBS_SCHEMAS[STAGE_TASK_IDS[3]]
-    fields, start = list(base.fields), base.obs_dim
-    for name, size, description in CONTACT_FIELDS:
-        fields.append(ObsField(name, start, start + size, description, required=False))
-        start += size
-    OBS_SCHEMAS[CONTACT_FRAME_TASK_ID] = ObsSchema(CONTACT_FRAME_TASK_ID, start, tuple(fields))
-
-
-for _stage in (1, 2, 3):
-    _s = _pen_spin_schema(_stage)
-    OBS_SCHEMAS[_s.env_id] = _s
-del _stage, _s
-_register_scaffold_schemas()
-_register_contact_frame_schema()
+_s = _eureka_pen_spin_schema()
+OBS_SCHEMAS[_s.env_id] = _s
+del _s
 
 
 def get_obs_schema(env_id: str) -> ObsSchema:

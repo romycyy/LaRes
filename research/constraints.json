@@ -48,15 +48,19 @@
     "source": "CLAUDE.md 'Development Workflow'; research/triage.jsonl"
   },
   {
-    "fact": "Pen-spin task (vendored lares/envs/isaac_pen_spin): Isaac Lab Shadow Hand, 157-d 'full' observation, 20-d joint-target action, 60 Hz control, 360-step (6 s) episodes, num_envs default 256. Success is evaluated per step (pen centre within 0.10/0.10/0.08 m of the in-hand position and |spin_rate| above 1/3/4 rad/s for Stage 1/2/3); there is no episode-level success rule. spin_rate is the pen's angular velocity about its own long axis (roll), not end-over-end twirl. Isaac Lab runs only under ~/IsaacLab/source_env.sh (its own python 3.11 venv), not .venv-metaworld.",
-    "source": "lares/envs/isaac_pen_spin (2026-10-27, scripts/isaac/probe_pen_spin_cfg.py)"
+    "fact": "Pen spinning (from 2026-12-02, the user's decision): the benchmark is Eureka's ShadowHandSpin task in IsaacGym Preview 4, run unchanged (lares/envs/eureka_pen_spin). Shadow Hand, 211-d observation (schema Eureka-ShadowHandSpin-v0), 20-d normalised joint-target action executed as clamp(mean, -1, 1), 60 Hz, 598 control steps. The pen is spun END OVER END: a goal orientation advances 10 degrees about a fixed transverse axis each time the pen is within 0.2 rad of it. Episode rule (ours, frozen): sustained success = time-out without a fall and at least 60 goals reached in the final 120 steps. Do not change the task, the simulator or this rule inside a study.",
+    "source": "lares/envs/eureka_pen_spin/cases.py; docs/PIPELINE_STATE.md section 6.1"
   },
   {
-    "fact": "No pretrained pen-spinning policy for this task exists publicly as of 2026-10-27: the closest work (Wang et al., 'Lessons from Learning to Spin Pens', CoRL 2024) uses an Allegro hand in Isaac Gym and end-over-end spinning. The user's order for the expert: scripted controller first; if it cannot qualify, train an RL expert with rsl_rl PPO (ShadowHandSpinPPORunnerCfg) on the box. No budget ceiling on GPU hours or LLM calls.",
-    "source": "user instruction 2026-10-27; web search 2026-10-27"
+    "fact": "The pen-spin expert is Eureka's released EurekaPenSpinning.pth (pinned by sha256), qualified on 2026-12-02 on two fresh 256-case manifests (0.918 sustained success on each; every failure is a drop; a held pose scores 0). No expert is to be trained. No symbolic policy and no LLM study has been run on this benchmark yet. One manifest is scored per fresh simulator process as a single batch; a second process reproduces it exactly, but a case's outcome depends on which other cases share its batch, so arms must be compared on identical manifests.",
+    "source": "logs/eureka_pen_spin/expert_qualification/summary.json; scripts/run_eureka_pen_spin.py --study expert_qualification"
   },
   {
-    "fact": "The policy-search pipeline (manifests, obs schema, run_episode, EXPERT_POLICY_MAP, run_full_evolution.py) is MetaWorld-only. The Isaac path today is the pre-manifest smoke script scripts/run_shadowhand_spin_stages.py with its own rollout copy (no action_space.high scaling, num_envs 1).",
-    "source": "CLAUDE.md 'Things that will bite you'; scripts/run_shadowhand_spin_stages.py"
+    "fact": "All earlier 'pen-spin' ideas and decisions (R-038 to R-148, D-034 to D-101) were about a different task, axial rolling of the pen about its own long axis in Isaac Lab, with a PPO expert. That task, its code, scripts and configs are archived under deprecated/ and cannot be run: propose nothing that names scripts/run_shadowhand_spin_stages.py, config/pen_spin_plateau_repair.yaml, config/shadowhand_spin_stages.yaml, lares/envs/isaac_pen_spin or the frozen rolling controllers. Their results do not transfer to the new task without a retest.",
+    "source": "docs/EXPERT_TASK_MISMATCH_AUDIT.md; deprecated/README.md, 'Archived 2026-12-02'"
+  },
+  {
+    "fact": "Pen-spin entry points: simulator-only studies are scripts/run_eureka_pen_spin.py --study <name> (config/eureka_pen_spin.yaml); LLM search and plateau-triggered trace repair run through scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml (built and mock-tested, never run live). Pen-spin pool seeds are in the eureka_pen_spin_pool namespace from 6000 upward; 6001, 6002, 6010, 6011 and 6012 are taken.",
+    "source": "CLAUDE.md 'Pen spinning'; config/experiment_seed_ledger.jsonl"
   }
 ]

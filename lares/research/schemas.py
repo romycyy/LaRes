@@ -177,8 +177,8 @@ class Prediction:
 class Protocol:
     """How the idea is tested. Declared before any result exists."""
 
-    script: str                                 # e.g. scripts/run_shadowhand_spin_stages.py
-    config: str = ""                            # e.g. config/shadowhand_spin_stages.yaml
+    script: str                                 # e.g. scripts/run_eureka_pen_spin.py
+    config: str = ""                            # e.g. config/eureka_pen_spin.yaml
     command: str = ""                           # the exact command, from the project root
     seeds: list = field(default_factory=list)   # seeds this protocol will spend (must be unspent)
     manifests: list = field(default_factory=list)

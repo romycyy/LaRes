@@ -22,31 +22,34 @@ from datetime import datetime
 # task is, and what the manipulation actually requires. The layout itself comes from
 # ``lares.core.obs_schema``, which is verified against the simulator.
 TASK_NOTES = {
-    # R-042: Shadow Hand pen spinning, Stage 3 (lares.envs.isaac_pen_spin). Facts only, no control strategy.
-    "Isaac-ShadowHandSpin-Stage3-Direct-v0": (
-        "A 24-joint Shadow Hand (palm up) holds a pen lying across the palm; the pen's long axis is its local x axis.\n"
+    # Eureka's ShadowHandSpin task in IsaacGym (lares.envs.eureka_pen_spin). Facts only, no control strategy.
+    "Eureka-ShadowHandSpin-v0": (
+        "A 24-joint Shadow Hand, palm up with its fingers pointing along -y, holds a pen (a capsule 20 cm long, 8 mm in\n"
+        "radius) lying across the palm; the pen's long axis is its local z axis. Quaternions are (x, y, z, w).\n"
         "Actions are 20-dimensional normalised joint-position targets in [-1, 1], one per actuated joint, in this order:\n"
-        "  WRJ1, WRJ0, FFJ3, MFJ3, RFJ3, LFJ4, THJ4, FFJ2, MFJ2, RFJ2, LFJ3, THJ3, FFJ1, MFJ1, RFJ1, LFJ2, THJ2, LFJ1,\n"
+        "  WRJ1, WRJ0, FFJ3, FFJ2, FFJ1, MFJ3, MFJ2, MFJ1, RFJ3, RFJ2, RFJ1, LFJ4, LFJ3, LFJ2, LFJ1, THJ4, THJ3, THJ2,\n"
         "  THJ1, THJ0 (FF/MF/RF/LF = first/middle/ring/little finger, TH = thumb, WR = wrist; J3 = knuckle side-to-side\n"
         "  for FF/MF/RF, J2 = knuckle flexion, J1 = middle-joint flexion; LFJ4 = little-finger palm cup; the distal J0\n"
         "  joints of the four fingers are coupled to J1 and not actuated).\n"
         "Action a maps to target = lower + (a + 1) / 2 * (upper - lower) for that joint; the executed action is the\n"
-        "policy mean clamped to [-1, 1] (no tanh). The action holding every joint at its default pose is\n"
-        "  [0.555, 0.176, 0, 0, 0, -1, 0, -1, -1, -1, 0, -1, -1, -1, -1, -1, 0, -1, 0, 1].\n"
-        "Control runs at 60 Hz; an episode is 360 steps (6 s). Observation velocities are multiplied by 0.2.\n"
-        "hand_dof_pos (24) follows the hand's joint order: WRJ1, WRJ0, FFJ3, MFJ3, RFJ3, LFJ4, THJ4, FFJ2, MFJ2, RFJ2,\n"
-        "  LFJ3, THJ3, FFJ1, MFJ1, RFJ1, LFJ2, THJ2, FFJ0, MFJ0, RFJ0, LFJ1, THJ1, LFJ0, THJ0, each scaled to [-1, 1].\n"
-        "The task is to roll the pen about its own long axis while keeping it in the hand: the spin rate is the pen's\n"
-        "angular velocity projected on its long axis. A step succeeds when the pen centre is within 0.08 m of\n"
-        "in_hand_pos and |spin rate| > 4 rad/s. The episode ends early (a failure) if the pen centre moves more than\n"
-        "0.30 m from in_hand_pos. An episode succeeds only if it runs to the end and every one of its final 60 steps\n"
-        "succeeds."
+        "policy mean clamped to [-1, 1] (no tanh). The action whose targets are the open zero pose (every joint at 0 rad)\n"
+        "is\n"
+        "  [0.555, 0.176, 0, -1, -1, 0, -1, -1, 0, -1, -1, -1, 0, -1, -1, 0, -1, 0, 0, 1].\n"
+        "Each episode starts with the joints within 0.2 of their range of that pose and the pen resting on the hand.\n"
+        "Control runs at 60 Hz; an episode is 598 steps (about 10 s). Observation velocities are multiplied by 0.2 and\n"
+        "forces by 10; every observation component is clipped to [-5, 5].\n"
+        "hand_dof_pos, hand_dof_vel and hand_dof_force (24 each) follow the hand's joint order: WRJ1, WRJ0, FFJ3, FFJ2,\n"
+        "  FFJ1, FFJ0, MFJ3, MFJ2, MFJ1, MFJ0, RFJ3, RFJ2, RFJ1, RFJ0, LFJ4, LFJ3, LFJ2, LFJ1, LFJ0, THJ4, THJ3, THJ2,\n"
+        "  THJ1, THJ0.\n"
+        "The task is to spin the pen end over end in the hand. goal_rot is a target orientation for the pen. On every\n"
+        "step where the pen's full orientation (rotation about its own long axis included) is within 0.2 rad of the goal,\n"
+        "or of the goal turned half a turn about the goal's local y axis, the goal is reached and the target then turns\n"
+        "10 degrees about its local y axis, an axis perpendicular to the pen that stays fixed in the world, about\n"
+        "(0, 0.22, -0.98), for the whole episode. So reaching goal after goal means turning the pen's long axis round\n"
+        "and round in a near-horizontal plane. The episode ends early (a failure) if the pen centre moves 0.24 m or more\n"
+        "from goal_pos. An episode succeeds only if it runs to the end and at least 60 goals are reached in its final\n"
+        "120 steps."
     ),
-    # R-046: the same task with the frozen R-039 gait as a scaffold. The execution rule differs by arm and is stated in
-    # the request, so these notes replace only the sentence about how the output is executed.
-    "Isaac-ShadowHandSpin-Stage3-GaitScaffold-v0": None,
-    # R-084: the same task with the frozen D-058 incumbent as the parent of a bounded residual (filled in below).
-    "Isaac-ShadowHandSpin-Stage3-ParentScaffold-v0": None,
     "push-v2": (
         "Actions are 4-dimensional: (dx, dy, dz, gripper).\n"
         "The task requires reaching the puck and pushing it along the table to the goal.\n"
@@ -90,35 +93,6 @@ TASK_NOTES = {
         "'obj' is the drawer handle. Push the drawer closed."
     ),
 }
-
-# R-049: Stages 1 and 2 differ from Stage 3 only in the success thresholds (lares.envs.isaac_pen_spin.cases.STAGES).
-for _stage, _rate, _tol in ((1, 1.0, 0.10), (2, 3.0, 0.10)):
-    TASK_NOTES[f"Isaac-ShadowHandSpin-Stage{_stage}-Direct-v0"] = TASK_NOTES["Isaac-ShadowHandSpin-Stage3-Direct-v0"].replace(
-        "A step succeeds when the pen centre is within 0.08 m of\n"
-        "in_hand_pos and |spin rate| > 4 rad/s.",
-        f"A step succeeds when the pen centre is within {_tol:.2f} m of\n"
-        f"in_hand_pos and |spin rate| > {_rate:g} rad/s.")
-    assert TASK_NOTES[f"Isaac-ShadowHandSpin-Stage{_stage}-Direct-v0"] != TASK_NOTES["Isaac-ShadowHandSpin-Stage3-Direct-v0"]
-
-TASK_NOTES["Isaac-ShadowHandSpin-Stage3-GaitScaffold-v0"] = (
-    TASK_NOTES["Isaac-ShadowHandSpin-Stage3-Direct-v0"].replace(
-        "the executed action is the\n"
-        "policy mean clamped to [-1, 1] (no tanh).",
-        "the controller's output (the\n"
-        "policy mean) is a correction added to gait_action, executed as stated in the request (no tanh).")
-    + "\ngait_action is the frozen R-039 scripted gait's own action for this step (normalised, action order), computed\n"
-    "from the same observation with its own clock and integral state. last_action is the action actually executed."
-)
-
-TASK_NOTES["Isaac-ShadowHandSpin-Stage3-ParentScaffold-v0"] = (
-    TASK_NOTES["Isaac-ShadowHandSpin-Stage3-Direct-v0"].replace(
-        "the executed action is the\n"
-        "policy mean clamped to [-1, 1] (no tanh).",
-        "the controller's output (the\n"
-        "policy mean) is a bounded correction to parent_action in fixed coordinates, executed as stated in the request.")
-    + "\nparent_action is the frozen parent controller's own action for this step (normalised, action order), computed\n"
-    "from the same observation. last_action is the action actually executed."
-)
 
 # Reuse the existing input_dict strings so the LLM understands variable names
 input_dict_for_policy = {
@@ -408,7 +382,7 @@ STAGE_PROPOSAL = "proposal"
 STAGE_BUDGET = "budget_exhausted"
 #: A fittable-lane child that validated but does not differ from its parent exactly as declared.
 STAGE_MUTATION_CONTRACT = "mutation_contract"
-#: A candidate whose source fails an opt-in source check (R-092: ``lares.core.module_contract``, the modular arm).
+#: A candidate whose source fails an opt-in source check (``extra_source_check``; R-092's module contract, now archived, was the one user).
 STAGE_MODULE_CONTRACT = "module_contract"
 
 #: How a single-phase sample was mapped to its slot. Such candidates have no

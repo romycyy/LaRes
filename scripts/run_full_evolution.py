@@ -27,9 +27,7 @@ import os
 import sys
 import time
 import argparse
-from dataclasses import dataclass
 from types import SimpleNamespace
-from typing import Callable
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _PROJECT_ROOT = os.path.dirname(_SCRIPT_DIR)
@@ -56,7 +54,7 @@ from lares.eval import (  # noqa: E402
     evaluate_manifest,
 )
 from lares.eval.manifest import SPLIT_DEVELOPMENT, SPLIT_TRAIN  # noqa: E402
-from lares.utils.cli import load_yaml, openai_client, self_argv, separator  # noqa: E402
+from lares.utils.cli import load_yaml, openai_client, separator  # noqa: E402
 
 DEFAULT_CONFIG_PATH = os.path.join(_PROJECT_ROOT, "config", "run_full_evolution.yaml")
 MANIFEST_DIR = os.path.join(_PROJECT_ROOT, "config", "manifests")
@@ -165,9 +163,9 @@ def load_config(path: str) -> SimpleNamespace:
             problems.append("a plateau-repair run is one generation of two structure slots (num_generations 1, pop_size 2)")
         if int(raw["bc_steps"]) != 0:
             problems.append("bc_steps must be 0: nothing is fitted in a plateau-repair run")
-        if raw["task_manifests"] is None and raw.get("pen_spin") is None:
+        if raw["task_manifests"] is None and raw.get("eureka_pen_spin") is None:
             problems.append("a plateau-repair run needs task_manifests (development and demonstration pool seeds) "
-                            "or a pen_spin block (R-042)")
+                            "or an eureka_pen_spin block")
         if problems:
             raise ValueError(f"{path}: " + "; ".join(problems))
     block = raw["two_lane_search"]
@@ -283,32 +281,13 @@ def parse_args() -> tuple:
     p.add_argument("--freeze-manifests", action="store_true",
                    help="R-037: build (or verify) the task manifests, print their ids and hashes, and exit; no LLM call "
                         "and no episode")
-    p.add_argument("--study", choices=tuple(PEN_SPIN_STUDIES), default=None,
-                   help="R-042: run the whole pen-spin keyframe-repair study (parity gate, blocks, arms, fresh cases); "
-                        "R-045: dense_feedback_fit (expert-label fitting vs rollout search, no LLM call); "
-                        "R-046: gait_preserving_repair (scaffold continuation on the frozen R-039 gait); "
-                        "R-048: local_feedback_evidence (expert sensitivities vs raw labels for a gait residual); "
-                        "R-049: two_channel_cold (a two-channel structural requirement in cold search, Stages 1/2); "
-                        "R-054: self_trace_source (repair evidence from the learner's own successes vs the expert's); "
-                        "R-092: modular_cold (contract-validated modular vs monolithic cold generation, Stage 3, searched); "
-                        "R-094: contact_rules (LLM contact-frame velocity rules vs direct joint targets; needs a decoder gate pass)")
-    p.add_argument("--block-seeds", default=None,
-                   help="R-048/R-049/R-054: comma-separated block seeds the command expects; refused if the config declares others")
-    p.add_argument("--output-dir", default=None, help="R-048/R-049/R-054: the study directory; refused if the config names another")
-    p.add_argument("--gait-block", type=int, default=None, help="R-046 child: run one block's cold prefix")
-    p.add_argument("--block", type=int, default=None, help="R-042 child: the block to run (with --phase or --arm)")
-    p.add_argument("--phase", choices=("prefix",), default=None, help="R-042 child: run the block's prefix only")
-    p.add_argument("--arm", choices=("no_trace", "uniform", "event"), default=None,
-                   help="R-042 child: run one continuation arm in a copy of the block's prefix run")
     ns = p.parse_args()
     cfg_path = os.path.abspath(ns.config)
     if not os.path.isfile(cfg_path):
         p.error(f"Config file not found: {cfg_path}")
     overrides = {"repair": ns.repair, "development_pool_seed": ns.dev_pool_seed,
                  "demonstration_pool_seed": ns.demo_pool_seed, "fresh_evaluation_pool_seed": ns.fresh_pool_seed,
-                 "freeze_manifests": ns.freeze_manifests or None, "study": ns.study, "block": ns.block,
-                 "phase": ns.phase, "arm": ns.arm, "gait_block": ns.gait_block, "block_seeds": ns.block_seeds,
-                 "output_dir": ns.output_dir}
+                 "freeze_manifests": ns.freeze_manifests or None}
     return cfg_path, ns.seed, ns.log_dir, {k: v for k, v in overrides.items() if v is not None}
 
 
@@ -384,15 +363,8 @@ def evaluate_expert_policy(env, env_name: str, manifest, max_steps: int = 150):
 
 
 # ---------------------------------------------------------------------------
-#  R-042: Shadow Hand pen spinning through the same orchestrator
+#  Orchestrator construction (one copy for every entry path)
 # ---------------------------------------------------------------------------
-
-
-def pen_spin_stream(cfg, name: str, work_dir: str):
-    from lares.envs.isaac_pen_spin.pipeline_backend import IsaacPenSpinStream
-
-    ps = cfg.pen_spin
-    return IsaacPenSpinStream(int(ps["stage"]), work_dir, name, isaac_env=ps["isaac_env"])
 
 
 def orchestrator_from_config(cfg, log_dir: str, dev, probe, lane_plan, **overrides) -> EvolutionOrchestrator:
@@ -427,27 +399,6 @@ def orchestrator_from_config(cfg, log_dir: str, dev, probe, lane_plan, **overrid
     return EvolutionOrchestrator(**kwargs)
 
 
-def run_pen_spin_block(cfg, block: int, phase: str | None, arm: str | None) -> None:
-    """One orchestrator run of a block: its prefix (slot 0 and the trigger) or one continuation arm."""
-    from lares.core.training_pipeline import PREFIX_STATE
-    from lares.envs.isaac_pen_spin import study
-
-    ps = cfg.pen_spin
-    blk = ps["blocks"][block]
-    bdir = os.path.join(ps["study_dir"], f"block{block}")
-    log_dir = os.path.join(bdir, "prefix" if phase == "prefix" else arm)
-    if phase != "prefix" and not os.path.isfile(os.path.join(log_dir, PREFIX_STATE)):
-        raise SystemExit(f"{log_dir} holds no prefix state; the driver copies the prefix run first")
-    dev = study.load("development", int(blk["development_seed"]))
-    probe = study.load("probe", int(blk["probe_seed"]))
-    demo = study.load("demo", int(ps["demonstration_seed"]))
-    fork = {"phase": "prefix"} if phase == "prefix" else {
-        "phase": "continuation", "arm": arm, "demonstrations": os.path.join(ps["study_dir"], "demonstrations.json")}
-    pen_spin_orchestrator_run(cfg, log_dir, int(blk["generation_seed"]), dev, probe, demo, fork,
-                              "final_incumbent.json" if phase != "prefix" else "prefix_incumbent.json",
-                              {"phase": phase or "continuation", "arm": arm})
-
-
 def _save_best(log_dir: str, best: dict) -> tuple:
     """Write the run's best policy as ``best_policy_code.py`` and ``best_policy.pt``; returns the two paths."""
     code_path, model_path = os.path.join(log_dir, "best_policy_code.py"), os.path.join(log_dir, "best_policy.pt")
@@ -457,321 +408,86 @@ def _save_best(log_dir: str, best: dict) -> tuple:
     return code_path, model_path
 
 
-def pen_spin_orchestrator_run(cfg, log_dir: str, seed: int, dev, probe, demo, fork: dict, incumbent_file: str,
-                              tags: dict) -> None:
-    """One plateau-repair orchestrator run on Isaac streams (R-042's prefix or continuation; R-046's prefix)."""
+# ---------------------------------------------------------------------------
+#  Eureka pen spinning (IsaacGym) through the same orchestrator
+# ---------------------------------------------------------------------------
+
+
+def eureka_manifests(cfg) -> dict:
+    """The config's development (screen + promotion), probe and demonstration manifests, built from its pool seeds,
+    checked disjoint and frozen under ``eureka_pen_spin.manifest_dir`` (a second call verifies, never overwrites)."""
+    from lares.envs.eureka_pen_spin import cases
+
+    ps = cfg.eureka_pen_spin
+    sizes = {"development": cfg.screen_episodes + cfg.expanded_episodes, "probe": cfg.probe_episodes,
+             "demonstration": int(ps["demonstration_cases"])}
+    specs = [(cases.manifest_path(role, int(ps[f"{role}_seed"]), ps["manifest_dir"]),
+              cases.build_manifest(int(ps[f"{role}_seed"]), n, label=role), role) for role, n in sizes.items()]
+    paths = cases.freeze_manifest_set(specs)
+    return {role: (paths[role], m) for _, m, role in specs}
+
+
+def eureka_stream(cfg, name: str, work_dir: str, expert: bool = False):
+    from lares.envs.eureka_pen_spin.backend import EurekaExpertActor, EurekaPenSpinStream
+
+    ps = cfg.eureka_pen_spin
+    actor = EurekaExpertActor(ps["expert"]["checkpoint"], ps["expert"]["checkpoint_sha256"]) if expert else None
+    return EurekaPenSpinStream(work_dir, name, gym_env=ps["gym_env"], eureka_root=ps["eureka_root"], expert=actor)
+
+
+def run_eureka_pen_spin(cfg, seed: int, log_dir: str) -> None:
+    """One plateau-repair run on IsaacGym streams: the searched prefix slot, the plateau trigger, then one trace
+    repair shown the Eureka expert's demonstrations (or, with repair disabled, another searched exploration)."""
     from lares.core.obs_schema import get_obs_schema
-    from lares.envs.isaac_pen_spin import cases
+    from lares.envs.eureka_pen_spin import cases
     from lares.search.lanes import load_plateau_repair_plan
 
+    if cfg.plateau_repair is None:
+        raise SystemExit("an eureka_pen_spin config runs the plateau-repair plan; add a plateau_repair block")
     np.random.seed(seed)
     torch.manual_seed(seed)
-    if len(dev) != cfg.screen_episodes + cfg.expanded_episodes or len(probe) != cfg.probe_episodes:
-        raise ValueError("pen-spin development/probe manifests do not match screen + promotion and probe sizes")
-    isaac = os.path.join(log_dir, "isaac")
-    envs = PipelineEnvs(development=pen_spin_stream(cfg, "development", isaac), rl=None,
-                        gif=pen_spin_stream(cfg, "reset", isaac), probe=pen_spin_stream(cfg, "probe", isaac))
-    client = openai_client()
+    manifests = {role: m for role, (_, m) in eureka_manifests(cfg).items()}
+    plan = load_plateau_repair_plan(cfg.plateau_repair)
+    work = os.path.join(log_dir, "isaacgym")
+    envs = PipelineEnvs(development=eureka_stream(cfg, "development", work), rl=None,
+                        gif=eureka_stream(cfg, "reset", work), probe=eureka_stream(cfg, "probe", work))
+    demo_env = eureka_stream(cfg, "demonstration", work, expert=True) if plan.repair else None
     llm_args = SimpleNamespace(model=cfg.model, reasoning_effort=cfg.reasoning_effort, policy_gen_two_phase=True,
                                policy_impl_mode=cfg.policy_impl_mode)
-    # Isaac streams: no GIF, no probing of checkpoints (nothing is fitted), one challenger; the generation seed is
-    # the run's fit seed so the prefix's rollout search is reproducible per block.
+    # Streams: no GIF, no checkpoint probes (nothing is fitted), one challenger; the run seed is the search seed.
     orchestrator = orchestrator_from_config(
-        cfg, log_dir, dev, probe, load_plateau_repair_plan(cfg.plateau_repair),
+        cfg, log_dir, manifests["development"], manifests["probe"], plan,
         obs_dim=get_obs_schema(cfg.env_name).obs_dim, action_dim=cases.NUM_ACTIONS, record_demo_gif=False,
         rollout_checkpoint_probes=0, checkpoint_steps=[], promotion_challengers=1, fit_seed=seed,
-        demonstration_manifest=demo, demonstration_env=None, plateau_fork=fork,
+        demonstration_manifest=manifests["demonstration"] if plan.repair else None, demonstration_env=demo_env,
     )
-    best = orchestrator.run(client=client, envs=envs, demo_buffer=None, args=llm_args,
+    best = orchestrator.run(client=openai_client(), envs=envs, demo_buffer=None, args=llm_args,
                             logger=TrainingLogger(log_dir=log_dir, task_name=cfg.env_name))
-    inc = {"candidate_id": orchestrator._incumbent_id, **tags, "fixed_action_scale": cfg.fixed_action_scale,
-           "isaac_processes": sum(e.calls for e in (envs.development, envs.gif, envs.probe)),
-           "isaac_episodes": sum(e.episodes for e in (envs.development, envs.gif, envs.probe))}
+    streams = [e for e in (envs.development, envs.gif, envs.probe, demo_env) if e is not None]
+    inc = {"candidate_id": orchestrator._incumbent_id, "seed": seed, "fixed_action_scale": cfg.fixed_action_scale,
+           "simulator_processes": sum(e.calls for e in streams), "simulator_episodes": sum(e.episodes for e in streams)}
     if best is not None and best.get("policy") is not None:
         _save_best(log_dir, best)
         inc.update(code_path="best_policy_code.py", state_path="best_policy.pt")
-    with open(os.path.join(log_dir, incumbent_file), "w") as f:
+    with open(os.path.join(log_dir, "final_incumbent.json"), "w") as f:
         json.dump(inc, f, indent=2)
-
-
-def _print_summary(summary: dict) -> None:
-    print(json.dumps({k: v for k, v in summary.items() if k != "blocks"}, indent=2, default=str))
-
-
-def _stream_factory(cfg):
-    return lambda name, work: pen_spin_stream(cfg, name, work)
-
-
-def _check_study_overrides(block_seeds, study_dir, overrides: dict) -> None:
-    """Refuse a command whose --block-seeds or --output-dir disagree with the config (R-048, R-049)."""
-    if overrides.get("block_seeds") is not None:
-        want = [int(x) for x in str(overrides["block_seeds"]).split(",")]
-        if want != [int(x) for x in block_seeds]:
-            raise SystemExit(f"--block-seeds {want} != the config's {list(block_seeds)}")
-    if overrides.get("output_dir") is not None and os.path.normpath(overrides["output_dir"]) != os.path.normpath(
-            study_dir):
-        raise SystemExit(f"--output-dir {overrides['output_dir']} != the config's study_dir {study_dir}")
-
-
-def _study_block(cfg, study: "PenSpinStudy", overrides: dict, **extra) -> dict:
-    """The study's config block with the LLM settings (and ``extra``) folded in; refuses a missing block."""
-    block = dict(getattr(cfg, study.config_key, None) or {})
-    if not block:
-        raise SystemExit(f"--study {study.name} needs a {study.config_key} block in the config")
-    _check_study_overrides(block["block_seeds"], block["study_dir"], overrides)
-    block.update(model=cfg.model, reasoning_effort=cfg.reasoning_effort, **extra)
-    return block
-
-
-def run_pen_spin_study(cfg, overrides: dict) -> None:
-    """The R-042 driver: parity gate, then per block the prefix, demonstrations (once), three arms, fresh cases."""
-    import shutil
-    import subprocess
-
-    from lares.core.training_pipeline import PREFIX_STATE
-    from lares.envs.isaac_pen_spin import study
-    from lares.search.lanes import load_plateau_repair_plan
-
-    ps = cfg.pen_spin
-    sdir = ps["study_dir"]
-    os.makedirs(sdir, exist_ok=True)
-    study.freeze_manifests(ps)
-    factory = _stream_factory(cfg)
-    parity = study.parity_gate(ps, sdir, factory, ps["expert"]["protocol_config"])
-    print("parity gate:", json.dumps(parity))
-    if not parity["passes"]:
-        raise SystemExit(f"R-042 parity gate failed; no LLM call is made: {parity}")
-    plan = load_plateau_repair_plan(cfg.plateau_repair)
-    me = self_argv(cfg.config_path, __file__)
-    blocks = []
-    for b, blk in enumerate(ps["blocks"]):
-        bdir = os.path.join(sdir, f"block{b}")
-        prefix = os.path.join(bdir, "prefix")
-        if not os.path.isfile(os.path.join(prefix, PREFIX_STATE)):
-            subprocess.run(me + ["--block", str(b), "--phase", "prefix"], check=True)
-        state = json.load(open(os.path.join(prefix, PREFIX_STATE)))
-        row = {"block": b, "trigger": state["trigger"], "eligible": bool(state["trigger"]["fired"])}
-        if not row["eligible"]:
-            print(f"block {b}: no plateau parent ({state['trigger']['reason']}); reported as missing")
-            blocks.append(row)
-            continue
-        demos = study.demonstrations(ps, sdir, factory, plan.min_demo_successes, plan.trace_episodes)
-        if not demos["qualified"]:
-            summary = {"inconclusive": f"demonstrations {demos['successes']}/{demos['episodes']} < "
-                                       f"{plan.min_demo_successes}", "parity": parity, "blocks": blocks}
-            json.dump(summary, open(os.path.join(sdir, "summary.json"), "w"), indent=2)
-            raise SystemExit(summary["inconclusive"])
-        fresh_m = study.load("fresh", int(blk["fresh_seed"]))
-        row["fresh"] = {}
-        for arm in study.ARMS:
-            adir = os.path.join(bdir, arm)
-            if not os.path.isfile(os.path.join(adir, "final_incumbent.json")):
-                if os.path.exists(adir):
-                    raise SystemExit(f"{adir} exists without a final incumbent: an interrupted arm is not rerun")
-                shutil.copytree(prefix, adir)
-                subprocess.run(me + ["--block", str(b), "--arm", arm], check=True)
-            row["fresh"][arm] = study.fresh_evaluation(adir, fresh_m, factory, cfg.env_name)
-        blocks.append(row)
-        json.dump(study.summarise(blocks), open(os.path.join(sdir, "summary.partial.json"), "w"), indent=2)
-    summary = study.summarise(blocks)
-    summary["parity"] = parity
-    with open(os.path.join(sdir, "summary.json"), "w") as f:
-        json.dump(summary, f, indent=2)
-    _print_summary(summary)
-
-
-def run_pen_spin_dense_fit(cfg, overrides: dict) -> None:
-    """R-045: dense expert-label fitting vs rollout search on the frozen R-042 prefix controllers (no LLM call)."""
-    from lares.envs.isaac_pen_spin import dense_fit, study
-
-    dcfg = _study_block(cfg, PEN_SPIN_STUDIES["dense_feedback_fit"], overrides)
-    torch.manual_seed(int(dcfg["block_seeds"][0]))
-    _print_summary(dense_fit.run_study(dcfg, _stream_factory(cfg), study.expert_actor(cfg.pen_spin), cfg.env_name,
-                                       cfg.fixed_action_scale))
-
-
-def run_gait_prefix(cfg, block: int) -> None:
-    """R-046 child: block ``block``'s cold prefix (the R-042 prefix on the plain 157-d schema)."""
-    from lares.envs.isaac_pen_spin import gait_repair
-
-    gcfg = cfg.gait_preserving_repair
-    roles = gait_repair.block_roles(int(gcfg["block_seeds"][block]))
-    log_dir = os.path.join(gcfg["study_dir"], f"block{block}", "prefix")
-    pen_spin_orchestrator_run(cfg, log_dir, int(gcfg["block_seeds"][block]), roles["development"],
-                              roles["prefix_probe"], roles["expert"], {"phase": "prefix"}, "prefix_incumbent.json",
-                              {"phase": "prefix", "arm": None, "study": "gait_preserving_repair"})
-
-
-def run_pen_spin_gait_study(cfg, overrides: dict) -> None:
-    """R-046: parity, then per block the cold prefix (own process), expert traces and the three scaffold arms."""
-    import subprocess
-
-    from lares.core.training_pipeline import PREFIX_STATE
-    from lares.envs.isaac_pen_spin import gait_repair
-    from lares.envs.isaac_pen_spin.pipeline_backend import IsaacExpertActor
-
-    gcfg = _study_block(cfg, PEN_SPIN_STUDIES["gait_preserving_repair"], overrides, isaac_env=cfg.pen_spin["isaac_env"])
-    client = openai_client()
-    me = self_argv(cfg.config_path, __file__)
-
-    def run_prefix(block, roles, log_dir):
-        if not os.path.isfile(os.path.join(log_dir, PREFIX_STATE)):
-            if os.path.exists(log_dir):
-                raise SystemExit(f"{log_dir} exists without a prefix state: an interrupted prefix is not rerun")
-            subprocess.run(me + ["--gait-block", str(block)], check=True)
-        return json.load(open(os.path.join(log_dir, PREFIX_STATE)))
-
-    e = cfg.pen_spin["expert"]
-    expert = IsaacExpertActor(e["checkpoint"], e["checkpoint_sha256"], int(e["training_seed"]), shadow_gait=True)
-    _print_summary(gait_repair.run_study(gcfg, _stream_factory(cfg), expert, run_prefix, client))
-
-
-def run_pen_spin_two_channel(cfg, overrides: dict) -> None:
-    """R-049: per block the scored null incumbent, then the baseline and two-channel cold-search arms."""
-    from lares.envs.isaac_pen_spin import two_channel
-    from lares.envs.isaac_pen_spin.pipeline_backend import IsaacPenSpinStream
-
-    ccfg = _study_block(cfg, PEN_SPIN_STUDIES["two_channel_cold"], overrides)
-    client = openai_client()
-    isaac_env = cfg.pen_spin["isaac_env"]
-    factory = lambda stage, name, work: IsaacPenSpinStream(stage, work, name, isaac_env=isaac_env)  # noqa: E731
-    _print_summary(two_channel.run_study(ccfg, factory, client))
-
-
-def run_pen_spin_modular_cold(cfg, overrides: dict) -> None:
-    """R-092: per block the scored null incumbent, then the monolithic and modular cold arms, both searched."""
-    from lares.envs.isaac_pen_spin import modular_cold
-    from lares.envs.isaac_pen_spin.pipeline_backend import IsaacPenSpinStream
-
-    ccfg = _study_block(cfg, PEN_SPIN_STUDIES["modular_cold"], overrides)
-    client = openai_client()
-    isaac_env = cfg.pen_spin["isaac_env"]
-    factory = lambda stage, name, work: IsaacPenSpinStream(stage, work, name, isaac_env=isaac_env)  # noqa: E731
-    _print_summary(modular_cold.run_study(ccfg, factory, client))
-
-
-def run_pen_spin_contact_rules(cfg, overrides: dict) -> None:
-    """R-094: per block the scored null, the hand-authored decoder diagnostic, then the direct-joint and contact-rule arms."""
-    from lares.envs.isaac_pen_spin import contact_rules
-    from lares.envs.isaac_pen_spin.pipeline_backend import IsaacPenSpinStream
-
-    ccfg = _study_block(cfg, PEN_SPIN_STUDIES["contact_rules"], overrides)
-    contact_rules.require_gate_pass(ccfg)  # refuse before the API client is built; run_study checks again
-    client = openai_client()
-    isaac_env = cfg.pen_spin["isaac_env"]
-    factory = lambda stage, name, work: IsaacPenSpinStream(stage, work, name, isaac_env=isaac_env)  # noqa: E731
-    _print_summary(contact_rules.run_study(ccfg, factory, client))
-
-
-def run_pen_spin_self_trace(cfg, overrides: dict) -> None:
-    """R-054: per block the parent, then the self-trace and expert-trace repair arms, then fresh final incumbents."""
-    from lares.envs.isaac_pen_spin import self_trace
-
-    scfg = _study_block(cfg, PEN_SPIN_STUDIES["self_trace_source"], overrides)
-    client = openai_client()
-    _print_summary(self_trace.run_study(scfg, _stream_factory(cfg), client))
-
-
-def run_pen_spin_coordinate_repair(cfg, overrides: dict) -> None:
-    """R-084: anatomical versus joint residual coordinates for LLM repair of the D-058 incumbent (one block)."""
-    from lares.envs.isaac_pen_spin import coordinate_repair
-
-    rcfg = _study_block(cfg, PEN_SPIN_STUDIES["r084_coordinate_repair"], overrides)
-    client = openai_client()
-    _print_summary(coordinate_repair.run_study(rcfg, _stream_factory(cfg), client))
-
-
-def run_pen_spin_local_feedback(cfg, overrides: dict) -> None:
-    """R-048: per block the gait parent, expert queries at its states, and the raw-label and sensitivity arms."""
-    from lares.envs.isaac_pen_spin import local_feedback
-    from lares.envs.isaac_pen_spin.pipeline_backend import IsaacExpertActor
-
-    lcfg = _study_block(cfg, PEN_SPIN_STUDIES["local_feedback_evidence"], overrides)
-    client = openai_client()
-    e = cfg.pen_spin["expert"]
-    expert = IsaacExpertActor(e["checkpoint"], e["checkpoint_sha256"], int(e["training_seed"]))
-    _print_summary(local_feedback.run_study(lcfg, _stream_factory(cfg), expert, client))
-
-
-def run_pen_spin_structure_search(cfg, overrides: dict) -> None:
-    """R-109 (P2): fixed vs grammar vs LLM structural edits from the R-106 finalist, with the exact-success ARS learner."""
-    from lares.envs.isaac_pen_spin import structure_search
-
-    scfg = _study_block(cfg, PEN_SPIN_STUDIES["structure_search"], overrides, isaac_env=cfg.pen_spin["isaac_env"])
-    summary = structure_search.run_study(scfg, openai_client())
-    print(json.dumps({k: v for k, v in summary.items() if k in ("smoke_gate", "paired_success_difference",
-                                                                "paired_success_difference_across_blocks_ci95", "cells",
-                                                                "accounting", "llm", "incomplete", "note")}, indent=2))
-
-
-@dataclass(frozen=True)
-class PenSpinStudy:
-    """One ``--study`` of the pen-spin pipeline: its config block, how to freeze its manifests, how to run it.
-
-    Adding a study is one module under ``lares/envs/isaac_pen_spin`` exposing ``freeze_manifests(block)`` plus one
-    entry below; ``--study`` choices, ``--freeze-manifests`` and the dispatch in ``main`` all read this table.
-    """
-
-    name: str
-    config_key: str
-    module: str
-    run: Callable
-    #: extra module functions whose output ``--freeze-manifests`` also prints (self_trace freezes evidence packets)
-    freeze_extra: tuple = ()
-
-    def freeze(self, block: dict) -> list:
-        import importlib
-
-        mod = importlib.import_module(f"lares.envs.isaac_pen_spin.{self.module}")
-        return [mod.freeze_manifests(block)] + [getattr(mod, fn)(block) for fn in self.freeze_extra]
-
-
-def run_pen_spin_module_search(cfg, overrides: dict) -> None:
-    """R-131 (Q4): fixed template vs grammar vs LLM edits of the recovery module on the frozen R-106 residual."""
-    from lares.envs.isaac_pen_spin import module_search
-
-    scfg = _study_block(cfg, PEN_SPIN_STUDIES["module_search"], overrides, isaac_env=cfg.pen_spin["isaac_env"])
-    summary = module_search.run_study(scfg, openai_client())
-    print(json.dumps({k: v for k, v in summary.items() if k in ("smoke_gate", "paired_success_difference", "paired_success_difference_ci95",
-                                                                "arms", "accounting", "llm", "note")}, indent=2))
-
-
-#: Insertion order is the ``--study`` choice order and the ``--freeze-manifests`` print order.
-PEN_SPIN_STUDIES = {s.name: s for s in (
-    PenSpinStudy("keyframe_repair", "pen_spin", "study", run_pen_spin_study),
-    PenSpinStudy("dense_feedback_fit", "dense_feedback_fit", "dense_fit", run_pen_spin_dense_fit),
-    PenSpinStudy("gait_preserving_repair", "gait_preserving_repair", "gait_repair", run_pen_spin_gait_study),
-    PenSpinStudy("local_feedback_evidence", "local_feedback_evidence", "local_feedback", run_pen_spin_local_feedback),
-    PenSpinStudy("two_channel_cold", "two_channel_cold", "two_channel", run_pen_spin_two_channel),
-    PenSpinStudy("self_trace_source", "self_trace_source", "self_trace", run_pen_spin_self_trace,
-                 freeze_extra=("build_evidence",)),
-    PenSpinStudy("r084_coordinate_repair", "r084_coordinate_repair", "coordinate_repair", run_pen_spin_coordinate_repair),
-    PenSpinStudy("modular_cold", "modular_cold", "modular_cold", run_pen_spin_modular_cold),
-    PenSpinStudy("contact_rules", "contact_rules", "contact_rules", run_pen_spin_contact_rules),
-    PenSpinStudy("structure_search", "pen_spin_structure", "structure_search", run_pen_spin_structure_search),
-    PenSpinStudy("module_search", "pen_spin_module_search", "module_search", run_pen_spin_module_search),
-)}
+    print(json.dumps(inc, indent=2))
 
 
 def main() -> None:
     cfg_path, seed_override, log_dir_override, overrides = parse_args()
     cfg = apply_overrides(load_config(cfg_path), overrides)
-    if getattr(cfg, "pen_spin", None) is not None:
-        if overrides.get("freeze_manifests"):
-            # Every study whose block the config declares, in registry order; no LLM call and no episode.
-            for study in PEN_SPIN_STUDIES.values():
-                block = getattr(cfg, study.config_key, None)
-                if block is not None:
-                    for payload in study.freeze(block):
-                        print(json.dumps(payload, indent=2))
-        elif overrides.get("gait_block") is not None:  # R-046 child, spawned without --study
-            run_gait_prefix(cfg, int(overrides["gait_block"]))
-        elif overrides.get("study"):
-            PEN_SPIN_STUDIES[overrides["study"]].run(cfg, overrides)
-        elif overrides.get("block") is not None:  # R-042 child, spawned without --study
-            run_pen_spin_block(cfg, int(overrides["block"]), overrides.get("phase"), overrides.get("arm"))
-        else:
-            raise SystemExit("a pen_spin config runs with --freeze-manifests, --study or --block")
+    if getattr(cfg, "eureka_pen_spin", None) is not None:
+        if overrides.get("freeze_manifests"):  # no LLM call and no episode
+            from lares.utils.hashing import sha256_file
+
+            for role, (path, m) in eureka_manifests(cfg).items():
+                print(f"  {role:14s} {m.manifest_id}  {len(m)} cases  {path}  sha256={sha256_file(path)}")
+            return
+        seed = int(seed_override if seed_override is not None else cfg.seed)
+        log_dir = log_dir_override or cfg.log_dir
+        os.makedirs(log_dir, exist_ok=True)
+        run_eureka_pen_spin(cfg, seed, log_dir)
         return
     if overrides.get("freeze_manifests"):
         if cfg.task_manifests is None:

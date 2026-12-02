@@ -1,4 +1,4 @@
-# Deprecated code (archived 2026-11-09)
+# Deprecated code (archived 2026-11-09; axial-roll pen spinning added 2026-12-02)
 
 Code that the pipeline described in `docs/PIPELINE_STATE.md` no longer runs. Each file was moved with `git mv`, so
 `git log --follow` still shows its history. Paths mirror the live tree: `deprecated/scripts/stage_f.py` used to be
@@ -21,10 +21,73 @@ Code that the pipeline described in `docs/PIPELINE_STATE.md` no longer runs. Eac
 - live symbols the 2026-11-14 pass deleted for the same reason: `seeds.seed_conflicts` / `reserve_seeds`
   (`stage_e.py`, `stage_f.py`, `qualify_fittable_bank.py`, `compare_child_vs_parent.py`, `tests/test_stage_e.py`).
 
-Configs, frozen manifests and seed-ledger entries were **not** moved. `lares/utils/seeds.py` scans `config/**` to
+Configs, frozen manifests and seed-ledger entries were **not** moved on 2026-11-09 (the 2026-12-02 pass did move
+the pen-spin configs; see the next section). `lares/utils/seeds.py` scans `config/**` to
 find spent seeds, and the decided ideas in `research/ideas/` still name these configs.
 
-## What stays live, and why
+## Archived 2026-12-02: axial-roll pen spinning on Isaac Lab
+
+The Shadow Hand "pen spinning" stack scored roll about the pen's own long axis, and its PPO expert did exactly that. The
+user rejected it on 2026-12-02 (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); the live benchmark is Eureka's end-over-end task
+in IsaacGym (`lares/envs/eureka_pen_spin/`). Everything built on the old task moved here in one pass, with its tests.
+Research ideas R-038 to R-148 and decisions D-034 to D-101 are about this code; they stand as results on axial rolling.
+
+| Was | Now |
+|---|---|
+| `lares/envs/isaac_pen_spin/` (all 78 modules) | `deprecated/lares/envs/isaac_pen_spin/` (beside `axial_reversals.py`, archived earlier) |
+| `lares/envs/isaac_lab_adapter.py` (app launch / close) | `deprecated/lares/envs/isaac_lab_launch.py` (renamed: `isaac_lab_adapter.py` here is the 2026-11-15 adapter class) |
+| `lares/repair/pen_spin_traces.py` | `deprecated/lares/repair/pen_spin_traces.py` |
+| `lares/core/module_contract.py` (R-092; its only user was `modular_cold.py`) | `deprecated/lares/core/module_contract.py` |
+| `scripts/run_shadowhand_spin_stages.py` (the `--study` dispatcher) | `deprecated/scripts/run_shadowhand_spin_studies.py` (renamed: `run_shadowhand_spin_stages.py` here is the 2026-11-15 smoke run) |
+| `scripts/isaac/` (`adopt_fixed_stroke`, `record_pen_spin_gif`, `v0_visual_report`, `train_pen_spin_expert`, `probe_pen_spin_cfg`, `debug_pen_spin_runner`, `smoke_pen_spin_backend`) | `deprecated/scripts/isaac/` |
+| `scripts/capture_audit_report.py` | `deprecated/scripts/capture_audit_report.py` |
+| `config/pen_spin_plateau_repair.yaml`, `config/shadowhand_spin_stages.yaml` | `deprecated/config/` |
+| `config/pen_spin/` (frozen controllers, evidence packets, reference descriptors) | `deprecated/config/pen_spin/` |
+| the `--study` dispatch, `PenSpinStudy` and `PEN_SPIN_STUDIES` in `scripts/run_full_evolution.py` | deleted from the live file (take them from commit `68782b1`) |
+| the 157-d, 177-d scaffold and 182-d contact-frame schemas in `lares/core/obs_schema.py`; the `Isaac-ShadowHandSpin-*` entries of `TASK_NOTES` and `TASK_DESCRIPTIONS` | deleted from the live files (commit `68782b1`) |
+
+Package modules: `__init__.py`, `archive_rescreen.py`, `axial_sign.py`, `block_study.py`, `block_transplant.py`,
+`capture_archive_audit.py`, `capture_module.py`, `cases.py`, `channel_lesions.py`, `clamp_qualification.py`,
+`constant_preload.py`, `contact_control.py`, `contact_gate.py`, `contact_rules.py`, `contact_settled_gate.py`,
+`controllers.py`, `coordinate_repair.py`, `curl_bandwidth.py`, `curl_confirmation.py`, `dense_fit.py`,
+`feedback_ablation.py`, `feedback_delay.py`, `feedback_lesions.py`, `frozen_robustness.py`, `gait_repair.py`,
+`gait_scaffold.py`, `incumbent_residual.py`, `ladder_confirmation.py`, `layout.py`, `lead_feedback.py`,
+`learner_recovery.py`, `llm_pool.py`, `local_feedback.py`, `memory_study.py`, `modular_cold.py`,
+`module_language.py`, `module_search.py`, `phase_warp.py`, `pipeline_backend.py`, `pipeline_child.py`,
+`ppo_expert.py`, `protocols.py`, `recovery_authority.py`, `recovery_early.py`, `recovery_handback_audit.py`,
+`recovery_joint.py`, `recovery_module.py`, `recovery_retry.py`, `recovery_tail_audit.py`,
+`reset_geometry_audit.py`, `reset_mixture.py`, `rolling_decoder_gate.py`, `rsl_rl_ppo_cfg.py`, `runner.py`,
+`scalar_tuning.py`, `scripted_expert.py`, `self_trace.py`, `shadow_hand_spin_env.py`,
+`shadow_hand_spin_env_cfg.py`, `slow_mode_audit.py`, `stage_b_release_audit.py`, `stroke_feedback.py`,
+`stroke_lesion.py`, `structure_search.py`, `structure_search_child.py`, `structure_terms.py`, `study.py`,
+`success_ars.py`, `success_ars_child.py`, `symbolic_reward.py`, `symbolic_reward_audit.py`,
+`symbolic_reward_child.py`, `tilt_reset_robustness.py`, `training_replication.py`, `transfer_audit.py`,
+`two_channel.py`, `visual_report.py`, `warp_qualification.py`.
+
+Tests (34 files, `deprecated/tests/`): `test_archive_followups.py`, `test_block_transplant.py`, `test_capture_archive_audit.py`, `test_capture_module.py`,
+`test_contact_control.py`, `test_contact_rules.py`, `test_contact_settled_gate.py`, `test_frozen_robustness.py`,
+`test_incumbent_residual.py`, `test_ladder_confirmation.py`, `test_memory_study.py`, `test_modular_cold.py`,
+`test_module_contract.py`, `test_module_language.py`, `test_module_search.py`, `test_pen_spin.py`,
+`test_pen_spin_pipeline.py`, `test_recovery_authority.py`, `test_recovery_early.py`,
+`test_recovery_handback_audit.py`, `test_recovery_joint.py`, `test_recovery_module.py`, `test_recovery_retry.py`,
+`test_recovery_tail_audit.py`, `test_reset_mixture.py`, `test_rolling_decoder_gate.py`, `test_slow_mode_audit.py`,
+`test_structure_search.py`, `test_success_ars.py`, `test_symbolic_reward.py`,
+`test_symbolic_reward_alignment_audit.py`, `test_training_replication.py`, `test_transfer_audit.py`,
+`test_visual_report.py`.
+
+**Not moved:** the frozen manifests `config/manifests/pen_spin_*.yaml` and `shadowhand_spin_q1_*.yaml`, and the
+`isaac_pen_spin_pool` entries of `config/experiment_seed_ledger.jsonl`. `lares/utils/seeds.py` scans `config/**`, the
+ledger's ideas name those files, and their seeds stay spent. `logs/pen_spin/` (gitignored) is untouched locally and on
+the box, as are `~/IsaacLab` and its venvs on the box.
+
+**Because the configs moved**, archived code that opens `config/pen_spin/...`, `config/pen_spin_plateau_repair.yaml` or
+`config/shadowhand_spin_stages.yaml` by its old path will not find it, and frozen blocks that hash a config path will
+not verify. To run any of it again, move the three config paths back as well as the code.
+
+What `CLAUDE.md` and `docs/PIPELINE_STATE.md` said about this stack is kept verbatim in
+`deprecated/docs/PEN_SPIN_AXIAL_NOTES.md` and `deprecated/docs/PIPELINE_STATE_AXIAL_PEN_SPIN.md`.
+
+## What stays live, and why (as written on 2026-11-09; the pen-spin rows were superseded on 2026-12-02)
 
 The rule was: keep a file if a live entry point reaches it (`run_full_evolution.py`, `run_shadowhand_spin_stages.py`,
 `research.py`, the evaluation contract and Phase 7 scripts, the pen-spin incumbent tools) or if the planned final
