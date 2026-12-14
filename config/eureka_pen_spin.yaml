@@ -179,6 +179,25 @@ v4_verified_learner_corrections:
   val_fraction: 0.2
   rehearsal_seed: 0
 
+# R-162 (direction V5, step 1; approved 2026-12-13 after one revision round): confirmation of the plateau-repair
+# pipeline benchmark. The six runs use config/eureka_pen_spin_v5_pair{1,2,3}_repair_{on,off}.yaml; this block freezes each
+# run's finalist (lares/envs/eureka_pen_spin/v5_pipeline.py) and scores finalists, hold and expert on two fresh 64-case
+# manifests (1024 episodes). video_seed is rendered only after the verdict.
+#   python scripts/run_eureka_pen_spin.py --study v5_pipeline_benchmark_confirmation
+v5_pipeline_benchmark_confirmation:
+  log_dir: "logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation"
+  confirmation_seeds: [6230, 6231]
+  confirmation_cases: 64
+  video_seed: 6232
+  video_cases: 16
+  runs:
+    - {pair: 1, arm: "on", dir: "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on"}
+    - {pair: 1, arm: "off", dir: "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_off"}
+    - {pair: 2, arm: "on", dir: "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on"}
+    - {pair: 2, arm: "off", dir: "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_off"}
+    - {pair: 3, arm: "on", dir: "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on"}
+    - {pair: 3, arm: "off", dir: "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_off"}
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false

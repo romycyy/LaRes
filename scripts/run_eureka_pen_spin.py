@@ -28,7 +28,8 @@ STUDIES = {"expert_qualification": "qualification", "v4_t1_teacher_signal": "tea
            "v4_interaction_capacity_parent": "interaction_parent",
            "v4_archived_learner_action_support": "learner_disagreement",
            "v4_t3_teacher_recovery_gate": "takeover",
-           "v4_verified_learner_corrections": "learner_corrections"}
+           "v4_verified_learner_corrections": "learner_corrections",
+           "v5_pipeline_benchmark_confirmation": "v5_pipeline"}
 
 
 def main() -> None:

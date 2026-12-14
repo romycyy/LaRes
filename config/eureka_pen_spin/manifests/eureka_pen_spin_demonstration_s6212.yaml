@@ -1,0 +1,93 @@
+manifest_id: eureka-pen-spin:demonstration:s6212:n10
+environment:
+  package: isaacgym
+  version_or_commit: IsaacGym Preview 4 + eureka-research/Eureka 9eee428
+  env_id: Eureka-ShadowHandSpin-v0
+  env_id_v3: Eureka-ShadowHandSpin-v0
+  reward_version: isaacgymenvs.tasks.shadow_hand_spin.compute_hand_reward
+  wrappers:
+  - lares.envs.eureka_pen_spin.runner.EurekaBatchRunner
+  horizon: 598
+  action_scale:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  success_rule: 'per step: a goal is reached when the pen is within 0.2 rad of the
+    goal orientation (the goal then turns 10 degrees about the pen''s transverse axis);
+    episode: sustained = time-out without the pen moving 0.24 m from the goal position,
+    and at least 60 goals reached in the final 120 steps'
+pool:
+  benchmark: EurekaPenSpin
+  env_id_v3: Eureka-ShadowHandSpin-v0
+  seeds:
+  - 6212
+  tasks_per_seed: 10
+split: development
+episodes:
+- case_id: demonstration-0000
+  task_id: EurekaPenSpin:s6212:000
+  task_hash: 0e02f6d824b509a9
+  reset_seed: 1000000
+  policy_seed: 9000000
+- case_id: demonstration-0001
+  task_id: EurekaPenSpin:s6212:001
+  task_hash: 6895f141c7e0252a
+  reset_seed: 1000001
+  policy_seed: 9000001
+- case_id: demonstration-0002
+  task_id: EurekaPenSpin:s6212:002
+  task_hash: a3ed4f8b4b56df5d
+  reset_seed: 1000002
+  policy_seed: 9000002
+- case_id: demonstration-0003
+  task_id: EurekaPenSpin:s6212:003
+  task_hash: 7ccab42083cd355d
+  reset_seed: 1000003
+  policy_seed: 9000003
+- case_id: demonstration-0004
+  task_id: EurekaPenSpin:s6212:004
+  task_hash: 4e843c01a1740f5f
+  reset_seed: 1000004
+  policy_seed: 9000004
+- case_id: demonstration-0005
+  task_id: EurekaPenSpin:s6212:005
+  task_hash: f7d0af331f4e2493
+  reset_seed: 1000005
+  policy_seed: 9000005
+- case_id: demonstration-0006
+  task_id: EurekaPenSpin:s6212:006
+  task_hash: ba04de4cda2f525a
+  reset_seed: 1000006
+  policy_seed: 9000006
+- case_id: demonstration-0007
+  task_id: EurekaPenSpin:s6212:007
+  task_hash: abfe96136fda697a
+  reset_seed: 1000007
+  policy_seed: 9000007
+- case_id: demonstration-0008
+  task_id: EurekaPenSpin:s6212:008
+  task_hash: eb30ef7ce0d57c5f
+  reset_seed: 1000008
+  policy_seed: 9000008
+- case_id: demonstration-0009
+  task_id: EurekaPenSpin:s6212:009
+  task_hash: 1af6a0ebf3979501
+  reset_seed: 1000009
+  policy_seed: 9000009

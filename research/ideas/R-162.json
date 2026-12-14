@@ -1,0 +1,193 @@
+{
+  "id": "R-162",
+  "title": "V5 pipeline benchmark: trace repair versus continued exploration",
+  "hypothesis": "Successful expert traces expose state-dependent regrasp coordination that lets plateau repair produce better symbolic finalists than continued exploration under the same request budget.",
+  "prediction": {
+    "metric": "paired_success_difference",
+    "direction": "increase",
+    "threshold": 0.05,
+    "against": "baseline",
+    "rationale": "Baseline is the matched --repair disabled pipeline; predict a mean repair-on minus repair-off sustained-success difference of at least 0.05 across three independent pairs. This is a pipeline benchmark, distinct from deferred R-154's identical-parent TRACE-versus-NUMERIC comparison and R-157's parent-acquisition study."
+  },
+  "protocol": {
+    "script": "scripts/run_full_evolution.py",
+    "config": "config/eureka_pen_spin.yaml",
+    "command": "gpu run 'source ~/.profile; P=1; D=logs/eureka_pen_spin/v5_pipeline_benchmark/pair$P; mkdir -p $D; for arm in on off; do (python -u scripts/run_full_evolution.py --config config/eureka_pen_spin_v5_pair${P}_repair_${arm}.yaml > $D/repair_${arm}.driver.log 2>&1; echo $? > $D/repair_${arm}.exit_status) & done; wait'  (then the same with P=2 and P=3), then  gpu run 'python -u scripts/run_eureka_pen_spin.py --study v5_pipeline_benchmark_confirmation'",
+    "seeds": [
+      6200,
+      6201,
+      6202,
+      6203,
+      6204,
+      6210,
+      6211,
+      6212,
+      6213,
+      6214,
+      6220,
+      6221,
+      6222,
+      6223,
+      6224,
+      6230,
+      6231,
+      6232
+    ],
+    "manifests": [
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_development_s6200.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_probe_s6201.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_demonstration_s6202.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_development_s6210.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_probe_s6211.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_demonstration_s6212.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_development_s6220.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_probe_s6221.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_demonstration_s6222.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_confirmation_s6230.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_confirmation_s6231.yaml"
+    ],
+    "episodes": 4096,
+    "llm_calls": 24,
+    "code_changes": [
+      "Reuse scripts/run_full_evolution.py unchanged. The six configs config/eureka_pen_spin_v5_pair{1,2,3}_repair_{on,off}.yaml are committed copies of config/eureka_pen_spin.yaml (the study blocks dropped) that differ only in the pool seeds (pair p: development 62p0 with 40 cases, probe 62p1 with 4, demonstration 62p2 with 10, frozen by --freeze-manifests under config/eureka_pen_spin/manifests/ with the code's own names), the run (search) seed (repair on 62p3, off 62p4; not pool seeds), plateau_repair.repair (enabled|disabled) and log_dir. Every plateau setting is the current one: two structure slots, single-phase exploration, 24 rollout-search draws on the 4-case probe, screen 10 / promotion 30, bc_steps 0, gpt-6.1-sol high, temperature 1, max_llm_calls_per_generation 4 (one generation call plus one correction per slot).",
+      "Both arms of a pair share that pair's manifests; the disabled arm never collects demonstrations. The two arms of a pair run concurrently as separate processes with separate logs: every evaluation is its own fresh IsaacGym process scored on a whole manifest, so an outcome depends only on the manifest batch, not on other processes. Pair 1 runs first; pairs 2 and 3 follow (concurrently) whatever pair 1's outcome. No replacement runs or extra requests; every failure, invalid output, request, trigger and repair execution is recorded.",
+      "lares/envs/eureka_pen_spin/v5_pipeline.py plus one STUDIES entry and a v5_pipeline_benchmark_confirmation block in config/eureka_pen_spin.yaml: before any confirmation episode, freeze and hash each run's finalist (the final incumbent if one was promoted, else the best-screened valid candidate across both slots by screen sustained success, then screen goal progress, then the lower slot and attempt). A run with no valid candidate is reported as missing.",
+      "Confirmation scores the six finalists, the reset-grasp hold and the pinned expert on the same two fresh 64-case manifests (pool seeds 6230, 6231; 1024 episodes), one fresh process per policy-manifest pair. Seed 6232 (16 cases) is reserved for matched videos rendered after the verdict and is not in the estimate.",
+      "Report per run: sustained success, competence gate (at least 3 goals and retention through step 300), goals, signed rotation about the spin axis, drops, requests, tokens, simulator episodes and wall time. Per pair: repair-on minus repair-off sustained-success and gate differences with case-paired t intervals over 128 cases; across pairs: the mean of the three pair differences with a t interval over three blocks. Confirmation never selects or edits finalists and does not answer TRACE versus NUMERIC."
+    ],
+    "needs_gpu": true,
+    "needs_llm": true
+  },
+  "status": "approved",
+  "source": "advisor",
+  "falsified_by": "An upper paired interval bound below +0.05 refutes the predicted magnitude; an upper bound at or below zero refutes a directional advantage. An interval including zero is not evidence of improvement. Zero success in both arms means this allocation failed to escape the floor, not equivalence. If no trace repair executes, the trace mechanism remains untested, although the pipeline comparison is still reportable.",
+  "cost_estimate": {
+    "episodes": 4096,
+    "llm_calls": 24,
+    "wall_time_minutes": 360
+  },
+  "open_question_refs": [
+    0
+  ],
+  "briefing_sha256": "a3a73dc9794ceded6226f5f2d8c6703369f4c574b1743a28c17c93ce59fffcdf",
+  "proposal_call_id": "call_00399",
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-13T22:22:06",
+    "advisor_call_id": "call_00401",
+    "round": 2,
+    "note": "This implements V5's pipeline benchmark through the existing scripts and config copies at an estimated 4096 simulator episodes and at most 24 controller-model calls, without substituting for the identical-parent TRACE-versus-NUMERIC comparison. I accept the implementer's corrected manifest paths, co"
+  },
+  "run": {},
+  "result": {},
+  "prediction_outcome": {},
+  "verdicts": [],
+  "decision_id": "",
+  "history": [
+    {
+      "at": "2026-12-13T22:22:06",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 2: both say approve"
+    }
+  ],
+  "created_at": "2026-12-13T22:18:53",
+  "direction": "Follow docs/NEXT_RESEARCH_DIRECTION_V5.md (user, 2026-12-13). Answer V4's main question: do successful Eureka expert traces improve LLM-generated symbolic repairs over numerical diagnostics alone? (1) Run the current Eureka LLM pipeline (scripts/run_full_evolution.py, config/eureka_pen_spin.yaml copies) with trace repair enabled and disabled: one paired block first, target three, about 24 controller-model requests including corrections, fresh manifests, separate logs, every run reported and all finalists scored on the same fresh confirmation cases. Disabled repair is continued exploration, a pipeline benchmark, not the main answer. (2) Obtain a no-trace parent: an independently qualified one if available, else R-157 (three no-trace lineages, four requests each, 12 total), selected on separate rollout cases, eligibility frozen before evaluation (3 goals with retention through step 300, 20% eligible-case threshold), with uncertainty; no indefinite bootstrap. (3) TRACE versus NUMERIC from the identical frozen parent and failure diagnostics, matched in model, edit freedom, slots, token limits, parameter-search budget and selection; four paired blocks, six requests per arm per block (48 total, corrections included); screen on shared cases, one frozen finalist per arm per block, all finalists on four fresh 64-case manifests; block-level TRACE-minus-NUMERIC sustained-success differences with paired uncertainty, +5 points meaningful; competence, rotation, drops and costs reported separately. If no parent qualifies, run it as a weak-parent bootstrap pilot rather than deferring; zero in both arms means this allocation failed to escape the floor, never equivalence. (4) A self-contained presentation HTML/ZIP (docs/reports/v5_presentation/) with graphs, tables, videos, a direct answer and limitations. LLM and simulator spending is authorized within the reviewed study budgets; do not stop at another diagnostic gate; report failures honestly.",
+  "triage": {
+    "rounds": [
+      {
+        "round": 1,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This implements V5's requested pipeline benchmark using existing entry points and unspent seeds, at an estimated 4096 simulator episodes and at most 24 controller-model calls including corrections. The prediction is paired_success_difference increasing by at least 0.05 against repair-disabled continued exploration; an upper paired interval bound below 0.05 would falsify that magnitude. Its weakest points are uncertainty from only three blocks and potentially absent repair execution, but the protocol explicitly reports these limitations without treating this benchmark as the identical-parent TRACE-versus-NUMERIC answer or imposing another competence gate.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00400",
+          "briefing_sha256": "17447e03cdcc0bdfedceaf14714063d78e9b9e79a0312f200df3659380c2234c",
+          "at": "2026-12-13T22:19:48"
+        },
+        "implementer": {
+          "position": "revise",
+          "reasoning": "Agree with the design and budget; three paperwork corrections before start. (1) The manifest paths must be the ones the code writes: run_full_evolution freezes eureka_pen_spin_{development,probe,demonstration}_s<seed>.yaml under config/eureka_pen_spin/manifests (already frozen for 6200-6222). (2) Configs are committed copies rather than generated by a preparation study, and each arm's run seed (62p3 on, 62p4 off) is listed so it is reserved. (3) Wall time: the advisor's single serial loop is about six hours; the two arms of a pair run concurrently as separate processes. Each evaluation is its own fresh IsaacGym process on a whole manifest, so concurrency cannot change an outcome; pair 1 still runs before pairs 2 and 3. The confirmation also reserves video seed 6232 for after the verdict. No change to the prediction, the settings, the finalist rule or the analysis.",
+          "changes_applied": [],
+          "at": "2026-12-13T22:20:33"
+        },
+        "outcome": "disagreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "This implements V5's pipeline benchmark through the existing scripts and config copies at an estimated 4096 simulator episodes and at most 24 controller-model calls, without substituting for the identical-parent TRACE-versus-NUMERIC comparison. I accept the implementer's corrected manifest paths, committed configs, explicit run/video seeds and concurrent-arm execution because each evaluation preserves the whole shared manifest in its own fresh process. The prediction is paired_success_difference increasing by at least 0.05 against repair-disabled continued exploration; an upper paired interval bound below 0.05 falsifies that magnitude. The weakest points remain uncertainty from only three blocks and potentially no executed trace repair: an interval including zero provides no improvement evidence, and absent repair leaves the trace mechanism untested.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00401",
+          "briefing_sha256": "d8c35c3b43a131b265e6fce33cfb15cec0ffe240e5c703d1b912a1d9b13e34fe",
+          "at": "2026-12-13T22:21:12"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "The revised protocol is what I proposed: manifest paths as the code writes them, committed configs, run and video seeds reserved, the two arms of a pair concurrent. Pair 1 runs first.",
+          "changes_applied": [],
+          "at": "2026-12-13T22:22:06"
+        },
+        "outcome": "agreed"
+      }
+    ],
+    "outcome": "approve",
+    "agreed_round": 2
+  },
+  "escalation": {},
+  "revisions": [
+    {
+      "at": "2026-12-13T22:20:38",
+      "round": 1,
+      "patch": {
+        "protocol": {
+          "command": "gpu run 'source ~/.profile; P=1; D=logs/eureka_pen_spin/v5_pipeline_benchmark/pair$P; mkdir -p $D; for arm in on off; do (python -u scripts/run_full_evolution.py --config config/eureka_pen_spin_v5_pair${P}_repair_${arm}.yaml > $D/repair_${arm}.driver.log 2>&1; echo $? > $D/repair_${arm}.exit_status) & done; wait'  (then the same with P=2 and P=3), then  gpu run 'python -u scripts/run_eureka_pen_spin.py --study v5_pipeline_benchmark_confirmation'",
+          "manifests": [
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_development_s6200.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_probe_s6201.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_demonstration_s6202.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_development_s6210.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_probe_s6211.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_demonstration_s6212.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_development_s6220.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_probe_s6221.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_demonstration_s6222.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_confirmation_s6230.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_confirmation_s6231.yaml"
+          ],
+          "seeds": [
+            6200,
+            6201,
+            6202,
+            6203,
+            6204,
+            6210,
+            6211,
+            6212,
+            6213,
+            6214,
+            6220,
+            6221,
+            6222,
+            6223,
+            6224,
+            6230,
+            6231,
+            6232
+          ],
+          "code_changes": [
+            "Reuse scripts/run_full_evolution.py unchanged. The six configs config/eureka_pen_spin_v5_pair{1,2,3}_repair_{on,off}.yaml are committed copies of config/eureka_pen_spin.yaml (the study blocks dropped) that differ only in the pool seeds (pair p: development 62p0 with 40 cases, probe 62p1 with 4, demonstration 62p2 with 10, frozen by --freeze-manifests under config/eureka_pen_spin/manifests/ with the code's own names), the run (search) seed (repair on 62p3, off 62p4; not pool seeds), plateau_repair.repair (enabled|disabled) and log_dir. Every plateau setting is the current one: two structure slots, single-phase exploration, 24 rollout-search draws on the 4-case probe, screen 10 / promotion 30, bc_steps 0, gpt-6.1-sol high, temperature 1, max_llm_calls_per_generation 4 (one generation call plus one correction per slot).",
+            "Both arms of a pair share that pair's manifests; the disabled arm never collects demonstrations. The two arms of a pair run concurrently as separate processes with separate logs: every evaluation is its own fresh IsaacGym process scored on a whole manifest, so an outcome depends only on the manifest batch, not on other processes. Pair 1 runs first; pairs 2 and 3 follow (concurrently) whatever pair 1's outcome. No replacement runs or extra requests; every failure, invalid output, request, trigger and repair execution is recorded.",
+            "lares/envs/eureka_pen_spin/v5_pipeline.py plus one STUDIES entry and a v5_pipeline_benchmark_confirmation block in config/eureka_pen_spin.yaml: before any confirmation episode, freeze and hash each run's finalist (the final incumbent if one was promoted, else the best-screened valid candidate across both slots by screen sustained success, then screen goal progress, then the lower slot and attempt). A run with no valid candidate is reported as missing.",
+            "Confirmation scores the six finalists, the reset-grasp hold and the pinned expert on the same two fresh 64-case manifests (pool seeds 6230, 6231; 1024 episodes), one fresh process per policy-manifest pair. Seed 6232 (16 cases) is reserved for matched videos rendered after the verdict and is not in the estimate.",
+            "Report per run: sustained success, competence gate (at least 3 goals and retention through step 300), goals, signed rotation about the spin axis, drops, requests, tokens, simulator episodes and wall time. Per pair: repair-on minus repair-off sustained-success and gate differences with case-paired t intervals over 128 cases; across pairs: the mean of the three pair differences with a t interval over three blocks. Confirmation never selects or edits finalists and does not answer TRACE versus NUMERIC."
+          ]
+        }
+      },
+      "note": "manifest paths as written by the code, committed configs, run seeds listed, arms of a pair concurrent, video seed reserved"
+    }
+  ]
+}
