@@ -43,7 +43,7 @@
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "running",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "If the upper paired interval bound for selected-parent minus hold eligibility is below +0.10, the declared search budget fails the prediction; an interval including zero is not evidence of improvement.",
   "cost_estimate": {
@@ -67,12 +67,330 @@
     "started_at": "2026-12-13T23:54:45",
     "git_sha": "290707c0b2aceda6acc652c664a34e2a845a089f",
     "dirty_worktree": false,
-    "log_dir": "logs/eureka_pen_spin/v5_parent_search"
+    "log_dir": "logs/eureka_pen_spin/v5_parent_search",
+    "finished_at": "2026-12-14T00:32:38"
   },
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "result": {
+    "metrics": {
+      "gate_statistics": 0.0,
+      "gate_statistics_ci95": [
+        0.0,
+        0.0
+      ],
+      "parent": "L0_r2",
+      "parent_eligible": false,
+      "development": {
+        "L0": {
+          "cases": 128,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "goals_mean": 0.0078125,
+          "goals_max": 1,
+          "cases_with_a_goal": 1,
+          "drops": 25,
+          "net_rotation_rad_mean": 1.6207525887837013,
+          "retention_through_step_300": 0.8125
+        },
+        "L1": {
+          "cases": 128,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "goals_mean": 0.0,
+          "goals_max": 0,
+          "cases_with_a_goal": 0,
+          "drops": 26,
+          "net_rotation_rad_mean": 0.2627792439733942,
+          "retention_through_step_300": 0.8046875
+        },
+        "L2": {
+          "cases": 128,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "goals_mean": 0.0,
+          "goals_max": 0,
+          "cases_with_a_goal": 0,
+          "drops": 23,
+          "net_rotation_rad_mean": 0.3520345810179909,
+          "retention_through_step_300": 0.8359375
+        },
+        "hold": {
+          "cases": 128,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "goals_mean": 0.0,
+          "goals_max": 0,
+          "cases_with_a_goal": 0,
+          "drops": 19,
+          "net_rotation_rad_mean": 0.11410761848092077,
+          "retention_through_step_300": 0.8515625
+        }
+      },
+      "development_rotation_versus_hold": {
+        "L0": {
+          "cases": 128,
+          "mean": 1.5066449703027804,
+          "ci95": [
+            1.2603804775950682,
+            1.7529094630104927
+          ],
+          "p_value": 6.607054703348621e-23
+        },
+        "L1": {
+          "cases": 128,
+          "mean": 0.14867162549247345,
+          "ci95": [
+            -0.05695987353487339,
+            0.35430312451982027
+          ],
+          "p_value": 0.15497584250988136
+        },
+        "L2": {
+          "cases": 128,
+          "mean": 0.2379269625370701,
+          "ci95": [
+            0.03173330773220276,
+            0.4441206173419374
+          ],
+          "p_value": 0.024070444665133365
+        }
+      },
+      "screen_attempts": {
+        "L0_r0": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 2,
+          "rotation": -0.24423496052622795
+        },
+        "L0_r1": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 4,
+          "rotation": 0.10522699529925983
+        },
+        "L0_r2": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 4,
+          "rotation": 1.7191479305426278
+        },
+        "L0_r3": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 3,
+          "rotation": -0.19412333952883887
+        },
+        "L1_r0": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 3,
+          "rotation": -0.30374295040965077
+        },
+        "L1_r1": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 4,
+          "rotation": 0.40779374241828914
+        },
+        "L1_r2": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 2,
+          "rotation": -0.07391368957857292
+        },
+        "L1_r3": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 5,
+          "rotation": -0.14046767503023144
+        },
+        "L2_r0": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 3,
+          "rotation": -0.4000547004242738
+        },
+        "L2_r1": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 3,
+          "rotation": -0.31401079421242073
+        },
+        "L2_r2": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 3,
+          "rotation": -0.05103740220268568
+        },
+        "L2_r3": {
+          "valid": true,
+          "goals_max": 0,
+          "drops": 11,
+          "rotation": -0.4572875479857127
+        }
+      },
+      "probe": {
+        "L0": {
+          "L0_r2": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 1.6515567461649576,
+            "action_saturation_mean": 0.024961566965643053
+          },
+          "L0_r1": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 0.4338843009124199,
+            "action_saturation_mean": 0.019251672240802677
+          }
+        },
+        "L1": {
+          "L1_r1": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.06446440219879152,
+            "action_saturation_mean": 0.2841854731545628
+          },
+          "L1_r2": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.028044507404168445,
+            "action_saturation_mean": 0.005645714659840409
+          }
+        },
+        "L2": {
+          "L2_r2": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.01485713521639498,
+            "action_saturation_mean": 0.12836716137123744
+          },
+          "L2_r1": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 6,
+            "retention_through_step_300": 0.8125,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.0582238016029199,
+            "action_saturation_mean": 0.25675508759174104
+          }
+        }
+      },
+      "llm_calls": 12,
+      "llm_tokens": 302640,
+      "invalid_outputs": 0,
+      "episodes": 1152
+    },
+    "controls": {
+      "hold_development": {
+        "cases": 128,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 19,
+        "retention_through_step_300": 0.8515625,
+        "goals_mean": 0.0,
+        "goals_max": 0,
+        "cases_with_a_goal": 0,
+        "net_rotation_rad_mean": 0.11410761848092077,
+        "action_saturation_mean": 0.0140625
+      },
+      "hold_probe": {
+        "cases": 32,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 3,
+        "retention_through_step_300": 0.90625,
+        "goals_mean": 0.0,
+        "goals_max": 0,
+        "cases_with_a_goal": 0,
+        "net_rotation_rad_mean": -0.005501485243439637,
+        "action_saturation_mean": 0.014062500000000002
+      },
+      "hold_screen": {
+        "cases": 32,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 3,
+        "retention_through_step_300": 0.90625,
+        "goals_mean": 0.0,
+        "goals_max": 0,
+        "cases_with_a_goal": 0,
+        "net_rotation_rad_mean": -0.0776126267388463,
+        "action_saturation_mean": 0.015625
+      }
+    },
+    "artifacts": [
+      "logs/eureka_pen_spin/v5_parent_search/summary.json",
+      "logs/eureka_pen_spin/v5_parent_search/parent.json",
+      "logs/eureka_pen_spin/v5_parent_search/L0/attempts.json",
+      "logs/eureka_pen_spin/v5_parent_search/L1/attempts.json",
+      "logs/eureka_pen_spin/v5_parent_search/L2/attempts.json"
+    ],
+    "notes": "Three no-trace lineages, 12 gpt-6.1-sol requests, all 12 replies valid (no correction used). No controller reached a goal on the 32-case screen; the probe and development finalists likewise (one goal in one of 128 development cases for the parent). Nominated parent L0_r2 (selected on the probe by signed rotation, since gate and success tied at zero). Development (4 x 32): gate 0/128 for all three finalists and the hold, so gate_statistics is 0.000 [0.000, 0.000]; the parent is not eligible and R-154 runs as the weak-parent bootstrap pilot. The parent does rotate the pen forward: +1.51 rad [1.26, 1.75] over the hold per episode (expert about +18 to +20), with 25 drops against the hold's 19. Lineage feedback produced forward rotation in one lineage only (L0: -0.24, +0.11, +1.72, -0.19 rad on the screen across requests). Video manifest 6096 frozen, rendered after the verdict."
+  },
+  "prediction_outcome": {
+    "metric": "gate_statistics",
+    "before": null,
+    "after": 0.0,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "refuted",
+      "confidence": 0.9,
+      "reasoning": "Predicted at least +0.10 in competence-gate rate over the hold. All three lineage finalists and the hold pass the gate on 0 of 128 development cases, so the paired difference is 0.000 with a degenerate interval: the upper bound is below +0.10. Twelve valid controllers and four rounds of numeric feedback per lineage did not produce one that reaches three goals. The search is not empty of signal: the nominated parent turns the pen forward by +1.51 rad [1.26, 1.75] per episode more than the hold, about the level of R-153's affine imitation controller, and one lineage moved from backward to forward rotation under feedback. That is rotation, not competence.",
+      "cited_artifacts": [],
+      "next_experiment": "The parent is not eligible, so R-154 runs as the registered weak-parent bootstrap pilot from L0_r2 (already running).",
+      "recorded_at": "2026-12-14T00:32:41",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "refuted",
+      "confidence": 0.99,
+      "reasoning": "The nominated parent and the measured reset-grasp hold each passed the competence gate in 0/128 development cases, yielding gate_statistics = 0.000 with a paired 95% interval of [0.000, 0.000] [logs/eureka_pen_spin/v5_parent_search/summary.json]. The upper bound is below the predicted +0.10 increase, satisfying the declared falsification condition; tied gate performance is not improvement [logs/eureka_pen_spin/v5_parent_search/summary.json]. None of the three finalists produced an eligible parent under this bounded search [logs/eureka_pen_spin/v5_parent_search/summary.json]. The nominated parent's positive rotation difference of 1.507 radians [1.260, 1.753] versus hold is a secondary effect, not evidence of the required goal-reaching competence [logs/eureka_pen_spin/v5_parent_search/summary.json]. This result refutes the declared parent-acquisition prediction, but does not isolate the causal benefit of episodic feedback because the control was hold rather than a feedback ablation [logs/eureka_pen_spin/v5_parent_search/summary.json].",
+      "cited_artifacts": [
+        "logs/eureka_pen_spin/v5_parent_search/summary.json"
+      ],
+      "next_experiment": "Continue the already-approved TRACE-versus-NUMERIC weak-parent bootstrap pilot using scripts/run_v5_llm_studies.py and config/eureka_pen_spin.yaml within its declared budget of 4,618 simulator episodes and 48 LLM calls.",
+      "recorded_at": "2026-12-14T00:33:08",
+      "call_id": "call_00404"
+    }
+  ],
+  "decision_id": "D-111",
   "history": [
     {
       "at": "2026-12-02T03:32:39",
@@ -97,6 +415,18 @@
       "from": "approved",
       "to": "running",
       "note": "git 290707c0b2"
+    },
+    {
+      "at": "2026-12-14T00:32:38",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-14T00:33:15",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-111: refuted"
     }
   ],
   "created_at": "2026-12-02T03:31:17",

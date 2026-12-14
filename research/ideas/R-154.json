@@ -49,7 +49,7 @@
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "approved",
+  "status": "running",
   "source": "advisor",
   "falsified_by": "An upper paired interval bound below +0.05 refutes the predicted magnitude; an interval including zero is inconclusive about a directional advantage. Tied success is not improvement.",
   "cost_estimate": {
@@ -69,7 +69,12 @@
     "round": 2,
     "note": "I accept the revised argument for proceeding: V5 explicitly replaces the earlier competent-parent and packet-audit prerequisites with a bounded weak-parent pilot if necessary, while preserving the identical-parent causal comparison. Reuse scripts/run_v5_llm_studies.py with config/eureka_pen_spin.yam"
   },
-  "run": {},
+  "run": {
+    "started_at": "2026-12-14T00:31:36",
+    "git_sha": "118ffdacd95ccd7472b79b70da334eafef151396",
+    "dirty_worktree": true,
+    "log_dir": "logs/eureka_pen_spin/v5_trace_vs_numeric"
+  },
   "result": {},
   "prediction_outcome": {},
   "verdicts": [],
@@ -92,6 +97,12 @@
       "from": "proposed",
       "to": "approved",
       "note": "triage round 2: both say approve"
+    },
+    {
+      "at": "2026-12-14T00:31:36",
+      "from": "approved",
+      "to": "running",
+      "note": "git 118ffdacd9 (dirty)"
     }
   ],
   "created_at": "2026-12-02T03:12:18",
