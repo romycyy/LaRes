@@ -1,0 +1,2204 @@
+{
+  "study": "v5_trace_vs_numeric",
+  "finalist_rule": "sustained successes, then competence-gate rate, then mean signed rotation, then mean goals on the block's screen (ties to the earlier request); the parent if the arm produced no valid controller",
+  "parent": {
+    "attempt_id": "L0_r2",
+    "source_path": "logs/eureka_pen_spin/v5_parent_search/L0/L0_r2.py",
+    "source_sha256": "9aaf1a5d914b729912bedea951cec0761b2f19adec42c9bcfe40db0e2812764a",
+    "state_path": "logs/eureka_pen_spin/v5_parent_search/L0/L0_r2.state.pt",
+    "state_sha256": "d9d588fea89e0c74494359a5ba94d83cf1867eade4c8a4eafed80fa5743314dd"
+  },
+  "packet": {
+    "successes": 8,
+    "episodes": 10,
+    "traces_case_ids": [
+      "v5_repair_demonstration-0000",
+      "v5_repair_demonstration-0002"
+    ],
+    "kept_steps": [
+      [
+        0,
+        40,
+        80,
+        119,
+        159,
+        199,
+        239,
+        279,
+        318,
+        358,
+        398,
+        438,
+        478,
+        517,
+        557,
+        597
+      ],
+      [
+        0,
+        40,
+        80,
+        119,
+        159,
+        199,
+        239,
+        279,
+        318,
+        358,
+        398,
+        438,
+        478,
+        517,
+        557,
+        597
+      ]
+    ],
+    "packet_chars": 16681,
+    "packet_sha256": "6de8f3eb8b4a9987ae088a01e8121d3d594cc0048a738635577e24c470c7be63"
+  },
+  "manifests": {
+    "screen_b0": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6050.yaml",
+      "id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+      "cases": 32
+    },
+    "screen_b1": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6051.yaml",
+      "id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+      "cases": 32
+    },
+    "screen_b2": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6052.yaml",
+      "id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+      "cases": 32
+    },
+    "screen_b3": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6053.yaml",
+      "id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+      "cases": 32
+    },
+    "confirmation_s6054": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6054.yaml",
+      "id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+      "cases": 64
+    },
+    "confirmation_s6055": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6055.yaml",
+      "id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+      "cases": 64
+    },
+    "confirmation_s6056": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6056.yaml",
+      "id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+      "cases": 64
+    },
+    "confirmation_s6057": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6057.yaml",
+      "id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+      "cases": 64
+    },
+    "demonstration": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_demonstration_s6058.yaml",
+      "id": "eureka-pen-spin:v5_repair_demonstration:s6058:n10",
+      "cases": 10
+    }
+  },
+  "parent_screen": {
+    "b0": {
+      "cases": 32,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 2,
+      "retention_through_step_300": 0.9375,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": 1.7539356132348378,
+      "action_saturation_mean": 0.023094500608087567
+    },
+    "b1": {
+      "cases": 32,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 2,
+      "retention_through_step_300": 0.9375,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": 2.0924105917414026,
+      "action_saturation_mean": 0.02499172589186176
+    },
+    "b2": {
+      "cases": 32,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 4,
+      "retention_through_step_300": 0.875,
+      "goals_mean": 0.03125,
+      "goals_max": 1,
+      "cases_with_a_goal": 1,
+      "net_rotation_rad_mean": 1.3972177783648174,
+      "action_saturation_mean": 0.02482771952031463
+    },
+    "b3": {
+      "cases": 32,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 5,
+      "retention_through_step_300": 0.84375,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": 1.657148424287637,
+      "action_saturation_mean": 0.02288308628231083
+    }
+  },
+  "hold_screen": {
+    "b0": {
+      "cases": 32,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 2,
+      "retention_through_step_300": 0.9375,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": 0.06529778912663461,
+      "action_saturation_mean": 0.0140625
+    },
+    "b1": {
+      "cases": 32,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 2,
+      "retention_through_step_300": 0.9375,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": -0.00797813932100932,
+      "action_saturation_mean": 0.0140625
+    },
+    "b2": {
+      "cases": 32,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 3,
+      "retention_through_step_300": 0.90625,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": -0.4323823988437652,
+      "action_saturation_mean": 0.0015625
+    },
+    "b3": {
+      "cases": 32,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 3,
+      "retention_through_step_300": 0.90625,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": 0.06173294832309085,
+      "action_saturation_mean": 0.015625
+    }
+  },
+  "arms": {
+    "b0_numeric": {
+      "attempts": [
+        {
+          "attempt_id": "b0_numeric_r0",
+          "call_id": "call_00001",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 31685,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r0.py",
+          "source_sha256": "b9a2a93482fb54085663c575c8eeedb66068d3606dd7d80954d5dde3bb9fa8b3",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r0.state.pt",
+          "state_sha256": "f34f6a0464c83f2ac285cace3ffdbb689708088ed55127295d83c1ee7632baeb",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.0625,
+            "goals_max": 1,
+            "cases_with_a_goal": 2,
+            "net_rotation_rad_mean": 0.1600176516920328,
+            "action_saturation_mean": 0.28180679291764377
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 3/32; drop step median 29, earliest 19\n- goals reached per episode: mean 0.1, max 1; episodes with at least one goal: 2/32; first goal step median 157\n- signed rotation of the pen about the goal's spin axis: mean +0.16 rad per episode, range [-2.08, +5.77] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.28\n- outcome labels: dropped 3, no_spin 29\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.21, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.85, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.67, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.50, no_spin\n  v5_repair_screen-0004: 29, 0, 0, -1.20, dropped\n  v5_repair_screen-0005: 598, 0, 0, -2.08, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.25, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.83, no_spin\n  v5_repair_screen-0008: 598, 0, 0, -0.70, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -1.23, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +0.53, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.68, no_spin\n  v5_repair_screen-0012: 234, 0, 0, +5.77, dropped\n  v5_repair_screen-0013: 598, 0, 0, +0.28, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.48, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +1.55, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -1.51, no_spin\n  v5_repair_screen-0017: 598, 0, 0, -0.05, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +0.32, no_spin\n  v5_repair_screen-0020: 598, 1, 0, -0.30, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.72, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.23, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.40, no_spin\n  v5_repair_screen-0024: 19, 0, 0, +1.05, dropped\n  v5_repair_screen-0025: 598, 0, 0, +0.08, no_spin\n  v5_repair_screen-0026: 598, 0, 0, +1.27, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.60, no_spin\n  v5_repair_screen-0028: 598, 1, 0, +0.35, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.72, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.32, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.74, no_spin"
+        },
+        {
+          "attempt_id": "b0_numeric_r1",
+          "call_id": "call_00002",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 35391,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r1.py",
+          "source_sha256": "b9b820899b1b7e4d2aacf4628fae0c00b8965cf11be424a48b00afcb122ed357",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r1.state.pt",
+          "state_sha256": "24f3f690e9368a9da0ebd2f679890e40a528f52a8745a3d0e612edb856575c62",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 0.34846920346220334,
+            "action_saturation_mean": 0.12410929545408672
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 4/32; drop step median 146, earliest 18\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +0.35 rad per episode, range [-2.63, +1.93] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.12\n- outcome labels: dropped 4, no_spin 28\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.54, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +1.45, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.23, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +1.08, no_spin\n  v5_repair_screen-0004: 21, 0, 0, -0.89, dropped\n  v5_repair_screen-0005: 598, 0, 0, +1.34, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +1.11, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.74, no_spin\n  v5_repair_screen-0008: 272, 0, 0, +0.94, dropped\n  v5_repair_screen-0009: 598, 0, 0, -0.05, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +1.52, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.01, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -2.63, no_spin\n  v5_repair_screen-0013: 496, 0, 0, -1.10, dropped\n  v5_repair_screen-0014: 598, 0, 0, +1.93, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +1.62, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.44, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +1.09, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.77, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.44, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.38, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.22, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.08, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.43, no_spin\n  v5_repair_screen-0024: 18, 0, 0, +0.90, dropped\n  v5_repair_screen-0025: 598, 0, 0, +0.92, no_spin\n  v5_repair_screen-0026: 598, 0, 0, +0.83, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.61, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +1.06, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -1.35, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.16, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.21, no_spin"
+        },
+        {
+          "attempt_id": "b0_numeric_r2",
+          "call_id": "call_00003",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 40796,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r2.py",
+          "source_sha256": "731e118deb29ef157cb2a4420f4c7993a621ed5f6599817f66c0b8f24872a8b8",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r2.state.pt",
+          "state_sha256": "e331ffcfd846831532c5203a8f098c0398a96fccbd4c137ccdcaf0db636a7fd5",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 16,
+            "retention_through_step_300": 0.6875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 1.34017086631308,
+            "action_saturation_mean": 0.06219433249261287
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 16/32; drop step median 207, earliest 18\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +1.34 rad per episode, range [-2.42, +6.32] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.06\n- outcome labels: dropped 16, no_spin 16\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 103, 0, 0, +4.14, dropped\n  v5_repair_screen-0001: 598, 0, 0, -0.37, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.82, no_spin\n  v5_repair_screen-0003: 34, 0, 0, +1.65, dropped\n  v5_repair_screen-0004: 19, 0, 0, -0.01, dropped\n  v5_repair_screen-0005: 598, 0, 0, +1.11, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.69, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +5.54, no_spin\n  v5_repair_screen-0008: 598, 0, 0, -1.97, no_spin\n  v5_repair_screen-0009: 598, 0, 0, +0.71, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -2.42, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.84, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -2.17, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.45, no_spin\n  v5_repair_screen-0014: 300, 0, 0, +1.43, dropped\n  v5_repair_screen-0015: 598, 0, 0, -1.39, no_spin\n  v5_repair_screen-0016: 384, 0, 0, +6.32, dropped\n  v5_repair_screen-0017: 598, 0, 0, -1.36, no_spin\n  v5_repair_screen-0018: 197, 0, 0, +1.74, dropped\n  v5_repair_screen-0019: 50, 0, 0, +0.80, dropped\n  v5_repair_screen-0020: 307, 0, 0, +5.56, dropped\n  v5_repair_screen-0021: 240, 0, 0, +3.68, dropped\n  v5_repair_screen-0022: 56, 0, 0, +3.03, dropped\n  v5_repair_screen-0023: 86, 0, 0, +6.16, dropped\n  v5_repair_screen-0024: 18, 0, 0, +0.73, dropped\n  v5_repair_screen-0025: 410, 0, 0, +3.14, dropped\n  v5_repair_screen-0026: 597, 0, 0, +4.93, dropped\n  v5_repair_screen-0027: 218, 0, 0, +1.03, dropped\n  v5_repair_screen-0028: 598, 0, 0, -0.98, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.39, no_spin\n  v5_repair_screen-0030: 396, 0, 0, +3.18, dropped\n  v5_repair_screen-0031: 598, 0, 0, -0.60, no_spin"
+        },
+        {
+          "attempt_id": "b0_numeric_r3",
+          "call_id": "call_00004",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 41056,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r3.py",
+          "source_sha256": "e13d7d556352713604d15f3672751d98726e4f1b84b32857fbfa3630e8d550cf",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r3.state.pt",
+          "state_sha256": "9eb14fdc9df2b034ba67aabb92455d4aa5324f587f39feee734ffdfe6d94dfdc",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.283935001368324,
+            "action_saturation_mean": 0.32131490934694595
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 3/32; drop step median 19, earliest 16\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean -0.28 rad per episode, range [-6.51, +1.31] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.32\n- outcome labels: dropped 3, no_spin 29\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.84, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.46, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0004: 19, 0, 0, -2.13, dropped\n  v5_repair_screen-0005: 598, 0, 0, +0.29, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.62, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.18, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.56, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -0.24, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.13, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.64, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +1.31, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.77, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.28, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -3.28, no_spin\n  v5_repair_screen-0017: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0018: 598, 0, 0, -0.00, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.97, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.59, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -1.49, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.00, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +1.14, no_spin\n  v5_repair_screen-0024: 16, 0, 0, +0.08, dropped\n  v5_repair_screen-0025: 260, 0, 0, -6.51, dropped\n  v5_repair_screen-0026: 598, 0, 0, -0.18, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.36, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.49, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.58, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.44, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.77, no_spin"
+        },
+        {
+          "attempt_id": "b0_numeric_r4",
+          "call_id": "call_00005",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 38427,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r4.py",
+          "source_sha256": "41e481f460b3fd5c255a84d706947b64a5fb0b6c9fe8d5a125c949e5b0bee1d9",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r4.state.pt",
+          "state_sha256": "aad62baa16212d9362dbcfb9b26b13feee8b091facc4bb7fb071a74cac84cd03",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 2,
+            "retention_through_step_300": 0.9375,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 0.01529683843255042,
+            "action_saturation_mean": 0.11358877620341615
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 2/32; drop step median 22, earliest 16\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +0.02 rad per episode, range [-2.72, +1.77] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.11\n- outcome labels: dropped 2, no_spin 30\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +1.12, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.67, no_spin\n  v5_repair_screen-0004: 28, 0, 0, -2.72, dropped\n  v5_repair_screen-0005: 598, 0, 0, -0.65, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.04, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.91, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.73, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -0.94, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +1.11, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.55, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.74, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.53, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.41, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.87, no_spin\n  v5_repair_screen-0017: 598, 0, 0, -0.34, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.28, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.70, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.08, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.18, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +1.77, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +0.78, no_spin\n  v5_repair_screen-0024: 16, 0, 0, +0.27, dropped\n  v5_repair_screen-0025: 598, 0, 0, -0.56, no_spin\n  v5_repair_screen-0026: 598, 0, 0, -0.36, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.09, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.38, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.17, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.03, no_spin"
+        },
+        {
+          "attempt_id": "b0_numeric_r5",
+          "call_id": "call_00006",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 42469,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r5.py",
+          "source_sha256": "dab5fbf495e9ad15fe3f95c2a4d47f080aba1a1268a23c468488164337fd3e0e",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r5.state.pt",
+          "state_sha256": "9c6b26eeba17e4d4faafef875a0e70a4b5b583dbf636866250184da5644be241",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.9375,
+            "goals_mean": 0.0625,
+            "goals_max": 1,
+            "cases_with_a_goal": 2,
+            "net_rotation_rad_mean": -0.03938334931929906,
+            "action_saturation_mean": 0.08234522029646846
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 3/32; drop step median 20, earliest 20\n- goals reached per episode: mean 0.1, max 1; episodes with at least one goal: 2/32; first goal step median 170\n- signed rotation of the pen about the goal's spin axis: mean -0.04 rad per episode, range [-3.06, +1.48] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.08\n- outcome labels: dropped 3, no_spin 29\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.30, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.33, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -1.20, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.70, no_spin\n  v5_repair_screen-0004: 20, 0, 0, -3.06, dropped\n  v5_repair_screen-0005: 598, 0, 0, -0.27, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.04, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.88, no_spin\n  v5_repair_screen-0008: 598, 0, 0, -0.14, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -0.57, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +0.52, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.71, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.17, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.36, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.94, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.40, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.89, no_spin\n  v5_repair_screen-0017: 598, 1, 0, -0.17, no_spin\n  v5_repair_screen-0018: 472, 0, 0, +1.26, dropped\n  v5_repair_screen-0019: 598, 0, 0, -2.23, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.54, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.67, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.07, no_spin\n  v5_repair_screen-0024: 20, 0, 0, +1.28, dropped\n  v5_repair_screen-0025: 598, 1, 0, -2.05, no_spin\n  v5_repair_screen-0026: 598, 0, 0, -0.64, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +1.48, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.45, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.00, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.17, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +1.12, no_spin"
+        }
+      ],
+      "finalist": "b0_numeric_r2",
+      "llm": {
+        "calls": 6,
+        "tokens": 229824,
+        "prompt_tokens": 113632,
+        "completion_tokens": 116192,
+        "wall_time_s": 3025.5493631362915
+      },
+      "valid": 6,
+      "beat_parent_on_screen": 0
+    },
+    "b0_trace": {
+      "attempts": [
+        {
+          "attempt_id": "b0_trace_r0",
+          "call_id": "call_00001",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 45850,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r0.py",
+          "source_sha256": "9faa12567c7b82b08f3297c71182d828270949a48f15010f4d374a479c7d9c13",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r0.state.pt",
+          "state_sha256": "bbcfcc99f041a5b9dccddf8b22b1200d3465896b58f61ace810544b8a28271ef",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 21,
+            "retention_through_step_300": 0.5625,
+            "goals_mean": 0.1875,
+            "goals_max": 2,
+            "cases_with_a_goal": 4,
+            "net_rotation_rad_mean": 1.8425649603207908,
+            "action_saturation_mean": 0.03247646171011386
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 21/32; drop step median 61, earliest 14\n- goals reached per episode: mean 0.2, max 2; episodes with at least one goal: 4/32; first goal step median 105\n- signed rotation of the pen about the goal's spin axis: mean +1.84 rad per episode, range [-5.72, +9.93] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.03\n- outcome labels: dropped 21, no_spin 11\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 528, 0, 0, +1.35, dropped\n  v5_repair_screen-0001: 60, 0, 0, +8.56, dropped\n  v5_repair_screen-0002: 61, 0, 0, +7.16, dropped\n  v5_repair_screen-0003: 45, 0, 0, +6.20, dropped\n  v5_repair_screen-0004: 26, 0, 0, +4.30, dropped\n  v5_repair_screen-0005: 598, 0, 0, -2.97, no_spin\n  v5_repair_screen-0006: 58, 1, 1, +9.93, dropped\n  v5_repair_screen-0007: 42, 0, 0, +6.26, dropped\n  v5_repair_screen-0008: 39, 0, 0, +5.58, dropped\n  v5_repair_screen-0009: 518, 2, 0, -0.70, dropped\n  v5_repair_screen-0010: 379, 1, 0, +3.84, dropped\n  v5_repair_screen-0011: 598, 0, 0, -3.00, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -5.72, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -2.11, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -3.66, no_spin\n  v5_repair_screen-0015: 412, 0, 0, +1.18, dropped\n  v5_repair_screen-0016: 50, 0, 0, +5.23, dropped\n  v5_repair_screen-0017: 123, 0, 0, +8.66, dropped\n  v5_repair_screen-0018: 598, 0, 0, -2.94, no_spin\n  v5_repair_screen-0019: 238, 0, 0, -5.37, dropped\n  v5_repair_screen-0020: 416, 2, 0, +1.70, dropped\n  v5_repair_screen-0021: 58, 0, 0, +5.22, dropped\n  v5_repair_screen-0022: 598, 0, 0, -1.31, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -2.26, no_spin\n  v5_repair_screen-0024: 14, 0, 0, +1.16, dropped\n  v5_repair_screen-0025: 317, 0, 0, +9.48, dropped\n  v5_repair_screen-0026: 386, 0, 0, +2.07, dropped\n  v5_repair_screen-0027: 598, 0, 0, -2.23, no_spin\n  v5_repair_screen-0028: 598, 0, 0, -1.64, no_spin\n  v5_repair_screen-0029: 48, 0, 0, +5.78, dropped\n  v5_repair_screen-0030: 598, 0, 0, -3.04, no_spin\n  v5_repair_screen-0031: 250, 0, 0, +2.23, dropped"
+        },
+        {
+          "attempt_id": "b0_trace_r1",
+          "call_id": "call_00002",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 50729,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r1.py",
+          "source_sha256": "ee28a50e5e6b674f5592cbd05e9c6cdb954bf9b488981abbcf1ea81b96c60f0b",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r1.state.pt",
+          "state_sha256": "fd8c8a3dc8a7dc16de0113cc86dc6367cb7e154a8e8b6059a33b666378c39985",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.125,
+            "goals_max": 2,
+            "cases_with_a_goal": 3,
+            "net_rotation_rad_mean": 0.06468556355684994,
+            "action_saturation_mean": 0.03160152943090355
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 4/32; drop step median 41, earliest 17\n- goals reached per episode: mean 0.1, max 2; episodes with at least one goal: 3/32; first goal step median 426\n- signed rotation of the pen about the goal's spin axis: mean +0.06 rad per episode, range [-1.68, +3.55] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.03\n- outcome labels: dropped 4, no_spin 27, slow_spin 1\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.44, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.33, no_spin\n  v5_repair_screen-0002: 598, 2, 2, +0.74, slow_spin\n  v5_repair_screen-0003: 598, 0, 0, -0.47, no_spin\n  v5_repair_screen-0004: 21, 0, 0, -1.68, dropped\n  v5_repair_screen-0005: 598, 1, 0, +1.55, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.14, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +2.02, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.13, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -0.59, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +0.05, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.14, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.01, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.00, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.71, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.11, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.73, no_spin\n  v5_repair_screen-0017: 598, 0, 0, -0.56, no_spin\n  v5_repair_screen-0018: 62, 1, 1, +3.55, dropped\n  v5_repair_screen-0019: 598, 0, 0, -0.38, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.39, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.31, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.77, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -1.23, no_spin\n  v5_repair_screen-0024: 17, 0, 0, +0.47, dropped\n  v5_repair_screen-0025: 111, 0, 0, -0.65, dropped\n  v5_repair_screen-0026: 598, 0, 0, -0.19, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.17, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.38, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.57, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.45, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.04, no_spin"
+        },
+        {
+          "attempt_id": "b0_trace_r2",
+          "call_id": "call_00003",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 50158,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r2.py",
+          "source_sha256": "9e4a31eee0eaa078c750e7bbbdcd32bbeff014d426e1fd0204331a4a710e5c53",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r2.state.pt",
+          "state_sha256": "b631872b13bed9199452b10e61cb0c8cb5b1d84416755e9aff5e21200752cf52",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 15,
+            "retention_through_step_300": 0.53125,
+            "goals_mean": 0.0625,
+            "goals_max": 1,
+            "cases_with_a_goal": 2,
+            "net_rotation_rad_mean": -0.05956647632022698,
+            "action_saturation_mean": 0.21483695793836
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 15/32; drop step median 62, earliest 16\n- goals reached per episode: mean 0.1, max 1; episodes with at least one goal: 2/32; first goal step median 47\n- signed rotation of the pen about the goal's spin axis: mean -0.06 rad per episode, range [-4.84, +5.03] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.21\n- outcome labels: dropped 15, no_spin 17\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.43, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -1.03, no_spin\n  v5_repair_screen-0002: 32, 0, 0, +3.37, dropped\n  v5_repair_screen-0003: 47, 0, 0, +0.97, dropped\n  v5_repair_screen-0004: 22, 0, 0, -1.38, dropped\n  v5_repair_screen-0005: 54, 0, 0, -1.61, dropped\n  v5_repair_screen-0006: 598, 0, 0, +0.36, no_spin\n  v5_repair_screen-0007: 56, 0, 0, +1.02, dropped\n  v5_repair_screen-0008: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0009: 64, 0, 0, -0.45, dropped\n  v5_repair_screen-0010: 144, 0, 0, -4.84, dropped\n  v5_repair_screen-0011: 598, 0, 0, +0.80, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.05, no_spin\n  v5_repair_screen-0013: 598, 1, 0, -0.42, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -3.16, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.70, no_spin\n  v5_repair_screen-0016: 281, 0, 0, -3.43, dropped\n  v5_repair_screen-0017: 41, 0, 0, +0.23, dropped\n  v5_repair_screen-0018: 99, 0, 0, +2.02, dropped\n  v5_repair_screen-0019: 62, 0, 0, +0.10, dropped\n  v5_repair_screen-0020: 598, 0, 0, +1.18, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.93, no_spin\n  v5_repair_screen-0022: 78, 0, 0, +5.03, dropped\n  v5_repair_screen-0023: 598, 0, 0, -1.51, no_spin\n  v5_repair_screen-0024: 16, 0, 0, +0.39, dropped\n  v5_repair_screen-0025: 598, 0, 0, -0.06, no_spin\n  v5_repair_screen-0026: 598, 0, 0, +0.11, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.81, no_spin\n  v5_repair_screen-0028: 598, 1, 0, -0.17, no_spin\n  v5_repair_screen-0029: 213, 0, 0, +0.23, dropped\n  v5_repair_screen-0030: 598, 0, 0, +0.48, no_spin\n  v5_repair_screen-0031: 69, 0, 0, +1.24, dropped"
+        },
+        {
+          "attempt_id": "b0_trace_r3",
+          "call_id": "call_00004",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 49028,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r3.py",
+          "source_sha256": "abd3c99418872264552f2d8678355085a8d6eddb1ad6f1feee384e494d1274e7",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r3.state.pt",
+          "state_sha256": "397e52defd58b0c5aa93b3aae642981b008561a418879713b6469e1a0b1afc18",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.05519564102093381,
+            "action_saturation_mean": 0.12373223244147157
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 3/32; drop step median 23, earliest 19\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean -0.06 rad per episode, range [-1.17, +1.67] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.12\n- outcome labels: dropped 3, no_spin 29\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.60, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.08, no_spin\n  v5_repair_screen-0003: 598, 0, 0, -0.96, no_spin\n  v5_repair_screen-0004: 23, 0, 0, -1.14, dropped\n  v5_repair_screen-0005: 598, 0, 0, +1.67, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.80, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0008: 230, 0, 0, +1.02, dropped\n  v5_repair_screen-0009: 598, 0, 0, -1.13, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.04, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.17, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.22, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.21, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0015: 598, 0, 0, -0.03, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.87, no_spin\n  v5_repair_screen-0017: 598, 0, 0, -0.02, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +1.14, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.39, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.68, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.72, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.06, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.44, no_spin\n  v5_repair_screen-0024: 19, 0, 0, +0.88, dropped\n  v5_repair_screen-0025: 598, 0, 0, -1.17, no_spin\n  v5_repair_screen-0026: 598, 0, 0, +0.01, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.45, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.14, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.64, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.20, no_spin"
+        },
+        {
+          "attempt_id": "b0_trace_r4",
+          "call_id": "call_00005",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 50682,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r4.py",
+          "source_sha256": "15d249e9c458bb514f5f77d68bd0adec44cdb5c65cb5bd0c3ddd14b5b9d9adff",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r4.state.pt",
+          "state_sha256": "96d48b6ea7a9de47b481ab17b604c883f98434cc414779670984bba84a973d1d",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 2,
+            "retention_through_step_300": 0.9375,
+            "goals_mean": 0.09375,
+            "goals_max": 2,
+            "cases_with_a_goal": 2,
+            "net_rotation_rad_mean": 0.3277030270546675,
+            "action_saturation_mean": 0.08608533378806549
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 2/32; drop step median 21, earliest 19\n- goals reached per episode: mean 0.1, max 2; episodes with at least one goal: 2/32; first goal step median 34\n- signed rotation of the pen about the goal's spin axis: mean +0.33 rad per episode, range [-1.13, +1.70] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.09\n- outcome labels: dropped 2, no_spin 30\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 2, 0, +0.27, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.79, no_spin\n  v5_repair_screen-0002: 598, 1, 0, +1.34, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.76, no_spin\n  v5_repair_screen-0004: 23, 0, 0, +0.64, dropped\n  v5_repair_screen-0005: 598, 0, 0, -0.60, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.62, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.61, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.21, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -1.13, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.67, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.29, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.53, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.04, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +1.10, no_spin\n  v5_repair_screen-0015: 598, 0, 0, -0.29, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +1.70, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.52, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +1.23, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.21, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.44, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.22, no_spin\n  v5_repair_screen-0024: 19, 0, 0, +1.45, dropped\n  v5_repair_screen-0025: 598, 0, 0, +0.69, no_spin\n  v5_repair_screen-0026: 598, 0, 0, -0.11, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.68, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.29, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.12, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.74, no_spin"
+        },
+        {
+          "attempt_id": "b0_trace_r5",
+          "call_id": "call_00006",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 54999,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r5.py",
+          "source_sha256": "5bb0bbaaaa157bb9d06b28713561a7aa3a3020f55c9d17bae7ccbc705b69c3e7",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r5.state.pt",
+          "state_sha256": "c54431d7d147bff2c9a1d23bdb5cf08b7addd079c7c7904643ffa6fcf359b784",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 31,
+            "retention_through_step_300": 0.5625,
+            "goals_mean": 0.1875,
+            "goals_max": 2,
+            "cases_with_a_goal": 5,
+            "net_rotation_rad_mean": 4.88511202732722,
+            "action_saturation_mean": 0.0456669701072945
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 31/32; drop step median 301, earliest 20\n- goals reached per episode: mean 0.2, max 2; episodes with at least one goal: 5/32; first goal step median 11\n- signed rotation of the pen about the goal's spin axis: mean +4.89 rad per episode, range [-4.22, +9.52] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.05\n- outcome labels: dropped 31, no_spin 1\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 301, 0, 0, +4.06, dropped\n  v5_repair_screen-0001: 211, 0, 0, +9.52, dropped\n  v5_repair_screen-0002: 304, 0, 0, +5.66, dropped\n  v5_repair_screen-0003: 317, 0, 0, +7.40, dropped\n  v5_repair_screen-0004: 20, 0, 0, +1.73, dropped\n  v5_repair_screen-0005: 555, 0, 0, -1.97, dropped\n  v5_repair_screen-0006: 214, 0, 0, -1.69, dropped\n  v5_repair_screen-0007: 165, 0, 0, +4.37, dropped\n  v5_repair_screen-0008: 583, 1, 0, +5.00, dropped\n  v5_repair_screen-0009: 299, 1, 0, +6.20, dropped\n  v5_repair_screen-0010: 455, 0, 0, +4.45, dropped\n  v5_repair_screen-0011: 579, 0, 0, +4.02, dropped\n  v5_repair_screen-0012: 432, 0, 0, +7.36, dropped\n  v5_repair_screen-0013: 461, 0, 0, +5.96, dropped\n  v5_repair_screen-0014: 320, 0, 0, +4.18, dropped\n  v5_repair_screen-0015: 309, 0, 0, +4.29, dropped\n  v5_repair_screen-0016: 161, 0, 0, +4.32, dropped\n  v5_repair_screen-0017: 315, 0, 0, +5.76, dropped\n  v5_repair_screen-0018: 585, 2, 0, +7.33, dropped\n  v5_repair_screen-0019: 36, 0, 0, -4.22, dropped\n  v5_repair_screen-0020: 317, 0, 0, +6.36, dropped\n  v5_repair_screen-0021: 188, 0, 0, +6.08, dropped\n  v5_repair_screen-0022: 450, 0, 0, +6.27, dropped\n  v5_repair_screen-0023: 175, 1, 0, +6.78, dropped\n  v5_repair_screen-0024: 598, 0, 0, +5.12, no_spin\n  v5_repair_screen-0025: 184, 0, 0, +6.82, dropped\n  v5_repair_screen-0026: 343, 0, 0, +4.00, dropped\n  v5_repair_screen-0027: 301, 0, 0, +6.08, dropped\n  v5_repair_screen-0028: 188, 0, 0, +4.97, dropped\n  v5_repair_screen-0029: 24, 0, 0, +5.79, dropped\n  v5_repair_screen-0030: 176, 1, 0, +7.70, dropped\n  v5_repair_screen-0031: 190, 0, 0, +6.67, dropped"
+        }
+      ],
+      "finalist": "b0_trace_r5",
+      "llm": {
+        "calls": 6,
+        "tokens": 301446,
+        "prompt_tokens": 172651,
+        "completion_tokens": 128795,
+        "wall_time_s": 2680.7735381126404
+      },
+      "valid": 6,
+      "beat_parent_on_screen": 2
+    },
+    "b1_numeric": {
+      "attempts": [
+        {
+          "attempt_id": "b1_numeric_r0",
+          "call_id": "call_00001",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 33785,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r0.py",
+          "source_sha256": "0cd5459c13157a6d8fa24fd12670c69ffd770ca584922ed7f48134ae6ac64dc0",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r0.state.pt",
+          "state_sha256": "6092ea9ab38dfe1647fccae7011c5d15d0d57fe0bdd826384b7d87b1f0590f45",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 2,
+            "retention_through_step_300": 0.9375,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": 0.042073418293148306,
+            "action_saturation_mean": 0.2300596482322026
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 2/32; drop step median 6, earliest 6\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 98\n- signed rotation of the pen about the goal's spin axis: mean +0.04 rad per episode, range [-2.00, +2.26] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.23\n- outcome labels: dropped 2, no_spin 30\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -2.00, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.33, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.15, no_spin\n  v5_repair_screen-0003: 6, 0, 0, +0.07, dropped\n  v5_repair_screen-0004: 598, 0, 0, +1.11, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -0.03, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.37, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.37, no_spin\n  v5_repair_screen-0008: 598, 0, 0, -0.02, no_spin\n  v5_repair_screen-0009: 598, 0, 0, +0.27, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -1.40, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +2.04, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.18, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.34, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +2.26, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.17, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.39, no_spin\n  v5_repair_screen-0017: 598, 0, 0, -0.97, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.35, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.14, no_spin\n  v5_repair_screen-0020: 598, 1, 0, +0.94, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.46, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0024: 598, 0, 0, +0.01, no_spin\n  v5_repair_screen-0025: 7, 0, 0, +0.01, dropped\n  v5_repair_screen-0026: 598, 0, 0, +0.34, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +0.68, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.40, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.53, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.90, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.44, no_spin"
+        },
+        {
+          "attempt_id": "b1_numeric_r1",
+          "call_id": "call_00002",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 38385,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r1.py",
+          "source_sha256": "4f872b306c5f64561a19adaa591cc373b44a1c867d99c9692b8fd7ee0059217c",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r1.state.pt",
+          "state_sha256": "e6902508f20ba9cf90a5fc2cba63e6b0a4ff5c23dff4b8e0714200fd2636b49e",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 7,
+            "retention_through_step_300": 0.8125,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 2.4774160757660866,
+            "action_saturation_mean": 0.06813849666601024
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 7/32; drop step median 39, earliest 6\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +2.48 rad per episode, range [+0.12, +4.87] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.07\n- outcome labels: dropped 7, no_spin 25\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 481, 0, 0, +0.54, dropped\n  v5_repair_screen-0001: 598, 0, 0, +4.03, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +3.67, no_spin\n  v5_repair_screen-0003: 6, 0, 0, +0.12, dropped\n  v5_repair_screen-0004: 598, 0, 0, +1.48, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.78, no_spin\n  v5_repair_screen-0006: 69, 0, 0, +0.70, dropped\n  v5_repair_screen-0007: 598, 0, 0, +4.87, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +3.00, no_spin\n  v5_repair_screen-0009: 598, 0, 0, +1.34, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +3.24, no_spin\n  v5_repair_screen-0011: 40, 0, 0, +2.16, dropped\n  v5_repair_screen-0012: 598, 0, 0, +3.79, no_spin\n  v5_repair_screen-0013: 39, 0, 0, +0.87, dropped\n  v5_repair_screen-0014: 598, 0, 0, +1.03, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +1.22, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +3.39, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +4.17, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +3.84, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +2.98, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +3.94, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +2.82, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +3.41, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +2.72, no_spin\n  v5_repair_screen-0024: 598, 0, 0, +4.22, no_spin\n  v5_repair_screen-0025: 7, 0, 0, +0.18, dropped\n  v5_repair_screen-0026: 598, 0, 0, +2.42, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +1.46, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +3.48, no_spin\n  v5_repair_screen-0029: 35, 0, 0, +0.42, dropped\n  v5_repair_screen-0030: 598, 0, 0, +3.01, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +3.98, no_spin"
+        },
+        {
+          "attempt_id": "b1_numeric_r2",
+          "call_id": "call_00003",
+          "correction": false,
+          "valid": false,
+          "stage": "harness",
+          "errors": [
+            "Error: policy failed validation.\n  [gate_not_a_lever] gate 'aligned' is recorded, but forcing it to 0 or 1 never changes the action on any diagnostic state. Assign the returned value and use it: aligned = self.record_gate('aligned', aligned)"
+          ],
+          "tokens": 39365,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r2.py",
+          "source_sha256": "0cacfd22d0a2513b8e66992994570be34be3b718bb34ca3fe97fbd4794093ffb"
+        },
+        {
+          "attempt_id": "b1_numeric_r3",
+          "call_id": "call_00004",
+          "correction": true,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 45662,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r3.py",
+          "source_sha256": "bf9e5360394d1cbc98361e889d9eb8347f61e9502d7b675c8b0fff66c734bcb2",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r3.state.pt",
+          "state_sha256": "c9f4f58789b44e87a5c5c39d667ffc7bf812c380c24f901b33cbacd6d2ba4aca",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 2,
+            "retention_through_step_300": 0.9375,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": 0.02646063019831977,
+            "action_saturation_mean": 0.14287145146520147
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 2/32; drop step median 6, earliest 6\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 5\n- signed rotation of the pen about the goal's spin axis: mean +0.03 rad per episode, range [-0.97, +0.87] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.14\n- outcome labels: dropped 2, no_spin 30\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.06, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.78, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.88, no_spin\n  v5_repair_screen-0003: 6, 0, 0, +0.11, dropped\n  v5_repair_screen-0004: 598, 0, 0, +0.43, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.25, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.71, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.29, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.37, no_spin\n  v5_repair_screen-0009: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +0.15, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -0.10, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.29, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.51, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.18, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.33, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.65, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.31, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.87, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.26, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.97, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.63, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0024: 598, 0, 0, +0.87, no_spin\n  v5_repair_screen-0025: 7, 0, 0, +0.43, dropped\n  v5_repair_screen-0026: 598, 0, 0, -0.02, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +0.11, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.05, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.37, no_spin\n  v5_repair_screen-0030: 598, 1, 0, -0.60, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.52, no_spin"
+        },
+        {
+          "attempt_id": "b1_numeric_r4",
+          "call_id": "call_00005",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 35386,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r4.py",
+          "source_sha256": "386723b347caeee1135c9dc9506cc01fcb6a57d190a1f46c93c05e15f4cf1c99",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r4.state.pt",
+          "state_sha256": "97d140dc5df1ff1cf13a37e7d82458bc39494459795b411df022cd796c4fb932",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": -0.055314721415440235,
+            "action_saturation_mean": 0.08815532960259417
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 3/32; drop step median 7, earliest 6\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 4\n- signed rotation of the pen about the goal's spin axis: mean -0.06 rad per episode, range [-1.28, +1.19] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.09\n- outcome labels: dropped 3, no_spin 29\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.43, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.07, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.39, no_spin\n  v5_repair_screen-0003: 6, 0, 0, +0.19, dropped\n  v5_repair_screen-0004: 598, 0, 0, +0.42, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +1.09, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +1.19, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.27, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.22, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -1.28, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.55, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.30, no_spin\n  v5_repair_screen-0013: 241, 0, 0, +0.24, dropped\n  v5_repair_screen-0014: 598, 0, 0, +0.22, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.39, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.74, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.17, no_spin\n  v5_repair_screen-0018: 598, 0, 0, -0.34, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.53, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.72, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.79, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.22, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +0.39, no_spin\n  v5_repair_screen-0024: 598, 0, 0, -0.75, no_spin\n  v5_repair_screen-0025: 7, 0, 0, +0.23, dropped\n  v5_repair_screen-0026: 598, 0, 0, +0.05, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +0.94, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.22, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.27, no_spin\n  v5_repair_screen-0030: 598, 1, 0, -1.14, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.97, no_spin"
+        },
+        {
+          "attempt_id": "b1_numeric_r5",
+          "call_id": "call_00006",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 38162,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r5.py",
+          "source_sha256": "a5a8556247b4b763837e9c47ce6fc86c62f15e5928d24ddf0e7e226cd55bce52",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r5.state.pt",
+          "state_sha256": "03a419ab2542632d5f8ba1a25d7d4ec42b2e8b336ce1369d5fa18f0b31490685",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": 0.3181433856487274,
+            "action_saturation_mean": 0.07378404915477896
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 3/32; drop step median 7, earliest 6\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 335\n- signed rotation of the pen about the goal's spin axis: mean +0.32 rad per episode, range [-1.48, +2.42] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.07\n- outcome labels: dropped 3, no_spin 29\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.24, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.74, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0003: 6, 0, 0, +0.16, dropped\n  v5_repair_screen-0004: 245, 0, 0, -0.35, dropped\n  v5_repair_screen-0005: 598, 0, 0, -1.37, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.24, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.73, no_spin\n  v5_repair_screen-0008: 598, 0, 0, -0.19, no_spin\n  v5_repair_screen-0009: 598, 1, 0, +0.48, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -1.28, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.77, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -1.48, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.26, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.49, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +1.65, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +1.52, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +1.02, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -1.05, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.23, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +0.98, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.49, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0024: 598, 0, 0, +0.34, no_spin\n  v5_repair_screen-0025: 7, 0, 0, +0.33, dropped\n  v5_repair_screen-0026: 598, 0, 0, +0.23, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +0.66, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +2.42, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +2.05, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +2.03, no_spin"
+        }
+      ],
+      "finalist": "b1_numeric_r1",
+      "llm": {
+        "calls": 6,
+        "tokens": 230745,
+        "prompt_tokens": 128876,
+        "completion_tokens": 101869,
+        "wall_time_s": 2647.3249270915985
+      },
+      "valid": 5,
+      "beat_parent_on_screen": 1
+    },
+    "b1_trace": {
+      "attempts": [
+        {
+          "attempt_id": "b1_trace_r0",
+          "call_id": "call_00001",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 45429,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r0.py",
+          "source_sha256": "37e02e7bd6d14467a8ca657a557833db61e82e1cc71cfc82f2124f2b7fb2a3f3",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r0.state.pt",
+          "state_sha256": "9b1bf321993add665a10fbfdea9bcee42338bc40fc1b48579a36b6d6c00cf5e1",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 5,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.25,
+            "goals_max": 2,
+            "cases_with_a_goal": 6,
+            "net_rotation_rad_mean": 0.4386699656645457,
+            "action_saturation_mean": 0.026824236344034136
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 5/32; drop step median 284, earliest 6\n- goals reached per episode: mean 0.2, max 2; episodes with at least one goal: 6/32; first goal step median 138\n- signed rotation of the pen about the goal's spin axis: mean +0.44 rad per episode, range [-3.86, +6.37] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.03\n- outcome labels: dropped 5, no_spin 27\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 1, 0, -2.26, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.62, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.56, no_spin\n  v5_repair_screen-0003: 14, 0, 0, +3.26, dropped\n  v5_repair_screen-0004: 598, 0, 0, -2.83, no_spin\n  v5_repair_screen-0005: 284, 1, 1, +6.37, dropped\n  v5_repair_screen-0006: 598, 0, 0, -3.86, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +1.29, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +2.42, no_spin\n  v5_repair_screen-0009: 598, 0, 0, +0.78, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +0.27, no_spin\n  v5_repair_screen-0011: 495, 0, 0, -1.34, dropped\n  v5_repair_screen-0012: 598, 0, 0, +2.55, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -3.41, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -2.97, no_spin\n  v5_repair_screen-0015: 515, 1, 0, +4.56, dropped\n  v5_repair_screen-0016: 598, 0, 0, +1.62, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.14, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +1.67, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +1.40, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.72, no_spin\n  v5_repair_screen-0021: 598, 2, 0, -2.79, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +1.06, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +1.40, no_spin\n  v5_repair_screen-0024: 598, 0, 0, +1.00, no_spin\n  v5_repair_screen-0025: 6, 0, 0, +0.83, dropped\n  v5_repair_screen-0026: 598, 1, 0, +1.38, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -1.43, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +1.20, no_spin\n  v5_repair_screen-0029: 598, 2, 0, -1.55, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.34, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +1.05, no_spin"
+        },
+        {
+          "attempt_id": "b1_trace_r1",
+          "call_id": "call_00002",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 51836,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r1.py",
+          "source_sha256": "400770c336f7e29211171a9dd263967bb4e32ff206d5f978e8c96d4d624ab248",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r1.state.pt",
+          "state_sha256": "a92f41690f9e9c117aad8971cd55e1c86e6572147bdae787df88a9c27c3065b5",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 17,
+            "retention_through_step_300": 0.46875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.7406612767527501,
+            "action_saturation_mean": 0.18428205395951344
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 17/32; drop step median 40, earliest 6\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean -0.74 rad per episode, range [-8.43, +3.44] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.18\n- outcome labels: dropped 17, no_spin 15\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +1.43, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -1.26, no_spin\n  v5_repair_screen-0002: 54, 0, 0, -0.24, dropped\n  v5_repair_screen-0003: 11, 0, 0, +3.20, dropped\n  v5_repair_screen-0004: 36, 0, 0, +1.59, dropped\n  v5_repair_screen-0005: 57, 0, 0, -0.07, dropped\n  v5_repair_screen-0006: 598, 0, 0, +0.94, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +1.14, no_spin\n  v5_repair_screen-0008: 598, 0, 0, -1.66, no_spin\n  v5_repair_screen-0009: 598, 0, 0, +2.08, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -3.77, no_spin\n  v5_repair_screen-0011: 40, 0, 0, +0.50, dropped\n  v5_repair_screen-0012: 27, 0, 0, +3.44, dropped\n  v5_repair_screen-0013: 77, 0, 0, -4.44, dropped\n  v5_repair_screen-0014: 139, 0, 0, -4.09, dropped\n  v5_repair_screen-0015: 28, 0, 0, +0.48, dropped\n  v5_repair_screen-0016: 598, 0, 0, +1.11, no_spin\n  v5_repair_screen-0017: 147, 0, 0, -6.92, dropped\n  v5_repair_screen-0018: 598, 0, 0, +0.71, no_spin\n  v5_repair_screen-0019: 68, 0, 0, -3.13, dropped\n  v5_repair_screen-0020: 598, 0, 0, -1.16, no_spin\n  v5_repair_screen-0021: 38, 0, 0, -1.23, dropped\n  v5_repair_screen-0022: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.68, no_spin\n  v5_repair_screen-0024: 598, 0, 0, -8.43, no_spin\n  v5_repair_screen-0025: 6, 0, 0, +1.29, dropped\n  v5_repair_screen-0026: 79, 0, 0, -3.49, dropped\n  v5_repair_screen-0027: 31, 0, 0, -3.58, dropped\n  v5_repair_screen-0028: 598, 0, 0, -0.37, no_spin\n  v5_repair_screen-0029: 21, 0, 0, -0.40, dropped\n  v5_repair_screen-0030: 54, 0, 0, +2.28, dropped\n  v5_repair_screen-0031: 598, 0, 0, +1.01, no_spin"
+        },
+        {
+          "attempt_id": "b1_trace_r2",
+          "call_id": "call_00003",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 51323,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r2.py",
+          "source_sha256": "7b0c33fa610966d30c82be8bb59e9823aef52b918b38f00eb158b3900f9675a4",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r2.state.pt",
+          "state_sha256": "18ef7b664c11ab1a53a809dd88d8e0e195511ef4caf5d7df5425c409593b8c10",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 2,
+            "retention_through_step_300": 0.9375,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": 0.1868987274666627,
+            "action_saturation_mean": 0.048091947115384615
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 2/32; drop step median 7, earliest 6\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 6\n- signed rotation of the pen about the goal's spin axis: mean +0.19 rad per episode, range [-1.18, +2.15] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.05\n- outcome labels: dropped 2, no_spin 30\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.19, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.11, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.04, no_spin\n  v5_repair_screen-0003: 6, 0, 0, +0.18, dropped\n  v5_repair_screen-0004: 598, 0, 0, -0.35, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.93, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.27, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.67, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.51, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -0.01, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.49, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +2.15, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.65, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.45, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.52, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.33, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.02, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.48, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.13, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.58, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.22, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.47, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.11, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0024: 598, 0, 0, -0.23, no_spin\n  v5_repair_screen-0025: 8, 0, 0, +0.23, dropped\n  v5_repair_screen-0026: 598, 0, 0, -0.18, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.37, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.45, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +1.95, no_spin\n  v5_repair_screen-0030: 598, 1, 0, -1.18, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.81, no_spin"
+        },
+        {
+          "attempt_id": "b1_trace_r3",
+          "call_id": "call_00004",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 46347,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r3.py",
+          "source_sha256": "c36e9bb0f12ee693584760a12e604dfbc457d7743791dc0754b8df4ba2a78e76",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r3.state.pt",
+          "state_sha256": "9203bf4e976717dd7ca719a0d4c9915942ea49390036a312035b53af4add482e",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 7,
+            "retention_through_step_300": 0.78125,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": 0.5364109152927994,
+            "action_saturation_mean": 0.2236103396126815
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 7/32; drop step median 115, earliest 6\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 189\n- signed rotation of the pen about the goal's spin axis: mean +0.54 rad per episode, range [-0.53, +4.99] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.22\n- outcome labels: dropped 7, no_spin 25\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 115, 0, 0, +0.35, dropped\n  v5_repair_screen-0001: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.53, no_spin\n  v5_repair_screen-0003: 6, 0, 0, -0.10, dropped\n  v5_repair_screen-0004: 598, 0, 0, +0.51, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -0.49, no_spin\n  v5_repair_screen-0006: 109, 0, 0, +2.11, dropped\n  v5_repair_screen-0007: 598, 0, 0, -0.35, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.12, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -0.22, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +0.15, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.42, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.12, no_spin\n  v5_repair_screen-0013: 119, 0, 0, +3.00, dropped\n  v5_repair_screen-0014: 598, 0, 0, +0.13, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.24, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.74, no_spin\n  v5_repair_screen-0017: 598, 1, 0, +0.20, no_spin\n  v5_repair_screen-0018: 598, 0, 0, -0.32, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0020: 169, 0, 0, +4.99, dropped\n  v5_repair_screen-0021: 598, 0, 0, -0.03, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.94, no_spin\n  v5_repair_screen-0023: 204, 0, 0, +1.68, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.24, no_spin\n  v5_repair_screen-0025: 7, 0, 0, +0.37, dropped\n  v5_repair_screen-0026: 598, 0, 0, +0.35, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +0.23, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.12, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +1.68, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.84, no_spin"
+        },
+        {
+          "attempt_id": "b1_trace_r4",
+          "call_id": "call_00005",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 50216,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r4.py",
+          "source_sha256": "a6719018b89004d02b5964446087013b32915a5bcd79a485887eeae88f61c826",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r4.state.pt",
+          "state_sha256": "0e83a3889b74957fd360f7b664ef18c147a9f7c0983c08cf39c6df028606c274",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.03125,
+            "sustained": 0,
+            "drops": 27,
+            "retention_through_step_300": 0.21875,
+            "goals_mean": 0.1875,
+            "goals_max": 3,
+            "cases_with_a_goal": 4,
+            "net_rotation_rad_mean": 3.1722014193733536,
+            "action_saturation_mean": 0.06262446571023182
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 1/32\n- drops (pen left the hand, episode ended early): 27/32; drop step median 95, earliest 6\n- goals reached per episode: mean 0.2, max 3; episodes with at least one goal: 4/32; first goal step median 128\n- signed rotation of the pen about the goal's spin axis: mean +3.17 rad per episode, range [-3.75, +12.51] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.06\n- outcome labels: dropped 27, no_spin 5\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 92, 0, 0, +4.61, dropped\n  v5_repair_screen-0001: 75, 0, 0, +6.18, dropped\n  v5_repair_screen-0002: 112, 0, 0, -2.41, dropped\n  v5_repair_screen-0003: 13, 0, 0, +4.43, dropped\n  v5_repair_screen-0004: 82, 0, 0, +12.51, dropped\n  v5_repair_screen-0005: 598, 0, 0, -3.75, no_spin\n  v5_repair_screen-0006: 598, 1, 0, +0.55, no_spin\n  v5_repair_screen-0007: 198, 0, 0, -1.04, dropped\n  v5_repair_screen-0008: 98, 0, 0, +3.45, dropped\n  v5_repair_screen-0009: 90, 0, 0, -0.22, dropped\n  v5_repair_screen-0010: 95, 0, 0, +3.18, dropped\n  v5_repair_screen-0011: 83, 0, 0, +0.75, dropped\n  v5_repair_screen-0012: 109, 0, 0, +1.80, dropped\n  v5_repair_screen-0013: 598, 0, 0, +0.61, no_spin\n  v5_repair_screen-0014: 78, 0, 0, +5.79, dropped\n  v5_repair_screen-0015: 91, 0, 0, +5.77, dropped\n  v5_repair_screen-0016: 102, 0, 0, +0.26, dropped\n  v5_repair_screen-0017: 84, 0, 0, +2.22, dropped\n  v5_repair_screen-0018: 598, 0, 0, +5.63, no_spin\n  v5_repair_screen-0019: 350, 1, 1, +4.33, dropped\n  v5_repair_screen-0020: 166, 0, 0, +11.82, dropped\n  v5_repair_screen-0021: 560, 3, 0, +8.00, dropped\n  v5_repair_screen-0022: 68, 0, 0, +4.75, dropped\n  v5_repair_screen-0023: 164, 1, 1, +7.83, dropped\n  v5_repair_screen-0024: 194, 0, 0, +0.50, dropped\n  v5_repair_screen-0025: 6, 0, 0, +0.73, dropped\n  v5_repair_screen-0026: 97, 0, 0, +2.67, dropped\n  v5_repair_screen-0027: 598, 0, 0, +1.16, no_spin\n  v5_repair_screen-0028: 100, 0, 0, +3.44, dropped\n  v5_repair_screen-0029: 141, 0, 0, +0.23, dropped\n  v5_repair_screen-0030: 86, 0, 0, -0.74, dropped\n  v5_repair_screen-0031: 70, 0, 0, +6.49, dropped"
+        },
+        {
+          "attempt_id": "b1_trace_r5",
+          "call_id": "call_00006",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 54732,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r5.py",
+          "source_sha256": "e4935e263efd5c4916eb6ccb96e941624bc300579eb3045005b8fb1049627681",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r5.state.pt",
+          "state_sha256": "c07f1f55c7a27be330357242f4cf5241fafdc9177b031de0dd0730be40e926c9",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 6,
+            "retention_through_step_300": 0.84375,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.05448417688409486,
+            "action_saturation_mean": 0.08117481375590802
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 6/32; drop step median 88, earliest 6\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean -0.05 rad per episode, range [-5.46, +2.30] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.08\n- outcome labels: dropped 6, no_spin 26\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.72, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.35, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.43, no_spin\n  v5_repair_screen-0003: 6, 0, 0, +0.21, dropped\n  v5_repair_screen-0004: 598, 0, 0, +0.60, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.16, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.28, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.11, no_spin\n  v5_repair_screen-0008: 598, 0, 0, -0.15, no_spin\n  v5_repair_screen-0009: 185, 0, 0, -0.22, dropped\n  v5_repair_screen-0010: 598, 0, 0, -1.11, no_spin\n  v5_repair_screen-0011: 40, 0, 0, +2.30, dropped\n  v5_repair_screen-0012: 598, 0, 0, -0.01, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.20, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -0.02, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.20, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.05, no_spin\n  v5_repair_screen-0017: 598, 0, 0, -0.41, no_spin\n  v5_repair_screen-0018: 598, 0, 0, -0.72, no_spin\n  v5_repair_screen-0019: 348, 0, 0, -0.28, dropped\n  v5_repair_screen-0020: 598, 0, 0, -0.24, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.87, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +2.05, no_spin\n  v5_repair_screen-0024: 137, 0, 0, -5.46, dropped\n  v5_repair_screen-0025: 7, 0, 0, +0.96, dropped\n  v5_repair_screen-0026: 598, 0, 0, +0.04, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +0.79, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.17, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.13, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.07, no_spin"
+        }
+      ],
+      "finalist": "b1_trace_r4",
+      "llm": {
+        "calls": 6,
+        "tokens": 299883,
+        "prompt_tokens": 172797,
+        "completion_tokens": 127086,
+        "wall_time_s": 2616.2624275684357
+      },
+      "valid": 6,
+      "beat_parent_on_screen": 1
+    },
+    "b2_numeric": {
+      "attempts": [
+        {
+          "attempt_id": "b2_numeric_r0",
+          "call_id": "call_00001",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 31378,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r0.py",
+          "source_sha256": "f04e147dc900e192b5267422b9676286e639f64de5969f9a061ed199a9ba9aca",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r0.state.pt",
+          "state_sha256": "0b07efa8936bac25546a5b64d255662065833013d5e1161845be420c7d71f463",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.6671406157314778,
+            "action_saturation_mean": 0.08880762579811492
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 3/32; drop step median 16, earliest 4\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean -0.67 rad per episode, range [-9.74, +0.80] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.09\n- outcome labels: dropped 3, no_spin 29\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.80, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.00, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.30, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.76, no_spin\n  v5_repair_screen-0004: 598, 0, 0, +0.12, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -0.67, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.53, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.18, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.52, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.19, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -9.74, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.30, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.41, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -1.23, no_spin\n  v5_repair_screen-0015: 598, 0, 0, -0.31, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -1.18, no_spin\n  v5_repair_screen-0017: 598, 0, 0, -0.38, no_spin\n  v5_repair_screen-0018: 598, 0, 0, -1.06, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +0.26, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.76, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +0.49, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.16, no_spin\n  v5_repair_screen-0023: 16, 0, 0, -2.05, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.35, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.20, no_spin\n  v5_repair_screen-0026: 598, 0, 0, -0.19, no_spin\n  v5_repair_screen-0027: 22, 0, 0, -3.30, dropped\n  v5_repair_screen-0028: 598, 0, 0, -0.76, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.19, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.20, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.41, no_spin"
+        },
+        {
+          "attempt_id": "b2_numeric_r1",
+          "call_id": "call_00002",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 35766,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r1.py",
+          "source_sha256": "e2f29bc2c70993b91d13f16d3de85e1fcff8f9bf86eae69a708f00db023cf21c",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r1.state.pt",
+          "state_sha256": "7dea5978f5f7129ba941cb2cac429a63f864824dd5cb3d849dab58183443752a",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 7,
+            "retention_through_step_300": 0.78125,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": -0.1097202301025391,
+            "action_saturation_mean": 0.11294649300121962
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 7/32; drop step median 117, earliest 4\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 113\n- signed rotation of the pen about the goal's spin axis: mean -0.11 rad per episode, range [-7.12, +1.77] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.11\n- outcome labels: dropped 7, no_spin 25\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.32, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.41, no_spin\n  v5_repair_screen-0003: 117, 0, 0, +1.77, dropped\n  v5_repair_screen-0004: 598, 0, 0, -0.18, no_spin\n  v5_repair_screen-0005: 142, 0, 0, +0.78, dropped\n  v5_repair_screen-0006: 598, 0, 0, -0.29, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.67, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.76, no_spin\n  v5_repair_screen-0010: 64, 0, 0, +0.03, dropped\n  v5_repair_screen-0011: 598, 0, 0, -7.12, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.70, no_spin\n  v5_repair_screen-0013: 151, 1, 1, +0.60, dropped\n  v5_repair_screen-0014: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.66, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +1.18, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +1.40, no_spin\n  v5_repair_screen-0018: 598, 0, 0, -0.58, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.99, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0021: 221, 0, 0, +0.81, dropped\n  v5_repair_screen-0022: 598, 0, 0, -0.32, no_spin\n  v5_repair_screen-0023: 17, 0, 0, -1.13, dropped\n  v5_repair_screen-0024: 598, 0, 0, -1.44, no_spin\n  v5_repair_screen-0025: 598, 0, 0, -0.31, no_spin\n  v5_repair_screen-0026: 598, 0, 0, +0.48, no_spin\n  v5_repair_screen-0027: 598, 0, 0, +0.56, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.45, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.16, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.12, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.38, no_spin"
+        },
+        {
+          "attempt_id": "b2_numeric_r2",
+          "call_id": "call_00003",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 39366,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r2.py",
+          "source_sha256": "900deba83f7a79afb20aabb1e74d102e22527dd5eca507bb95420bab3ce84f61",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r2.state.pt",
+          "state_sha256": "d71ebe7e1f43fc1a6318899b5b42b2366984454c80954349e39043436af0c44d",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 9,
+            "retention_through_step_300": 0.75,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 0.10047171811262764,
+            "action_saturation_mean": 0.03172355744202028
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 9/32; drop step median 66, earliest 4\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +0.10 rad per episode, range [-6.59, +4.68] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.03\n- outcome labels: dropped 9, no_spin 23\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -3.15, no_spin\n  v5_repair_screen-0001: 72, 0, 0, +4.68, dropped\n  v5_repair_screen-0002: 598, 0, 0, +0.54, no_spin\n  v5_repair_screen-0003: 84, 0, 0, -1.39, dropped\n  v5_repair_screen-0004: 598, 0, 0, -0.29, no_spin\n  v5_repair_screen-0005: 36, 0, 0, +0.54, dropped\n  v5_repair_screen-0006: 598, 0, 0, -0.07, no_spin\n  v5_repair_screen-0007: 530, 0, 0, -2.24, dropped\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 598, 0, 0, -1.71, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -1.60, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -6.59, no_spin\n  v5_repair_screen-0012: 31, 0, 0, +1.31, dropped\n  v5_repair_screen-0013: 598, 0, 0, +1.53, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +1.29, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +2.41, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.44, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.43, no_spin\n  v5_repair_screen-0018: 598, 0, 0, -0.59, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +2.54, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.64, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +1.26, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.55, no_spin\n  v5_repair_screen-0023: 22, 0, 0, -2.99, dropped\n  v5_repair_screen-0024: 66, 0, 0, +4.00, dropped\n  v5_repair_screen-0025: 211, 0, 0, +0.90, dropped\n  v5_repair_screen-0026: 598, 0, 0, +1.11, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.15, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +1.14, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.06, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -1.12, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +2.17, no_spin"
+        },
+        {
+          "attempt_id": "b2_numeric_r3",
+          "call_id": "call_00004",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 38834,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r3.py",
+          "source_sha256": "fe1e7ff5e80cc5c114968546d41b249836f4ac8386f4ae4c585aeeb38b61af2b",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r3.state.pt",
+          "state_sha256": "79056075205b5ddb18ddda6684f96380fb18137ef17b438ed5a8ef68380786f4",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.03125,
+            "sustained": 0,
+            "drops": 6,
+            "retention_through_step_300": 0.84375,
+            "goals_mean": 0.125,
+            "goals_max": 3,
+            "cases_with_a_goal": 2,
+            "net_rotation_rad_mean": 0.20511989990870155,
+            "action_saturation_mean": 0.14268657650722866
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 1/32\n- drops (pen left the hand, episode ended early): 6/32; drop step median 105, earliest 4\n- goals reached per episode: mean 0.1, max 3; episodes with at least one goal: 2/32; first goal step median 357\n- signed rotation of the pen about the goal's spin axis: mean +0.21 rad per episode, range [-7.20, +3.61] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.14\n- outcome labels: dropped 6, no_spin 26\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +2.97, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -1.03, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +2.50, no_spin\n  v5_repair_screen-0003: 598, 0, 0, -0.32, no_spin\n  v5_repair_screen-0004: 598, 0, 0, -0.01, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +2.04, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -1.42, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.30, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 598, 0, 0, +3.05, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -1.09, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -7.20, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.94, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.26, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +1.57, no_spin\n  v5_repair_screen-0015: 275, 0, 0, -0.86, dropped\n  v5_repair_screen-0016: 598, 0, 0, +0.49, no_spin\n  v5_repair_screen-0017: 189, 0, 0, +1.08, dropped\n  v5_repair_screen-0018: 598, 0, 0, +3.61, no_spin\n  v5_repair_screen-0019: 598, 1, 0, -1.50, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +2.45, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +2.26, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0023: 14, 0, 0, -1.52, dropped\n  v5_repair_screen-0024: 598, 0, 0, +1.12, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +1.32, no_spin\n  v5_repair_screen-0026: 598, 0, 0, -0.34, no_spin\n  v5_repair_screen-0027: 22, 0, 0, -0.71, dropped\n  v5_repair_screen-0028: 598, 0, 0, +1.14, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.93, no_spin\n  v5_repair_screen-0030: 420, 0, 0, -0.89, dropped\n  v5_repair_screen-0031: 598, 3, 0, +0.18, no_spin"
+        },
+        {
+          "attempt_id": "b2_numeric_r4",
+          "call_id": "call_00005",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 41245,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r4.py",
+          "source_sha256": "1d48fd403aa47391d0695fd34f46fa257ee4412931dfea974433caffbe17986f",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r4.state.pt",
+          "state_sha256": "436e9fc11e040d00f6920af03da8d4bced72b05238f286e9eb7dc45bb4a98fd1",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.17963634033997852,
+            "action_saturation_mean": 0.05704561383309785
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 4/32; drop step median 24, earliest 4\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean -0.18 rad per episode, range [-7.41, +1.56] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.06\n- outcome labels: dropped 4, no_spin 28\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.58, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.49, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.26, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +1.53, no_spin\n  v5_repair_screen-0004: 598, 0, 0, -0.50, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +1.44, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +1.21, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.51, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.39, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.69, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.40, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -7.41, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.19, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.94, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +1.33, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.98, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.52, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.24, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.24, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.06, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.46, no_spin\n  v5_repair_screen-0021: 33, 0, 0, +1.56, dropped\n  v5_repair_screen-0022: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0023: 15, 0, 0, -1.59, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.48, no_spin\n  v5_repair_screen-0025: 598, 0, 0, -0.27, no_spin\n  v5_repair_screen-0026: 598, 0, 0, -0.76, no_spin\n  v5_repair_screen-0027: 34, 0, 0, -5.11, dropped\n  v5_repair_screen-0028: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.88, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.46, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.19, no_spin"
+        },
+        {
+          "attempt_id": "b2_numeric_r5",
+          "call_id": "call_00006",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 39057,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r5.py",
+          "source_sha256": "2aa149dead83fcea6dd2fe1f638bd9f0018fc498546c095ed214cd0b07ca5b96",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r5.state.pt",
+          "state_sha256": "b9336e9a9eb9f66fceddafe934803cf62ecebe278cdfb9f3f65b545e74fe482f",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": -0.2814855109900236,
+            "action_saturation_mean": 0.27607204482963754
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 4/32; drop step median 28, earliest 4\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 39\n- signed rotation of the pen about the goal's spin axis: mean -0.28 rad per episode, range [-7.64, +2.36] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.28\n- outcome labels: dropped 4, no_spin 28\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.24, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.33, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.09, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +1.60, no_spin\n  v5_repair_screen-0004: 598, 0, 0, -0.76, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.86, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.67, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.57, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.82, no_spin\n  v5_repair_screen-0010: 68, 1, 1, +0.00, dropped\n  v5_repair_screen-0011: 42, 0, 0, -7.64, dropped\n  v5_repair_screen-0012: 598, 0, 0, +2.36, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -1.69, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +1.54, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.35, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +1.84, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.03, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +0.49, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.24, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +0.36, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.07, no_spin\n  v5_repair_screen-0023: 15, 0, 0, -1.71, dropped\n  v5_repair_screen-0024: 598, 0, 0, -1.87, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.47, no_spin\n  v5_repair_screen-0026: 598, 0, 0, +0.04, no_spin\n  v5_repair_screen-0027: 598, 0, 0, -0.64, no_spin\n  v5_repair_screen-0028: 598, 0, 0, -2.65, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.39, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.48, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.59, no_spin"
+        }
+      ],
+      "finalist": "b2_numeric_r3",
+      "llm": {
+        "calls": 6,
+        "tokens": 225646,
+        "prompt_tokens": 113536,
+        "completion_tokens": 112110,
+        "wall_time_s": 2883.451771736145
+      },
+      "valid": 6,
+      "beat_parent_on_screen": 1
+    },
+    "b2_trace": {
+      "attempts": [
+        {
+          "attempt_id": "b2_trace_r0",
+          "call_id": "call_00001",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 40700,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r0.py",
+          "source_sha256": "9171f4be944f0554854e9dfee447cbf5ce9281c366b0d058a3161fd75fa46525",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r0.state.pt",
+          "state_sha256": "75e24d554dc8b3920f0f5a1c97bf53b53eb408d4d7d2e4096aae7df7c7293475",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 31,
+            "retention_through_step_300": 0.0625,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 2.6308585037787755,
+            "action_saturation_mean": 0.1403331171724115
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 31/32; drop step median 56, earliest 4\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +2.63 rad per episode, range [-1.47, +6.05] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.14\n- outcome labels: dropped 31, no_spin 1\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 41, 0, 0, -0.75, dropped\n  v5_repair_screen-0001: 67, 0, 0, +4.62, dropped\n  v5_repair_screen-0002: 36, 0, 0, +2.52, dropped\n  v5_repair_screen-0003: 56, 0, 0, +4.03, dropped\n  v5_repair_screen-0004: 104, 0, 0, +3.35, dropped\n  v5_repair_screen-0005: 61, 0, 0, +3.49, dropped\n  v5_repair_screen-0006: 54, 0, 0, +2.90, dropped\n  v5_repair_screen-0007: 68, 0, 0, +0.54, dropped\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 49, 0, 0, +2.71, dropped\n  v5_repair_screen-0010: 23, 0, 0, +2.61, dropped\n  v5_repair_screen-0011: 493, 0, 0, +0.95, dropped\n  v5_repair_screen-0012: 65, 0, 0, +3.66, dropped\n  v5_repair_screen-0013: 68, 0, 0, +1.37, dropped\n  v5_repair_screen-0014: 69, 0, 0, +3.80, dropped\n  v5_repair_screen-0015: 110, 0, 0, +3.18, dropped\n  v5_repair_screen-0016: 68, 0, 0, +2.80, dropped\n  v5_repair_screen-0017: 29, 0, 0, -0.19, dropped\n  v5_repair_screen-0018: 21, 0, 0, +3.42, dropped\n  v5_repair_screen-0019: 36, 0, 0, +3.22, dropped\n  v5_repair_screen-0020: 598, 0, 0, +4.38, no_spin\n  v5_repair_screen-0021: 126, 0, 0, +6.05, dropped\n  v5_repair_screen-0022: 68, 0, 0, +0.53, dropped\n  v5_repair_screen-0023: 42, 0, 0, +1.02, dropped\n  v5_repair_screen-0024: 33, 0, 0, +3.25, dropped\n  v5_repair_screen-0025: 37, 0, 0, +5.15, dropped\n  v5_repair_screen-0026: 27, 0, 0, +3.79, dropped\n  v5_repair_screen-0027: 31, 0, 0, -0.25, dropped\n  v5_repair_screen-0028: 53, 0, 0, +2.47, dropped\n  v5_repair_screen-0029: 170, 0, 0, +4.03, dropped\n  v5_repair_screen-0030: 60, 0, 0, +2.87, dropped\n  v5_repair_screen-0031: 117, 0, 0, +4.16, dropped"
+        },
+        {
+          "attempt_id": "b2_trace_r1",
+          "call_id": "call_00002",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 45648,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r1.py",
+          "source_sha256": "e9d5943717c46e9fc20d271830ab24b2598f8294de13798711651de5f5babe5c",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r1.state.pt",
+          "state_sha256": "ae0078b221ab3f7235638984ab866b87dc84bb73b6c49044c149f39159c4a0ea",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 5,
+            "retention_through_step_300": 0.84375,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.33575725747893254,
+            "action_saturation_mean": 0.002561939967830313
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 5/32; drop step median 30, earliest 4\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean -0.34 rad per episode, range [-6.97, +5.13] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.00\n- outcome labels: dropped 5, no_spin 27\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.21, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.21, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.03, no_spin\n  v5_repair_screen-0003: 598, 0, 0, -0.06, no_spin\n  v5_repair_screen-0004: 598, 0, 0, +0.13, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.64, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.12, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.34, no_spin\n  v5_repair_screen-0010: 30, 0, 0, +5.13, dropped\n  v5_repair_screen-0011: 598, 0, 0, -6.97, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.24, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.06, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.01, no_spin\n  v5_repair_screen-0015: 598, 0, 0, -0.50, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.43, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +0.08, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.29, no_spin\n  v5_repair_screen-0021: 40, 0, 0, -2.82, dropped\n  v5_repair_screen-0022: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0023: 27, 0, 0, -1.35, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.26, no_spin\n  v5_repair_screen-0025: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0026: 598, 0, 0, +0.54, no_spin\n  v5_repair_screen-0027: 34, 0, 0, -0.75, dropped\n  v5_repair_screen-0028: 598, 0, 0, -0.83, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.30, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.38, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.06, no_spin"
+        },
+        {
+          "attempt_id": "b2_trace_r2",
+          "call_id": "call_00003",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 49783,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r2.py",
+          "source_sha256": "eee89eb6e0c7a7e7df7c5fb3019e8f58e9c70475ab1012948c7cc46188cbd5f2",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r2.state.pt",
+          "state_sha256": "68607e01cdd29b9df68913836c93e91c0bd54d27be1043903cf0c71f78167149",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 0.19194209401806198,
+            "action_saturation_mean": 0.016509240872352286
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 4/32; drop step median 33, earliest 4\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +0.19 rad per episode, range [-8.40, +7.63] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.02\n- outcome labels: dropped 4, no_spin 28\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.18, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.11, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.85, no_spin\n  v5_repair_screen-0004: 598, 0, 0, +0.36, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.51, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.45, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.32, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.78, no_spin\n  v5_repair_screen-0010: 48, 0, 0, +7.63, dropped\n  v5_repair_screen-0011: 598, 0, 0, -8.40, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.42, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.14, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.49, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.03, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.64, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.73, no_spin\n  v5_repair_screen-0018: 598, 0, 0, -0.41, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.61, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.52, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.31, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.35, no_spin\n  v5_repair_screen-0023: 19, 0, 0, -0.27, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.11, no_spin\n  v5_repair_screen-0025: 598, 0, 0, -0.47, no_spin\n  v5_repair_screen-0026: 598, 0, 0, +0.48, no_spin\n  v5_repair_screen-0027: 68, 0, 0, +6.01, dropped\n  v5_repair_screen-0028: 598, 0, 0, -0.90, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.14, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.19, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.26, no_spin"
+        },
+        {
+          "attempt_id": "b2_trace_r3",
+          "call_id": "call_00004",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 46266,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r3.py",
+          "source_sha256": "7e95b5d4bf5e8b6040c4c8ed886b13fd05aedb4792ef4d6aecfc71e77e0f9edc",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r3.state.pt",
+          "state_sha256": "5df9a95317d53643dd1df712f92f3574e38b28cac27fa6ecbfec6dcb3413490d",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 6,
+            "retention_through_step_300": 0.8125,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": 0.6418319457521041,
+            "action_saturation_mean": 0.0008172551061189289
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 6/32; drop step median 28, earliest 4\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 14\n- signed rotation of the pen about the goal's spin axis: mean +0.64 rad per episode, range [-5.87, +10.64] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.00\n- outcome labels: dropped 6, no_spin 26\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.35, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.65, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.40, no_spin\n  v5_repair_screen-0004: 54, 0, 0, +5.47, dropped\n  v5_repair_screen-0005: 598, 0, 0, +0.65, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.05, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.22, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.50, no_spin\n  v5_repair_screen-0010: 26, 0, 0, +3.29, dropped\n  v5_repair_screen-0011: 598, 0, 0, -5.87, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.05, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.33, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.42, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.51, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.23, no_spin\n  v5_repair_screen-0017: 598, 0, 0, +0.75, no_spin\n  v5_repair_screen-0018: 598, 0, 0, +0.74, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +0.77, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.38, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +0.09, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.22, no_spin\n  v5_repair_screen-0023: 29, 0, 0, -2.68, dropped\n  v5_repair_screen-0024: 598, 0, 0, +0.64, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.20, no_spin\n  v5_repair_screen-0026: 53, 0, 0, +10.64, dropped\n  v5_repair_screen-0027: 27, 0, 0, +1.49, dropped\n  v5_repair_screen-0028: 598, 0, 0, -0.13, no_spin\n  v5_repair_screen-0029: 598, 1, 0, +0.63, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.89, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.17, no_spin"
+        },
+        {
+          "attempt_id": "b2_trace_r4",
+          "call_id": "call_00005",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 48868,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r4.py",
+          "source_sha256": "dea3f8111c8becb4fc8ca56a9a735bc449402d80d38f0dca698b514606024f45",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r4.state.pt",
+          "state_sha256": "f3c449341c59dce372600559aa56192e7ebf921eaf2923b9ae39f956cbb1d07b",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 3,
+            "retention_through_step_300": 0.9375,
+            "goals_mean": 0.09375,
+            "goals_max": 2,
+            "cases_with_a_goal": 2,
+            "net_rotation_rad_mean": 0.030702889462312033,
+            "action_saturation_mean": 0.19302172250605099
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 3/32; drop step median 15, earliest 4\n- goals reached per episode: mean 0.1, max 2; episodes with at least one goal: 2/32; first goal step median 39\n- signed rotation of the pen about the goal's spin axis: mean +0.03 rad per episode, range [-3.75, +6.45] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.19\n- outcome labels: dropped 3, no_spin 29\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.35, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.08, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.43, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.27, no_spin\n  v5_repair_screen-0004: 598, 0, 0, +1.11, no_spin\n  v5_repair_screen-0005: 526, 0, 0, +6.45, dropped\n  v5_repair_screen-0006: 598, 0, 0, -0.67, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.16, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.52, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -1.32, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -3.75, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.48, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.72, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.34, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.90, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +1.42, no_spin\n  v5_repair_screen-0017: 598, 0, 0, -0.47, no_spin\n  v5_repair_screen-0018: 598, 0, 0, -0.76, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -1.01, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.30, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +2.18, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.44, no_spin\n  v5_repair_screen-0023: 15, 0, 0, -2.57, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.91, no_spin\n  v5_repair_screen-0025: 598, 0, 0, -0.65, no_spin\n  v5_repair_screen-0026: 598, 0, 0, +0.95, no_spin\n  v5_repair_screen-0027: 598, 1, 0, -1.12, no_spin\n  v5_repair_screen-0028: 598, 0, 0, -0.38, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0030: 598, 2, 0, +0.32, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.05, no_spin"
+        },
+        {
+          "attempt_id": "b2_trace_r5",
+          "call_id": "call_00006",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 48036,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r5.py",
+          "source_sha256": "d2568e143a1104ea631acd7c7cd3f1e9c7940d8da4b3c0b3e00d00aa30b736af",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r5.state.pt",
+          "state_sha256": "67aa3bd1e49662d951cb0277c39beafac5e88cb9ec9ded05a2451892bff74ab2",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 23,
+            "retention_through_step_300": 0.28125,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 0.8071382458632191,
+            "action_saturation_mean": 0.11642912559514218
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 23/32; drop step median 48, earliest 4\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +0.81 rad per episode, range [-5.92, +11.19] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.12\n- outcome labels: dropped 23, no_spin 9\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 107, 0, 0, -0.98, dropped\n  v5_repair_screen-0001: 51, 0, 0, -1.43, dropped\n  v5_repair_screen-0002: 72, 0, 0, -2.33, dropped\n  v5_repair_screen-0003: 38, 0, 0, -0.92, dropped\n  v5_repair_screen-0004: 119, 0, 0, -5.40, dropped\n  v5_repair_screen-0005: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0006: 42, 0, 0, -0.69, dropped\n  v5_repair_screen-0007: 598, 0, 0, +0.31, no_spin\n  v5_repair_screen-0008: 4, 0, 0, -1.47, dropped\n  v5_repair_screen-0009: 63, 0, 0, -0.42, dropped\n  v5_repair_screen-0010: 36, 0, 0, +8.48, dropped\n  v5_repair_screen-0011: 598, 0, 0, -5.92, no_spin\n  v5_repair_screen-0012: 72, 0, 0, +0.14, dropped\n  v5_repair_screen-0013: 44, 0, 0, +0.30, dropped\n  v5_repair_screen-0014: 58, 0, 0, +5.81, dropped\n  v5_repair_screen-0015: 598, 0, 0, +0.87, no_spin\n  v5_repair_screen-0016: 42, 0, 0, +0.10, dropped\n  v5_repair_screen-0017: 46, 0, 0, +10.24, dropped\n  v5_repair_screen-0018: 598, 0, 0, -0.64, no_spin\n  v5_repair_screen-0019: 67, 0, 0, -4.73, dropped\n  v5_repair_screen-0020: 598, 0, 0, +0.59, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +0.04, no_spin\n  v5_repair_screen-0022: 44, 0, 0, -0.59, dropped\n  v5_repair_screen-0023: 17, 0, 0, -2.53, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.97, no_spin\n  v5_repair_screen-0025: 64, 0, 0, -0.19, dropped\n  v5_repair_screen-0026: 48, 0, 0, +11.03, dropped\n  v5_repair_screen-0027: 45, 0, 0, +11.19, dropped\n  v5_repair_screen-0028: 56, 0, 0, -4.07, dropped\n  v5_repair_screen-0029: 48, 0, 0, +0.48, dropped\n  v5_repair_screen-0030: 166, 0, 0, +10.78, dropped\n  v5_repair_screen-0031: 598, 0, 0, -1.27, no_spin"
+        }
+      ],
+      "finalist": "b2_trace_r0",
+      "llm": {
+        "calls": 6,
+        "tokens": 279301,
+        "prompt_tokens": 169151,
+        "completion_tokens": 110150,
+        "wall_time_s": 2194.7690336704254
+      },
+      "valid": 6,
+      "beat_parent_on_screen": 1
+    },
+    "b3_numeric": {
+      "attempts": [
+        {
+          "attempt_id": "b3_numeric_r0",
+          "call_id": "call_00001",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 35114,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r0.py",
+          "source_sha256": "d40c70e5705e5237961fc1132ade99b96015d9e0c99facb43fa60d2c9a1b35e3",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r0.state.pt",
+          "state_sha256": "d35b98ff45b3f2fc05c49bd924354422c84ad394dfb8a684d036243e7766d5c2",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 5,
+            "retention_through_step_300": 0.84375,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 0.1647886278728644,
+            "action_saturation_mean": 0.07255766862447896
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 5/32; drop step median 29, earliest 3\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +0.16 rad per episode, range [-1.86, +1.68] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.07\n- outcome labels: dropped 5, no_spin 27\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.49, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.10, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.44, no_spin\n  v5_repair_screen-0003: 70, 0, 0, +1.68, dropped\n  v5_repair_screen-0004: 598, 0, 0, +0.30, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -0.56, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.29, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.13, no_spin\n  v5_repair_screen-0008: 39, 0, 0, +0.63, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.05, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.29, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.31, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.31, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.31, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.45, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.56, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, +0.09, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.01, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.32, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +0.27, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.73, no_spin\n  v5_repair_screen-0023: 29, 0, 0, +0.79, dropped\n  v5_repair_screen-0024: 598, 0, 0, +0.31, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.48, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.86, dropped\n  v5_repair_screen-0027: 598, 0, 0, +0.72, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.37, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.05, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.04, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.38, no_spin"
+        },
+        {
+          "attempt_id": "b3_numeric_r1",
+          "call_id": "call_00002",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 40765,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r1.py",
+          "source_sha256": "1b5a405d03028d0bd8e9a78de5b0c88a63ee8e84b8ede9dd079aa39877f7eb39",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r1.state.pt",
+          "state_sha256": "4dd6e2d3daebef8d99043deb4a7bf074172836d081174062d1540121df8265c6",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.03125,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.90625,
+            "goals_mean": 0.09375,
+            "goals_max": 3,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": 0.1565531199177106,
+            "action_saturation_mean": 0.3001431250676268
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 1/32\n- drops (pen left the hand, episode ended early): 4/32; drop step median 135, earliest 3\n- goals reached per episode: mean 0.1, max 3; episodes with at least one goal: 1/32; first goal step median 14\n- signed rotation of the pen about the goal's spin axis: mean +0.16 rad per episode, range [-2.93, +4.20] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.30\n- outcome labels: dropped 4, no_spin 28\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -2.93, no_spin\n  v5_repair_screen-0001: 266, 0, 0, -2.84, dropped\n  v5_repair_screen-0002: 598, 0, 0, +0.36, no_spin\n  v5_repair_screen-0003: 598, 0, 0, -0.68, no_spin\n  v5_repair_screen-0004: 598, 0, 0, +1.79, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.34, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.60, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.50, no_spin\n  v5_repair_screen-0008: 598, 3, 0, -0.48, no_spin\n  v5_repair_screen-0009: 598, 0, 0, -0.85, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -1.11, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.24, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.59, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -1.65, no_spin\n  v5_repair_screen-0014: 482, 0, 0, +4.20, dropped\n  v5_repair_screen-0015: 598, 0, 0, -0.81, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, +1.56, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -1.25, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.19, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +3.10, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.71, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +0.74, no_spin\n  v5_repair_screen-0024: 598, 0, 0, +1.34, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.76, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.87, dropped\n  v5_repair_screen-0027: 598, 0, 0, +0.84, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.16, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.66, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.03, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.50, no_spin"
+        },
+        {
+          "attempt_id": "b3_numeric_r2",
+          "call_id": "call_00003",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 44931,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r2.py",
+          "source_sha256": "591d2f4bcd46bb787b19b0be60d18bff89483049dac285d8fd856043987b2124",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r2.state.pt",
+          "state_sha256": "55910fd6c7eab4f894a2455406109df62b686ebbb0e069ba0c3efc2a9d7f0fb9",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 6,
+            "retention_through_step_300": 0.8125,
+            "goals_mean": 0.0625,
+            "goals_max": 1,
+            "cases_with_a_goal": 2,
+            "net_rotation_rad_mean": -0.12141534015536312,
+            "action_saturation_mean": 0.00686598369402999
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 6/32; drop step median 43, earliest 3\n- goals reached per episode: mean 0.1, max 1; episodes with at least one goal: 2/32; first goal step median 18\n- signed rotation of the pen about the goal's spin axis: mean -0.12 rad per episode, range [-2.84, +1.79] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.01\n- outcome labels: dropped 6, no_spin 26\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.42, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -2.12, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +1.18, no_spin\n  v5_repair_screen-0003: 45, 0, 0, +1.79, dropped\n  v5_repair_screen-0004: 598, 0, 0, -2.84, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -0.66, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.39, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.34, no_spin\n  v5_repair_screen-0008: 41, 1, 1, +1.21, dropped\n  v5_repair_screen-0009: 598, 0, 0, +1.79, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -1.46, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -1.65, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.78, no_spin\n  v5_repair_screen-0013: 48, 1, 1, +1.59, dropped\n  v5_repair_screen-0014: 598, 0, 0, +1.46, no_spin\n  v5_repair_screen-0015: 598, 0, 0, -0.87, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -1.95, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, +1.60, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -1.11, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -2.02, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.03, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -1.17, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +1.11, no_spin\n  v5_repair_screen-0024: 598, 0, 0, +0.17, no_spin\n  v5_repair_screen-0025: 598, 0, 0, -0.51, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.87, dropped\n  v5_repair_screen-0027: 598, 0, 0, -0.22, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.57, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.82, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.44, no_spin\n  v5_repair_screen-0031: 55, 0, 0, +1.06, dropped"
+        },
+        {
+          "attempt_id": "b3_numeric_r3",
+          "call_id": "call_00004",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 36622,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r3.py",
+          "source_sha256": "d8f32da3069d05e7c57d62689a0029ed5ff6ebc3cf6d4837f4fc29e0b341c6d3",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r3.state.pt",
+          "state_sha256": "44d52f9705b8bc5244a666a33bb364ce2619cd3268949b0ec5dcde1ef3eca57b",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 5,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 0.0102762224773566,
+            "action_saturation_mean": 0.16833481774715134
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 5/32; drop step median 25, earliest 3\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +0.01 rad per episode, range [-2.18, +3.41] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.17\n- outcome labels: dropped 5, no_spin 27\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.04, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.11, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.75, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.20, no_spin\n  v5_repair_screen-0004: 598, 0, 0, +0.28, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.57, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.65, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.98, no_spin\n  v5_repair_screen-0008: 36, 0, 0, +0.29, dropped\n  v5_repair_screen-0009: 598, 0, 0, -1.61, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.03, no_spin\n  v5_repair_screen-0011: 598, 0, 0, +0.36, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.62, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +1.79, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -0.13, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.13, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.61, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, +0.59, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +0.11, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.53, no_spin\n  v5_repair_screen-0021: 445, 0, 0, -2.18, dropped\n  v5_repair_screen-0022: 598, 0, 0, +0.15, no_spin\n  v5_repair_screen-0023: 25, 0, 0, +3.41, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.34, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.18, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.87, dropped\n  v5_repair_screen-0027: 598, 0, 0, -0.66, no_spin\n  v5_repair_screen-0028: 598, 0, 0, -0.24, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.71, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.93, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.64, no_spin"
+        },
+        {
+          "attempt_id": "b3_numeric_r4",
+          "call_id": "call_00005",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 42709,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r4.py",
+          "source_sha256": "4669dcfc2c6aa149f3c4f85876dbcde9bfd87e6a8c17f9874b1313f593512d22",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r4.state.pt",
+          "state_sha256": "9e6f32644d0b2c9df8dfde413269719dbf1164b88888c7a7769f5ece374abf1e",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 0.07250611533721285,
+            "action_saturation_mean": 0.1465276900894137
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 4/32; drop step median 19, earliest 3\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +0.07 rad per episode, range [-1.86, +2.49] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.15\n- outcome labels: dropped 4, no_spin 28\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.14, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.21, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.15, no_spin\n  v5_repair_screen-0003: 34, 0, 0, +2.49, dropped\n  v5_repair_screen-0004: 598, 0, 0, +1.02, no_spin\n  v5_repair_screen-0005: 598, 0, 0, +0.59, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.28, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.72, no_spin\n  v5_repair_screen-0008: 49, 0, 0, -0.89, dropped\n  v5_repair_screen-0009: 598, 0, 0, -0.60, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.29, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -0.01, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.42, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.18, no_spin\n  v5_repair_screen-0014: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0015: 598, 0, 0, -0.37, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.71, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, +0.35, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.59, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.86, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.49, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.06, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +0.19, no_spin\n  v5_repair_screen-0024: 598, 0, 0, +0.52, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.01, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.86, dropped\n  v5_repair_screen-0027: 598, 0, 0, -1.42, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +1.03, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.76, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.65, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.23, no_spin"
+        },
+        {
+          "attempt_id": "b3_numeric_r5",
+          "call_id": "call_00006",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 41040,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r5.py",
+          "source_sha256": "4db53645c7b2b2a66f0788d637d6b6ccf45eec166edb085041a3e29a09a80c99",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r5.state.pt",
+          "state_sha256": "e324d7f5e9fce6beb067f8d5d42c445ed689af76861a36296937636d3ab85403",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 7,
+            "retention_through_step_300": 0.84375,
+            "goals_mean": 0.0625,
+            "goals_max": 1,
+            "cases_with_a_goal": 2,
+            "net_rotation_rad_mean": 0.10148923546075819,
+            "action_saturation_mean": 0.07260596092392116
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 7/32; drop step median 72, earliest 3\n- goals reached per episode: mean 0.1, max 1; episodes with at least one goal: 2/32; first goal step median 251\n- signed rotation of the pen about the goal's spin axis: mean +0.10 rad per episode, range [-1.87, +2.12] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.07\n- outcome labels: dropped 7, no_spin 24, slow_spin 1\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.74, no_spin\n  v5_repair_screen-0001: 376, 0, 0, -0.47, dropped\n  v5_repair_screen-0002: 598, 0, 0, +2.12, no_spin\n  v5_repair_screen-0003: 72, 0, 0, +1.22, dropped\n  v5_repair_screen-0004: 598, 0, 0, +0.56, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -0.40, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +1.63, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.89, no_spin\n  v5_repair_screen-0008: 37, 1, 1, +0.62, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.14, no_spin\n  v5_repair_screen-0010: 598, 1, 1, -0.10, slow_spin\n  v5_repair_screen-0011: 598, 0, 0, -0.19, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +1.05, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.70, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -0.62, no_spin\n  v5_repair_screen-0015: 598, 0, 0, -0.43, no_spin\n  v5_repair_screen-0016: 598, 0, 0, -0.07, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, +1.60, no_spin\n  v5_repair_screen-0019: 199, 0, 0, -0.28, dropped\n  v5_repair_screen-0020: 598, 0, 0, -0.92, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -1.31, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.10, no_spin\n  v5_repair_screen-0023: 598, 0, 0, -0.18, no_spin\n  v5_repair_screen-0024: 598, 0, 0, +0.74, no_spin\n  v5_repair_screen-0025: 598, 0, 0, -0.75, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.87, dropped\n  v5_repair_screen-0027: 598, 0, 0, -1.18, no_spin\n  v5_repair_screen-0028: 548, 0, 0, +1.03, dropped\n  v5_repair_screen-0029: 598, 0, 0, +0.72, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +1.14, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.28, no_spin"
+        }
+      ],
+      "finalist": "b3_numeric_r1",
+      "llm": {
+        "calls": 6,
+        "tokens": 241181,
+        "prompt_tokens": 111772,
+        "completion_tokens": 129409,
+        "wall_time_s": 2801.3199503421783
+      },
+      "valid": 6,
+      "beat_parent_on_screen": 1
+    },
+    "b3_trace": {
+      "attempts": [
+        {
+          "attempt_id": "b3_trace_r0",
+          "call_id": "call_00001",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 42006,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r0.py",
+          "source_sha256": "482a147f254b3e963c95449555ac3c60f5aa26e9775e91e4bd598d61b6c3c109",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r0.state.pt",
+          "state_sha256": "438e8cd1ee6da91688e32b527a9894333ee94a3ba90191ac862b0e4c46f9619d",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 29,
+            "retention_through_step_300": 0.15625,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": 3.1245155677199365,
+            "action_saturation_mean": 0.09166324249330865
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 29/32; drop step median 57, earliest 3\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 534\n- signed rotation of the pen about the goal's spin axis: mean +3.12 rad per episode, range [-9.47, +8.98] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.09\n- outcome labels: dropped 29, no_spin 2, slow_spin 1\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 93, 0, 0, +1.50, dropped\n  v5_repair_screen-0001: 43, 0, 0, -9.47, dropped\n  v5_repair_screen-0002: 51, 0, 0, +6.16, dropped\n  v5_repair_screen-0003: 416, 0, 0, -1.69, dropped\n  v5_repair_screen-0004: 598, 0, 0, +7.01, no_spin\n  v5_repair_screen-0005: 68, 0, 0, +1.18, dropped\n  v5_repair_screen-0006: 48, 0, 0, +7.41, dropped\n  v5_repair_screen-0007: 100, 0, 0, +7.72, dropped\n  v5_repair_screen-0008: 598, 0, 0, -4.11, no_spin\n  v5_repair_screen-0009: 47, 0, 0, +8.06, dropped\n  v5_repair_screen-0010: 364, 0, 0, -4.23, dropped\n  v5_repair_screen-0011: 46, 0, 0, +8.98, dropped\n  v5_repair_screen-0012: 50, 0, 0, +5.47, dropped\n  v5_repair_screen-0013: 48, 0, 0, +4.93, dropped\n  v5_repair_screen-0014: 57, 0, 0, +6.57, dropped\n  v5_repair_screen-0015: 598, 1, 1, -4.74, slow_spin\n  v5_repair_screen-0016: 81, 0, 0, +2.75, dropped\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 71, 0, 0, +1.61, dropped\n  v5_repair_screen-0019: 57, 0, 0, +7.76, dropped\n  v5_repair_screen-0020: 58, 0, 0, +6.46, dropped\n  v5_repair_screen-0021: 96, 0, 0, +5.95, dropped\n  v5_repair_screen-0022: 290, 0, 0, -2.73, dropped\n  v5_repair_screen-0023: 44, 0, 0, +7.82, dropped\n  v5_repair_screen-0024: 76, 0, 0, +2.43, dropped\n  v5_repair_screen-0025: 67, 0, 0, +6.49, dropped\n  v5_repair_screen-0026: 3, 0, 0, -1.85, dropped\n  v5_repair_screen-0027: 69, 0, 0, +0.97, dropped\n  v5_repair_screen-0028: 64, 0, 0, +4.15, dropped\n  v5_repair_screen-0029: 51, 0, 0, +5.68, dropped\n  v5_repair_screen-0030: 44, 0, 0, +7.38, dropped\n  v5_repair_screen-0031: 53, 0, 0, +4.18, dropped"
+        },
+        {
+          "attempt_id": "b3_trace_r1",
+          "call_id": "call_00002",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 45634,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r1.py",
+          "source_sha256": "a69d67e82ed45056b2d1cce30282f6abff6f91d358edca0206480740be1aa10e",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r1.state.pt",
+          "state_sha256": "89217aa7d7666c791c2c69b24d215d9645916065b916c6cdb10305eef1d205ee",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 10,
+            "retention_through_step_300": 0.6875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": 1.5402638919651508,
+            "action_saturation_mean": 0.013034051368240554
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 10/32; drop step median 53, earliest 3\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean +1.54 rad per episode, range [-1.86, +10.38] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.01\n- outcome labels: dropped 10, no_spin 22\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.38, no_spin\n  v5_repair_screen-0001: 51, 0, 0, +5.11, dropped\n  v5_repair_screen-0002: 598, 0, 0, +0.18, no_spin\n  v5_repair_screen-0003: 67, 0, 0, +5.98, dropped\n  v5_repair_screen-0004: 53, 0, 0, +5.41, dropped\n  v5_repair_screen-0005: 598, 0, 0, -0.53, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.02, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +0.86, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.58, no_spin\n  v5_repair_screen-0009: 53, 0, 0, +10.38, dropped\n  v5_repair_screen-0010: 83, 0, 0, +5.05, dropped\n  v5_repair_screen-0011: 598, 0, 0, +0.32, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.51, no_spin\n  v5_repair_screen-0013: 71, 0, 0, +4.24, dropped\n  v5_repair_screen-0014: 598, 0, 0, -0.50, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.52, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.33, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, +0.10, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +0.70, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.21, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +0.70, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.32, no_spin\n  v5_repair_screen-0023: 40, 0, 0, +3.70, dropped\n  v5_repair_screen-0024: 598, 0, 0, +0.76, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.27, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.86, dropped\n  v5_repair_screen-0027: 58, 0, 0, +5.04, dropped\n  v5_repair_screen-0028: 598, 0, 0, +0.62, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +0.49, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.33, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.30, no_spin"
+        },
+        {
+          "attempt_id": "b3_trace_r2",
+          "call_id": "call_00003",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 48543,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r2.py",
+          "source_sha256": "e4314529c88e465e2e12082c700469b27dcec952c1073ac4cd10246c5707c3a8",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r2.state.pt",
+          "state_sha256": "ea143196309c7f788d21a95da94dd2d31573f4753916e7151c15309f4c3a2a4c",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 6,
+            "retention_through_step_300": 0.84375,
+            "goals_mean": 0.03125,
+            "goals_max": 1,
+            "cases_with_a_goal": 1,
+            "net_rotation_rad_mean": 0.3487409010529518,
+            "action_saturation_mean": 0.10348021246387812
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 6/32; drop step median 40, earliest 3\n- goals reached per episode: mean 0.0, max 1; episodes with at least one goal: 1/32; first goal step median 448\n- signed rotation of the pen about the goal's spin axis: mean +0.35 rad per episode, range [-1.93, +5.51] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.10\n- outcome labels: dropped 6, no_spin 26\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0001: 598, 0, 0, +0.13, no_spin\n  v5_repair_screen-0002: 598, 0, 0, +0.89, no_spin\n  v5_repair_screen-0003: 42, 0, 0, +5.51, dropped\n  v5_repair_screen-0004: 598, 0, 0, +0.41, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -0.94, no_spin\n  v5_repair_screen-0006: 598, 0, 0, +0.33, no_spin\n  v5_repair_screen-0007: 598, 0, 0, -0.10, no_spin\n  v5_repair_screen-0008: 598, 0, 0, +0.84, no_spin\n  v5_repair_screen-0009: 598, 0, 0, +0.63, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +0.14, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -0.42, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.60, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.42, no_spin\n  v5_repair_screen-0014: 472, 0, 0, +4.64, dropped\n  v5_repair_screen-0015: 598, 0, 0, -0.35, no_spin\n  v5_repair_screen-0016: 598, 1, 0, -0.51, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, -1.66, no_spin\n  v5_repair_screen-0019: 598, 0, 0, +0.36, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.87, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -1.31, no_spin\n  v5_repair_screen-0022: 598, 0, 0, +0.52, no_spin\n  v5_repair_screen-0023: 38, 0, 0, -1.35, dropped\n  v5_repair_screen-0024: 598, 0, 0, +1.20, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.39, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.83, dropped\n  v5_repair_screen-0027: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0028: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0029: 598, 0, 0, +1.17, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -1.93, no_spin\n  v5_repair_screen-0031: 53, 0, 0, +3.27, dropped"
+        },
+        {
+          "attempt_id": "b3_trace_r3",
+          "call_id": "call_00004",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 49299,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r3.py",
+          "source_sha256": "6358a3c3a41f8b8a00aa284a9460710dfa2beba1cd73ff2b9f8135bd1b5d6fe9",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r3.state.pt",
+          "state_sha256": "243805ca52fdeb5e7dcf7fac0941b101294ad9fc5d03cad2ce6d543f376f3e85",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.3363972364614407,
+            "action_saturation_mean": 0.0944002616747182
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 4/32; drop step median 27, earliest 3\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean -0.34 rad per episode, range [-6.69, +1.86] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.09\n- outcome labels: dropped 4, no_spin 28\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.83, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.09, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.16, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.19, no_spin\n  v5_repair_screen-0004: 598, 0, 0, +0.05, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -1.04, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.35, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +1.68, no_spin\n  v5_repair_screen-0008: 50, 0, 0, -6.69, dropped\n  v5_repair_screen-0009: 598, 0, 0, +0.22, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -0.14, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.26, no_spin\n  v5_repair_screen-0013: 598, 0, 0, -0.53, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -0.83, no_spin\n  v5_repair_screen-0015: 598, 0, 0, -0.05, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +1.86, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, +0.36, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.40, no_spin\n  v5_repair_screen-0020: 598, 0, 0, +0.24, no_spin\n  v5_repair_screen-0021: 598, 0, 0, -0.25, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.92, no_spin\n  v5_repair_screen-0023: 54, 0, 0, -0.06, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.12, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.37, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.86, dropped\n  v5_repair_screen-0027: 598, 0, 0, -0.83, no_spin\n  v5_repair_screen-0028: 598, 0, 0, -0.08, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.40, no_spin\n  v5_repair_screen-0030: 598, 0, 0, +0.12, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.05, no_spin"
+        },
+        {
+          "attempt_id": "b3_trace_r4",
+          "call_id": "call_00005",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 54537,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r4.py",
+          "source_sha256": "55bd975e2b6ee4df771239c4af7018184d9c8b541c13bcb219901c304f3e78eb",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r4.state.pt",
+          "state_sha256": "ccb4a26dce9d8036b9819ff3d977c3445082adbd9d526dceefea74f737f37a3d",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 2,
+            "retention_through_step_300": 0.9375,
+            "goals_mean": 0.0,
+            "goals_max": 0,
+            "cases_with_a_goal": 0,
+            "net_rotation_rad_mean": -0.09379745206485192,
+            "action_saturation_mean": 0.11674069816053512
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 2/32; drop step median 4, earliest 4\n- goals reached per episode: mean 0.0, max 0; episodes with at least one goal: 0/32\n- signed rotation of the pen about the goal's spin axis: mean -0.09 rad per episode, range [-1.45, +1.73] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.12\n- outcome labels: dropped 2, no_spin 30\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.66, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -0.10, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.69, no_spin\n  v5_repair_screen-0003: 598, 0, 0, +0.09, no_spin\n  v5_repair_screen-0004: 598, 0, 0, -0.02, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -0.15, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.19, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +1.00, no_spin\n  v5_repair_screen-0008: 598, 0, 0, -0.75, no_spin\n  v5_repair_screen-0009: 598, 0, 0, +0.18, no_spin\n  v5_repair_screen-0010: 598, 0, 0, +0.23, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -0.12, no_spin\n  v5_repair_screen-0012: 598, 0, 0, +0.00, no_spin\n  v5_repair_screen-0013: 598, 0, 0, +0.12, no_spin\n  v5_repair_screen-0014: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0015: 598, 0, 0, +0.03, no_spin\n  v5_repair_screen-0016: 598, 0, 0, +0.11, no_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 0, 0, -0.03, no_spin\n  v5_repair_screen-0019: 598, 0, 0, -0.68, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.67, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +0.25, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.35, no_spin\n  v5_repair_screen-0023: 598, 0, 0, +1.73, no_spin\n  v5_repair_screen-0024: 598, 0, 0, -0.02, no_spin\n  v5_repair_screen-0025: 598, 0, 0, +0.01, no_spin\n  v5_repair_screen-0026: 4, 0, 0, -1.45, dropped\n  v5_repair_screen-0027: 598, 0, 0, +0.07, no_spin\n  v5_repair_screen-0028: 598, 0, 0, +0.03, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -0.13, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -0.31, no_spin\n  v5_repair_screen-0031: 598, 0, 0, -0.53, no_spin"
+        },
+        {
+          "attempt_id": "b3_trace_r5",
+          "call_id": "call_00006",
+          "correction": false,
+          "valid": true,
+          "stage": "passed",
+          "errors": [],
+          "tokens": 56495,
+          "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r5.py",
+          "source_sha256": "75601a22c8decf4384dcde17891f3347daad48a7cdc692079c5024f512d550a8",
+          "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r5.state.pt",
+          "state_sha256": "d222e426e4cc97bd0e478128f572928a9df010f495c71d2eba96bc13434147d7",
+          "screen": {
+            "cases": 32,
+            "gate_rate": 0.0,
+            "sustained": 0,
+            "drops": 4,
+            "retention_through_step_300": 0.875,
+            "goals_mean": 0.28125,
+            "goals_max": 2,
+            "cases_with_a_goal": 7,
+            "net_rotation_rad_mean": -0.6040942812959353,
+            "action_saturation_mean": 0.05085604198955869
+          },
+          "diagnostics": "Measured on the screen cases: 32 episodes of 598 control steps (60 Hz).\n- sustained successes: 0/32 (success = no drop and at least 60 goals reached in the final 120 steps)\n- competence gate (at least 3 goals and the pen still held at step 300): 0/32\n- drops (pen left the hand, episode ended early): 4/32; drop step median 15, earliest 3\n- goals reached per episode: mean 0.3, max 2; episodes with at least one goal: 7/32; first goal step median 370\n- signed rotation of the pen about the goal's spin axis: mean -0.60 rad per episode, range [-1.87, +1.21] (positive = the direction the goal advances; the expert makes about +20 rad)\n- mean action saturation (|action| > 0.99): 0.05\n- outcome labels: dropped 4, no_spin 26, slow_spin 2\nPer episode (case: steps held, goals, goals in the final 120 steps, signed rotation rad, outcome):\n  v5_repair_screen-0000: 598, 0, 0, -0.04, no_spin\n  v5_repair_screen-0001: 598, 0, 0, -1.32, no_spin\n  v5_repair_screen-0002: 598, 0, 0, -0.45, no_spin\n  v5_repair_screen-0003: 598, 2, 0, +0.75, no_spin\n  v5_repair_screen-0004: 598, 0, 0, -1.42, no_spin\n  v5_repair_screen-0005: 598, 0, 0, -0.79, no_spin\n  v5_repair_screen-0006: 598, 0, 0, -0.81, no_spin\n  v5_repair_screen-0007: 598, 0, 0, +1.21, no_spin\n  v5_repair_screen-0008: 41, 0, 0, -0.26, dropped\n  v5_repair_screen-0009: 598, 0, 0, -0.68, no_spin\n  v5_repair_screen-0010: 598, 0, 0, -0.24, no_spin\n  v5_repair_screen-0011: 598, 0, 0, -0.54, no_spin\n  v5_repair_screen-0012: 598, 0, 0, -0.20, no_spin\n  v5_repair_screen-0013: 598, 2, 2, +0.60, slow_spin\n  v5_repair_screen-0014: 598, 0, 0, -0.97, no_spin\n  v5_repair_screen-0015: 598, 1, 0, -1.35, no_spin\n  v5_repair_screen-0016: 598, 1, 1, -1.10, slow_spin\n  v5_repair_screen-0017: 5, 0, 0, +0.19, dropped\n  v5_repair_screen-0018: 598, 1, 0, -0.90, no_spin\n  v5_repair_screen-0019: 598, 1, 0, -1.87, no_spin\n  v5_repair_screen-0020: 598, 0, 0, -0.37, no_spin\n  v5_repair_screen-0021: 598, 0, 0, +0.26, no_spin\n  v5_repair_screen-0022: 598, 0, 0, -0.78, no_spin\n  v5_repair_screen-0023: 25, 0, 0, -1.76, dropped\n  v5_repair_screen-0024: 598, 0, 0, -0.32, no_spin\n  v5_repair_screen-0025: 598, 0, 0, -1.30, no_spin\n  v5_repair_screen-0026: 3, 0, 0, -1.85, dropped\n  v5_repair_screen-0027: 598, 0, 0, -0.63, no_spin\n  v5_repair_screen-0028: 598, 1, 0, -0.89, no_spin\n  v5_repair_screen-0029: 598, 0, 0, -1.01, no_spin\n  v5_repair_screen-0030: 598, 0, 0, -1.03, no_spin\n  v5_repair_screen-0031: 598, 0, 0, +0.53, no_spin"
+        }
+      ],
+      "finalist": "b3_trace_r0",
+      "llm": {
+        "calls": 6,
+        "tokens": 296514,
+        "prompt_tokens": 169133,
+        "completion_tokens": 127381,
+        "wall_time_s": 2562.6546692848206
+      },
+      "valid": 6,
+      "beat_parent_on_screen": 1
+    }
+  },
+  "finalists": {
+    "b0_numeric": {
+      "attempt_id": "b0_numeric_r2",
+      "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r2.py",
+      "source_sha256": "731e118deb29ef157cb2a4420f4c7993a621ed5f6599817f66c0b8f24872a8b8",
+      "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_numeric/b0_numeric_r2.state.pt",
+      "state_sha256": "e331ffcfd846831532c5203a8f098c0398a96fccbd4c137ccdcaf0db636a7fd5"
+    },
+    "b0_trace": {
+      "attempt_id": "b0_trace_r5",
+      "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r5.py",
+      "source_sha256": "5bb0bbaaaa157bb9d06b28713561a7aa3a3020f55c9d17bae7ccbc705b69c3e7",
+      "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r5.state.pt",
+      "state_sha256": "c54431d7d147bff2c9a1d23bdb5cf08b7addd079c7c7904643ffa6fcf359b784"
+    },
+    "b1_numeric": {
+      "attempt_id": "b1_numeric_r1",
+      "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r1.py",
+      "source_sha256": "4f872b306c5f64561a19adaa591cc373b44a1c867d99c9692b8fd7ee0059217c",
+      "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_numeric/b1_numeric_r1.state.pt",
+      "state_sha256": "e6902508f20ba9cf90a5fc2cba63e6b0a4ff5c23dff4b8e0714200fd2636b49e"
+    },
+    "b1_trace": {
+      "attempt_id": "b1_trace_r4",
+      "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r4.py",
+      "source_sha256": "a6719018b89004d02b5964446087013b32915a5bcd79a485887eeae88f61c826",
+      "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b1_trace/b1_trace_r4.state.pt",
+      "state_sha256": "0e83a3889b74957fd360f7b664ef18c147a9f7c0983c08cf39c6df028606c274"
+    },
+    "b2_numeric": {
+      "attempt_id": "b2_numeric_r3",
+      "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r3.py",
+      "source_sha256": "fe1e7ff5e80cc5c114968546d41b249836f4ac8386f4ae4c585aeeb38b61af2b",
+      "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_numeric/b2_numeric_r3.state.pt",
+      "state_sha256": "79056075205b5ddb18ddda6684f96380fb18137ef17b438ed5a8ef68380786f4"
+    },
+    "b2_trace": {
+      "attempt_id": "b2_trace_r0",
+      "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r0.py",
+      "source_sha256": "9171f4be944f0554854e9dfee447cbf5ce9281c366b0d058a3161fd75fa46525",
+      "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b2_trace/b2_trace_r0.state.pt",
+      "state_sha256": "75e24d554dc8b3920f0f5a1c97bf53b53eb408d4d7d2e4096aae7df7c7293475"
+    },
+    "b3_numeric": {
+      "attempt_id": "b3_numeric_r1",
+      "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r1.py",
+      "source_sha256": "1b5a405d03028d0bd8e9a78de5b0c88a63ee8e84b8ede9dd079aa39877f7eb39",
+      "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_numeric/b3_numeric_r1.state.pt",
+      "state_sha256": "4dd6e2d3daebef8d99043deb4a7bf074172836d081174062d1540121df8265c6"
+    },
+    "b3_trace": {
+      "attempt_id": "b3_trace_r0",
+      "source_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r0.py",
+      "source_sha256": "482a147f254b3e963c95449555ac3c60f5aa26e9775e91e4bd598d61b6c3c109",
+      "state_path": "logs/eureka_pen_spin/v5_trace_vs_numeric/b3_trace/b3_trace_r0.state.pt",
+      "state_sha256": "438e8cd1ee6da91688e32b527a9894333ee94a3ba90191ac862b0e4c46f9619d"
+    }
+  },
+  "confirmation": {
+    "parent": {
+      "cases": 256,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 30,
+      "retention_through_step_300": 0.8828125,
+      "goals_mean": 0.0078125,
+      "goals_max": 1,
+      "cases_with_a_goal": 2,
+      "net_rotation_rad_mean": 1.5444967585305371,
+      "action_saturation_mean": 0.023744432745067625
+    },
+    "hold": {
+      "cases": 256,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 31,
+      "retention_through_step_300": 0.87890625,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": 0.02882638474693522,
+      "action_saturation_mean": 0.0140625
+    },
+    "expert": {
+      "cases": 256,
+      "gate_rate": 0.91796875,
+      "sustained": 235,
+      "drops": 21,
+      "retention_through_step_300": 0.91796875,
+      "goals_mean": 357.328125,
+      "goals_max": 392,
+      "cases_with_a_goal": 236,
+      "net_rotation_rad_mean": 17.95629300236081,
+      "action_saturation_mean": 0.5635709535030187
+    },
+    "b0_numeric": {
+      "cases": 256,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 122,
+      "retention_through_step_300": 0.68359375,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": 1.0528858960295717,
+      "action_saturation_mean": 0.06215519196091329
+    },
+    "b0_trace": {
+      "cases": 256,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 236,
+      "retention_through_step_300": 0.453125,
+      "goals_mean": 0.15625,
+      "goals_max": 2,
+      "cases_with_a_goal": 30,
+      "net_rotation_rad_mean": 3.3646578709905346,
+      "action_saturation_mean": 0.0479328508915816
+    },
+    "b1_numeric": {
+      "cases": 256,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 76,
+      "retention_through_step_300": 0.75,
+      "goals_mean": 0.0234375,
+      "goals_max": 1,
+      "cases_with_a_goal": 6,
+      "net_rotation_rad_mean": 2.0722622966161,
+      "action_saturation_mean": 0.06783106489249466
+    },
+    "b1_trace": {
+      "cases": 256,
+      "gate_rate": 0.0234375,
+      "sustained": 0,
+      "drops": 218,
+      "retention_through_step_300": 0.22265625,
+      "goals_mean": 0.234375,
+      "goals_max": 4,
+      "cases_with_a_goal": 38,
+      "net_rotation_rad_mean": 3.2297583439697823,
+      "action_saturation_mean": 0.061639696703922206
+    },
+    "b2_numeric": {
+      "cases": 256,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 75,
+      "retention_through_step_300": 0.7890625,
+      "goals_mean": 0.01953125,
+      "goals_max": 1,
+      "cases_with_a_goal": 5,
+      "net_rotation_rad_mean": 0.7121089748417337,
+      "action_saturation_mean": 0.13473245819136065
+    },
+    "b2_trace": {
+      "cases": 256,
+      "gate_rate": 0.00390625,
+      "sustained": 0,
+      "drops": 253,
+      "retention_through_step_300": 0.015625,
+      "goals_mean": 0.03515625,
+      "goals_max": 3,
+      "cases_with_a_goal": 7,
+      "net_rotation_rad_mean": 2.634335326271442,
+      "action_saturation_mean": 0.13706783733965625
+    },
+    "b3_numeric": {
+      "cases": 256,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 39,
+      "retention_through_step_300": 0.859375,
+      "goals_mean": 0.00390625,
+      "goals_max": 1,
+      "cases_with_a_goal": 1,
+      "net_rotation_rad_mean": -0.0852982932003215,
+      "action_saturation_mean": 0.3050196507596117
+    },
+    "b3_trace": {
+      "cases": 256,
+      "gate_rate": 0.00390625,
+      "sustained": 0,
+      "drops": 246,
+      "retention_through_step_300": 0.10546875,
+      "goals_mean": 0.07421875,
+      "goals_max": 3,
+      "cases_with_a_goal": 13,
+      "net_rotation_rad_mean": 3.729181064168612,
+      "action_saturation_mean": 0.08831810605552531
+    }
+  },
+  "per_block": {
+    "b0": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": 2.311771974960963,
+        "ci95": [
+          1.7909489114464807,
+          2.832595038475445
+        ],
+        "p_value": 3.155036712377337e-16
+      },
+      "drops": {
+        "cases": 256,
+        "mean": 0.4453125,
+        "ci95": [
+          0.37670352086581094,
+          0.5139214791341891
+        ],
+        "p_value": 3.0446913961824485e-29
+      }
+    },
+    "b1": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.0234375,
+        "ci95": [
+          0.004780157423865974,
+          0.04209484257613402
+        ],
+        "p_value": 0.014017872932867556
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": 1.1574960473536824,
+        "ci95": [
+          0.5945322859948046,
+          1.7204598087125602
+        ],
+        "p_value": 6.82639819321398e-05
+      },
+      "drops": {
+        "cases": 256,
+        "mean": 0.5546875,
+        "ci95": [
+          0.48269819746369264,
+          0.6266768025363074
+        ],
+        "p_value": 1.7067603165873557e-37
+      }
+    },
+    "b2": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.00390625,
+        "ci95": [
+          -0.0037863694134734095,
+          0.01159886941347341
+        ],
+        "p_value": 0.318258481758656
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": 1.9222263514297082,
+        "ci95": [
+          1.530554835752152,
+          2.3138978671072645
+        ],
+        "p_value": 4.976348891036141e-19
+      },
+      "drops": {
+        "cases": 256,
+        "mean": 0.6953125,
+        "ci95": [
+          0.6375128677340509,
+          0.7531121322659491
+        ],
+        "p_value": 2.2741039680045086e-66
+      }
+    },
+    "b3": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.00390625,
+        "ci95": [
+          -0.0037863694134734095,
+          0.01159886941347341
+        ],
+        "p_value": 0.318258481758656
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": 3.8144793573689335,
+        "ci95": [
+          3.199413083548259,
+          4.429545631189608
+        ],
+        "p_value": 2.570660552762772e-27
+      },
+      "drops": {
+        "cases": 256,
+        "mean": 0.80859375,
+        "ci95": [
+          0.7588680525321625,
+          0.8583194474678375
+        ],
+        "p_value": 2.4539522250427689e-91
+      }
+    }
+  },
+  "paired_success_difference": 0.0,
+  "across_blocks": {
+    "sustained": {
+      "blocks": 4,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0
+    },
+    "gate": {
+      "blocks": 4,
+      "mean": 0.0078125,
+      "ci95": [
+        -0.00901973698230545,
+        0.02464473698230545
+      ],
+      "p_value": 0.23615367738664056
+    },
+    "rotation": {
+      "blocks": 4,
+      "mean": 2.301493432778322,
+      "ci95": [
+        0.5243966861519369,
+        4.078590179404706
+      ],
+      "p_value": 0.025890459262440102
+    },
+    "drops": {
+      "blocks": 4,
+      "mean": 0.6259765625,
+      "ci95": [
+        0.37291347077612413,
+        0.8790396542238759
+      ],
+      "p_value": 0.0042709914265759335
+    }
+  },
+  "pooled_case_paired": {
+    "sustained": {
+      "cases": 1024,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0
+    },
+    "gate": {
+      "cases": 1024,
+      "mean": 0.0078125,
+      "ci95": [
+        0.002410976185531908,
+        0.013214023814468092
+      ],
+      "p_value": 0.0046272448628853205
+    }
+  },
+  "finalists_versus_parent": {
+    "b0_numeric": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": -0.49161086250096553,
+        "ci95": [
+          -0.8326468623670835,
+          -0.15057486263484754
+        ],
+        "p_value": 0.004892945997168195
+      }
+    },
+    "b0_trace": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": 1.8201611124599975,
+        "ci95": [
+          1.3941703201927818,
+          2.2461519047272134
+        ],
+        "p_value": 2.857726271315649e-15
+      }
+    },
+    "b1_numeric": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": 0.5277655380855626,
+        "ci95": [
+          0.30215617511575105,
+          0.7533749010553741
+        ],
+        "p_value": 6.463395622345456e-06
+      }
+    },
+    "b1_trace": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.0234375,
+        "ci95": [
+          0.004780157423865974,
+          0.04209484257613402
+        ],
+        "p_value": 0.014017872932867556
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": 1.6852615854392448,
+        "ci95": [
+          1.145432122962995,
+          2.2250910479154946
+        ],
+        "p_value": 3.0117094471593604e-09
+      }
+    },
+    "b2_numeric": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": -0.8323877836888034,
+        "ci95": [
+          -1.0751270570563771,
+          -0.5896485103212296
+        ],
+        "p_value": 9.735506223028324e-11
+      }
+    },
+    "b2_trace": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.00390625,
+        "ci95": [
+          -0.0037863694134734095,
+          0.01159886941347341
+        ],
+        "p_value": 0.318258481758656
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": 1.0898385677409048,
+        "ci95": [
+          0.7456267643509358,
+          1.4340503711308739
+        ],
+        "p_value": 1.8605248036334324e-09
+      }
+    },
+    "b3_numeric": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": -1.6297950517308588,
+        "ci95": [
+          -1.837690741982088,
+          -1.4218993614796296
+        ],
+        "p_value": 2.0499477019984347e-38
+      }
+    },
+    "b3_trace": {
+      "sustained": {
+        "cases": 256,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 256,
+        "mean": 0.00390625,
+        "ci95": [
+          -0.0037863694134734095,
+          0.01159886941347341
+        ],
+        "p_value": 0.318258481758656
+      },
+      "rotation": {
+        "cases": 256,
+        "mean": 2.1846843056380747,
+        "ci95": [
+          1.6166728893028124,
+          2.7526957219733372
+        ],
+        "p_value": 6.643477289373544e-13
+      }
+    }
+  },
+  "llm_calls": {
+    "numeric": 24,
+    "trace": 24
+  },
+  "llm_tokens": {
+    "numeric": 927396,
+    "trace": 1177144
+  },
+  "episodes_run": 4586,
+  "qualified": true
+}

@@ -20,15 +20,15 @@ decision log at the end of this file.
 
 ## Where this stands
 
-*Updated 2026-12-02: the pen-spin benchmark was replaced; no decision has been made on the new one. Before that:
-D-101; R-148 run but unrecorded.*
+*Updated 2026-12-14: direction V5 decided (D-110 to D-112, below the V4 results). The pen-spin benchmark was replaced
+on 2026-12-02. R-148 (archived task) run but unrecorded.*
 
 **Benchmark change (2026-12-02, the user's decision).** What this file calls pen rolling was the project's "pen
 spinning" benchmark until the user looked at the expert and rejected it: the task rewarded roll about the pen's own
 long axis. The benchmark is now Eureka's end-over-end pen-spinning task with Eureka's released expert, run unchanged
 in its own simulator (IsaacGym) behind the same manifest and promotion contract. The expert has been qualified as a
 teacher under a frozen episode rule on two fresh manifests, and a held pose scores nothing. **No symbolic policy and
-no LLM study has run on the new benchmark.** Everything below about a best controller, its weakness and direction V3
+no LLM study had run on the new benchmark** until direction V5 (below). Everything below about a best controller, its weakness and direction V3
 describes the archived rolling task; the code and frozen controllers for it are under `deprecated/`, and the paths
 this file gives as `config/pen_spin/...` are now `deprecated/config/pen_spin/...`. **Direction V4** (`docs/NEXT_RESEARCH_DIRECTION_V4.md`, set 2026-12-02) replaces V3: retry the expert-dependent ideas on
 the new benchmark, in order: audit what the old conclusions support (done, `docs/research_data/v4_retry_audit.md`),
@@ -93,6 +93,21 @@ teacher is informative, cold and fitted symbolic parents do not reach goals, rec
 control, the expert recovers from about half of a learner's states, and corrections remain untested. The probe and
 confirmation manifests of this study (seeds 6141, 6142) were frozen but never run. Report:
 `docs/reports/r161_corrections/report.html`.
+
+**Direction V5 (2026-12-13 to 12-14): the first LLM runs on the new benchmark, and the answer to V4's question for
+now.** Three studies, all decided with the advisor; presentation with charts, tables and videos at
+`docs/reports/v5_presentation/report.html` (and `.zip`). *Pipeline (D-110, refuted):* the plateau-repair pipeline,
+run unchanged in three pairs with trace repair on and off, worked mechanically (every call valid, every trigger
+fired, every repair executed) and produced nothing that spins: no finalist sustained spinning on any fresh confirmation case.
+*No-trace parent (D-111, refuted):* three lineages of LLM requests with numeric feedback wrote valid controllers
+that never reached the competence gate; the best turns the pen forward a little and was used anyway as a weak
+parent. *TRACE versus NUMERIC (D-112, refuted):* from that parent, under equal budgets, both arms stayed at zero
+sustained success, so the trace question is unanswered at the level it was asked, and the zero is not equivalence.
+What the trace did was change behaviour: trace-fed rewrites copy the expert's vigorous finger motion, turn the pen
+much more and drop it in most cases, while numeric-only rewrites stay cautious. A trace packet of sixteen evenly
+spaced frames shows motion, not how the expert keeps the pen through it. So the blocking problem is unchanged from
+V4: no symbolic controller, hand-written, fitted or LLM-written, holds the pen while reaching goals, and expert
+traces in this form do not supply that.
 
 The project asks whether an LLM writing **symbolic policies** (small, readable controllers with declared
 parameters, read through a checked observation schema) can build controllers that work, and what the LLM's job
@@ -325,11 +340,13 @@ where no symbolic controller worked at the start. From 2026-12-02 the hand task 
 
 ## Questions requiring a research decision
 
-0. **Open under direction V4 (the loop's own work, no user decision needed):** whether the Eureka expert's executed
-   actions, switches and state dependence are informative enough to teach from; whether any symbolic parent keeps the
-   pen and makes goal progress on the new task (trace repair needs one); whether the frozen episode rule should also
-   require net physical rotation (D-102: it currently measures goal-tracking rate; changing it is a contract change,
-   so the rule stays as frozen unless the user says otherwise).
+0. **Open after direction V5 (the user's choice of next direction):** V5 answered its own questions negatively at
+   the floor: the pipeline, a no-trace LLM search and trace-fed repair all left sustained success at zero. What is
+   open is how to get a symbolic parent that keeps the pen while reaching goals, which every trace question waits
+   on. Candidates the ledger already holds: a retention-focused trace packet (R-152, dense frames around contact
+   and regrasp, deferred), rollout calibration of the affine fit (R-160, deferred), local expert-aligned feedback
+   (R-159, deferred), or a richer controller class than the symbolic contract allows. Whether the frozen episode rule
+   should also require net physical rotation (D-102) is still a contract change for the user.
 0b. **R-148 (the user's ruling).** Approved on the archived task, run but never recorded, and its script can no longer
    start. `python scripts/research.py rule R-148 --outcome reject --note "..."` withdraws it; Claude does not rule.
 1. **Incumbent installation (archived task; moot unless rolling is resumed).** Candidates: `config/pen_spin/r121_joint_finalist` (best, confirmed

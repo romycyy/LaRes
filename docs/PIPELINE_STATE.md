@@ -350,8 +350,10 @@ with Eureka's released `EurekaPenSpinning.pth` as the expert. The pen is spun **
   - *No-trace LLM parent (R-157 / D-111, refuted).* `v5_llm.run_parent_search`: three lineages of four requests with
     numeric episodic feedback; 12 valid controllers, competence gate 0/128; the parent adds +1.51 rad of forward
     rotation over the hold.
-  - *TRACE versus NUMERIC (R-154).* `v5_llm.run_trace_vs_numeric`: the weak-parent pilot from R-157's parent, four
-    blocks x two arms x six requests. Outcome: see the ledger (R-154) and the presentation.
+  - *TRACE versus NUMERIC (R-154 / D-112, refuted).* `v5_llm.run_trace_vs_numeric`: the weak-parent pilot from
+    R-157's parent, four blocks x two arms x six requests (48 calls). Both arms 0/1024 sustained on fresh
+    confirmation; trace-fed finalists rotate about 2.3 rad more per episode and drop the pen in about 63 percentage
+    points more cases. Both at the floor, which is not equivalence; repair from a competent parent is untested.
 
 The open choices of 2026-12-02 still stand: the episode rule's thresholds and the 16-uniform-keyframe trace packet, which
 aliases the expert's roughly 0.6 s cycle (R-152, the packet audit, is deferred).

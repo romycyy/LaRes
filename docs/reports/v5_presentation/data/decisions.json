@@ -323,5 +323,37 @@
   "summary": "Bounded no-trace LLM parent search (v5_llm.py, scripts/run_v5_llm_studies.py --study v5_parent_search): three lineages of four gpt-6.1-sol requests, each later request shown only the lineage's best controller and its numeric screen outcomes; all 12 replies were valid. No controller reached a goal on the screen, and on four development batches (128 cases) all three finalists and the hold pass the competence gate 0 times, so the gate difference is 0.000 against a predicted +0.10: refuted, and the nominated parent (L0_r2, chosen on a separate probe) is not eligible. It does turn the pen forward, +1.51 rad [1.26, 1.75] per episode over the hold (the expert makes about 18), with slightly more drops. R-154 therefore runs as the registered weak-parent bootstrap pilot from this parent.",
   "next_step": "The parent is not eligible, so R-154 runs as the registered weak-parent bootstrap pilot from L0_r2 (already running).",
   "recorded_at": "2026-12-14T00:33:15"
+ },
+ "R-154": {
+  "id": "D-112",
+  "idea_id": "R-154",
+  "outcome": "refuted",
+  "agreed": true,
+  "advisor_verdict": {
+   "source": "advisor",
+   "verdict": "refuted",
+   "confidence": 0.99,
+   "reasoning": "The matched NUMERIC control was measured with 24 model calls per arm, but the parent failed eligibility, limiting this result to the approved weak-parent bootstrap pilot [logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json]. Both arms achieved 0/1024 sustained successes; the primary paired_success_difference was 0.000 with a 95% interval [0.000, 0.000], whose upper bound falls below the predicted +0.05 and meets the registered magnitude-refutation rule [logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json]. This is failure to escape the floor, not evidence of equivalence; directional benefit remains inconclusive, and repair from an eligible parent remains untested [logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json]. TRACE increased rotation by 2.30 rad [0.52, 4.08] but also increased the fraction of cases with drops by 0.626 [0.373, 0.879], neither of which substitutes for sustained-success improvement [logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json].",
+   "cited_artifacts": [
+    "logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json"
+   ],
+   "next_experiment": "none",
+   "recorded_at": "2026-12-14T01:50:33",
+   "call_id": "call_00405"
+  },
+  "implementer_verdict": {
+   "source": "implementer",
+   "verdict": "refuted",
+   "confidence": 0.85,
+   "reasoning": "Predicted TRACE minus NUMERIC sustained success of at least +0.05. Both arms score 0 of 1024 confirmation cases, so the mean over four blocks is 0.000 with interval [0.000, 0.000]; the upper bound is below +0.05, which the declared falsification rule counts as refuting the predicted magnitude. This is a weak-parent pilot and both arms stayed at the floor, so it says nothing about equivalence or about what traces would do for a competent parent. The secondary measures differ, and not in a direction that helps: TRACE finalists rotate the pen +2.30 rad [0.52, 4.08] more per episode but drop it in +63 percentage points [37, 88] more cases (953 against 312 of 1024; parent 30 of 256), and reach the gate in 8 of 1024 cases against 0 (+0.008 [-0.009, +0.025] over blocks). With the 16-keyframe packet the model copies the expert's vigorous finger motion without its grasp maintenance.",
+   "cited_artifacts": [],
+   "next_experiment": "Close the V5 chain: with no parent reaching the gate, the trace question cannot be tested at the sustained-success level. A next step would need either a parent that keeps the pen while reaching goals, or a packet built for retention (R-152, dense keyframes around contact), measured on drops and goals before success.",
+   "recorded_at": "2026-12-14T01:50:08",
+   "call_id": ""
+  },
+  "user_ruling": null,
+  "summary": "Matched TRACE-versus-NUMERIC repair (v5_llm.py, scripts/run_v5_llm_studies.py --study v5_trace_vs_numeric), run as the registered weak-parent bootstrap pilot from R-157's parent: four blocks, two arms of six gpt-6.1-sol requests each (48 calls, one invalid reply), identical requests except that TRACE adds two successful expert episodes as 16 keyframes each. On four fresh 64-case manifests both arms score 0 of 1024 sustained, so the difference is 0.000 [0.000, 0.000] against a predicted +0.05: refuted as to magnitude, and both arms stayed at the floor, which is not equivalence. The trace changed behaviour, not competence: TRACE finalists rotate the pen about 2.3 rad more per episode and drop it in about 63 percentage points more cases, reaching the competence gate in 8 of 1024 cases against none. Repair from a competent parent remains untested.",
+  "next_step": "Close the V5 chain: with no parent reaching the gate, the trace question cannot be tested at the sustained-success level. A next step would need either a parent that keeps the pen while reaching goals, or a packet built for retention (R-152, dense keyframes around contact), measured on drops and goals before success.",
+  "recorded_at": "2026-12-14T01:50:39"
  }
 }

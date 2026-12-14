@@ -229,17 +229,34 @@ def copy_media(src_rel: str, name: str) -> str | None:
     return f"media/{name}"
 
 
+def _clip_outcome(src_rel: str) -> str:
+    """The rendered episode's measured outcome, from record_gif.py's summary.json beside the clip (empty if none)."""
+    summ = os.path.join(ROOT, os.path.dirname(src_rel), "summary.json")
+    if not os.path.isfile(summ):
+        return ""
+    with open(summ, encoding="utf-8") as f:
+        d = json.load(f)
+    stem = os.path.splitext(os.path.basename(src_rel))[0]
+    for r in d.get("recorded", []):
+        if r.get("case_id") == stem:
+            held = r.get("length", 0) >= 598
+            return (f" - {r.get('goals', 0)} goals, " + ("pen held to the end" if held else f"dropped at step {r.get('length')}")
+                    + (", sustained" if r.get("sustained") else ""))
+    return ""
+
+
 def video_row(items: list, caption: str) -> str:
     """``items``: [(label, src_rel, name)]; missing files are listed as not rendered."""
     figs = []
     for label, src_rel, name in items:
         path = copy_media(src_rel, name)
+        label = label + _clip_outcome(src_rel)
         if path:
             figs.append(f'<figure class="vid"><video controls muted loop playsinline preload="metadata" src="{path}">'
                         f'</video><figcaption>{esc(label)}</figcaption></figure>')
         else:
             figs.append(f'<figure class="vid missing"><div>not rendered</div><figcaption>{esc(label)}</figcaption></figure>')
-    return f'<div class="vrow">{"".join(figs)}</div><p class="note">{esc(caption)}</p>'
+    return f'<p class="note">{esc(caption)}</p><div class="vrow">{"".join(figs)}</div>'
 
 
 # ---------------------------------------------------------------------------
@@ -552,7 +569,7 @@ def page(d: dict, answer: str, limitations: str, script: str, videos_v5: str) ->
             f"</title><meta name='claude:search' content='A research report on whether successful expert demonstrations help a "
             "language model repair symbolic controllers for robotic pen spinning. It shows charts, tables with confidence "
             "intervals and side-by-side simulation videos, then gives a direct answer, limitations and a talk script. "
-            "Also a results write-up, experiment report or presentation handout.'><style>{CSS}</style></head><body><div class='viz-root'>{''.join(body)}</div></body></html>")
+            f"Also a results write-up, experiment report or presentation handout.'><style>{CSS}</style></head><body><div class='viz-root'>{''.join(body)}</div></body></html>")
 
 
 def main() -> None:

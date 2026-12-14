@@ -1,6 +1,41 @@
 {
  "videos": [
   {
+   "caption": "R-154, matched case 1 of the frozen 16-case video manifest (seed 6059): expert, the shared parent, and the block-1 finalists of each arm (the TRACE one is the only finalist that reached the gate at all). Then block 3, the block with the largest rotation gap.",
+   "items": [
+    [
+     "Expert",
+     "logs/eureka_pen_spin/v5_videos/r154/expert/v5_repair_video-0001.mp4",
+     "v5_r154_expert_1.mp4"
+    ],
+    [
+     "Parent (R-157 L0_r2)",
+     "logs/eureka_pen_spin/v5_videos/r154/parent/v5_repair_video-0001.mp4",
+     "v5_r154_parent_1.mp4"
+    ],
+    [
+     "Block 1 TRACE finalist",
+     "logs/eureka_pen_spin/v5_videos/r154/b1_trace/v5_repair_video-0001.mp4",
+     "v5_r154_b1_trace_1.mp4"
+    ],
+    [
+     "Block 1 NUMERIC finalist",
+     "logs/eureka_pen_spin/v5_videos/r154/b1_numeric/v5_repair_video-0001.mp4",
+     "v5_r154_b1_numeric_1.mp4"
+    ],
+    [
+     "Block 3 TRACE finalist",
+     "logs/eureka_pen_spin/v5_videos/r154/b3_trace/v5_repair_video-0001.mp4",
+     "v5_r154_b3_trace_1.mp4"
+    ],
+    [
+     "Block 3 NUMERIC finalist",
+     "logs/eureka_pen_spin/v5_videos/r154/b3_numeric/v5_repair_video-0001.mp4",
+     "v5_r154_b3_numeric_1.mp4"
+    ]
+   ]
+  },
+  {
    "caption": "R-162, matched cases 0 and 1 of the frozen 16-case video manifest (seed 6232). Pair 3's trace-repair finalist was the only pipeline finalist off the floor; it still reaches at most one goal here.",
    "items": [
     [
@@ -60,5 +95,8 @@
     ]
    ]
   }
- ]
+ ],
+ "answer": "<p><b>Direct answer: not shown, and on this evidence not yet testable.</b> Successful Eureka expert traces did <b>not</b> improve LLM-written symbolic repairs over numeric diagnostics alone. Over 1024 paired confirmation cases per arm, both arms scored <b>0 sustained successes</b>: TRACE minus NUMERIC = 0.000 [0.000, 0.000] (four blocks; +0.05 was the meaningful threshold). Both arms stayed at the floor, which is <b>not</b> evidence that traces are useless.</p><p>The trace did change behaviour. Trace-fed rewrites imitate the expert's vigorous finger motion: they turn the pen <b>+2.3 rad</b> [0.5, 4.1] more per episode, but drop it in <b>63 percentage points</b> [37, 88] more cases (953 vs 312 of 1024). The competence gate (three goals, pen held to step 300) was reached in 8 of 1024 TRACE cases and none for NUMERIC.</p><p>Upstream, nothing gave a usable parent. The unchanged pipeline (12 calls, all repairs executed) and a dedicated no-trace LLM search (12 valid controllers) both left every finalist at 0/128 sustained. The released expert scores 0.92 on the same cases. The blocking problem is the same as in V4: no symbolic controller yet keeps the pen while reaching goals.</p>",
+ "limitations": "<ul><li><b>Weak parent.</b> R-157's parent failed its frozen eligibility rule (gate 0/128), so R-154 is the registered weak-parent bootstrap pilot, not the planned comparison. Repair from a parent that already reaches goals is untested.</li><li><b>Floor effect.</b> Every V5 sustained-success estimate is 0 in both arms. A zero difference at the floor says this allocation did not escape it, nothing about equivalence.</li><li><b>Packet.</b> The trace packet is the pipeline's existing one: 16 evenly spaced frames (every 40 steps, about 0.67 s) from two episodes. That aliases the expert's roughly 0.6 s cycle and shows almost nothing of contact or regrasp. A retention-focused packet (R-152) was not tried.</li><li><b>Selection.</b> With almost no goals on the 32-case screens, the frozen finalist rule fell through to signed rotation. That picks the fastest-turning rewrite in both arms, which favours rotation over retention.</li><li><b>Small budgets.</b> Six requests per arm per block, four blocks, one model (gpt-6.1-sol, high), temperature 1. Block-level intervals have 3 degrees of freedom.</li><li><b>Goal credit and rotation.</b> The task credits a goal turned half a turn, so goals overstate rotation (D-102). Signed rotation is reported beside goals for that reason.</li><li><b>Batch dependence.</b> Episode outcomes depend on batch composition on this backend, so every comparison scores all arms on identical manifests in fresh processes. Videos use separate 16-case manifests and are illustrations, not estimates.</li></ul>",
+ "script": "<ol><li><b>(30 s) The question.</b> Can an LLM writing small, readable controllers learn end-over-end pen spinning, and do successful expert demonstrations help it repair them? The task and expert are Eureka's, unchanged; the expert succeeds 92% of the time.</li><li><b>(45 s) What V4 established.</b> The expert's actions carry signal, but hand-written gaits and fitted symbolic families never reach a goal. Better imitation even made control worse. The expert can rescue about half of a learner's states.</li><li><b>(60 s) Step 1, the pipeline as it is.</b> Six runs, repair on and off: every LLM call valid, every repair executed, every finalist at zero on 128 fresh cases. Show the expert and pair-3 videos side by side.</li><li><b>(45 s) Step 2, a parent without traces.</b> Three lineages, twelve controllers, none reaches three goals; the best turns the pen 1.5 rad more than holding still. Show the parent video.</li><li><b>(75 s) Step 3, the main comparison.</b> Same parent, same diagnostics, same budget; TRACE adds two successful expert episodes. Both arms are zero on 1024 cases. Point to the scatter: every high-drop, fast-rotating rewrite is trace-fed (blue); numeric rewrites (orange) cluster near zero rotation with few drops, left of the parent (green). Play the TRACE and NUMERIC finalist videos.</li><li><b>(30 s) The answer.</b> Not shown: traces changed what the model wrote but did not make it competent. The trace question needs a parent that keeps the pen, or a packet that shows how the expert keeps it.</li><li><b>(15 s) Limitations.</b> Weak parent, floor effect, a 16-frame packet, small budgets; all in the Limitations section.</li></ol>"
 }

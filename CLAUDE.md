@@ -538,6 +538,11 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   screen, competence gate 0/128 for every finalist; the parent `L0_r2` (`logs/eureka_pen_spin/v5_parent_search/`,
   pinned by hash in `v5_trace_vs_numeric.parent`) adds +1.51 rad of forward rotation over the hold. Not eligible, so
   R-154 ran as a weak-parent pilot.
+- **R-154 result (D-112, refuted; weak-parent pilot).** Four blocks x two arms x six requests (48 calls, one invalid);
+  TRACE requests = NUMERIC requests + a 16-keyframe packet of two successful expert episodes (seed 6058, expert 8/10).
+  Both arms 0/1024 sustained on fresh confirmation (6054-6057; expert 235/256). TRACE finalists rotate +2.3 rad more
+  and drop in +63 pp more cases (953 vs 312 of 1024), gate 8 vs 0 of 1024. Both at the floor; not equivalence.
+  Report: `docs/reports/v5_presentation/report.html`; videos `logs/eureka_pen_spin/v5_videos/`.
 - **Looking at it.** `scripts/eureka/record_gif.py` renders a manifest rollout of the expert, the hold pose or a
   generated policy to GIF and MP4 (`logs/eureka_pen_spin/gifs/`). `scripts/eureka/expert_check.py` is the audit's
   standalone instrument (Eureka's own env and reset stream, no manifest); `spin_geometry.spin_summary` is the numpy-only
