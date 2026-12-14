@@ -1,0 +1,110 @@
+{
+  "study": "v4_verified_learner_corrections",
+  "parent": {
+    "source_sha256": "a993a9af1db2cd27c83308d02b3648a15b71f1a6f85f17fc0f98c03a1cb12a5e",
+    "state_sha256": "2448f429a7a22148d5bce7c4b1c02a6529d4d9e0efcd549b5b45fc4364dd58f4",
+    "state_path": "logs/eureka_pen_spin/v4_t5_capacity_parent/state_affine_1000.pt",
+    "execution": "clamp(mean, -1, 1)",
+    "fixed_action_scale": 0.1
+  },
+  "selection_rule": "per arm, on the probe manifest: more sustained successes, then higher competence-gate rate (at least 3 goals and retention through step 300), then larger mean net rotation about the spin axis, then the smaller cap, then the smaller residual scale",
+  "takeover_steps": [
+    48,
+    72,
+    96,
+    120
+  ],
+  "window": 120,
+  "manifests": {
+    "labels": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_labels_s6140.yaml",
+      "id": "eureka-pen-spin:v4_correction_labels:s6140:n64"
+    },
+    "probe": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_probe_s6141.yaml",
+      "id": "eureka-pen-spin:v4_correction_probe:s6141:n64"
+    },
+    "confirmation": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_confirmation_s6142.yaml",
+      "id": "eureka-pen-spin:v4_correction_confirmation:s6142:n128"
+    },
+    "video": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_correction_video_s6143.yaml",
+      "id": "eureka-pen-spin:v4_correction_video:s6143:n16"
+    }
+  },
+  "collection": {
+    "takeover_sustained": {
+      "48": 31,
+      "72": 30,
+      "96": 25,
+      "120": 29
+    },
+    "expert_sustained": 60,
+    "cases": 64
+  },
+  "qualified": true,
+  "labels": {
+    "recovery_windows": 115,
+    "recovery_labels": 13800,
+    "rehearsal_labels": 13800,
+    "anchors": 115,
+    "held_out_cases": [
+      5,
+      14,
+      15,
+      29,
+      31,
+      33,
+      39,
+      41,
+      49,
+      54,
+      56,
+      60,
+      63
+    ],
+    "held_out_anchors": 21
+  },
+  "reconstruction": {
+    "learner": {
+      "512": {
+        "target": 0.7278404829449054,
+        "recovery": 0.6668473892854543,
+        "rehearsal": 0.774708998241325,
+        "step_matched_teacher": 0.8163041881480212,
+        "anchors": -0.329920016091668,
+        "passes": false
+      },
+      "2048": {
+        "target": 0.8225016532862695,
+        "recovery": 0.7581143050810805,
+        "rehearsal": 0.8724224500139903,
+        "step_matched_teacher": 0.9156374716723626,
+        "anchors": 0.1529246491375129,
+        "passes": false
+      }
+    },
+    "teacher_state_only": {
+      "512": {
+        "target": 0.8187218083576275,
+        "recovery": 0.4186233921977811,
+        "rehearsal": 0.7816616602306201,
+        "step_matched_teacher": 0.8638041949085591,
+        "anchors": -3.889539887703447,
+        "passes": true
+      },
+      "2048": {
+        "target": 0.909060390596639,
+        "recovery": 0.500060542200883,
+        "rehearsal": 0.8740211121313979,
+        "step_matched_teacher": 0.951723858559229,
+        "anchors": -3.6299230749588727,
+        "passes": true
+      }
+    }
+  },
+  "learner_caps_passing": [],
+  "stopped": "no learner cap passed the capacity checks; no candidate rollout was run",
+  "episodes_run": 320
+}

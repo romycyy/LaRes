@@ -1,0 +1,157 @@
+{
+  "study": "v4_t2_symbolic_bootstrap",
+  "frozen": {
+    "sources": {
+      "phase_wave": "c1f5fcd385b4b9bbea96123bc8b104c276354d2288632f539aa35fd648664986",
+      "ring_oscillator": "a6ad393cad858cef641ce6568c2fa272f0b9ad53befbe9e440897428391d7719",
+      "wrist_swirl": "ab0207b374e19253ba77499e99b575bf1973a0e0c1bef99f93e4a456745c28b6",
+      "goal_chaser": "205b272e2e6d7cd23c07577e7a2c702bdd9bfe43f78be5b609f4654d765cd0a3"
+    },
+    "selection_rule_sha256": "2106a3c0e8025f38bd4c5d4a3fc9bc4a44b9cd01122ae9ae6ac8a9d283cb6d2e",
+    "retention_step": 120,
+    "retention_floor": 0.5
+  },
+  "selection": {
+    "rule": "among gaits whose retention through step 120 on the screen manifest is at least 0.50, the largest mean net rotation about the spin axis; ties by lower drop count, then library order; if no gait meets the retention floor, the highest-retention gait (ties by library order) and the gate is reported as failed at the screen",
+    "selected": "goal_chaser",
+    "screen_gate": "passed",
+    "eligible": [
+      "phase_wave",
+      "ring_oscillator",
+      "wrist_swirl",
+      "goal_chaser"
+    ],
+    "screen": {
+      "phase_wave": {
+        "cases": 32,
+        "retention_through_step_120": 0.84375,
+        "drops": 5,
+        "timeouts": 27,
+        "sustained": 0,
+        "net_rotation_rad_mean": -0.037083375702301635,
+        "net_rotation_rad_median": -0.09046178261439006,
+        "goals_mean": 0.0,
+        "goal_progress_mean": 0.0,
+        "unsigned_transverse_turns_mean": 0.1449241141509583,
+        "action_saturation_mean": 0.17308965932387446
+      },
+      "ring_oscillator": {
+        "cases": 32,
+        "retention_through_step_120": 0.59375,
+        "drops": 13,
+        "timeouts": 19,
+        "sustained": 0,
+        "net_rotation_rad_mean": -0.003181931252280862,
+        "net_rotation_rad_median": -0.038010316093762715,
+        "goals_mean": 0.0,
+        "goal_progress_mean": 0.0,
+        "unsigned_transverse_turns_mean": 0.27842494545718866,
+        "action_saturation_mean": 0.23895736631493214
+      },
+      "wrist_swirl": {
+        "cases": 32,
+        "retention_through_step_120": 0.84375,
+        "drops": 5,
+        "timeouts": 27,
+        "sustained": 0,
+        "net_rotation_rad_mean": 0.05613728864118458,
+        "net_rotation_rad_median": 0.010522030293941498,
+        "goals_mean": 0.0,
+        "goal_progress_mean": 0.0,
+        "unsigned_transverse_turns_mean": 0.1621623783106082,
+        "action_saturation_mean": 0.15
+      },
+      "goal_chaser": {
+        "cases": 32,
+        "retention_through_step_120": 0.625,
+        "drops": 12,
+        "timeouts": 20,
+        "sustained": 0,
+        "net_rotation_rad_mean": 0.30668706695238745,
+        "net_rotation_rad_median": 0.32310578028361003,
+        "goals_mean": 0.0,
+        "goal_progress_mean": 0.0,
+        "unsigned_transverse_turns_mean": 0.20992123621286052,
+        "action_saturation_mean": 0.2517688805063617
+      }
+    },
+    "hold": {
+      "cases": 32,
+      "retention_through_step_120": 0.84375,
+      "drops": 5,
+      "timeouts": 27,
+      "sustained": 0,
+      "net_rotation_rad_mean": 0.21552921204517284,
+      "net_rotation_rad_median": 0.02863445182641347,
+      "goals_mean": 0.0,
+      "goal_progress_mean": 0.0,
+      "unsigned_transverse_turns_mean": 0.14890017557178178,
+      "action_saturation_mean": 0.015625
+    }
+  },
+  "manifests": {
+    "screen": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_screen_s6030.yaml",
+      "id": "eureka-pen-spin:v4_t2_screen:s6030:n32"
+    },
+    "confirmation_s6031": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_confirmation_s6031.yaml",
+      "id": "eureka-pen-spin:v4_t2_confirmation:s6031:n64"
+    },
+    "confirmation_s6032": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_confirmation_s6032.yaml",
+      "id": "eureka-pen-spin:v4_t2_confirmation:s6032:n64"
+    },
+    "video": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t2_video_s6033.yaml",
+      "id": "eureka-pen-spin:v4_t2_video:s6033:n64"
+    }
+  },
+  "selected": "goal_chaser",
+  "selected_source_sha256": "205b272e2e6d7cd23c07577e7a2c702bdd9bfe43f78be5b609f4654d765cd0a3",
+  "confirmation": {
+    "gait": {
+      "cases": 128,
+      "retention_through_step_120": 0.6953125,
+      "drops": 39,
+      "timeouts": 89,
+      "sustained": 0,
+      "net_rotation_rad_mean": 0.22968815776209034,
+      "net_rotation_rad_median": 0.3068144957224528,
+      "goals_mean": 0.0,
+      "goal_progress_mean": 0.0,
+      "unsigned_transverse_turns_mean": 0.20012090540800778,
+      "action_saturation_mean": 0.2689969700292606
+    },
+    "hold": {
+      "cases": 128,
+      "retention_through_step_120": 0.890625,
+      "drops": 14,
+      "timeouts": 114,
+      "sustained": 0,
+      "net_rotation_rad_mean": -0.03342425166629254,
+      "net_rotation_rad_median": 0.05530110398928324,
+      "goals_mean": 0.0,
+      "goal_progress_mean": 0.0,
+      "unsigned_transverse_turns_mean": 0.14925497342418798,
+      "action_saturation_mean": 0.013671875
+    },
+    "contrast": {
+      "cases": 128,
+      "object_displacement": 0.26311240942838293,
+      "ci95": [
+        0.01895525713644236,
+        0.5072695617203236
+      ],
+      "p_value": 0.03489500461702583,
+      "by_manifest": {
+        "confirmation_s6031": 0.2777558648958802,
+        "confirmation_s6032": 0.24846895396088559
+      },
+      "unit": "radians of net rotation about the spin axis (angular-velocity integral, in-play steps)"
+    }
+  },
+  "parent_eligible": true,
+  "episodes_run": 416,
+  "qualified": true
+}

@@ -1,0 +1,178 @@
+{
+  "study": "v4_t3_teacher_recovery_gate",
+  "rule": "per step: a goal is reached when the pen is within 0.2 rad of the goal orientation (the goal then turns 10 degrees about the pen's transverse axis); episode: sustained = time-out without the pen moving 0.24 m from the goal position, and at least 60 goals reached in the final 120 steps",
+  "switch_step": 120,
+  "parent": {
+    "source_sha256": "a993a9af1db2cd27c83308d02b3648a15b71f1a6f85f17fc0f98c03a1cb12a5e",
+    "state_sha256": "2448f429a7a22148d5bce7c4b1c02a6529d4d9e0efcd549b5b45fc4364dd58f4",
+    "state_path": "logs/eureka_pen_spin/v4_t5_capacity_parent/state_affine_1000.pt",
+    "execution": "clamp(mean, -1, 1)",
+    "fixed_action_scale": 0.1
+  },
+  "manifests": {
+    "recovery_s6040": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6040.yaml",
+      "id": "eureka-pen-spin:v4_t3_recovery:s6040:n64"
+    },
+    "recovery_s6041": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6041.yaml",
+      "id": "eureka-pen-spin:v4_t3_recovery:s6041:n64"
+    },
+    "recovery_s6042": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6042.yaml",
+      "id": "eureka-pen-spin:v4_t3_recovery:s6042:n64"
+    },
+    "recovery_s6043": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_recovery_s6043.yaml",
+      "id": "eureka-pen-spin:v4_t3_recovery:s6043:n64"
+    },
+    "video": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t3_video_s6044.yaml",
+      "id": "eureka-pen-spin:v4_t3_video:s6044:n64"
+    }
+  },
+  "contrast": {
+    "cases": 256,
+    "paired_success_difference": 0.30859375,
+    "ci95": [
+      0.2516292440411659,
+      0.3655582559588341
+    ],
+    "p_value": 3.2797358021527997e-22,
+    "by_manifest": {
+      "recovery_s6040": 0.296875,
+      "recovery_s6041": 0.3125,
+      "recovery_s6042": 0.328125,
+      "recovery_s6043": 0.296875
+    }
+  },
+  "takeover_minus_expert_from_reset": {
+    "cases": 256,
+    "paired_success_difference": -0.61328125,
+    "ci95": [
+      -0.6752861615742584,
+      -0.5512763384257416
+    ],
+    "p_value": 2.1950675171188986e-52,
+    "by_manifest": {
+      "recovery_s6040": -0.625,
+      "recovery_s6041": -0.609375,
+      "recovery_s6042": -0.5625,
+      "recovery_s6043": -0.65625
+    }
+  },
+  "retained_at_switch": 186,
+  "cases": 256,
+  "recovery_rate_among_retained": 0.42473118279569894,
+  "expert_from_reset_rate_on_the_same_retained_cases": 0.9838709677419355,
+  "arms": {
+    "affine": {
+      "cases": 256,
+      "sustained": 0,
+      "success_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "dropped": 84,
+      "outcomes": {
+        "dropped": 84,
+        "no_spin": 171,
+        "slow_spin": 1
+      },
+      "goals_median": 0.0,
+      "tail_goals_median": 0.0,
+      "tail_goals_min_completed": 0,
+      "about_spin_axis_turns_median": 0.016408219728939792,
+      "transverse_turns_median": 0.21866691762655127,
+      "axial_turns_median": 0.1355189672216791,
+      "action_saturation_median": 0.04565217391304348,
+      "goals_after_switch_mean": 0.0234375,
+      "net_rotation_after_switch_rad_mean": 0.3659919550182167,
+      "goals_after_switch_mean_among_retained": 0.03225806451612903,
+      "net_rotation_after_switch_rad_mean_among_retained": 0.5037308628207714,
+      "sustained_among_retained": 0
+    },
+    "takeover": {
+      "cases": 256,
+      "sustained": 79,
+      "success_rate": 0.30859375,
+      "wilson95": [
+        0.2551887425019035,
+        0.3676582025361254
+      ],
+      "dropped": 158,
+      "outcomes": {
+        "dropped": 158,
+        "success": 79,
+        "no_spin": 19
+      },
+      "goals_median": 0.0,
+      "tail_goals_median": 0.0,
+      "tail_goals_min_completed": 0,
+      "about_spin_axis_turns_median": 2.018663927017084,
+      "transverse_turns_median": 16.281787701043292,
+      "axial_turns_median": -2.491113232019044,
+      "action_saturation_median": 0.2513984549516009,
+      "goals_after_switch_mean": 89.46484375,
+      "net_rotation_after_switch_rad_mean": 4.377851568082406,
+      "goals_after_switch_mean_among_retained": 123.13440860215054,
+      "net_rotation_after_switch_rad_mean_among_retained": 6.025430115210193,
+      "sustained_among_retained": 79
+    },
+    "expert": {
+      "cases": 256,
+      "sustained": 236,
+      "success_rate": 0.921875,
+      "wilson95": [
+        0.8824167617091012,
+        0.9488593594315697
+      ],
+      "dropped": 17,
+      "outcomes": {
+        "dropped": 17,
+        "success": 236,
+        "no_spin": 3
+      },
+      "goals_median": 392.0,
+      "tail_goals_median": 79.0,
+      "tail_goals_min_completed": 0,
+      "about_spin_axis_turns_median": 3.103433316267462,
+      "transverse_turns_median": 20.76150458029547,
+      "axial_turns_median": -3.5012170574977914,
+      "action_saturation_median": 0.542433110367893,
+      "goals_after_switch_mean": 296.35546875,
+      "net_rotation_after_switch_rad_mean": 15.85444169578841,
+      "goals_after_switch_mean_among_retained": 316.5376344086022,
+      "net_rotation_after_switch_rad_mean_among_retained": 17.07511938323257,
+      "sustained_among_retained": 183
+    }
+  },
+  "prefix_agreement": {
+    "lengths_agree_before_switch": true,
+    "max_abs_action_difference": 0.0,
+    "max_abs_observation_difference": 0.0
+  },
+  "takeover_state_displacement": {
+    "cases": 186,
+    "joint_position_mean_abs_change_normalised": 0.6146540107308274,
+    "joints_moved_more_than_0.1_share": 0.9121863799283154,
+    "pen_axis_angle_from_reset_deg_median": 26.607243449241388,
+    "pen_axis_angle_from_reset_deg_quartiles": [
+      21.5721204950942,
+      33.32922990826657
+    ],
+    "pen_position_change_m_median": 0.06115906256471729
+  },
+  "demonstration_distance": {
+    "teacher_held_out_same_step_median": 0.026984188051285166,
+    "teacher_held_out_any_step_median": 0.018741900563149165,
+    "takeover_states_median": 0.9390448816649009,
+    "takeover_states_quartiles": [
+      0.8887874649372669,
+      0.9869349397122871
+    ]
+  },
+  "episodes_run": 768,
+  "qualified": true
+}

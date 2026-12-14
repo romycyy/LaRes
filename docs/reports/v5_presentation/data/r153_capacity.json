@@ -1,0 +1,543 @@
+{
+  "study": "v4_t5_capacity_parent",
+  "frozen": {
+    "sources": {
+      "affine": "a993a9af1db2cd27c83308d02b3648a15b71f1a6f85f17fc0f98c03a1cb12a5e",
+      "gated": "c69e76c8cf9fbe7e3929cb4f78cfc1ca3f08ae5f61045596788f1e362bb86148"
+    },
+    "selection_rule_sha256": "18b0a684b8062e180a35b13c2c57bde054222a5aef44a5f909bb710d991e2ba1",
+    "gate_goals": 3,
+    "gate_step": 300,
+    "eligible_rate": 0.2
+  },
+  "manifests": {
+    "teacher": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_teacher_s6060.yaml",
+      "id": "eureka-pen-spin:v4_t5_teacher:s6060:n64"
+    },
+    "probe": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_probe_s6061.yaml",
+      "id": "eureka-pen-spin:v4_t5_probe:s6061:n64"
+    },
+    "development": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v4_t5_development_s6062.yaml",
+      "id": "eureka-pen-spin:v4_t5_development:s6062:n128"
+    }
+  },
+  "teacher": {
+    "cases": 64,
+    "sustained": 60,
+    "success_rate": 0.9375,
+    "wilson95": [
+      0.8500251490779133,
+      0.9754287986033819
+    ],
+    "dropped": 3,
+    "outcomes": {
+      "success": 60,
+      "dropped": 3,
+      "no_spin": 1
+    },
+    "goals_median": 392.0,
+    "tail_goals_median": 79.0,
+    "tail_goals_min_completed": 0,
+    "about_spin_axis_turns_median": 3.0960043370614128,
+    "transverse_turns_median": 20.783199284859183,
+    "axial_turns_median": -3.485936214247481,
+    "action_saturation_median": 0.5431020066889632
+  },
+  "fitting": {
+    "train_episodes": 51,
+    "held_out_episodes": [
+      5,
+      14,
+      15,
+      29,
+      31,
+      33,
+      39,
+      41,
+      49,
+      54,
+      56,
+      60,
+      63
+    ],
+    "train_transitions": 28826,
+    "held_out_transitions": 7774,
+    "families": {
+      "affine": {
+        "coefficients": 64,
+        "fit_seed": 0,
+        "state_sha256": {
+          "100": "e4e3e88e34df03a510c0dad346345b54ce24ec87d5eb0b2241c5b0fd0eba9586",
+          "300": "19e09c766351792b4485f9988b5eaae6b7db1d98488856ae55b943767af25f53",
+          "1000": "2448f429a7a22148d5bce7c4b1c02a6529d4d9e0efcd549b5b45fc4364dd58f4"
+        },
+        "initial": {
+          "train": {
+            "mse": 1.1072255373001099,
+            "variance_explained": -0.8328794753132251,
+            "mse_by_phase": [
+              1.1285498142242432,
+              1.2065341472625732,
+              1.004448652267456,
+              1.061357855796814
+            ],
+            "phase_share": [
+              0.28848955803788245,
+              0.2699299243738292,
+              0.22323596752931382,
+              0.21834455005897455
+            ],
+            "sign_agreement": 0.47394657153450287
+          },
+          "held_out": {
+            "mse": 1.0997684001922607,
+            "variance_explained": -0.8450380406153215,
+            "mse_by_phase": [
+              1.1283583641052246,
+              1.2053842544555664,
+              1.0027120113372803,
+              1.0259028673171997
+            ],
+            "phase_share": [
+              0.2937998456393105,
+              0.27308978646771287,
+              0.22639567790069462,
+              0.20671468999228196
+            ],
+            "sign_agreement": 0.47469923897099936
+          }
+        },
+        "checkpoints": {
+          "100": {
+            "train": {
+              "mse": 0.5163128972053528,
+              "variance_explained": 0.14530573921300738,
+              "mse_by_phase": [
+                0.46209588646888733,
+                0.602395236492157,
+                0.5309445858001709,
+                0.46656858921051025
+              ],
+              "phase_share": [
+                0.28848955803788245,
+                0.2699299243738292,
+                0.22323596752931382,
+                0.21834455005897455
+              ],
+              "sign_agreement": 0.7013679092152484
+            },
+            "held_out": {
+              "mse": 0.517118513584137,
+              "variance_explained": 0.13245067879529182,
+              "mse_by_phase": [
+                0.46291598677635193,
+                0.6014835834503174,
+                0.5261226296424866,
+                0.4728398621082306
+              ],
+              "phase_share": [
+                0.2937998456393105,
+                0.27308978646771287,
+                0.22639567790069462,
+                0.20671468999228196
+              ],
+              "sign_agreement": 0.7004558280876927
+            }
+          },
+          "300": {
+            "train": {
+              "mse": 0.4814593493938446,
+              "variance_explained": 0.20300161983849763,
+              "mse_by_phase": [
+                0.4187861680984497,
+                0.5821071863174438,
+                0.5156415700912476,
+                0.40489187836647034
+              ],
+              "phase_share": [
+                0.28848955803788245,
+                0.2699299243738292,
+                0.22323596752931382,
+                0.21834455005897455
+              ],
+              "sign_agreement": 0.7202305453010163
+            },
+            "held_out": {
+              "mse": 0.48496702313423157,
+              "variance_explained": 0.1863899654052592,
+              "mse_by_phase": [
+                0.4195162355899811,
+                0.581354558467865,
+                0.5109454393386841,
+                0.422201931476593
+              ],
+              "phase_share": [
+                0.2937998456393105,
+                0.27308978646771287,
+                0.22639567790069462,
+                0.20671468999228196
+              ],
+              "sign_agreement": 0.7155317007715531
+            }
+          },
+          "1000": {
+            "train": {
+              "mse": 0.4780258536338806,
+              "variance_explained": 0.20868536149275763,
+              "mse_by_phase": [
+                0.4191698431968689,
+                0.5782887935638428,
+                0.5110101103782654,
+                0.39811623096466064
+              ],
+              "phase_share": [
+                0.28848955803788245,
+                0.2699299243738292,
+                0.22323596752931382,
+                0.21834455005897455
+              ],
+              "sign_agreement": 0.7224959065613874
+            },
+            "held_out": {
+              "mse": 0.48160943388938904,
+              "variance_explained": 0.19202286036788263,
+              "mse_by_phase": [
+                0.4200001657009125,
+                0.5774339437484741,
+                0.5062581300735474,
+                0.4155848026275635
+              ],
+              "phase_share": [
+                0.2937998456393105,
+                0.27308978646771287,
+                0.22639567790069462,
+                0.20671468999228196
+              ],
+              "sign_agreement": 0.7175970690188185
+            }
+          }
+        }
+      },
+      "gated": {
+        "coefficients": 244,
+        "fit_seed": 1,
+        "state_sha256": {
+          "100": "20330a846f1716c806427b708ecb043595a61baf4571f69b58eac4d509131e69",
+          "300": "f15870d8d3c1a82668a19e6924e3f75a4198389c4e69cd7b8c7d7752137a7d76",
+          "1000": "c57b26d7e57ddebdbd50ec4ed6b03c6c428cf20b871cbdf9555756b006f6e144"
+        },
+        "initial": {
+          "train": {
+            "mse": 1.1072255373001099,
+            "variance_explained": -0.8328794753132251,
+            "mse_by_phase": [
+              1.1285498142242432,
+              1.2065341472625732,
+              1.004448652267456,
+              1.061357855796814
+            ],
+            "phase_share": [
+              0.28848955803788245,
+              0.2699299243738292,
+              0.22323596752931382,
+              0.21834455005897455
+            ],
+            "sign_agreement": 0.47394657153450287
+          },
+          "held_out": {
+            "mse": 1.0997684001922607,
+            "variance_explained": -0.8450380406153215,
+            "mse_by_phase": [
+              1.1283583641052246,
+              1.2053842544555664,
+              1.0027120113372803,
+              1.0259028673171997
+            ],
+            "phase_share": [
+              0.2937998456393105,
+              0.27308978646771287,
+              0.22639567790069462,
+              0.20671468999228196
+            ],
+            "sign_agreement": 0.47469923897099936
+          }
+        },
+        "checkpoints": {
+          "100": {
+            "train": {
+              "mse": 0.439824640750885,
+              "variance_explained": 0.2719229013313421,
+              "mse_by_phase": [
+                0.41267263889312744,
+                0.5260651707649231,
+                0.44419071078300476,
+                0.3646198809146881
+              ],
+              "phase_share": [
+                0.28848955803788245,
+                0.2699299243738292,
+                0.22323596752931382,
+                0.21834455005897455
+              ],
+              "sign_agreement": 0.7293061821123386
+            },
+            "held_out": {
+              "mse": 0.44316643476486206,
+              "variance_explained": 0.25651716277527503,
+              "mse_by_phase": [
+                0.41419699788093567,
+                0.5240747928619385,
+                0.43702197074890137,
+                0.3841818869113922
+              ],
+              "phase_share": [
+                0.2937998456393105,
+                0.27308978646771287,
+                0.22639567790069462,
+                0.20671468999228196
+              ],
+              "sign_agreement": 0.725227091843111
+            }
+          },
+          "300": {
+            "train": {
+              "mse": 0.37842363119125366,
+              "variance_explained": 0.37356493034358984,
+              "mse_by_phase": [
+                0.351864755153656,
+                0.4591256380081177,
+                0.4018850028514862,
+                0.2897592782974243
+              ],
+              "phase_share": [
+                0.28848955803788245,
+                0.2699299243738292,
+                0.22323596752931382,
+                0.21834455005897455
+              ],
+              "sign_agreement": 0.7729760318747151
+            },
+            "held_out": {
+              "mse": 0.38181737065315247,
+              "variance_explained": 0.35944006638158366,
+              "mse_by_phase": [
+                0.35339292883872986,
+                0.45600807666778564,
+                0.394340842962265,
+                0.3104877471923828
+              ],
+              "phase_share": [
+                0.2937998456393105,
+                0.27308978646771287,
+                0.22639567790069462,
+                0.20671468999228196
+              ],
+              "sign_agreement": 0.7704152442593944
+            }
+          },
+          "1000": {
+            "train": {
+              "mse": 0.372945100069046,
+              "variance_explained": 0.3826339834953484,
+              "mse_by_phase": [
+                0.35005420446395874,
+                0.4501039683818817,
+                0.3978710472583771,
+                0.28231745958328247
+              ],
+              "phase_share": [
+                0.28848955803788245,
+                0.2699299243738292,
+                0.22323596752931382,
+                0.21834455005897455
+              ],
+              "sign_agreement": 0.77702068627851
+            },
+            "held_out": {
+              "mse": 0.3762734830379486,
+              "variance_explained": 0.36874082783386686,
+              "mse_by_phase": [
+                0.3515547513961792,
+                0.446969211101532,
+                0.39003613591194153,
+                0.30293673276901245
+              ],
+              "phase_share": [
+                0.2937998456393105,
+                0.27308978646771287,
+                0.22639567790069462,
+                0.20671468999228196
+              ],
+              "sign_agreement": 0.7741907900362426
+            }
+          }
+        }
+      }
+    }
+  },
+  "selection": {
+    "rule": "per family, the checkpoint with the highest competence-gate rate on the probe manifest (at least 3 goals and retention through step 300), then more sustained successes, then larger mean net rotation about the spin axis, then the earlier checkpoint; the nominated parent is the finalist with the higher probe gate rate, ties to the smaller family; it is eligible only with a development gate rate of at least 0.20 and a positive lower paired bound against the hold",
+    "selected_step": {
+      "affine": 1000,
+      "gated": 1000
+    },
+    "nominated_parent": "affine",
+    "probe": {
+      "affine": {
+        "100": {
+          "cases": 64,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "drops": 12,
+          "retention_through_step_300": 0.8125,
+          "goals_mean": 0.0,
+          "goals_max": 0,
+          "cases_with_a_goal": 0,
+          "net_rotation_rad_mean": -0.29551181780795255,
+          "action_saturation_mean": 0.05391490858885228
+        },
+        "300": {
+          "cases": 64,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "drops": 19,
+          "retention_through_step_300": 0.703125,
+          "goals_mean": 0.015625,
+          "goals_max": 1,
+          "cases_with_a_goal": 1,
+          "net_rotation_rad_mean": 0.6959813782324394,
+          "action_saturation_mean": 0.08425469696249363
+        },
+        "1000": {
+          "cases": 64,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "drops": 19,
+          "retention_through_step_300": 0.703125,
+          "goals_mean": 0.046875,
+          "goals_max": 1,
+          "cases_with_a_goal": 3,
+          "net_rotation_rad_mean": 1.2574232967570427,
+          "action_saturation_mean": 0.08868367980179194
+        }
+      },
+      "gated": {
+        "100": {
+          "cases": 64,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "drops": 8,
+          "retention_through_step_300": 0.875,
+          "goals_mean": 0.015625,
+          "goals_max": 1,
+          "cases_with_a_goal": 1,
+          "net_rotation_rad_mean": -0.22892162200684352,
+          "action_saturation_mean": 0.12648538782422775
+        },
+        "300": {
+          "cases": 64,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "drops": 13,
+          "retention_through_step_300": 0.796875,
+          "goals_mean": 0.0,
+          "goals_max": 0,
+          "cases_with_a_goal": 0,
+          "net_rotation_rad_mean": -0.1954016411056121,
+          "action_saturation_mean": 0.15994546524918907
+        },
+        "1000": {
+          "cases": 64,
+          "gate_rate": 0.0,
+          "sustained": 0,
+          "drops": 18,
+          "retention_through_step_300": 0.828125,
+          "goals_mean": 0.015625,
+          "goals_max": 1,
+          "cases_with_a_goal": 1,
+          "net_rotation_rad_mean": 0.053144886903464694,
+          "action_saturation_mean": 0.1974674514282408
+        }
+      }
+    },
+    "probe_hold": {
+      "cases": 64,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 6,
+      "retention_through_step_300": 0.90625,
+      "goals_mean": 0.0,
+      "goals_max": 0,
+      "cases_with_a_goal": 0,
+      "net_rotation_rad_mean": -0.19823906651387613,
+      "action_saturation_mean": 0.01484375
+    }
+  },
+  "parent": "affine",
+  "parent_step": 1000,
+  "parent_state_sha256": "2448f429a7a22148d5bce7c4b1c02a6529d4d9e0efcd549b5b45fc4364dd58f4",
+  "development": {
+    "affine": {
+      "cases": 128,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 47,
+      "retention_through_step_300": 0.65625,
+      "goals_mean": 0.0234375,
+      "goals_max": 1,
+      "cases_with_a_goal": 3,
+      "net_rotation_rad_mean": 1.6170393212387961,
+      "action_saturation_mean": 0.08266725921082041
+    },
+    "gated": {
+      "cases": 128,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 31,
+      "retention_through_step_300": 0.7890625,
+      "goals_mean": 0.015625,
+      "goals_max": 1,
+      "cases_with_a_goal": 2,
+      "net_rotation_rad_mean": 0.26805540827723845,
+      "action_saturation_mean": 0.2155061701679017
+    },
+    "hold": {
+      "cases": 128,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 14,
+      "retention_through_step_300": 0.890625,
+      "goals_mean": 0.0078125,
+      "goals_max": 1,
+      "cases_with_a_goal": 1,
+      "net_rotation_rad_mean": 0.06637532466556875,
+      "action_saturation_mean": 0.014453125
+    },
+    "contrast": {
+      "cases": 128,
+      "gate_statistics": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0
+    },
+    "other_finalist_contrast": {
+      "gated": {
+        "cases": 128,
+        "gate_statistics": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    }
+  },
+  "parent_eligible": false,
+  "episodes_run": 896,
+  "qualified": true
+}

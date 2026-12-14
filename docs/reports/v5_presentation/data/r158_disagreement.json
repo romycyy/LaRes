@@ -1,0 +1,158 @@
+{
+  "study": "v4_archived_learner_action_support",
+  "gate": 0.2,
+  "learner_dir": "logs/eureka_pen_spin/v4_interaction_capacity_parent",
+  "teacher_dir": "logs/eureka_pen_spin/v4_t5_capacity_parent",
+  "selected_interaction": {
+    "cap": 2048,
+    "scale": 1.0
+  },
+  "teacher_trace_sha256": "d063fbac25a97f20b46022d966938adf3344c06ba9cef994ee23c373bb89f852",
+  "gate_statistics": 0.5555500982466194,
+  "ci95": [
+    0.47476476166325315,
+    0.6346640100052575
+  ],
+  "results": {
+    "interaction": {
+      "difference": 0.5555500982466194,
+      "learner_gate_rate": 0.9995743998678539,
+      "matched_teacher_gate_rate": 0.4440243016212347,
+      "ci95": [
+        0.47476476166325315,
+        0.6346640100052575
+      ],
+      "learner_episodes": 128,
+      "learner_episodes_used": 128,
+      "zero_length_episodes_excluded": 0,
+      "teacher_episodes": 13,
+      "learner_steps_used": 30026,
+      "learner_share_of_horizon": 0.39227111204013376,
+      "learner_mean_disagreement": 0.9216939210891724,
+      "teacher_mean_disagreement": 0.12175048887729645,
+      "learner_first_30_steps_mean_disagreement": 0.6967141032218933,
+      "teacher_first_30_steps_mean_disagreement": 0.31295064091682434,
+      "gate_rate_by_time_bin": [
+        {
+          "steps": [
+            0,
+            99
+          ],
+          "learner": 0.9996837220631513,
+          "teacher": 0.463869463869464
+        },
+        {
+          "steps": [
+            99,
+            199
+          ],
+          "learner": 1.0,
+          "teacher": 0.016153846153846154
+        },
+        {
+          "steps": [
+            199,
+            299
+          ],
+          "learner": 1.0,
+          "teacher": 0.01076923076923077
+        },
+        {
+          "steps": [
+            299,
+            398
+          ],
+          "learner": 1.0,
+          "teacher": 0.016317016317016316
+        },
+        {
+          "steps": [
+            398,
+            498
+          ],
+          "learner": 1.0,
+          "teacher": 0.011538461538461539
+        },
+        {
+          "steps": [
+            498,
+            598
+          ],
+          "learner": 1.0,
+          "teacher": 0.013846153846153847
+        }
+      ]
+    },
+    "affine": {
+      "difference": 0.0,
+      "learner_gate_rate": 1.0,
+      "matched_teacher_gate_rate": 1.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "learner_episodes": 128,
+      "learner_episodes_used": 128,
+      "zero_length_episodes_excluded": 0,
+      "teacher_episodes": 13,
+      "learner_steps_used": 58369,
+      "learner_share_of_horizon": 0.7625548704013378,
+      "learner_mean_disagreement": 0.8677911758422852,
+      "teacher_mean_disagreement": 0.5760955214500427,
+      "learner_first_30_steps_mean_disagreement": 0.8661671280860901,
+      "teacher_first_30_steps_mean_disagreement": 0.5932482481002808,
+      "gate_rate_by_time_bin": [
+        {
+          "steps": [
+            0,
+            99
+          ],
+          "learner": 1.0,
+          "teacher": 1.0
+        },
+        {
+          "steps": [
+            99,
+            199
+          ],
+          "learner": 1.0,
+          "teacher": 1.0
+        },
+        {
+          "steps": [
+            199,
+            299
+          ],
+          "learner": 1.0,
+          "teacher": 1.0
+        },
+        {
+          "steps": [
+            299,
+            398
+          ],
+          "learner": 1.0,
+          "teacher": 1.0
+        },
+        {
+          "steps": [
+            398,
+            498
+          ],
+          "learner": 1.0,
+          "teacher": 1.0
+        },
+        {
+          "steps": [
+            498,
+            598
+          ],
+          "learner": 1.0,
+          "teacher": 1.0
+        }
+      ]
+    }
+  },
+  "episodes_run": 0,
+  "qualified": true
+}
