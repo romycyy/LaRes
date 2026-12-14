@@ -43,7 +43,7 @@
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "approved",
+  "status": "running",
   "source": "advisor",
   "falsified_by": "If the upper paired interval bound for selected-parent minus hold eligibility is below +0.10, the declared search budget fails the prediction; an interval including zero is not evidence of improvement.",
   "cost_estimate": {
@@ -63,7 +63,12 @@
     "round": 2,
     "note": "The implementer's earlier reason for deferral is resolved: the representation studies produced no eligible parent, and V5 explicitly authorizes this bounded search followed by repair regardless of qualification. Reuse scripts/run_v5_llm_studies.py with config/eureka_pen_spin.yaml after R-162, estima"
   },
-  "run": {},
+  "run": {
+    "started_at": "2026-12-13T23:54:45",
+    "git_sha": "290707c0b2aceda6acc652c664a34e2a845a089f",
+    "dirty_worktree": false,
+    "log_dir": "logs/eureka_pen_spin/v5_parent_search"
+  },
   "result": {},
   "prediction_outcome": {},
   "verdicts": [],
@@ -86,6 +91,12 @@
       "from": "proposed",
       "to": "approved",
       "note": "triage round 2: both say approve"
+    },
+    {
+      "at": "2026-12-13T23:54:45",
+      "from": "approved",
+      "to": "running",
+      "note": "git 290707c0b2"
     }
   ],
   "created_at": "2026-12-02T03:31:17",

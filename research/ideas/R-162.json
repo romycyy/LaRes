@@ -58,7 +58,7 @@
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "running",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "An upper paired interval bound below +0.05 refutes the predicted magnitude; an upper bound at or below zero refutes a directional advantage. An interval including zero is not evidence of improvement. Zero success in both arms means this allocation failed to escape the floor, not equivalence. If no trace repair executes, the trace mechanism remains untested, although the pipeline comparison is still reportable.",
   "cost_estimate": {
@@ -82,12 +82,273 @@
     "started_at": "2026-12-13T22:22:33",
     "git_sha": "cf6cdcdf0c6572c6b9eecc7cfb66106bc4d723f1",
     "dirty_worktree": false,
-    "log_dir": "logs/eureka_pen_spin/v5_pipeline_benchmark"
+    "log_dir": "logs/eureka_pen_spin/v5_pipeline_benchmark",
+    "finished_at": "2026-12-13T23:55:11"
   },
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "result": {
+    "metrics": {
+      "paired_success_difference": 0.0,
+      "paired_success_difference_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_sustained_differences": {
+        "pair1": 0.0,
+        "pair2": 0.0,
+        "pair3": 0.0
+      },
+      "pair_gate_differences": {
+        "pair1": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pair2": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pair3": {
+          "mean": 0.0078125,
+          "ci95": [
+            -0.007647027614691567,
+            0.02327202761469157
+          ]
+        }
+      },
+      "gate_difference_across_pairs": {
+        "blocks": 3,
+        "mean": 0.0026041666666666665,
+        "ci95": [
+          -0.008600658150250372,
+          0.013808991483583704
+        ],
+        "p_value": 0.42264973081037427
+      },
+      "finalists_confirmation": {
+        "hold": {
+          "cases": 128,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0078125,
+          "goals_max": 1,
+          "cases_with_a_goal": 1,
+          "drops": 20,
+          "net_rotation_rad_mean": 0.06034297331546745,
+          "retention_through_step_300": 0.8515625
+        },
+        "expert": {
+          "cases": 128,
+          "sustained": 118,
+          "gate_rate": 0.921875,
+          "goals_mean": 358.1015625,
+          "goals_max": 392,
+          "cases_with_a_goal": 118,
+          "drops": 10,
+          "net_rotation_rad_mean": 18.200027122534813,
+          "retention_through_step_300": 0.921875
+        },
+        "pair1_on": {
+          "cases": 128,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0078125,
+          "goals_max": 1,
+          "cases_with_a_goal": 1,
+          "drops": 22,
+          "net_rotation_rad_mean": 0.03332592528313401,
+          "retention_through_step_300": 0.828125
+        },
+        "pair1_off": {
+          "cases": 128,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.015625,
+          "goals_max": 1,
+          "cases_with_a_goal": 2,
+          "drops": 19,
+          "net_rotation_rad_mean": -0.20508448225446047,
+          "retention_through_step_300": 0.8515625
+        },
+        "pair2_on": {
+          "cases": 128,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0234375,
+          "goals_max": 2,
+          "cases_with_a_goal": 2,
+          "drops": 19,
+          "net_rotation_rad_mean": -0.035002941583904115,
+          "retention_through_step_300": 0.8515625
+        },
+        "pair2_off": {
+          "cases": 128,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0078125,
+          "goals_max": 1,
+          "cases_with_a_goal": 1,
+          "drops": 20,
+          "net_rotation_rad_mean": 0.20950207884112992,
+          "retention_through_step_300": 0.84375
+        },
+        "pair3_on": {
+          "cases": 128,
+          "sustained": 0,
+          "gate_rate": 0.0078125,
+          "goals_mean": 0.2421875,
+          "goals_max": 3,
+          "cases_with_a_goal": 26,
+          "drops": 45,
+          "net_rotation_rad_mean": 0.16118712425231935,
+          "retention_through_step_300": 0.671875
+        },
+        "pair3_off": {
+          "cases": 128,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0078125,
+          "goals_max": 1,
+          "cases_with_a_goal": 1,
+          "drops": 21,
+          "net_rotation_rad_mean": 0.024113946190724784,
+          "retention_through_step_300": 0.8359375
+        }
+      },
+      "secondary_candidates": {
+        "pair1_on_gen0_cand1_a0": {
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.015625,
+          "cases_with_a_goal": 2,
+          "drops": 21,
+          "net_rotation_rad_mean": 0.09438617443665863
+        },
+        "pair1_off_gen0_cand1_a0": {
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0234375,
+          "cases_with_a_goal": 2,
+          "drops": 19,
+          "net_rotation_rad_mean": -0.24743056013248854
+        },
+        "pair2_on_gen0_cand0_a0": {
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0078125,
+          "cases_with_a_goal": 1,
+          "drops": 21,
+          "net_rotation_rad_mean": -0.014950902201235291
+        },
+        "pair2_off_gen0_cand1_a0": {
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0078125,
+          "cases_with_a_goal": 1,
+          "drops": 22,
+          "net_rotation_rad_mean": -0.22657544395575918
+        },
+        "pair3_on_gen0_cand0_a0": {
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0078125,
+          "cases_with_a_goal": 1,
+          "drops": 48,
+          "net_rotation_rad_mean": -0.36761233502378066
+        },
+        "pair3_off_gen0_cand1_a0": {
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0078125,
+          "cases_with_a_goal": 1,
+          "drops": 23,
+          "net_rotation_rad_mean": 0.22779855001717805
+        }
+      },
+      "trace_repairs_executed": 3,
+      "triggers_fired": 6,
+      "model_calls_total": 12,
+      "model_tokens_total": 266098,
+      "invalid_outputs": 0,
+      "search_episodes_total": 1782,
+      "confirmation_episodes": 1792
+    },
+    "controls": {
+      "hold": {
+        "cases": 128,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 20,
+        "retention_through_step_300": 0.8515625,
+        "goals_mean": 0.0078125,
+        "goals_max": 1,
+        "cases_with_a_goal": 1,
+        "net_rotation_rad_mean": 0.06034297331546745,
+        "action_saturation_mean": 0.0140625
+      },
+      "expert": {
+        "cases": 128,
+        "gate_rate": 0.921875,
+        "sustained": 118,
+        "drops": 10,
+        "retention_through_step_300": 0.921875,
+        "goals_mean": 358.1015625,
+        "goals_max": 392,
+        "cases_with_a_goal": 118,
+        "net_rotation_rad_mean": 18.200027122534813,
+        "action_saturation_mean": 0.5635063818868693
+      }
+    },
+    "artifacts": [
+      "logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/summary.json",
+      "logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/finalists.json",
+      "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on/gen_0/plateau_repair.json",
+      "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_off/gen_0/plateau_repair.json",
+      "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on/gen_0/plateau_repair.json",
+      "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_off/gen_0/plateau_repair.json",
+      "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on/gen_0/plateau_repair.json",
+      "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_off/gen_0/plateau_repair.json"
+    ],
+    "notes": "Six runs, 12 gpt-6.1-sol calls (two per run: one per slot; no correction was needed, no invalid output), every trigger fired, every repair-on run executed its trace repair (demonstrations 10/10, 9/10, 10/10). No candidate in any run reached a probe or screen success; every run kept the null incumbent. Finalists by the frozen rule: in pair 1 and all repair-off runs the slot-0 candidate (screen progress tied, ties to the lower slot); in pairs 2 and 3 the trace-repair rewrite, which reached a goal on the screen. Confirmation on two fresh 64-case manifests (6230, 6231): every finalist 0/128 sustained; expert 118/128, hold 0/128. Pair 3's trace-repair finalist is the only one off the floor: a goal in 26/128 cases, one gate pass, mean signed rotation +0.16 rad, but 45 drops against 19-22 for the others. Secondary (descriptive, not in the registered contrast): the six non-finalist candidates are also 0/128 and at most 1-2 cases with a goal. The repair-on minus repair-off sustained difference is exactly 0 in every pair (intervals degenerate at 0), so the upper bound is below the +0.05 threshold. Deviation: the two arms of a pair, and pairs 2 and 3, ran concurrently (agreed in triage). Total search episodes 1782 plus 1792 confirmation episodes (secondary included) against the 4096 estimate."
+  },
+  "prediction_outcome": {
+    "metric": "paired_success_difference",
+    "before": null,
+    "after": 0.0,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "refuted",
+      "confidence": 0.9,
+      "reasoning": "The prediction was a repair-on minus repair-off sustained-success difference of at least +0.05. Every one of the six finalists scored 0/128 on the shared fresh confirmation cases, so every pair difference is exactly 0 and the upper bound is far below +0.05. The mechanism did execute: all three repair-on runs fired the trigger, qualified the demonstrations and spent their trace repair, so this is not an untested mechanism. It is also not evidence of equivalence: both arms sit at the floor, which says this allocation (two slots, one trace rewrite, 24-draw search on 4 probe cases) cannot leave it on this task. The only movement is pair 3's trace rewrite: a goal in 26 of 128 cases and one gate pass, paid for with 45 drops against about 20, a gate difference of +0.008 with an interval spanning zero.",
+      "cited_artifacts": [],
+      "next_experiment": "The pipeline benchmark is at the floor in both arms, so it cannot answer the trace question. That is R-154's job (identical parent, matched numeric diagnostics); R-157 is running now to supply its parent.",
+      "recorded_at": "2026-12-13T23:55:20",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "refuted",
+      "confidence": 0.99,
+      "reasoning": "The predicted paired_success_difference increase of at least 0.05 over matched repair-disabled continued exploration failed: the observed mean was 0.000 with a reported 95% interval of [0.000, 0.000], whose upper bound is below the predicted threshold [logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/summary.json]. Every finalist scored 0/128 sustained successes; this allocation failed to escape the floor, and the tie establishes neither improvement nor equivalence [logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/summary.json]. Trace repair executed in every enabled run, so the failed contrast cannot be attributed to an absent intervention [logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on/gen_0/plateau_repair.json; logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on/gen_0/plateau_repair.json; logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on/gen_0/plateau_repair.json]. This refutes the registered pipeline prediction, not the broader usefulness of traces or their advantage over numerical diagnostics from an identical parent [logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/summary.json].",
+      "cited_artifacts": [
+        "logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/summary.json",
+        "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on/gen_0/plateau_repair.json",
+        "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on/gen_0/plateau_repair.json",
+        "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on/gen_0/plateau_repair.json"
+      ],
+      "next_experiment": "Proceed with already-approved R-154 after the ongoing parent search, including its weak-parent fallback, through scripts/run_v5_llm_studies.py --study v5_trace_vs_numeric with config/eureka_pen_spin.yaml within its approved 4618-episode and 48-call budget.",
+      "recorded_at": "2026-12-13T23:55:59",
+      "call_id": "call_00403"
+    }
+  ],
+  "decision_id": "D-110",
   "history": [
     {
       "at": "2026-12-13T22:22:06",
@@ -100,6 +361,18 @@
       "from": "approved",
       "to": "running",
       "note": "git cf6cdcdf0c"
+    },
+    {
+      "at": "2026-12-13T23:55:11",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-13T23:56:05",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-110: refuted"
     }
   ],
   "created_at": "2026-12-13T22:18:53",
