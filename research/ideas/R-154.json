@@ -10,9 +10,9 @@
     "rationale": "A five-percentage-point sustained-success gain directly tests the priority V4 question. D-102 establishes a different teacher signal from the archived rolling studies, while D-103 explains why this test must wait for a stronger parent."
   },
   "protocol": {
-    "script": "scripts/run_full_evolution.py",
+    "script": "scripts/run_v5_llm_studies.py",
     "config": "config/eureka_pen_spin.yaml",
-    "command": "gpu run 'python -u scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml'",
+    "command": "gpu run 'source ~/.profile; python -u scripts/run_v5_llm_studies.py --study v5_trace_vs_numeric > logs/eureka_pen_spin/v5_trace_vs_numeric.run.log 2>&1'",
     "seeds": [
       6050,
       6051,
@@ -21,48 +21,54 @@
       6054,
       6055,
       6056,
-      6057
+      6057,
+      6058,
+      6059
     ],
     "manifests": [
-      "config/manifests/eureka_pen_spin_v4_t6_screen_s6050.yaml",
-      "config/manifests/eureka_pen_spin_v4_t6_screen_s6051.yaml",
-      "config/manifests/eureka_pen_spin_v4_t6_screen_s6052.yaml",
-      "config/manifests/eureka_pen_spin_v4_t6_screen_s6053.yaml",
-      "config/manifests/eureka_pen_spin_v4_t6_development_s6054.yaml",
-      "config/manifests/eureka_pen_spin_v4_t6_development_s6055.yaml",
-      "config/manifests/eureka_pen_spin_v4_t6_development_s6056.yaml",
-      "config/manifests/eureka_pen_spin_v4_t6_development_s6057.yaml"
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6050.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6051.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6052.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6053.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6054.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6055.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6056.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6057.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_demonstration_s6058.yaml"
     ],
-    "episodes": 4544,
+    "episodes": 4618,
     "llm_calls": 48,
     "code_changes": [
-      "config/eureka_pen_spin.yaml: freeze a new trace-repair study profile; run only after the preceding pilot supplies a parent passing its goal-reaching gate, otherwise defer without consuming seeds or calls",
-      "scripts/run_full_evolution.py: use four paired search replicates, identical parent and learner feedback within each pair, six model calls per arm including invalid-output corrections, identical token caps, and identical numerical-search budgets of zero",
-      "config/eureka_pen_spin.yaml: use gpt-6.1-sol with reasoning_effort high and temperature 1; keep bc_steps 0; permit only checked, fully symbolic controller edits",
-      "scripts/run_full_evolution.py: give the treatment archived successful nominal expert traces and the control no expert traces; freeze packet construction using the coverage audit before search, without learner-state expert queries or takeover corrections",
-      "scripts/run_full_evolution.py: screen each attempted candidate on its replicate's fixed 32-case manifest, include the parent, and freeze one finalist per arm using sustained success followed by the predeclared competence gate and net rotation",
-      "scripts/run_full_evolution.py: evaluate all eight finalists and the parent on four fresh 64-case development manifests, one identical full manifest per fresh process; predeclare paired analysis across search replicates and manifest blocks, preserving batch composition",
-      "scripts/run_full_evolution.py: retain the strict positive paired-success lower-bound promotion rule on development cases 10-39, report the study contrast separately, and install nothing automatically",
-      "scripts/run_full_evolution.py: reserve 576 episodes for playable matched full-batch rerenders of all nine frozen controllers on one predeclared confirmation manifest; preserve original historical verdicts and register this as a new study",
-      "config/manifests/: create and freeze the eight named v4_t6 manifests before execution"
+      "Opened by direction V5 (user, 2026-12-13), which asks that this comparison be completed rather than deferred: it runs after R-157 with R-157's nominated parent, as the planned comparison if that parent is eligible and as a registered weak-parent bootstrap pilot if not. The parent's source and state SHA-256 are written into the config's v5_trace_vs_numeric.parent block before start; require_parent refuses a mismatch.",
+      "lares/envs/eureka_pen_spin/v5_llm.py (run_trace_vs_numeric) and scripts/run_v5_llm_studies.py (the orchestrator's plateau plan has no matched-arm mode), reusing the pipeline's request, validator, ledger and correction code. Mock-tested in tests/test_v5_studies.py, including that the TRACE and NUMERIC opening requests are byte-identical apart from the packet.",
+      "Four paired blocks; per block two arms of six gpt-6.1-sol requests each (high, temperature 1, no token cap in either arm), corrections included: 48 calls. Each arm is an iterative repair session: the opening request carries the task, the frozen parent's code and the parent's numeric failure diagnostics on the block's 32-case screen (identical in both arms); each later request adds the arm's best rewrite so far with its screen diagnostics and one line per earlier attempt. An invalid reply gets one linked correction, which counts. Edit freedom is identical: any whole-controller rewrite that passes the pipeline validator. No numerical parameter search or fitting in either arm.",
+      "TRACE adds, in every request, one fixed packet: the first two sustained-success expert episodes on a 10-case demonstration manifest (seed 6058; the pinned released expert, collected once), rendered as the pipeline's 16 uniform keyframes per episode (state and executed action). NUMERIC gets no expert evidence. The packet is the pipeline's existing one (R-152's coverage audit stays deferred); 16 frames alias the expert's cycle, a stated limit.",
+      "Screen: the parent, the hold and every valid rewrite on the block's 32-case manifest (6050-6053). Finalist per arm-block, frozen with hashes before any confirmation episode: the best screened rewrite by sustained successes, then gate rate, then signed rotation, then goals (ties to the earlier request); the parent if the arm produced no valid rewrite.",
+      "Confirmation: the eight finalists, the parent, the hold and the expert on four fresh 64-case manifests (6054-6057), one fresh process per policy-manifest pair, identical manifests for all. Per block: TRACE-minus-NUMERIC sustained success, gate, signed rotation and drops paired by case over 256 cases; the primary estimate is the mean of the four block differences with a t interval over blocks (3 df); case-paired pooled differences reported beside it. Model calls, tokens, invalid outputs and episodes are reported per arm. Zero successes in both arms is reported as failure to leave the floor, never as equivalence. Seed 6059 renders matched parent / TRACE / NUMERIC / expert videos after the verdict; it is not in the estimate."
     ],
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "deferred",
+  "status": "approved",
   "source": "advisor",
   "falsified_by": "An upper paired interval bound below +0.05 refutes the predicted magnitude; an interval including zero is inconclusive about a directional advantage. Tied success is not improvement.",
   "cost_estimate": {
-    "episodes": 4544,
+    "episodes": 4618,
     "llm_calls": 48,
-    "wall_time_minutes": 240
+    "wall_time_minutes": 150
   },
   "open_question_refs": [
     0
   ],
   "briefing_sha256": "9368d6e1b708f9d8ce02212eec5d6934a6559a6de581f3f7224a30676a673527",
   "proposal_call_id": "call_00373",
-  "approval": {},
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-13T22:30:14",
+    "advisor_call_id": "call_00402",
+    "round": 2,
+    "note": "I accept the revised argument for proceeding: V5 explicitly replaces the earlier competent-parent and packet-audit prerequisites with a bounded weak-parent pilot if necessary, while preserving the identical-parent causal comparison. Reuse scripts/run_v5_llm_studies.py with config/eureka_pen_spin.yam"
+  },
   "run": {},
   "result": {},
   "prediction_outcome": {},
@@ -74,6 +80,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-13T22:30:02",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-13T22:30:14",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 2: both say approve"
     }
   ],
   "created_at": "2026-12-02T03:12:18",
@@ -98,11 +116,81 @@
           "at": "2026-12-02T03:14:12"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "I accept the revised argument for proceeding: V5 explicitly replaces the earlier competent-parent and packet-audit prerequisites with a bounded weak-parent pilot if necessary, while preserving the identical-parent causal comparison. Reuse scripts/run_v5_llm_studies.py with config/eureka_pen_spin.yaml; the matched-arm loop justifies this entry point, at 4,618 scoring/collection episodes plus post-verdict rendering, approximately 4,700–4,800 episodes overall, and 48 LLM calls. The weakest points are uncertainty across only four generation blocks and the aliased fixed packet, so conclusions must concern this allocation and packet rather than expert traces generally. The prediction is a paired_success_difference increase of at least 0.05 for TRACE versus matched NUMERIC; falsified_by is an upper block-level paired interval bound below 0.05, an interval containing zero establishes no directional advantage, and tied or zero success is never improvement or equivalence.",
+          "suggested_changes": [],
+          "priority": 2,
+          "call_id": "call_00402",
+          "briefing_sha256": "831a445d1ecd3767049a7da8f55c2551dd18581b46e62a89604244c26b70aba1",
+          "at": "2026-12-13T22:30:02"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "Agreed. The two arms differ only by the fixed packet (the opening requests are byte-identical otherwise, which the mock test checks); budget, edit freedom, token limits, search and selection are matched. Conclusions will be limited to this allocation and this aliased 16-keyframe packet; zero in both arms is reported as the floor.",
+          "changes_applied": [],
+          "at": "2026-12-13T22:30:14"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "approve",
+    "agreed_round": 2
   },
   "escalation": {},
-  "revisions": []
+  "revisions": [
+    {
+      "at": "2026-12-13T22:28:30",
+      "round": 1,
+      "patch": {
+        "protocol": {
+          "script": "scripts/run_v5_llm_studies.py",
+          "config": "config/eureka_pen_spin.yaml",
+          "command": "gpu run 'source ~/.profile; python -u scripts/run_v5_llm_studies.py --study v5_trace_vs_numeric > logs/eureka_pen_spin/v5_trace_vs_numeric.run.log 2>&1'",
+          "seeds": [
+            6050,
+            6051,
+            6052,
+            6053,
+            6054,
+            6055,
+            6056,
+            6057,
+            6058,
+            6059
+          ],
+          "manifests": [
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6050.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6051.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6052.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_screen_s6053.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6054.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6055.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6056.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_confirmation_s6057.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_repair_demonstration_s6058.yaml"
+          ],
+          "episodes": 4618,
+          "llm_calls": 48,
+          "code_changes": [
+            "Opened by direction V5 (user, 2026-12-13), which asks that this comparison be completed rather than deferred: it runs after R-157 with R-157's nominated parent, as the planned comparison if that parent is eligible and as a registered weak-parent bootstrap pilot if not. The parent's source and state SHA-256 are written into the config's v5_trace_vs_numeric.parent block before start; require_parent refuses a mismatch.",
+            "lares/envs/eureka_pen_spin/v5_llm.py (run_trace_vs_numeric) and scripts/run_v5_llm_studies.py (the orchestrator's plateau plan has no matched-arm mode), reusing the pipeline's request, validator, ledger and correction code. Mock-tested in tests/test_v5_studies.py, including that the TRACE and NUMERIC opening requests are byte-identical apart from the packet.",
+            "Four paired blocks; per block two arms of six gpt-6.1-sol requests each (high, temperature 1, no token cap in either arm), corrections included: 48 calls. Each arm is an iterative repair session: the opening request carries the task, the frozen parent's code and the parent's numeric failure diagnostics on the block's 32-case screen (identical in both arms); each later request adds the arm's best rewrite so far with its screen diagnostics and one line per earlier attempt. An invalid reply gets one linked correction, which counts. Edit freedom is identical: any whole-controller rewrite that passes the pipeline validator. No numerical parameter search or fitting in either arm.",
+            "TRACE adds, in every request, one fixed packet: the first two sustained-success expert episodes on a 10-case demonstration manifest (seed 6058; the pinned released expert, collected once), rendered as the pipeline's 16 uniform keyframes per episode (state and executed action). NUMERIC gets no expert evidence. The packet is the pipeline's existing one (R-152's coverage audit stays deferred); 16 frames alias the expert's cycle, a stated limit.",
+            "Screen: the parent, the hold and every valid rewrite on the block's 32-case manifest (6050-6053). Finalist per arm-block, frozen with hashes before any confirmation episode: the best screened rewrite by sustained successes, then gate rate, then signed rotation, then goals (ties to the earlier request); the parent if the arm produced no valid rewrite.",
+            "Confirmation: the eight finalists, the parent, the hold and the expert on four fresh 64-case manifests (6054-6057), one fresh process per policy-manifest pair, identical manifests for all. Per block: TRACE-minus-NUMERIC sustained success, gate, signed rotation and drops paired by case over 256 cases; the primary estimate is the mean of the four block differences with a t interval over blocks (3 df); case-paired pooled differences reported beside it. Model calls, tokens, invalid outputs and episodes are reported per arm. Zero successes in both arms is reported as failure to leave the floor, never as equivalence. Seed 6059 renders matched parent / TRACE / NUMERIC / expert videos after the verdict; it is not in the estimate."
+          ]
+        },
+        "cost_estimate": {
+          "episodes": 4618,
+          "llm_calls": 48,
+          "wall_time_minutes": 150
+        }
+      },
+      "note": "re-opened by direction V5: matched TRACE vs NUMERIC from R-157's parent, iterative six-request arms, manifests 6050-6058 frozen, weak-parent pilot if the parent is not eligible"
+    }
+  ]
 }

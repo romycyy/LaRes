@@ -58,7 +58,7 @@
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "approved",
+  "status": "running",
   "source": "advisor",
   "falsified_by": "An upper paired interval bound below +0.05 refutes the predicted magnitude; an upper bound at or below zero refutes a directional advantage. An interval including zero is not evidence of improvement. Zero success in both arms means this allocation failed to escape the floor, not equivalence. If no trace repair executes, the trace mechanism remains untested, although the pipeline comparison is still reportable.",
   "cost_estimate": {
@@ -78,7 +78,12 @@
     "round": 2,
     "note": "This implements V5's pipeline benchmark through the existing scripts and config copies at an estimated 4096 simulator episodes and at most 24 controller-model calls, without substituting for the identical-parent TRACE-versus-NUMERIC comparison. I accept the implementer's corrected manifest paths, co"
   },
-  "run": {},
+  "run": {
+    "started_at": "2026-12-13T22:22:33",
+    "git_sha": "cf6cdcdf0c6572c6b9eecc7cfb66106bc4d723f1",
+    "dirty_worktree": false,
+    "log_dir": "logs/eureka_pen_spin/v5_pipeline_benchmark"
+  },
   "result": {},
   "prediction_outcome": {},
   "verdicts": [],
@@ -89,6 +94,12 @@
       "from": "proposed",
       "to": "approved",
       "note": "triage round 2: both say approve"
+    },
+    {
+      "at": "2026-12-13T22:22:33",
+      "from": "approved",
+      "to": "running",
+      "note": "git cf6cdcdf0c"
     }
   ],
   "created_at": "2026-12-13T22:18:53",

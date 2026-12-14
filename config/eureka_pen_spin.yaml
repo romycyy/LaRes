@@ -198,6 +198,43 @@ v5_pipeline_benchmark_confirmation:
     - {pair: 3, arm: "on", dir: "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on"}
     - {pair: 3, arm: "off", dir: "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_off"}
 
+# R-157 (direction V5, step 2): bounded no-trace LLM parent search; lares/envs/eureka_pen_spin/v5_llm.py. Three
+# lineages of four gpt-6.1-sol requests (12, corrections included), no expert, trace, search or fitting. 1152 episodes
+# (13 x 32 screen, 7 x 32 probe, 4 x 4 x 32 development); video_seed only after the verdict.
+#   python scripts/run_v5_llm_studies.py --study v5_parent_search
+v5_parent_search:
+  log_dir: "logs/eureka_pen_spin/v5_parent_search"
+  screen_seed: 6090
+  screen_cases: 32
+  probe_seed: 6091
+  probe_cases: 32
+  development_seeds: [6092, 6093, 6094, 6095]
+  development_cases: 32
+  video_seed: 6096
+  lineages: 3
+  requests_per_lineage: 4
+  model: "gpt-6.1-sol"
+  reasoning_effort: high
+
+# R-154 (direction V5, step 3): TRACE versus NUMERIC repair from R-157's frozen parent; v5_llm.py. Four blocks x two arms
+# x six requests (48). The parent is pinned by hash before start. About 4620 episodes (10 demonstration, 4 x 2 x 32
+# parent/hold screens, at most 48 x 32 candidate screens, 11 x 4 x 64 confirmation); video_seed after the verdict.
+#   python scripts/run_v5_llm_studies.py --study v5_trace_vs_numeric
+v5_trace_vs_numeric:
+  log_dir: "logs/eureka_pen_spin/v5_trace_vs_numeric"
+  parent_record: "logs/eureka_pen_spin/v5_parent_search/parent.json"
+  parent: {source_sha256: "unset", state_sha256: "unset"}
+  screen_seeds: [6050, 6051, 6052, 6053]
+  screen_cases: 32
+  confirmation_seeds: [6054, 6055, 6056, 6057]
+  confirmation_cases: 64
+  demonstration_seed: 6058
+  demonstration_cases: 10
+  video_seed: 6059
+  requests_per_arm: 6
+  model: "gpt-6.1-sol"
+  reasoning_effort: high
+
 eval_max_steps: 598
 expert_baseline: false
 record_demo_gif: false

@@ -10,9 +10,9 @@
     "rationale": "Against the reset-grasp hold, predict at least a 0.10 increase in the fraction reaching three goals while retaining the pen through step 300, with a paired interval excluding zero; retention or small rotation alone cannot qualify a parent."
   },
   "protocol": {
-    "script": "scripts/run_full_evolution.py",
+    "script": "scripts/run_v5_llm_studies.py",
     "config": "config/eureka_pen_spin.yaml",
-    "command": "gpu run 'python -u scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml'",
+    "command": "gpu run 'source ~/.profile; python -u scripts/run_v5_llm_studies.py --study v5_parent_search > logs/eureka_pen_spin/v5_parent_search.run.log 2>&1'",
     "seeds": [
       6090,
       6091,
@@ -23,40 +23,46 @@
       6096
     ],
     "manifests": [
-      "config/manifests/eureka_pen_spin/v4_parent_search_screen_s6090.yaml",
-      "config/manifests/eureka_pen_spin/v4_parent_search_probe_s6091.yaml",
-      "config/manifests/eureka_pen_spin/v4_parent_search_development_s6092.yaml",
-      "config/manifests/eureka_pen_spin/v4_parent_search_development_s6093.yaml",
-      "config/manifests/eureka_pen_spin/v4_parent_search_development_s6094.yaml",
-      "config/manifests/eureka_pen_spin/v4_parent_search_development_s6095.yaml",
-      "config/manifests/eureka_pen_spin/v4_parent_search_video_s6096.yaml"
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_screen_s6090.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_probe_s6091.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_development_s6092.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_development_s6093.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_development_s6094.yaml",
+      "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_development_s6095.yaml"
     ],
-    "episodes": 1232,
+    "episodes": 1152,
     "llm_calls": 12,
     "code_changes": [
-      "Run only if the preceding studies leave no independently verified eligible parent; otherwise defer this search and resume the existing trace-repair prerequisites. Run one protocol at a time.",
-      "config/eureka_pen_spin.yaml: register a parent-only no-trace search with three independent four-call lineages, bc_steps=0, no expert queries or demonstrations, no numerical fitting, and no plateau-triggered trace repair. Every generation or syntax-correction call counts against the 12-call cap; use gpt-6.1-sol, reasoning_effort high, temperature 1.",
-      "scripts/run_full_evolution.py: enforce the finite study budget and archive every checked symbolic candidate. Supply only the task/schema and preceding episodic outcomes within that lineage; retain existing symbolic safety and readability checks. Unlike R-150's four frozen stateless gaits, this tests feedback-guided structural exploration, not another hand-authored gait library.",
-      "Evaluate 12 candidates plus hold on the same 32-case screen: 416 episodes. Evaluate two finalists per lineage plus hold on a disjoint 32-case probe: 224 episodes. Freeze one finalist per lineage using probe outcomes, then evaluate all three plus hold on four identical 32-case development batches: 512 episodes.",
-      "Render the three finalists, hold and released expert on a matched 16-case video manifest: 80 episodes. Publish a new report with playable synchronized videos and preserve all earlier verdicts. No incumbent installation or promotion follows from the partial-competence gate; sustained-success promotion remains governed by the existing strict paired rule."
+      "Opened by direction V5 (user, 2026-12-13): no independently qualified no-trace parent exists (R-150, R-153, R-156 produced none passing the competence gate), so this runs now. Runs after R-162's simulator protocol finishes (one simulator protocol at a time).",
+      "lares/envs/eureka_pen_spin/v5_llm.py (run_parent_search) and scripts/run_v5_llm_studies.py, not run_full_evolution.py: the orchestrator's plateau plan has two structure slots and no lineage loop. It reuses the pipeline's request code (_LLMSession, LLMCallLedger per lineage), validator (_SlotValidator: subprocess harness then validate_policy), prompts (initial_system, new_initial_user, code_output_tip) and correction message. Mock-tested in tests/test_v5_studies.py.",
+      "Three independent no-trace lineages of four gpt-6.1-sol requests (high, temperature 1, no token cap): 12 calls in all, corrections included. Request 0 is the pipeline's ordinary single-phase request. Each later request adds only the lineage's best controller so far, its numeric diagnostics on the screen (sustained, gate, drops and drop steps, goals, signed rotation, saturation, outcome labels, a per-episode table) and one line per earlier attempt. An invalid reply gets one linked correction, which counts. No expert, demonstration, trace, numerical search or fitting; controllers are scored at their declared initial values.",
+      "Screen: every valid controller and the hold on one 32-case manifest (seed 6090). Probe: per lineage the two best screened controllers by gate rate, then sustained, then signed rotation, then goals (ties to the earlier request), plus the hold, on a disjoint 32-case manifest (6091); the better on the probe is the lineage finalist, and the finalist best on the probe (ties to the lower lineage) is the nominated parent, frozen with source and state hashes in parent.json before any development episode.",
+      "Development: all three finalists and the hold on four identical 32-case manifests (6092-6095), one fresh process per policy-manifest pair. Eligibility rule (frozen now, R-153's): development gate rate >= 0.20 and the paired parent-minus-hold gate t interval above zero. Prediction metric gate_statistics is that paired difference.",
+      "Whatever the outcome the nominated parent is handed to R-154: an eligible parent makes R-154 the planned comparison; otherwise R-154 runs as a weak-parent bootstrap pilot (direction V5). If no lineage produces a valid controller, R-154 uses the frozen R-153 affine controller as its weak parent. Seed 6096 (16 cases) renders the finalists, hold and expert after the verdict; it is not in the estimate."
     ],
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "deferred",
+  "status": "approved",
   "source": "advisor",
   "falsified_by": "If the upper paired interval bound for selected-parent minus hold eligibility is below +0.10, the declared search budget fails the prediction; an interval including zero is not evidence of improvement.",
   "cost_estimate": {
-    "episodes": 1232,
+    "episodes": 1152,
     "llm_calls": 12,
-    "wall_time_minutes": 120
+    "wall_time_minutes": 90
   },
   "open_question_refs": [
     0
   ],
   "briefing_sha256": "869bbbf1fa8412dff8e5315ca87d0dd8ef41b1387525770c4637c5d35871095e",
   "proposal_call_id": "call_00380",
-  "approval": {},
+  "approval": {
+    "by": "advisor+implementer",
+    "at": "2026-12-13T22:30:09",
+    "advisor_call_id": "call_00402",
+    "round": 2,
+    "note": "The implementer's earlier reason for deferral is resolved: the representation studies produced no eligible parent, and V5 explicitly authorizes this bounded search followed by repair regardless of qualification. Reuse scripts/run_v5_llm_studies.py with config/eureka_pen_spin.yaml after R-162, estima"
+  },
   "run": {},
   "result": {},
   "prediction_outcome": {},
@@ -68,6 +74,18 @@
       "from": "proposed",
       "to": "deferred",
       "note": "triage round 1: both say defer"
+    },
+    {
+      "at": "2026-12-13T22:30:02",
+      "from": "deferred",
+      "to": "proposed",
+      "note": "re-triaged"
+    },
+    {
+      "at": "2026-12-13T22:30:09",
+      "from": "proposed",
+      "to": "approved",
+      "note": "triage round 2: both say approve"
     }
   ],
   "created_at": "2026-12-02T03:31:17",
@@ -92,11 +110,75 @@
           "at": "2026-12-02T03:32:39"
         },
         "outcome": "agreed"
+      },
+      {
+        "round": 2,
+        "advisor": {
+          "decision": "approve",
+          "reasoning": "The implementer's earlier reason for deferral is resolved: the representation studies produced no eligible parent, and V5 explicitly authorizes this bounded search followed by repair regardless of qualification. Reuse scripts/run_v5_llm_studies.py with config/eureka_pen_spin.yaml after R-162, estimating 1,232 simulator episodes including the specified videos and 12 LLM calls. Its weakest point is that comparison with hold tests parent utility, not the causal benefit of episodic feedback; nevertheless, independent probe selection and frozen development eligibility make it suitable for parent acquisition. The prediction is a gate_statistics increase of at least 0.10 versus reset-grasp hold; falsified_by is an upper paired interval bound below 0.10, while an interval containing zero provides no evidence of improvement.",
+          "suggested_changes": [],
+          "priority": 1,
+          "call_id": "call_00402",
+          "briefing_sha256": "831a445d1ecd3767049a7da8f55c2551dd18581b46e62a89604244c26b70aba1",
+          "at": "2026-12-13T22:30:02"
+        },
+        "implementer": {
+          "position": "approve",
+          "reasoning": "Agreed. No eligible parent exists after R-150, R-153 and R-156, and V5 authorises the bounded 12-call search. Probe selection is separate from development eligibility, and the parent goes to R-154 either way, so no further gate is added.",
+          "changes_applied": [],
+          "at": "2026-12-13T22:30:09"
+        },
+        "outcome": "agreed"
       }
     ],
-    "outcome": "defer",
-    "agreed_round": 1
+    "outcome": "approve",
+    "agreed_round": 2
   },
   "escalation": {},
-  "revisions": []
+  "revisions": [
+    {
+      "at": "2026-12-13T22:28:25",
+      "round": 1,
+      "patch": {
+        "protocol": {
+          "script": "scripts/run_v5_llm_studies.py",
+          "config": "config/eureka_pen_spin.yaml",
+          "command": "gpu run 'source ~/.profile; python -u scripts/run_v5_llm_studies.py --study v5_parent_search > logs/eureka_pen_spin/v5_parent_search.run.log 2>&1'",
+          "seeds": [
+            6090,
+            6091,
+            6092,
+            6093,
+            6094,
+            6095,
+            6096
+          ],
+          "manifests": [
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_screen_s6090.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_probe_s6091.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_development_s6092.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_development_s6093.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_development_s6094.yaml",
+            "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_parent_development_s6095.yaml"
+          ],
+          "episodes": 1152,
+          "llm_calls": 12,
+          "code_changes": [
+            "Opened by direction V5 (user, 2026-12-13): no independently qualified no-trace parent exists (R-150, R-153, R-156 produced none passing the competence gate), so this runs now. Runs after R-162's simulator protocol finishes (one simulator protocol at a time).",
+            "lares/envs/eureka_pen_spin/v5_llm.py (run_parent_search) and scripts/run_v5_llm_studies.py, not run_full_evolution.py: the orchestrator's plateau plan has two structure slots and no lineage loop. It reuses the pipeline's request code (_LLMSession, LLMCallLedger per lineage), validator (_SlotValidator: subprocess harness then validate_policy), prompts (initial_system, new_initial_user, code_output_tip) and correction message. Mock-tested in tests/test_v5_studies.py.",
+            "Three independent no-trace lineages of four gpt-6.1-sol requests (high, temperature 1, no token cap): 12 calls in all, corrections included. Request 0 is the pipeline's ordinary single-phase request. Each later request adds only the lineage's best controller so far, its numeric diagnostics on the screen (sustained, gate, drops and drop steps, goals, signed rotation, saturation, outcome labels, a per-episode table) and one line per earlier attempt. An invalid reply gets one linked correction, which counts. No expert, demonstration, trace, numerical search or fitting; controllers are scored at their declared initial values.",
+            "Screen: every valid controller and the hold on one 32-case manifest (seed 6090). Probe: per lineage the two best screened controllers by gate rate, then sustained, then signed rotation, then goals (ties to the earlier request), plus the hold, on a disjoint 32-case manifest (6091); the better on the probe is the lineage finalist, and the finalist best on the probe (ties to the lower lineage) is the nominated parent, frozen with source and state hashes in parent.json before any development episode.",
+            "Development: all three finalists and the hold on four identical 32-case manifests (6092-6095), one fresh process per policy-manifest pair. Eligibility rule (frozen now, R-153's): development gate rate >= 0.20 and the paired parent-minus-hold gate t interval above zero. Prediction metric gate_statistics is that paired difference.",
+            "Whatever the outcome the nominated parent is handed to R-154: an eligible parent makes R-154 the planned comparison; otherwise R-154 runs as a weak-parent bootstrap pilot (direction V5). If no lineage produces a valid controller, R-154 uses the frozen R-153 affine controller as its weak parent. Seed 6096 (16 cases) renders the finalists, hold and expert after the verdict; it is not in the estimate."
+          ]
+        },
+        "cost_estimate": {
+          "episodes": 1152,
+          "llm_calls": 12,
+          "wall_time_minutes": 90
+        }
+      },
+      "note": "re-opened by direction V5: v5_llm.py implementation, manifests 6090-6095 frozen, eligibility rule frozen, parent handed to R-154 either way"
+    }
+  ]
 }
