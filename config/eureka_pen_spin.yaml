@@ -223,7 +223,7 @@ v5_parent_search:
 v5_trace_vs_numeric:
   log_dir: "logs/eureka_pen_spin/v5_trace_vs_numeric"
   parent_record: "logs/eureka_pen_spin/v5_parent_search/parent.json"
-  parent: {source_sha256: "unset", state_sha256: "unset"}
+  parent: {source_sha256: "9aaf1a5d914b729912bedea951cec0761b2f19adec42c9bcfe40db0e2812764a", state_sha256: "d9d588fea89e0c74494359a5ba94d83cf1867eade4c8a4eafed80fa5743314dd"}  # R-157 L0_r2
   screen_seeds: [6050, 6051, 6052, 6053]
   screen_cases: 32
   confirmation_seeds: [6054, 6055, 6056, 6057]

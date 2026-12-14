@@ -1,0 +1,123 @@
+manifest_id: eureka-pen-spin:v5_parent_video:s6096:n16
+environment:
+  package: isaacgym
+  version_or_commit: IsaacGym Preview 4 + eureka-research/Eureka 9eee428
+  env_id: Eureka-ShadowHandSpin-v0
+  env_id_v3: Eureka-ShadowHandSpin-v0
+  reward_version: isaacgymenvs.tasks.shadow_hand_spin.compute_hand_reward
+  wrappers:
+  - lares.envs.eureka_pen_spin.runner.EurekaBatchRunner
+  horizon: 598
+  action_scale:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  success_rule: 'per step: a goal is reached when the pen is within 0.2 rad of the
+    goal orientation (the goal then turns 10 degrees about the pen''s transverse axis);
+    episode: sustained = time-out without the pen moving 0.24 m from the goal position,
+    and at least 60 goals reached in the final 120 steps'
+pool:
+  benchmark: EurekaPenSpin
+  env_id_v3: Eureka-ShadowHandSpin-v0
+  seeds:
+  - 6096
+  tasks_per_seed: 16
+split: development
+episodes:
+- case_id: v5_parent_video-0000
+  task_id: EurekaPenSpin:s6096:000
+  task_hash: fc165725a2a58416
+  reset_seed: 1000000
+  policy_seed: 9000000
+- case_id: v5_parent_video-0001
+  task_id: EurekaPenSpin:s6096:001
+  task_hash: 188c1c08a3d57a8d
+  reset_seed: 1000001
+  policy_seed: 9000001
+- case_id: v5_parent_video-0002
+  task_id: EurekaPenSpin:s6096:002
+  task_hash: 6aec46e7e82b808c
+  reset_seed: 1000002
+  policy_seed: 9000002
+- case_id: v5_parent_video-0003
+  task_id: EurekaPenSpin:s6096:003
+  task_hash: 92ab9f4b19aa1f6f
+  reset_seed: 1000003
+  policy_seed: 9000003
+- case_id: v5_parent_video-0004
+  task_id: EurekaPenSpin:s6096:004
+  task_hash: b30cfbd40a421ede
+  reset_seed: 1000004
+  policy_seed: 9000004
+- case_id: v5_parent_video-0005
+  task_id: EurekaPenSpin:s6096:005
+  task_hash: 07e18bc31557770b
+  reset_seed: 1000005
+  policy_seed: 9000005
+- case_id: v5_parent_video-0006
+  task_id: EurekaPenSpin:s6096:006
+  task_hash: 5d11e007ac815ea1
+  reset_seed: 1000006
+  policy_seed: 9000006
+- case_id: v5_parent_video-0007
+  task_id: EurekaPenSpin:s6096:007
+  task_hash: 0ed3fc8189113fb0
+  reset_seed: 1000007
+  policy_seed: 9000007
+- case_id: v5_parent_video-0008
+  task_id: EurekaPenSpin:s6096:008
+  task_hash: 5a706430d8b8a5fc
+  reset_seed: 1000008
+  policy_seed: 9000008
+- case_id: v5_parent_video-0009
+  task_id: EurekaPenSpin:s6096:009
+  task_hash: ef6ae3ffe479d38a
+  reset_seed: 1000009
+  policy_seed: 9000009
+- case_id: v5_parent_video-0010
+  task_id: EurekaPenSpin:s6096:010
+  task_hash: f1b19c22367d5cd9
+  reset_seed: 1000010
+  policy_seed: 9000010
+- case_id: v5_parent_video-0011
+  task_id: EurekaPenSpin:s6096:011
+  task_hash: 9373a7cc9b782a78
+  reset_seed: 1000011
+  policy_seed: 9000011
+- case_id: v5_parent_video-0012
+  task_id: EurekaPenSpin:s6096:012
+  task_hash: b8a09065610f2be2
+  reset_seed: 1000012
+  policy_seed: 9000012
+- case_id: v5_parent_video-0013
+  task_id: EurekaPenSpin:s6096:013
+  task_hash: a224c4ffbdbc94bc
+  reset_seed: 1000013
+  policy_seed: 9000013
+- case_id: v5_parent_video-0014
+  task_id: EurekaPenSpin:s6096:014
+  task_hash: 8a00da35d3286048
+  reset_seed: 1000014
+  policy_seed: 9000014
+- case_id: v5_parent_video-0015
+  task_id: EurekaPenSpin:s6096:015
+  task_hash: ced15d47c6fbf9c3
+  reset_seed: 1000015
+  policy_seed: 9000015
