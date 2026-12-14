@@ -49,7 +49,7 @@
     "needs_gpu": true,
     "needs_llm": true
   },
-  "status": "running",
+  "status": "decided",
   "source": "advisor",
   "falsified_by": "An upper paired interval bound below +0.05 refutes the predicted magnitude; an interval including zero is inconclusive about a directional advantage. Tied success is not improvement.",
   "cost_estimate": {
@@ -73,12 +73,752 @@
     "started_at": "2026-12-14T00:31:36",
     "git_sha": "118ffdacd95ccd7472b79b70da334eafef151396",
     "dirty_worktree": true,
-    "log_dir": "logs/eureka_pen_spin/v5_trace_vs_numeric"
+    "log_dir": "logs/eureka_pen_spin/v5_trace_vs_numeric",
+    "finished_at": "2026-12-14T01:50:06"
   },
-  "result": {},
-  "prediction_outcome": {},
-  "verdicts": [],
-  "decision_id": "",
+  "result": {
+    "metrics": {
+      "paired_success_difference": 0.0,
+      "paired_success_difference_ci95": [
+        0.0,
+        0.0
+      ],
+      "across_blocks": {
+        "sustained": {
+          "blocks": 4,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        },
+        "gate": {
+          "blocks": 4,
+          "mean": 0.0078125,
+          "ci95": [
+            -0.00901973698230545,
+            0.02464473698230545
+          ],
+          "p_value": 0.23615367738664056
+        },
+        "rotation": {
+          "blocks": 4,
+          "mean": 2.301493432778322,
+          "ci95": [
+            0.5243966861519369,
+            4.078590179404706
+          ],
+          "p_value": 0.025890459262440102
+        },
+        "drops": {
+          "blocks": 4,
+          "mean": 0.6259765625,
+          "ci95": [
+            0.37291347077612413,
+            0.8790396542238759
+          ],
+          "p_value": 0.0042709914265759335
+        }
+      },
+      "per_block": {
+        "b0": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": 2.311771974960963,
+            "ci95": [
+              1.7909489114464807,
+              2.832595038475445
+            ],
+            "p_value": 3.155036712377337e-16
+          },
+          "drops": {
+            "cases": 256,
+            "mean": 0.4453125,
+            "ci95": [
+              0.37670352086581094,
+              0.5139214791341891
+            ],
+            "p_value": 3.0446913961824485e-29
+          }
+        },
+        "b1": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.0234375,
+            "ci95": [
+              0.004780157423865974,
+              0.04209484257613402
+            ],
+            "p_value": 0.014017872932867556
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": 1.1574960473536824,
+            "ci95": [
+              0.5945322859948046,
+              1.7204598087125602
+            ],
+            "p_value": 6.82639819321398e-05
+          },
+          "drops": {
+            "cases": 256,
+            "mean": 0.5546875,
+            "ci95": [
+              0.48269819746369264,
+              0.6266768025363074
+            ],
+            "p_value": 1.7067603165873557e-37
+          }
+        },
+        "b2": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.00390625,
+            "ci95": [
+              -0.0037863694134734095,
+              0.01159886941347341
+            ],
+            "p_value": 0.318258481758656
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": 1.9222263514297082,
+            "ci95": [
+              1.530554835752152,
+              2.3138978671072645
+            ],
+            "p_value": 4.976348891036141e-19
+          },
+          "drops": {
+            "cases": 256,
+            "mean": 0.6953125,
+            "ci95": [
+              0.6375128677340509,
+              0.7531121322659491
+            ],
+            "p_value": 2.2741039680045086e-66
+          }
+        },
+        "b3": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.00390625,
+            "ci95": [
+              -0.0037863694134734095,
+              0.01159886941347341
+            ],
+            "p_value": 0.318258481758656
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": 3.8144793573689335,
+            "ci95": [
+              3.199413083548259,
+              4.429545631189608
+            ],
+            "p_value": 2.570660552762772e-27
+          },
+          "drops": {
+            "cases": 256,
+            "mean": 0.80859375,
+            "ci95": [
+              0.7588680525321625,
+              0.8583194474678375
+            ],
+            "p_value": 2.4539522250427689e-91
+          }
+        }
+      },
+      "pooled_case_paired": {
+        "sustained": {
+          "cases": 1024,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        },
+        "gate": {
+          "cases": 1024,
+          "mean": 0.0078125,
+          "ci95": [
+            0.002410976185531908,
+            0.013214023814468092
+          ],
+          "p_value": 0.0046272448628853205
+        }
+      },
+      "confirmation": {
+        "parent": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0078125,
+          "goals_max": 1,
+          "cases_with_a_goal": 2,
+          "drops": 30,
+          "net_rotation_rad_mean": 1.5444967585305371
+        },
+        "hold": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0,
+          "goals_max": 0,
+          "cases_with_a_goal": 0,
+          "drops": 31,
+          "net_rotation_rad_mean": 0.02882638474693522
+        },
+        "expert": {
+          "cases": 256,
+          "sustained": 235,
+          "gate_rate": 0.91796875,
+          "goals_mean": 357.328125,
+          "goals_max": 392,
+          "cases_with_a_goal": 236,
+          "drops": 21,
+          "net_rotation_rad_mean": 17.95629300236081
+        },
+        "b0_numeric": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0,
+          "goals_max": 0,
+          "cases_with_a_goal": 0,
+          "drops": 122,
+          "net_rotation_rad_mean": 1.0528858960295717
+        },
+        "b0_trace": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.15625,
+          "goals_max": 2,
+          "cases_with_a_goal": 30,
+          "drops": 236,
+          "net_rotation_rad_mean": 3.3646578709905346
+        },
+        "b1_numeric": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.0234375,
+          "goals_max": 1,
+          "cases_with_a_goal": 6,
+          "drops": 76,
+          "net_rotation_rad_mean": 2.0722622966161
+        },
+        "b1_trace": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.0234375,
+          "goals_mean": 0.234375,
+          "goals_max": 4,
+          "cases_with_a_goal": 38,
+          "drops": 218,
+          "net_rotation_rad_mean": 3.2297583439697823
+        },
+        "b2_numeric": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.01953125,
+          "goals_max": 1,
+          "cases_with_a_goal": 5,
+          "drops": 75,
+          "net_rotation_rad_mean": 0.7121089748417337
+        },
+        "b2_trace": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.00390625,
+          "goals_mean": 0.03515625,
+          "goals_max": 3,
+          "cases_with_a_goal": 7,
+          "drops": 253,
+          "net_rotation_rad_mean": 2.634335326271442
+        },
+        "b3_numeric": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.0,
+          "goals_mean": 0.00390625,
+          "goals_max": 1,
+          "cases_with_a_goal": 1,
+          "drops": 39,
+          "net_rotation_rad_mean": -0.0852982932003215
+        },
+        "b3_trace": {
+          "cases": 256,
+          "sustained": 0,
+          "gate_rate": 0.00390625,
+          "goals_mean": 0.07421875,
+          "goals_max": 3,
+          "cases_with_a_goal": 13,
+          "drops": 246,
+          "net_rotation_rad_mean": 3.729181064168612
+        }
+      },
+      "finalists": {
+        "b0_numeric": "b0_numeric_r2",
+        "b0_trace": "b0_trace_r5",
+        "b1_numeric": "b1_numeric_r1",
+        "b1_trace": "b1_trace_r4",
+        "b2_numeric": "b2_numeric_r3",
+        "b2_trace": "b2_trace_r0",
+        "b3_numeric": "b3_numeric_r1",
+        "b3_trace": "b3_trace_r0"
+      },
+      "finalists_versus_parent": {
+        "b0_numeric": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": -0.49161086250096553,
+            "ci95": [
+              -0.8326468623670835,
+              -0.15057486263484754
+            ],
+            "p_value": 0.004892945997168195
+          }
+        },
+        "b0_trace": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": 1.8201611124599975,
+            "ci95": [
+              1.3941703201927818,
+              2.2461519047272134
+            ],
+            "p_value": 2.857726271315649e-15
+          }
+        },
+        "b1_numeric": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": 0.5277655380855626,
+            "ci95": [
+              0.30215617511575105,
+              0.7533749010553741
+            ],
+            "p_value": 6.463395622345456e-06
+          }
+        },
+        "b1_trace": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.0234375,
+            "ci95": [
+              0.004780157423865974,
+              0.04209484257613402
+            ],
+            "p_value": 0.014017872932867556
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": 1.6852615854392448,
+            "ci95": [
+              1.145432122962995,
+              2.2250910479154946
+            ],
+            "p_value": 3.0117094471593604e-09
+          }
+        },
+        "b2_numeric": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": -0.8323877836888034,
+            "ci95": [
+              -1.0751270570563771,
+              -0.5896485103212296
+            ],
+            "p_value": 9.735506223028324e-11
+          }
+        },
+        "b2_trace": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.00390625,
+            "ci95": [
+              -0.0037863694134734095,
+              0.01159886941347341
+            ],
+            "p_value": 0.318258481758656
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": 1.0898385677409048,
+            "ci95": [
+              0.7456267643509358,
+              1.4340503711308739
+            ],
+            "p_value": 1.8605248036334324e-09
+          }
+        },
+        "b3_numeric": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": -1.6297950517308588,
+            "ci95": [
+              -1.837690741982088,
+              -1.4218993614796296
+            ],
+            "p_value": 2.0499477019984347e-38
+          }
+        },
+        "b3_trace": {
+          "sustained": {
+            "cases": 256,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p_value": 1.0
+          },
+          "gate": {
+            "cases": 256,
+            "mean": 0.00390625,
+            "ci95": [
+              -0.0037863694134734095,
+              0.01159886941347341
+            ],
+            "p_value": 0.318258481758656
+          },
+          "rotation": {
+            "cases": 256,
+            "mean": 2.1846843056380747,
+            "ci95": [
+              1.6166728893028124,
+              2.7526957219733372
+            ],
+            "p_value": 6.643477289373544e-13
+          }
+        }
+      },
+      "llm_calls": {
+        "numeric": 24,
+        "trace": 24
+      },
+      "llm_tokens": {
+        "numeric": 927396,
+        "trace": 1177144
+      },
+      "invalid_outputs_per_arm_block": {
+        "b0_numeric": 0,
+        "b0_trace": 0,
+        "b1_numeric": 1,
+        "b1_trace": 0,
+        "b2_numeric": 0,
+        "b2_trace": 0,
+        "b3_numeric": 0,
+        "b3_trace": 0
+      },
+      "valid_rewrites": {
+        "b0_numeric": 6,
+        "b0_trace": 6,
+        "b1_numeric": 5,
+        "b1_trace": 6,
+        "b2_numeric": 6,
+        "b2_trace": 6,
+        "b3_numeric": 6,
+        "b3_trace": 6
+      },
+      "rewrites_beating_parent_on_screen": {
+        "b0_numeric": 0,
+        "b0_trace": 2,
+        "b1_numeric": 1,
+        "b1_trace": 1,
+        "b2_numeric": 1,
+        "b2_trace": 1,
+        "b3_numeric": 1,
+        "b3_trace": 1
+      },
+      "packet": {
+        "successes": 8,
+        "episodes": 10,
+        "traces_case_ids": [
+          "v5_repair_demonstration-0000",
+          "v5_repair_demonstration-0002"
+        ],
+        "kept_steps": [
+          [
+            0,
+            40,
+            80,
+            119,
+            159,
+            199,
+            239,
+            279,
+            318,
+            358,
+            398,
+            438,
+            478,
+            517,
+            557,
+            597
+          ],
+          [
+            0,
+            40,
+            80,
+            119,
+            159,
+            199,
+            239,
+            279,
+            318,
+            358,
+            398,
+            438,
+            478,
+            517,
+            557,
+            597
+          ]
+        ],
+        "packet_chars": 16681,
+        "packet_sha256": "6de8f3eb8b4a9987ae088a01e8121d3d594cc0048a738635577e24c470c7be63"
+      },
+      "episodes": 4586,
+      "parent_eligible": false
+    },
+    "controls": {
+      "parent": {
+        "cases": 256,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 30,
+        "retention_through_step_300": 0.8828125,
+        "goals_mean": 0.0078125,
+        "goals_max": 1,
+        "cases_with_a_goal": 2,
+        "net_rotation_rad_mean": 1.5444967585305371,
+        "action_saturation_mean": 0.023744432745067625
+      },
+      "hold": {
+        "cases": 256,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 31,
+        "retention_through_step_300": 0.87890625,
+        "goals_mean": 0.0,
+        "goals_max": 0,
+        "cases_with_a_goal": 0,
+        "net_rotation_rad_mean": 0.02882638474693522,
+        "action_saturation_mean": 0.0140625
+      },
+      "expert": {
+        "cases": 256,
+        "gate_rate": 0.91796875,
+        "sustained": 235,
+        "drops": 21,
+        "retention_through_step_300": 0.91796875,
+        "goals_mean": 357.328125,
+        "goals_max": 392,
+        "cases_with_a_goal": 236,
+        "net_rotation_rad_mean": 17.95629300236081,
+        "action_saturation_mean": 0.5635709535030187
+      }
+    },
+    "artifacts": [
+      "logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json",
+      "logs/eureka_pen_spin/v5_trace_vs_numeric/finalists.json",
+      "logs/eureka_pen_spin/v5_trace_vs_numeric/trace_packet.txt",
+      "logs/eureka_pen_spin/v5_trace_vs_numeric/demonstration_expert.json",
+      "logs/eureka_pen_spin/v5_trace_vs_numeric/request_b0_numeric.txt",
+      "logs/eureka_pen_spin/v5_trace_vs_numeric/request_b0_trace.txt"
+    ],
+    "notes": "Weak-parent bootstrap pilot (R-157's parent L0_r2 failed eligibility, gate 0/128). 48 gpt-6.1-sol calls, 24 per arm; invalid outputs per arm-block {'b0_numeric': 0, 'b0_trace': 0, 'b1_numeric': 1, 'b1_trace': 0, 'b2_numeric': 0, 'b2_trace': 0, 'b3_numeric': 0, 'b3_trace': 0}. Demonstration: expert 8/10 on seed 6058; packet = the first two sustained episodes, 16 uniform keyframes each (steps 0, 40, ..., 597), 16,681 characters; TRACE requests are NUMERIC requests plus the packet. Confirmation on four fresh 64-case manifests (6054-6057), 1024 cases per arm: sustained success 0/1024 in both arms, so the primary estimate is 0.000 [0.000, 0.000] over blocks: both arms stayed at the floor; this is not evidence of equivalence. Competence gate: TRACE 8/1024 (block 1 finalist 6/256), NUMERIC 0/1024; over blocks +0.008 [-0.009, +0.025]. TRACE finalists rotate the pen more (+2.30 rad [0.52, 4.08] over blocks; all four TRACE finalists rotate forward more than the parent, three of four NUMERIC finalists less) and drop it far more (+0.63 [0.37, 0.88] of cases; TRACE 953/1024 drops, NUMERIC 312/1024, parent 30/256, hold 31/256). Finalist selection uses the screen key (sustained, gate, rotation, goals), so with no gate or success on most screens it picked the fastest-rotating rewrite; that favours rotation over retention in both arms alike. The expert scores 235/256 on the confirmation manifests. Video manifest 6059 frozen after start, rendered after the verdict."
+  },
+  "prediction_outcome": {
+    "metric": "paired_success_difference",
+    "before": null,
+    "after": 0.0,
+    "matched": null
+  },
+  "verdicts": [
+    {
+      "source": "implementer",
+      "verdict": "refuted",
+      "confidence": 0.85,
+      "reasoning": "Predicted TRACE minus NUMERIC sustained success of at least +0.05. Both arms score 0 of 1024 confirmation cases, so the mean over four blocks is 0.000 with interval [0.000, 0.000]; the upper bound is below +0.05, which the declared falsification rule counts as refuting the predicted magnitude. This is a weak-parent pilot and both arms stayed at the floor, so it says nothing about equivalence or about what traces would do for a competent parent. The secondary measures differ, and not in a direction that helps: TRACE finalists rotate the pen +2.30 rad [0.52, 4.08] more per episode but drop it in +63 percentage points [37, 88] more cases (953 against 312 of 1024; parent 30 of 256), and reach the gate in 8 of 1024 cases against 0 (+0.008 [-0.009, +0.025] over blocks). With the 16-keyframe packet the model copies the expert's vigorous finger motion without its grasp maintenance.",
+      "cited_artifacts": [],
+      "next_experiment": "Close the V5 chain: with no parent reaching the gate, the trace question cannot be tested at the sustained-success level. A next step would need either a parent that keeps the pen while reaching goals, or a packet built for retention (R-152, dense keyframes around contact), measured on drops and goals before success.",
+      "recorded_at": "2026-12-14T01:50:08",
+      "call_id": ""
+    },
+    {
+      "source": "advisor",
+      "verdict": "refuted",
+      "confidence": 0.99,
+      "reasoning": "The matched NUMERIC control was measured with 24 model calls per arm, but the parent failed eligibility, limiting this result to the approved weak-parent bootstrap pilot [logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json]. Both arms achieved 0/1024 sustained successes; the primary paired_success_difference was 0.000 with a 95% interval [0.000, 0.000], whose upper bound falls below the predicted +0.05 and meets the registered magnitude-refutation rule [logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json]. This is failure to escape the floor, not evidence of equivalence; directional benefit remains inconclusive, and repair from an eligible parent remains untested [logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json]. TRACE increased rotation by 2.30 rad [0.52, 4.08] but also increased the fraction of cases with drops by 0.626 [0.373, 0.879], neither of which substitutes for sustained-success improvement [logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json].",
+      "cited_artifacts": [
+        "logs/eureka_pen_spin/v5_trace_vs_numeric/summary.json"
+      ],
+      "next_experiment": "none",
+      "recorded_at": "2026-12-14T01:50:33",
+      "call_id": "call_00405"
+    }
+  ],
+  "decision_id": "D-112",
   "history": [
     {
       "at": "2026-12-02T03:14:12",
@@ -103,6 +843,18 @@
       "from": "approved",
       "to": "running",
       "note": "git 118ffdacd9 (dirty)"
+    },
+    {
+      "at": "2026-12-14T01:50:06",
+      "from": "running",
+      "to": "analysed",
+      "note": "prediction matched=None"
+    },
+    {
+      "at": "2026-12-14T01:50:39",
+      "from": "analysed",
+      "to": "decided",
+      "note": "D-112: refuted"
     }
   ],
   "created_at": "2026-12-02T03:12:18",
