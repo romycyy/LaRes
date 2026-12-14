@@ -123,6 +123,15 @@ python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml --free
 python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml --seed 6020 --log-dir <dir>
 python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml --seed 6021 --repair disabled --log-dir <dir>
 
+# Direction V5 (2026-12-13): pipeline benchmark (R-162), LLM parent search (R-157), TRACE vs NUMERIC (R-154),
+# post-verdict videos and the presentation. LIVE gpt-6.1-sol runs; each needs an approved ledger idea.
+python scripts/run_full_evolution.py --config config/eureka_pen_spin_v5_pair1_repair_on.yaml   # one of six copies
+python scripts/run_eureka_pen_spin.py --study v5_pipeline_benchmark_confirmation
+python scripts/run_v5_llm_studies.py --study v5_parent_search
+python scripts/run_v5_llm_studies.py --study v5_trace_vs_numeric
+bash scripts/eureka/render_v5_videos.sh r154          # on the box
+python scripts/build_v5_presentation.py               # docs/reports/v5_presentation/ + .zip, from saved files only
+
 # Plots
 python scripts/plot_training_dynamics.py --log-path ./logs/evolution/<run>/training_dynamics.jsonl
 
@@ -151,7 +160,7 @@ python -m unittest tests.test_evaluation_manifest tests.test_manifest_runner \
   tests.test_final_report tests.test_fitting_provenance tests.test_provenance \
   tests.test_two_generation_mock tests.test_two_lane_search \
   tests.test_research tests.test_plateau_repair_mock \
-  tests.test_eureka_pen_spin tests.test_spin_geometry
+  tests.test_eureka_pen_spin tests.test_spin_geometry tests.test_v5_studies
 python -m unittest tests.test_record_episode_gif.TestRecordEpisodeGif.test_saves_gif_and_returns_metadata
 ```
 
@@ -513,11 +522,22 @@ axis, which is not pen spinning (`docs/EXPERT_TASK_MISMATCH_AUDIT.md`); that sta
   **Stopped at the capacity check, no candidate rollout:** the 2048-cap learner fit explains 0.82 of its held-out
   target but 0.15 of the takeover-state actions (required 0.80). Recovery labels raise held-out recovery-window
   reconstruction from 0.50 to 0.76. Manifests for seeds 6141 (probe) and 6142 (confirmation) are frozen and unrun.
-  Still deferred: R-152, R-154, R-157 (12 LLM calls), R-159, R-160. Report: `docs/reports/r161_corrections/`.
-- **Not yet run.** `python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml` (plateau-triggered trace
-  repair on this task: development seed 6010, probe 6011, demonstration 6012, all frozen) is implemented and tested
-  against a mocked simulator (`tests/test_eureka_pen_spin.py`) but has never run live: it is a gpt-6.1-sol run and
-  needs approval and a ledger idea. No LLM-written policy has been scored on this task yet.
+  Still deferred: R-152, R-159, R-160. Report: `docs/reports/r161_corrections/`.
+- **Direction V5 (2026-12-13, `docs/NEXT_RESEARCH_DIRECTION_V5.md`): the first LLM runs on this task.** Code:
+  `lares/envs/eureka_pen_spin/v5_pipeline.py` (R-162 confirmation, study `v5_pipeline_benchmark_confirmation` of
+  `run_eureka_pen_spin.py`), `lares/envs/eureka_pen_spin/v5_llm.py` + `scripts/run_v5_llm_studies.py --study
+  v5_parent_search|v5_trace_vs_numeric` (R-157, R-154: their own request chains on the pipeline's `_LLMSession`,
+  `_SlotValidator`, prompts and ledger, not the orchestrator), `scripts/eureka/render_v5_videos.sh <r162|r157|r154>`,
+  `scripts/build_v5_presentation.py` (writes `docs/reports/v5_presentation/` and its ZIP from saved summaries only).
+  Mock tests: `tests/test_v5_studies.py`. Pool seeds 6050-6059, 6090-6096, 6200-6232 are V5's.
+- **R-162 result (D-110, refuted).** The pipeline (`run_full_evolution.py`, six copies
+  `config/eureka_pen_spin_v5_pair{1,2,3}_repair_{on,off}.yaml`, current plateau settings): 12 calls, all valid, every
+  trigger fired, all three trace repairs executed; every finalist 0/128 sustained on fresh confirmation (expert 118/128).
+  Both arms at the floor; one trace rewrite reached a goal in 26/128 cases with twice the drops.
+- **R-157 result (D-111, refuted).** Three no-trace lineages of four requests: 12 valid controllers, no goal on the
+  screen, competence gate 0/128 for every finalist; the parent `L0_r2` (`logs/eureka_pen_spin/v5_parent_search/`,
+  pinned by hash in `v5_trace_vs_numeric.parent`) adds +1.51 rad of forward rotation over the hold. Not eligible, so
+  R-154 ran as a weak-parent pilot.
 - **Looking at it.** `scripts/eureka/record_gif.py` renders a manifest rollout of the expert, the hold pose or a
   generated policy to GIF and MP4 (`logs/eureka_pen_spin/gifs/`). `scripts/eureka/expert_check.py` is the audit's
   standalone instrument (Eureka's own env and reset stream, no manifest); `spin_geometry.spin_summary` is the numpy-only

@@ -39,7 +39,7 @@ families:
 | Family | Simulator | Status |
 |---|---|---|
 | MetaWorld manipulation (push, pick-place, 8 easy tasks, 6 hard tasks) | MuJoCo, MetaWorld 3.0 (task names stay `-v2`) | **Solved for this recipe** except where noted (§5) |
-| Shadow Hand pen spinning (end over end; Eureka's task and expert) | IsaacGym Preview 4, Eureka's env unchanged | **Benchmark qualified 2026-12-02** (expert 0.918); no symbolic policy scored yet (§6.1) |
+| Shadow Hand pen spinning (end over end; Eureka's task and expert) | IsaacGym Preview 4, Eureka's env unchanged | **Benchmark qualified 2026-12-02** (expert 0.918); every symbolic and LLM-written controller so far at 0 sustained success (§6.1, V5) |
 | Shadow Hand axial rolling (the former "pen spinning") | Isaac Lab, vendored env | **Archived 2026-12-02** (§6.2) |
 
 ---
@@ -341,11 +341,20 @@ with Eureka's released `EurekaPenSpinning.pth` as the expert. The pen is spun **
   fit does not reproduce the expert's action at takeover states) and rolled out no challenger.
   `docs/reports/r161_corrections/report.html`.
 
-**Built, mock-tested, never run live:** plateau-triggered trace repair on this task
-(`python scripts/run_full_evolution.py --config config/eureka_pen_spin.yaml`; packets from
-`lares/repair/eureka_traces.py`). Only hand-written gaits have been scored on it (R-150); no LLM-written policy has. Open choices to confirm before the first
-study: the episode rule's thresholds (60 goals in 120 steps is about three quarters of the expert's tail rate), and the
-16-uniform-keyframe trace packet, which aliases the expert's roughly 0.6 s cycle.
+- **Direction V5 (2026-12-13): the first LLM runs on this task.** All three studies use gpt-6.1-sol (high), score
+  frozen controllers on fresh manifests and report every run; videos under `logs/eureka_pen_spin/v5_videos/`, the
+  presentation (with its builder, data and media) under `docs/reports/v5_presentation/`.
+  - *Pipeline benchmark (R-162 / D-110, refuted).* `run_full_evolution.py` on six copies of the plateau config, trace
+    repair on against off, three pairs: 12 calls, every trigger fired, all three trace repairs executed, every finalist
+    0/128 sustained on fresh confirmation (expert 118/128). Both arms at the floor.
+  - *No-trace LLM parent (R-157 / D-111, refuted).* `v5_llm.run_parent_search`: three lineages of four requests with
+    numeric episodic feedback; 12 valid controllers, competence gate 0/128; the parent adds +1.51 rad of forward
+    rotation over the hold.
+  - *TRACE versus NUMERIC (R-154).* `v5_llm.run_trace_vs_numeric`: the weak-parent pilot from R-157's parent, four
+    blocks x two arms x six requests. Outcome: see the ledger (R-154) and the presentation.
+
+The open choices of 2026-12-02 still stand: the episode rule's thresholds and the 16-uniform-keyframe trace packet, which
+aliases the expert's roughly 0.6 s cycle (R-152, the packet audit, is deferred).
 
 ### 6.2 Archived: axial rolling on Isaac Lab (R-038 to R-148, D-034 to D-101)
 
