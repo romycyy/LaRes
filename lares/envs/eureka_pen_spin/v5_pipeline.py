@@ -93,6 +93,20 @@ def finalist(run_dir: str) -> dict | None:
             "source_path": src, "source_sha256": sha256_file(src), "state_path": state, "state_sha256": sha256_file(state)}
 
 
+def other_candidates(run_dir: str, fin: dict | None) -> dict:
+    """Every other screened valid candidate of a run (secondary, descriptive; never a finalist)."""
+    out = {}
+    for r in _records(run_dir):
+        if not _screened(r) or (fin and r["lineage"]["attempt_id"] == fin["attempt_id"]):
+            continue
+        src = os.path.join(run_dir, r["code"]["source_path"])
+        state = os.path.join(run_dir, r["fitting"]["selected_state"]["path"])
+        out[r["lineage"]["attempt_id"]] = {"candidate_id": r["candidate_id"], "slot": int(r["lineage"]["slot"]),
+                                           "lane": r["lineage"].get("lane"), "source_path": src, "state_path": state,
+                                           "source_sha256": sha256_file(src), "state_sha256": sha256_file(state)}
+    return out
+
+
 def run_accounting(run_dir: str) -> dict:
     """What a run spent and what happened in it, from its own files."""
     out = {"run_dir": run_dir}
@@ -180,6 +194,11 @@ def run(block: dict, manifest_dir: str, stream_factory, expert, hold) -> dict:
 
     actors = {"hold": hold, "expert": expert}
     actors.update({k: load_actor(v, k) for k, v in finalists.items() if v is not None})
+    # Secondary (descriptive, outside the registered contrast): the runs' other screened candidates, e.g. the
+    # trace-repair rewrite when ties hand the finalist slot to the prefix candidate.
+    others = {f"pair{p}_{arm}_{aid}": o for p, arm, d in runs
+              for aid, o in other_candidates(d, finalists[f"pair{p}_{arm}"]).items()}
+    actors.update({k: load_actor(v, k) for k, v in others.items()})
     rows = {name: [] for name in actors}
     for role, m in confirm:
         for name, actor in actors.items():
@@ -198,8 +217,10 @@ def run(block: dict, manifest_dir: str, stream_factory, expert, hold) -> dict:
     summary = {
         "study": STUDY, "finalist_rule": FINALIST_RULE, "finalists": finalists,
         "manifests": {role: {"path": path, "id": m.manifest_id, "cases": len(m)} for role, (path, m) in frozen.items()},
-        "cells": cells,
-        "versus_hold": {name: paired(rows[name], rows["hold"]) for name in rows if name not in ("hold", "expert")},
+        "cells": {k: v for k, v in cells.items() if k not in others},
+        "secondary_candidates": {k: {**others[k], "cell": cells[k],
+                                     "versus_hold": paired(rows[k], rows["hold"])} for k in others},
+        "versus_hold": {name: paired(rows[name], rows["hold"]) for name in finalists if name in rows},
         "pairs": pairs,
         "across_pairs": {"sustained": across_blocks(sus_diffs), "gate": across_blocks(gate_diffs)},
         "runs": {f"pair{p}_{arm}": run_accounting(d) for p, arm, d in runs},

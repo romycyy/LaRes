@@ -133,7 +133,8 @@ class TestPipelineFinalist(Base):
         cand = os.path.join("gen_0", "candidates", f"{cid}_a{attempt}")
         os.makedirs(os.path.join(run, cand), exist_ok=True)
         open(os.path.join(run, cand, "policy_source.py"), "w").write(POLICY)
-        open(os.path.join(run, cand, "selected_state.pt"), "wb").write(b"x")
+        from tests.test_eureka_pen_spin import build
+        torch.save(build().state_dict(), os.path.join(run, cand, "selected_state.pt"))
         rec = {"candidate_id": cid, "code": {"source_path": os.path.join(cand, "policy_source.py")},
                "validation": {"passed": valid}, "lineage": {"slot": slot, "attempt": attempt,
                                                             "attempt_id": f"{cid}_a{attempt}", "lane": "exploration"},
@@ -151,6 +152,23 @@ class TestPipelineFinalist(Base):
         json.dump({"candidate_id": "gen0_cand0"}, open(os.path.join(run, "final_incumbent.json"), "w"))
         self.assertEqual(v5_pipeline.finalist(run)["reason"], "final incumbent")
         self.assertIsNone(v5_pipeline.finalist(os.path.join(self.tmp, "empty")))
+
+
+class TestPipelineConfirmation(TestPipelineFinalist):
+    def test_run(self):
+        runs = []
+        for arm in ("on", "off"):
+            d = os.path.join(self.tmp, arm)
+            self._record(d, "gen0_cand0", 0, 0, 0.0, 0.0)
+            self._record(d, "gen0_cand1", 1, 0, 0.0, 0.0)
+            runs.append({"pair": 1, "arm": arm, "dir": d})
+        block = {"log_dir": os.path.join(self.tmp, "conf"), "confirmation_seeds": [9300, 9301],
+                 "confirmation_cases": 4, "video_seed": 9302, "video_cases": 2, "runs": runs}
+        s = v5_pipeline.run(block, self.mdir, self.factory, EurekaExpertActor(), HoldActor())
+        self.assertEqual(s["finalists"]["pair1_on"]["candidate_id"], "gen0_cand0")   # ties go to the lower slot
+        self.assertEqual(set(s["secondary_candidates"]), {"pair1_on_gen0_cand1_a0", "pair1_off_gen0_cand1_a0"})
+        self.assertEqual(s["pairs"]["pair1"]["sustained"]["cases"], 8)
+        self.assertEqual(s["cells"]["expert"]["cases"], 8)
 
 
 if __name__ == "__main__":
