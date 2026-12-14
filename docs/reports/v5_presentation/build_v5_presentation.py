@@ -150,18 +150,30 @@ def dotci(title: str, rows: list, lo: float, hi: float, unit: str = "", width: i
 
 
 def _ticks(lo, hi, n=5):
-    step = (hi - lo) / (n - 1)
-    return [round(lo + i * step, 6) for i in range(n)]
+    """Round ticks inside [lo, hi]: the step from 1/2/2.5/5 x 10^k that gives about ``n`` ticks."""
+    import math
+
+    span = (hi - lo) or 1.0
+    raw = span / max(n - 1, 1)
+    mag = 10 ** math.floor(math.log10(raw))
+    step = min((m * mag for m in (1, 2, 2.5, 5, 10)), key=lambda s: abs(span / s - (n - 1)))
+    first = math.ceil(lo / step - 1e-9) * step
+    out, v = [], first
+    while v <= hi + 1e-9:
+        out.append(round(v, 6))
+        v += step
+    return out
 
 
-def scatter(title: str, pts: list, xlab: str, ylab: str, xmax: float, ymax: float, width: int = 640) -> str:
-    """Labelled points. ``pts``: [(label, x, y, color)]."""
+def scatter(title: str, pts: list, xlab: str, ylab: str, xmax: float, ymax: float, width: int = 640,
+            xmin: float = 0.0, labels: bool = True, legend: list = ()) -> str:
+    """Labelled points. ``pts``: [(label, x, y, color)]. ``legend``: [(name, color)]."""
     left, bottom, top, right = 60, 44, 16, 120
     h = 300
     pw, ph = width - left - right, h - top - bottom
 
     def X(v):
-        return left + v / xmax * pw
+        return left + (v - xmin) / (xmax - xmin) * pw
 
     def Y(v):
         return top + ph - v / ymax * ph
@@ -171,8 +183,15 @@ def scatter(title: str, pts: list, xlab: str, ylab: str, xmax: float, ymax: floa
              f'<text x="{left + pw / 2}" y="{h - 6}" text-anchor="middle" class="lab">{esc(xlab)}</text>',
              f'<text x="14" y="{top + ph / 2}" text-anchor="middle" class="lab" transform="rotate(-90 14 {top + ph / 2})">'
              f'{esc(ylab)}</text>']
-    for t in _ticks(0, xmax):
+    for t in _ticks(xmin, xmax):
         parts.append(f'<text x="{X(t):.1f}" y="{top + ph + 16}" text-anchor="middle" class="tick">{t:g}</text>')
+    if xmin < 0 < xmax:
+        parts.append(f'<line x1="{X(0):.1f}" y1="{top}" x2="{X(0):.1f}" y2="{top + ph}" class="zero"/>')
+    lx = left + 8
+    for name, color in legend:
+        parts.append(f'<circle cx="{lx}" cy="{top + 6}" r="5" fill="{color}"/><text x="{lx + 9}" y="{top + 10}" '
+                     f'class="lab">{esc(name)}</text>')
+        lx += 30 + 7 * len(name)
     for t in _ticks(0, ymax):
         parts.append(f'<line x1="{left}" y1="{Y(t):.1f}" x2="{left + pw}" y2="{Y(t):.1f}" class="grid"/>'
                      f'<text x="{left - 6}" y="{Y(t) + 4:.1f}" text-anchor="end" class="tick">{t:g}</text>')
@@ -180,7 +199,8 @@ def scatter(title: str, pts: list, xlab: str, ylab: str, xmax: float, ymax: floa
         parts.append(f'<g><title>{esc(label)}: {xlab} {xv:.2f}, {ylab} {yv:g}</title><circle cx="{X(xv):.1f}" '
                      f'cy="{Y(yv):.1f}" r="6" fill="{color}" stroke="var(--surface-1)" stroke-width="2"/>'
                      f'<circle cx="{X(xv):.1f}" cy="{Y(yv):.1f}" r="14" fill="transparent"/>'
-                     f'<text x="{X(xv) + 10:.1f}" y="{Y(yv) + 4:.1f}" class="val">{esc(label)}</text></g>')
+                     + (f'<text x="{X(xv) + 10:.1f}" y="{Y(yv) + 4:.1f}" class="val">{esc(label)}</text>' if labels else "")
+                     + '</g>')
     return (f'<figure class="chart"><figcaption>{esc(title)}</figcaption><svg viewBox="0 0 {width} {h}" role="img" '
             f'aria-label="{esc(title)}">{"".join(parts)}</svg></figure>')
 
@@ -379,6 +399,14 @@ def section_parent(d: dict) -> str:
                          f"{c.get('sustained', '')}", pct(c.get("gate_rate")) if c else "", f"{c.get('goals_mean', 0):.1f}" if c else "",
                          f"{c.get('net_rotation_rad_mean', 0):+.2f}" if c else "", f"{c.get('drops', '')}",
                          "finalist" if lin.get("finalist") == a["attempt_id"] else ""])
+    lin_rows = []
+    for tag, lin in sorted(s["lineages"].items()):
+        bars = [(a["attempt_id"].split("_")[-1], (a.get("screen") or {}).get("net_rotation_rad_mean", 0.0),
+                 [C1, C2, C3][int(tag[1:]) % 3]) for a in lin["attempts"]]
+        lin_rows.append((tag, bars))
+    out.append(dotci("R-157: mean signed rotation on the screen, request by request (each lineage sees only its own numbers)",
+                     [(f"{tag} request {r}", v, None, col) for tag, bars in lin_rows for r, v, col in bars],
+                     -1.0, 2.0, unit=" rad"))
     out.append(details_table("Every request (screen: 32 cases)", ["Lineage", "Attempt", "Kind", "Valid", "Sustained",
                                                                    "Gate", "Goals", "Rotation", "Drops", ""], rows))
     if s.get("development"):
@@ -419,6 +447,22 @@ def section_repair(d: dict) -> str:
     hi = max(0.1, max((r[2][1] for r in rows if r[2] and r[2][1] is not None), default=0.1))
     out.append(dotci("R-154: TRACE minus NUMERIC sustained success, by block (256 paired cases each)", rows,
                      round(lo - 0.02, 2), round(hi + 0.02, 2), ref=0.05))
+    pts, xs = [], []
+    for k, arm in s["arms"].items():
+        color = C1 if k.endswith("trace") else C2
+        for a in arm["attempts"]:
+            if a.get("valid"):
+                c = a["screen"]
+                pts.append((f"{a['attempt_id']} (goals mean {c['goals_mean']:.1f})", c["net_rotation_rad_mean"], c["drops"], color))
+                xs.append(c["net_rotation_rad_mean"])
+    for b, c in s["parent_screen"].items():
+        pts.append((f"parent on {b} screen", c["net_rotation_rad_mean"], c["drops"], C3))
+        xs.append(c["net_rotation_rad_mean"])
+    if pts:
+        out.append(scatter("R-154: every valid rewrite on its block's 32-case screen: signed rotation vs drops",
+                           pts, "mean signed rotation per episode (rad)", "drops of 32", max(4.0, max(xs) + 0.5), 32,
+                           xmin=min(-1.0, min(xs) - 0.5), labels=False,
+                           legend=[("TRACE", C1), ("NUMERIC", C2), ("parent", C3)]))
     conf = s["confirmation"]
     names = sorted(k for k in conf if k.startswith("b"))
     out.append(hbar("R-154: finalists on four fresh 64-case manifests (256 cases): competence gate and drop rate", [
@@ -481,7 +525,7 @@ def page(d: dict, answer: str, limitations: str, script: str, videos_v5: str) ->
         "<h1>Do expert traces help an LLM repair symbolic pen-spinning controllers?</h1>",
         "<p class='note'>LaRes research, direction V5 (December 14, 2026). Built by "
         "<code>scripts/build_v5_presentation.py</code> from the JSON files in <code>data/</code>; nothing on this page "
-        "is typed by hand.</p>",
+        "is copied by hand: charts and tables read data/, and the prose was written from those files.</p>",
         f"<div class='answer'>{answer}</div>",
         "<h2 id='q'>Task, question and pipeline</h2>",
         "<p><b>Task.</b> Eureka's <code>ShadowHandSpin</code> in IsaacGym, unchanged: a 24-joint Shadow Hand spins a "
@@ -505,7 +549,10 @@ def page(d: dict, answer: str, limitations: str, script: str, videos_v5: str) ->
     ]
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' "
             "content='width=device-width,initial-scale=1'><title>V5: expert traces and LLM repair on Eureka pen spinning"
-            f"</title><style>{CSS}</style></head><body><div class='viz-root'>{''.join(body)}</div></body></html>")
+            f"</title><meta name='claude:search' content='A research report on whether successful expert demonstrations help a "
+            "language model repair symbolic controllers for robotic pen spinning. It shows charts, tables with confidence "
+            "intervals and side-by-side simulation videos, then gives a direct answer, limitations and a talk script. "
+            "Also a results write-up, experiment report or presentation handout.'><style>{CSS}</style></head><body><div class='viz-root'>{''.join(body)}</div></body></html>")
 
 
 def main() -> None:

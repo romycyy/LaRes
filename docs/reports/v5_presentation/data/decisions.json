@@ -256,5 +256,72 @@
   "summary": "Learner-state corrections (learner_corrections.py, --study v4_verified_learner_corrections; no LLM call). Stopped at its predeclared capacity check after 320 collection episodes: the interaction family fitted with verified recovery-window labels reproduces 0.82 of its held-out target distribution at 2048 coefficients but only 0.15 of the expert's action at the takeover states themselves, against a required 0.80, so no candidate was rolled out and the mechanism is untested. Measured along the way: takeover recovers about 45 percent of cases at every handover step from 48 to 120, and recovery labels raise held-out recovery-window reconstruction from 0.50 (step-matched teacher labels only) to 0.76.",
   "next_step": "If this is pursued, a new study should decide before any data whether the handover-state action must be reproduced at all, and if so give the anchors real weight (more takeover steps, or weighting). Otherwise the parent question goes to the LLM search (R-157), which needs the user's direction given the model calls.",
   "recorded_at": "2026-12-02T04:38:03"
+ },
+ "R-162": {
+  "id": "D-110",
+  "idea_id": "R-162",
+  "outcome": "refuted",
+  "agreed": true,
+  "advisor_verdict": {
+   "source": "advisor",
+   "verdict": "refuted",
+   "confidence": 0.99,
+   "reasoning": "The predicted paired_success_difference increase of at least 0.05 over matched repair-disabled continued exploration failed: the observed mean was 0.000 with a reported 95% interval of [0.000, 0.000], whose upper bound is below the predicted threshold [logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/summary.json]. Every finalist scored 0/128 sustained successes; this allocation failed to escape the floor, and the tie establishes neither improvement nor equivalence [logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/summary.json]. Trace repair executed in every enabled run, so the failed contrast cannot be attributed to an absent intervention [logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on/gen_0/plateau_repair.json; logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on/gen_0/plateau_repair.json; logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on/gen_0/plateau_repair.json]. This refutes the registered pipeline prediction, not the broader usefulness of traces or their advantage over numerical diagnostics from an identical parent [logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/summary.json].",
+   "cited_artifacts": [
+    "logs/eureka_pen_spin/v5_pipeline_benchmark/confirmation/summary.json",
+    "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on/gen_0/plateau_repair.json",
+    "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on/gen_0/plateau_repair.json",
+    "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on/gen_0/plateau_repair.json"
+   ],
+   "next_experiment": "Proceed with already-approved R-154 after the ongoing parent search, including its weak-parent fallback, through scripts/run_v5_llm_studies.py --study v5_trace_vs_numeric with config/eureka_pen_spin.yaml within its approved 4618-episode and 48-call budget.",
+   "recorded_at": "2026-12-13T23:55:59",
+   "call_id": "call_00403"
+  },
+  "implementer_verdict": {
+   "source": "implementer",
+   "verdict": "refuted",
+   "confidence": 0.9,
+   "reasoning": "The prediction was a repair-on minus repair-off sustained-success difference of at least +0.05. Every one of the six finalists scored 0/128 on the shared fresh confirmation cases, so every pair difference is exactly 0 and the upper bound is far below +0.05. The mechanism did execute: all three repair-on runs fired the trigger, qualified the demonstrations and spent their trace repair, so this is not an untested mechanism. It is also not evidence of equivalence: both arms sit at the floor, which says this allocation (two slots, one trace rewrite, 24-draw search on 4 probe cases) cannot leave it on this task. The only movement is pair 3's trace rewrite: a goal in 26 of 128 cases and one gate pass, paid for with 45 drops against about 20, a gate difference of +0.008 with an interval spanning zero.",
+   "cited_artifacts": [],
+   "next_experiment": "The pipeline benchmark is at the floor in both arms, so it cannot answer the trace question. That is R-154's job (identical parent, matched numeric diagnostics); R-157 is running now to supply its parent.",
+   "recorded_at": "2026-12-13T23:55:20",
+   "call_id": ""
+  },
+  "user_ruling": null,
+  "summary": "V5 pipeline benchmark (scripts/run_full_evolution.py on six fresh copies of config/eureka_pen_spin.yaml, current plateau-repair settings, gpt-6.1-sol): three pairs, trace repair on against off, 12 model calls with no invalid output, every trigger fired and every repair-on run executed its trace repair with qualified expert demonstrations. Every frozen finalist scored 0 of 128 sustained successes on two shared fresh 64-case confirmation manifests (expert 118 of 128, hold 0), so the repair-on minus repair-off difference is exactly zero in every pair, refuting the predicted +0.05. Both arms are at the floor: this allocation does not leave it, which says nothing about equivalence. The only movement was one trace-repair rewrite (pair 3) that reached a goal in 26 of 128 cases and passed the competence gate once, while dropping the pen in 45 cases against about 20 for the others.",
+  "next_step": "The pipeline benchmark is at the floor in both arms, so it cannot answer the trace question. That is R-154's job (identical parent, matched numeric diagnostics); R-157 is running now to supply its parent.",
+  "recorded_at": "2026-12-13T23:56:05"
+ },
+ "R-157": {
+  "id": "D-111",
+  "idea_id": "R-157",
+  "outcome": "refuted",
+  "agreed": true,
+  "advisor_verdict": {
+   "source": "advisor",
+   "verdict": "refuted",
+   "confidence": 0.99,
+   "reasoning": "The nominated parent and the measured reset-grasp hold each passed the competence gate in 0/128 development cases, yielding gate_statistics = 0.000 with a paired 95% interval of [0.000, 0.000] [logs/eureka_pen_spin/v5_parent_search/summary.json]. The upper bound is below the predicted +0.10 increase, satisfying the declared falsification condition; tied gate performance is not improvement [logs/eureka_pen_spin/v5_parent_search/summary.json]. None of the three finalists produced an eligible parent under this bounded search [logs/eureka_pen_spin/v5_parent_search/summary.json]. The nominated parent's positive rotation difference of 1.507 radians [1.260, 1.753] versus hold is a secondary effect, not evidence of the required goal-reaching competence [logs/eureka_pen_spin/v5_parent_search/summary.json]. This result refutes the declared parent-acquisition prediction, but does not isolate the causal benefit of episodic feedback because the control was hold rather than a feedback ablation [logs/eureka_pen_spin/v5_parent_search/summary.json].",
+   "cited_artifacts": [
+    "logs/eureka_pen_spin/v5_parent_search/summary.json"
+   ],
+   "next_experiment": "Continue the already-approved TRACE-versus-NUMERIC weak-parent bootstrap pilot using scripts/run_v5_llm_studies.py and config/eureka_pen_spin.yaml within its declared budget of 4,618 simulator episodes and 48 LLM calls.",
+   "recorded_at": "2026-12-14T00:33:08",
+   "call_id": "call_00404"
+  },
+  "implementer_verdict": {
+   "source": "implementer",
+   "verdict": "refuted",
+   "confidence": 0.9,
+   "reasoning": "Predicted at least +0.10 in competence-gate rate over the hold. All three lineage finalists and the hold pass the gate on 0 of 128 development cases, so the paired difference is 0.000 with a degenerate interval: the upper bound is below +0.10. Twelve valid controllers and four rounds of numeric feedback per lineage did not produce one that reaches three goals. The search is not empty of signal: the nominated parent turns the pen forward by +1.51 rad [1.26, 1.75] per episode more than the hold, about the level of R-153's affine imitation controller, and one lineage moved from backward to forward rotation under feedback. That is rotation, not competence.",
+   "cited_artifacts": [],
+   "next_experiment": "The parent is not eligible, so R-154 runs as the registered weak-parent bootstrap pilot from L0_r2 (already running).",
+   "recorded_at": "2026-12-14T00:32:41",
+   "call_id": ""
+  },
+  "user_ruling": null,
+  "summary": "Bounded no-trace LLM parent search (v5_llm.py, scripts/run_v5_llm_studies.py --study v5_parent_search): three lineages of four gpt-6.1-sol requests, each later request shown only the lineage's best controller and its numeric screen outcomes; all 12 replies were valid. No controller reached a goal on the screen, and on four development batches (128 cases) all three finalists and the hold pass the competence gate 0 times, so the gate difference is 0.000 against a predicted +0.10: refuted, and the nominated parent (L0_r2, chosen on a separate probe) is not eligible. It does turn the pen forward, +1.51 rad [1.26, 1.75] per episode over the hold (the expert makes about 18), with slightly more drops. R-154 therefore runs as the registered weak-parent bootstrap pilot from this parent.",
+  "next_step": "The parent is not eligible, so R-154 runs as the registered weak-parent bootstrap pilot from L0_r2 (already running).",
+  "recorded_at": "2026-12-14T00:33:15"
  }
 }

@@ -1,0 +1,2089 @@
+{
+  "study": "v5_pipeline_benchmark_confirmation",
+  "finalist_rule": "the final incumbent if one was promoted; otherwise the best-screened valid candidate across both slots by screen sustained success, then screen goal progress, then the lower slot, then the lower attempt; a run with no valid candidate has no finalist",
+  "finalists": {
+    "pair1_on": {
+      "candidate_id": "gen0_cand0",
+      "attempt_id": "gen0_cand0_a0",
+      "slot": 0,
+      "lane": "exploration",
+      "reason": "best screened (no promotion)",
+      "screen_success": 0.0,
+      "screen_progress": 0.0,
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on/gen_0/candidates/gen0_cand0_a0/policy_source.py",
+      "source_sha256": "391f21aa00581ba379c3779fa9bda2cc1487817fd01dad47f8170c0a751ec60b",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on/gen_0/candidates/gen0_cand0_a0/selected_state.pt",
+      "state_sha256": "f808663533fe965c67baa3f878fef3e4b197dc9946d0158729f185f4bf67018b"
+    },
+    "pair1_off": {
+      "candidate_id": "gen0_cand0",
+      "attempt_id": "gen0_cand0_a0",
+      "slot": 0,
+      "lane": "exploration",
+      "reason": "best screened (no promotion)",
+      "screen_success": 0.0,
+      "screen_progress": 0.0,
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_off/gen_0/candidates/gen0_cand0_a0/policy_source.py",
+      "source_sha256": "b19096b40b931147899df7b9d58afaf0a88656c310f15344e6ba8ac523c75b24",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_off/gen_0/candidates/gen0_cand0_a0/selected_state.pt",
+      "state_sha256": "a196e0b59aa8ce478cad1836ff98ae2febefa418d43543e02816fbdaf37be7ff"
+    },
+    "pair2_on": {
+      "candidate_id": "gen0_cand1",
+      "attempt_id": "gen0_cand1_a0",
+      "slot": 1,
+      "lane": "trace_repair",
+      "reason": "best screened (no promotion)",
+      "screen_success": 0.0,
+      "screen_progress": 0.00016722408026755852,
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on/gen_0/candidates/gen0_cand1_a0/policy_source.py",
+      "source_sha256": "cf97da56ecb2bfec6d1c9275303e900b984d68d696eb78a0f35cf770cb6d79c2",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on/gen_0/candidates/gen0_cand1_a0/selected_state.pt",
+      "state_sha256": "f90b7736eb4baa2a66eb3cbdb81b22187cc247b6c99a6a11bbc09f8ba3769994"
+    },
+    "pair2_off": {
+      "candidate_id": "gen0_cand0",
+      "attempt_id": "gen0_cand0_a0",
+      "slot": 0,
+      "lane": "exploration",
+      "reason": "best screened (no promotion)",
+      "screen_success": 0.0,
+      "screen_progress": 0.00016722408026755852,
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_off/gen_0/candidates/gen0_cand0_a0/policy_source.py",
+      "source_sha256": "8b006f9a3221ff87164b664bc729ca422fe22f29b4ffe761976dc9d42e75872c",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_off/gen_0/candidates/gen0_cand0_a0/selected_state.pt",
+      "state_sha256": "c32a4505dca635f6656ac78aacb9e1d42e04d75db650266c4cc735fb24352a79"
+    },
+    "pair3_on": {
+      "candidate_id": "gen0_cand1",
+      "attempt_id": "gen0_cand1_a0",
+      "slot": 1,
+      "lane": "trace_repair",
+      "reason": "best screened (no promotion)",
+      "screen_success": 0.0,
+      "screen_progress": 0.0006688963210702341,
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on/gen_0/candidates/gen0_cand1_a0/policy_source.py",
+      "source_sha256": "ce2c9e6b4155af8c3e406498fd26a03e4fdbe7b8c58dd9ce89998cd0d5f8385a",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on/gen_0/candidates/gen0_cand1_a0/selected_state.pt",
+      "state_sha256": "a87b23d218b5ef5038c52d52770de839910fab6fea0c17a490ea1cb9f2483d2a"
+    },
+    "pair3_off": {
+      "candidate_id": "gen0_cand0",
+      "attempt_id": "gen0_cand0_a0",
+      "slot": 0,
+      "lane": "exploration",
+      "reason": "best screened (no promotion)",
+      "screen_success": 0.0,
+      "screen_progress": 0.0,
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_off/gen_0/candidates/gen0_cand0_a0/policy_source.py",
+      "source_sha256": "482eaedee422abd577be2d080e5f395d68738bfb98c9a4123937bff605b341c7",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_off/gen_0/candidates/gen0_cand0_a0/selected_state.pt",
+      "state_sha256": "7880dcf02fd8f291b402313296e643303315c57fe3ae677d7713baee3800ed2f"
+    }
+  },
+  "manifests": {
+    "confirmation_s6230": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_confirmation_s6230.yaml",
+      "id": "eureka-pen-spin:v5_confirmation:s6230:n64",
+      "cases": 64
+    },
+    "confirmation_s6231": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_confirmation_s6231.yaml",
+      "id": "eureka-pen-spin:v5_confirmation:s6231:n64",
+      "cases": 64
+    },
+    "video": {
+      "path": "config/eureka_pen_spin/manifests/eureka_pen_spin_v5_pipeline_video_s6232.yaml",
+      "id": "eureka-pen-spin:v5_pipeline_video:s6232:n16",
+      "cases": 16
+    }
+  },
+  "cells": {
+    "hold": {
+      "cases": 128,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 20,
+      "retention_through_step_300": 0.8515625,
+      "goals_mean": 0.0078125,
+      "goals_max": 1,
+      "cases_with_a_goal": 1,
+      "net_rotation_rad_mean": 0.06034297331546745,
+      "action_saturation_mean": 0.0140625
+    },
+    "expert": {
+      "cases": 128,
+      "gate_rate": 0.921875,
+      "sustained": 118,
+      "drops": 10,
+      "retention_through_step_300": 0.921875,
+      "goals_mean": 358.1015625,
+      "goals_max": 392,
+      "cases_with_a_goal": 118,
+      "net_rotation_rad_mean": 18.200027122534813,
+      "action_saturation_mean": 0.5635063818868693
+    },
+    "pair1_on": {
+      "cases": 128,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 22,
+      "retention_through_step_300": 0.828125,
+      "goals_mean": 0.0078125,
+      "goals_max": 1,
+      "cases_with_a_goal": 1,
+      "net_rotation_rad_mean": 0.03332592528313401,
+      "action_saturation_mean": 0.09846312960566445
+    },
+    "pair1_off": {
+      "cases": 128,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 19,
+      "retention_through_step_300": 0.8515625,
+      "goals_mean": 0.015625,
+      "goals_max": 1,
+      "cases_with_a_goal": 2,
+      "net_rotation_rad_mean": -0.20508448225446047,
+      "action_saturation_mean": 0.0794993961386104
+    },
+    "pair2_on": {
+      "cases": 128,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 19,
+      "retention_through_step_300": 0.8515625,
+      "goals_mean": 0.0234375,
+      "goals_max": 2,
+      "cases_with_a_goal": 2,
+      "net_rotation_rad_mean": -0.035002941583904115,
+      "action_saturation_mean": 0.34381224997372245
+    },
+    "pair2_off": {
+      "cases": 128,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 20,
+      "retention_through_step_300": 0.84375,
+      "goals_mean": 0.0078125,
+      "goals_max": 1,
+      "cases_with_a_goal": 1,
+      "net_rotation_rad_mean": 0.20950207884112992,
+      "action_saturation_mean": 0.013593488712374582
+    },
+    "pair3_on": {
+      "cases": 128,
+      "gate_rate": 0.0078125,
+      "sustained": 0,
+      "drops": 45,
+      "retention_through_step_300": 0.671875,
+      "goals_mean": 0.2421875,
+      "goals_max": 3,
+      "cases_with_a_goal": 26,
+      "net_rotation_rad_mean": 0.16118712425231935,
+      "action_saturation_mean": 0.3706118135365148
+    },
+    "pair3_off": {
+      "cases": 128,
+      "gate_rate": 0.0,
+      "sustained": 0,
+      "drops": 21,
+      "retention_through_step_300": 0.8359375,
+      "goals_mean": 0.0078125,
+      "goals_max": 1,
+      "cases_with_a_goal": 1,
+      "net_rotation_rad_mean": 0.024113946190724784,
+      "action_saturation_mean": 0.054202158235785954
+    }
+  },
+  "secondary_candidates": {
+    "pair1_on_gen0_cand1_a0": {
+      "candidate_id": "gen0_cand1",
+      "slot": 1,
+      "lane": "trace_repair",
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on/gen_0/candidates/gen0_cand1_a0/policy_source.py",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on/gen_0/candidates/gen0_cand1_a0/selected_state.pt",
+      "source_sha256": "d13bd76443b0c37a06f6b0facd33f5560df9e703dcbf4135780591759ad28b3b",
+      "state_sha256": "f36b7c00d534cfb7223a91c756feb011a0d322c6fbe8c08c456e578bba1a5349",
+      "cell": {
+        "cases": 128,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 21,
+        "retention_through_step_300": 0.8359375,
+        "goals_mean": 0.015625,
+        "goals_max": 1,
+        "cases_with_a_goal": 2,
+        "net_rotation_rad_mean": 0.09438617443665863,
+        "action_saturation_mean": 2.09234231291806e-05
+      },
+      "versus_hold": {
+        "sustained": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        },
+        "gate": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        }
+      }
+    },
+    "pair1_off_gen0_cand1_a0": {
+      "candidate_id": "gen0_cand1",
+      "slot": 1,
+      "lane": "exploration",
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_off/gen_0/candidates/gen0_cand1_a0/policy_source.py",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_off/gen_0/candidates/gen0_cand1_a0/selected_state.pt",
+      "source_sha256": "fd8921309163b90d5d599b13d6545ef3964b29378785d6b91235e19f7fb079f0",
+      "state_sha256": "6555f0ae455a410e1620908ca23573f005e82352f0dc550d24b0e0a209c86e6d",
+      "cell": {
+        "cases": 128,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 19,
+        "retention_through_step_300": 0.8515625,
+        "goals_mean": 0.0234375,
+        "goals_max": 2,
+        "cases_with_a_goal": 2,
+        "net_rotation_rad_mean": -0.24743056013248854,
+        "action_saturation_mean": 0.003490149456521739
+      },
+      "versus_hold": {
+        "sustained": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        },
+        "gate": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        }
+      }
+    },
+    "pair2_on_gen0_cand0_a0": {
+      "candidate_id": "gen0_cand0",
+      "slot": 0,
+      "lane": "exploration",
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on/gen_0/candidates/gen0_cand0_a0/policy_source.py",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on/gen_0/candidates/gen0_cand0_a0/selected_state.pt",
+      "source_sha256": "cfd2a9c713180923ae3970f3f0857642770167a193de1cb1c06cfc881af709ed",
+      "state_sha256": "223cf55846900f4525b7dd349d9a2e3256f009a84e66fe27fa65bb9224a97914",
+      "cell": {
+        "cases": 128,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 21,
+        "retention_through_step_300": 0.8359375,
+        "goals_mean": 0.0078125,
+        "goals_max": 1,
+        "cases_with_a_goal": 1,
+        "net_rotation_rad_mean": -0.014950902201235291,
+        "action_saturation_mean": 0.08868882721521539
+      },
+      "versus_hold": {
+        "sustained": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        },
+        "gate": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        }
+      }
+    },
+    "pair2_off_gen0_cand1_a0": {
+      "candidate_id": "gen0_cand1",
+      "slot": 1,
+      "lane": "exploration",
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_off/gen_0/candidates/gen0_cand1_a0/policy_source.py",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_off/gen_0/candidates/gen0_cand1_a0/selected_state.pt",
+      "source_sha256": "ad1a61a3ee0fb59995d02edcce686c3e20dc6e720e91a64c33f6c369fb2b4658",
+      "state_sha256": "e8dab803be1766c1571509ab4f588b5d4361b6682b9cc10b3eb7c25c52a92918",
+      "cell": {
+        "cases": 128,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 22,
+        "retention_through_step_300": 0.828125,
+        "goals_mean": 0.0078125,
+        "goals_max": 1,
+        "cases_with_a_goal": 1,
+        "net_rotation_rad_mean": -0.22657544395575918,
+        "action_saturation_mean": 0.04314182368456412
+      },
+      "versus_hold": {
+        "sustained": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        },
+        "gate": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        }
+      }
+    },
+    "pair3_on_gen0_cand0_a0": {
+      "candidate_id": "gen0_cand0",
+      "slot": 0,
+      "lane": "exploration",
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on/gen_0/candidates/gen0_cand0_a0/policy_source.py",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on/gen_0/candidates/gen0_cand0_a0/selected_state.pt",
+      "source_sha256": "ba4a14d1948a515fcd82bd9f4ed48a94d4dc03482835e76db9911a4a10cf33d8",
+      "state_sha256": "35faf3b302868f6b4b03bf65a54eaa55a3a9ea2f84d47bd697583e666fdfded0",
+      "cell": {
+        "cases": 128,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 48,
+        "retention_through_step_300": 0.640625,
+        "goals_mean": 0.0078125,
+        "goals_max": 1,
+        "cases_with_a_goal": 1,
+        "net_rotation_rad_mean": -0.36761233502378066,
+        "action_saturation_mean": 0.4135274239556287
+      },
+      "versus_hold": {
+        "sustained": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        },
+        "gate": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        }
+      }
+    },
+    "pair3_off_gen0_cand1_a0": {
+      "candidate_id": "gen0_cand1",
+      "slot": 1,
+      "lane": "exploration",
+      "source_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_off/gen_0/candidates/gen0_cand1_a0/policy_source.py",
+      "state_path": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_off/gen_0/candidates/gen0_cand1_a0/selected_state.pt",
+      "source_sha256": "11c0f47998df858a1832316a227ff13b4925393b8dd1b8f16811ae3c258caf01",
+      "state_sha256": "fb0f35139eecdc8b183596b4197a828c4034ae15a3595ba085f16dc378b5582a",
+      "cell": {
+        "cases": 128,
+        "gate_rate": 0.0,
+        "sustained": 0,
+        "drops": 23,
+        "retention_through_step_300": 0.8203125,
+        "goals_mean": 0.0078125,
+        "goals_max": 1,
+        "cases_with_a_goal": 1,
+        "net_rotation_rad_mean": 0.22779855001717805,
+        "action_saturation_mean": 0.14919549065436777
+      },
+      "versus_hold": {
+        "sustained": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        },
+        "gate": {
+          "cases": 128,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0
+        }
+      }
+    }
+  },
+  "versus_hold": {
+    "pair1_on": {
+      "sustained": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "pair1_off": {
+      "sustained": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "pair2_on": {
+      "sustained": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "pair2_off": {
+      "sustained": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "pair3_on": {
+      "sustained": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 128,
+        "mean": 0.0078125,
+        "ci95": [
+          -0.007647027614691567,
+          0.02327202761469157
+        ],
+        "p_value": 0.3192120336924214
+      }
+    },
+    "pair3_off": {
+      "sustained": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    }
+  },
+  "pairs": {
+    "pair1": {
+      "sustained": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "pair2": {
+      "sustained": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "pair3": {
+      "sustained": {
+        "cases": 128,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "gate": {
+        "cases": 128,
+        "mean": 0.0078125,
+        "ci95": [
+          -0.007647027614691567,
+          0.02327202761469157
+        ],
+        "p_value": 0.3192120336924214
+      }
+    }
+  },
+  "across_pairs": {
+    "sustained": {
+      "blocks": 3,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0
+    },
+    "gate": {
+      "blocks": 3,
+      "mean": 0.0026041666666666665,
+      "ci95": [
+        -0.008600658150250372,
+        0.013808991483583704
+      ],
+      "p_value": 0.42264973081037427
+    }
+  },
+  "runs": {
+    "pair1_on": {
+      "run_dir": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_on",
+      "final_incumbent": {
+        "candidate_id": null,
+        "seed": 6203,
+        "fixed_action_scale": 0.1,
+        "simulator_processes": 56,
+        "simulator_episodes": 302
+      },
+      "resource_totals": {
+        "run_wall_time_seconds": {
+          "generation": 1388.884045124054,
+          "fitting": 0.0,
+          "evaluation": 1099.2107462882996,
+          "repair": 0.0
+        },
+        "reconciliation": {
+          "llm": {
+            "ledger_calls": 2,
+            "ledger_total_tokens": 52393,
+            "referenced_unique_calls": 2,
+            "referenced_unique_total_tokens": 52393,
+            "exclusive_plus_shared_total_tokens": 52393,
+            "unreferenced_call_ids": [],
+            "unknown_call_ids": [],
+            "reconciles": true
+          },
+          "episodes": {
+            "from_records": {
+              "probe": {
+                "episodes": 192,
+                "environment_steps": 59488
+              },
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 23920
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 32442
+              },
+              "repair": {
+                "episodes": 0,
+                "environment_steps": 0
+              },
+              "expert_assisted": {
+                "episodes": 0,
+                "environment_steps": 0
+              }
+            },
+            "from_reports": {
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 23920
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 32442
+              }
+            },
+            "unreadable_reports": [],
+            "reconciles": true,
+            "probe_note": "probe episodes have no saved report; counted from records only"
+          },
+          "simulator_steps_total": 115850,
+          "bc_gradient_steps_total": 0
+        },
+        "lanes": {
+          "fittable": {
+            "records": 0,
+            "slots": 0,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 0,
+            "probe_environment_steps": 0,
+            "screen_episodes": 0,
+            "screen_environment_steps": 0,
+            "expanded_episodes": 0,
+            "expanded_environment_steps": 0,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 0,
+            "llm_prompt_tokens": 0,
+            "llm_completion_tokens": 0,
+            "llm_total_tokens": 0,
+            "llm_call_ids": [],
+            "simulator_steps": 0,
+            "wall_time_seconds": {
+              "generation": 0,
+              "fitting": 0,
+              "evaluation": 0,
+              "repair": 0
+            }
+          },
+          "exploration": {
+            "records": 1,
+            "slots": 1,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 96,
+            "probe_environment_steps": 29643,
+            "screen_episodes": 20,
+            "screen_environment_steps": 11960,
+            "expanded_episodes": 30,
+            "expanded_environment_steps": 16213,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 1,
+            "llm_prompt_tokens": 3840,
+            "llm_completion_tokens": 12403,
+            "llm_total_tokens": 16243,
+            "llm_call_ids": [
+              "call_00001"
+            ],
+            "simulator_steps": 57816,
+            "wall_time_seconds": {
+              "generation": 275.79797983169556,
+              "fitting": 0.0,
+              "evaluation": 564.1095175743103,
+              "repair": 0.0
+            }
+          },
+          "trace_repair": {
+            "records": 1,
+            "slots": 1,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 96,
+            "probe_environment_steps": 29845,
+            "screen_episodes": 20,
+            "screen_environment_steps": 11960,
+            "expanded_episodes": 30,
+            "expanded_environment_steps": 16229,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 1,
+            "llm_prompt_tokens": 17749,
+            "llm_completion_tokens": 18401,
+            "llm_total_tokens": 36150,
+            "llm_call_ids": [
+              "call_00002"
+            ],
+            "simulator_steps": 58034,
+            "wall_time_seconds": {
+              "generation": 415.5803668498993,
+              "fitting": 0.0,
+              "evaluation": 518.8543779850006,
+              "repair": 0.0
+            }
+          },
+          "calls_crossing_lanes": [],
+          "unlaned_records": []
+        }
+      },
+      "plateau": {
+        "trigger": {
+          "fired": true,
+          "probe_successes": 0,
+          "candidates": 24,
+          "prefix_promoted": false,
+          "prefix_candidate_id": "gen0_cand0",
+          "reason": "plateau: no probe success and no promotion",
+          "rule": "after the prefix's 24-candidate probe search: fire only if every candidate scored zero probe successes and no prefix candidate was promoted; at most once per run"
+        },
+        "continuation": "trace_repair",
+        "outcome": "triggered",
+        "final_incumbent": null,
+        "accounting": {
+          "learner_episodes": {
+            "screen": 40,
+            "probe": 192,
+            "expanded": 60
+          },
+          "demonstration_episodes": 10,
+          "episodes_total": 302,
+          "llm_calls": 2,
+          "llm_tokens": 52393
+        },
+        "edited_candidate": {
+          "candidate_id": "gen0_cand0",
+          "attempt_id": "gen0_cand0_a0",
+          "source_hash": "391f21aa00581ba3",
+          "selection": "best failed prefix candidate by screen success, then progress, then lower slot"
+        },
+        "demonstrations": {
+          "episodes": 10,
+          "successes": 10,
+          "qualified": true
+        }
+      },
+      "llm_calls": 2,
+      "llm_purposes": [
+        "single_phase_exploration",
+        "trace_repair"
+      ],
+      "attempts": [
+        {
+          "attempt_id": "gen0_cand0_a0",
+          "slot": 0,
+          "lane": "exploration",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand0",
+            "success_rate": 0.0,
+            "progress": 0.0,
+            "mean_return": 332.23714141845704,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        },
+        {
+          "attempt_id": "gen0_cand1_a0",
+          "slot": 1,
+          "lane": "trace_repair",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand1",
+            "success_rate": 0.0,
+            "progress": 0.0,
+            "mean_return": 370.8515350341797,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        }
+      ]
+    },
+    "pair1_off": {
+      "run_dir": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair1/repair_off",
+      "final_incumbent": {
+        "candidate_id": null,
+        "seed": 6204,
+        "fixed_action_scale": 0.1,
+        "simulator_processes": 55,
+        "simulator_episodes": 292
+      },
+      "resource_totals": {
+        "run_wall_time_seconds": {
+          "generation": 1119.5603666305542,
+          "fitting": 0.0,
+          "evaluation": 1001.9804096221924,
+          "repair": 0.0
+        },
+        "reconciliation": {
+          "llm": {
+            "ledger_calls": 2,
+            "ledger_total_tokens": 32910,
+            "referenced_unique_calls": 2,
+            "referenced_unique_total_tokens": 32910,
+            "exclusive_plus_shared_total_tokens": 32910,
+            "unreferenced_call_ids": [],
+            "unknown_call_ids": [],
+            "reconciles": true
+          },
+          "episodes": {
+            "from_records": {
+              "probe": {
+                "episodes": 192,
+                "environment_steps": 51401
+              },
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 23920
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 32080
+              },
+              "repair": {
+                "episodes": 0,
+                "environment_steps": 0
+              },
+              "expert_assisted": {
+                "episodes": 0,
+                "environment_steps": 0
+              }
+            },
+            "from_reports": {
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 23920
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 32080
+              }
+            },
+            "unreadable_reports": [],
+            "reconciles": true,
+            "probe_note": "probe episodes have no saved report; counted from records only"
+          },
+          "simulator_steps_total": 107401,
+          "bc_gradient_steps_total": 0
+        },
+        "lanes": {
+          "fittable": {
+            "records": 0,
+            "slots": 0,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 0,
+            "probe_environment_steps": 0,
+            "screen_episodes": 0,
+            "screen_environment_steps": 0,
+            "expanded_episodes": 0,
+            "expanded_environment_steps": 0,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 0,
+            "llm_prompt_tokens": 0,
+            "llm_completion_tokens": 0,
+            "llm_total_tokens": 0,
+            "llm_call_ids": [],
+            "simulator_steps": 0,
+            "wall_time_seconds": {
+              "generation": 0,
+              "fitting": 0,
+              "evaluation": 0,
+              "repair": 0
+            }
+          },
+          "exploration": {
+            "records": 2,
+            "slots": 2,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 192,
+            "probe_environment_steps": 51401,
+            "screen_episodes": 40,
+            "screen_environment_steps": 23920,
+            "expanded_episodes": 60,
+            "expanded_environment_steps": 32080,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 2,
+            "llm_prompt_tokens": 7680,
+            "llm_completion_tokens": 25230,
+            "llm_total_tokens": 32910,
+            "llm_call_ids": [
+              "call_00001",
+              "call_00002"
+            ],
+            "simulator_steps": 107401,
+            "wall_time_seconds": {
+              "generation": 555.9816558361053,
+              "fitting": 0.0,
+              "evaluation": 1001.9804096221924,
+              "repair": 0.0
+            }
+          },
+          "trace_repair": {
+            "records": 0,
+            "slots": 0,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 0,
+            "probe_environment_steps": 0,
+            "screen_episodes": 0,
+            "screen_environment_steps": 0,
+            "expanded_episodes": 0,
+            "expanded_environment_steps": 0,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 0,
+            "llm_prompt_tokens": 0,
+            "llm_completion_tokens": 0,
+            "llm_total_tokens": 0,
+            "llm_call_ids": [],
+            "simulator_steps": 0,
+            "wall_time_seconds": {
+              "generation": 0,
+              "fitting": 0,
+              "evaluation": 0,
+              "repair": 0
+            }
+          },
+          "calls_crossing_lanes": [],
+          "unlaned_records": []
+        }
+      },
+      "plateau": {
+        "trigger": {
+          "fired": true,
+          "probe_successes": 0,
+          "candidates": 24,
+          "prefix_promoted": false,
+          "prefix_candidate_id": "gen0_cand0",
+          "reason": "plateau: no probe success and no promotion",
+          "rule": "after the prefix's 24-candidate probe search: fire only if every candidate scored zero probe successes and no prefix candidate was promoted; at most once per run"
+        },
+        "continuation": "fresh_exploration",
+        "outcome": "triggered",
+        "final_incumbent": null,
+        "accounting": {
+          "learner_episodes": {
+            "screen": 40,
+            "probe": 192,
+            "expanded": 60
+          },
+          "demonstration_episodes": 0,
+          "episodes_total": 292,
+          "llm_calls": 2,
+          "llm_tokens": 32910
+        },
+        "edited_candidate": null,
+        "demonstrations": {
+          "episodes": null,
+          "successes": null,
+          "qualified": null
+        }
+      },
+      "llm_calls": 2,
+      "llm_purposes": [
+        "single_phase_exploration",
+        "single_phase_exploration"
+      ],
+      "attempts": [
+        {
+          "attempt_id": "gen0_cand0_a0",
+          "slot": 0,
+          "lane": "exploration",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand0",
+            "success_rate": 0.0,
+            "progress": 0.0,
+            "mean_return": 360.46485137939453,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        },
+        {
+          "attempt_id": "gen0_cand1_a0",
+          "slot": 1,
+          "lane": "exploration",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand1",
+            "success_rate": 0.0,
+            "progress": 0.0,
+            "mean_return": 322.1334228515625,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        }
+      ]
+    },
+    "pair2_on": {
+      "run_dir": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_on",
+      "final_incumbent": {
+        "candidate_id": null,
+        "seed": 6213,
+        "fixed_action_scale": 0.1,
+        "simulator_processes": 56,
+        "simulator_episodes": 302
+      },
+      "resource_totals": {
+        "run_wall_time_seconds": {
+          "generation": 1575.8383491039276,
+          "fitting": 0.0,
+          "evaluation": 1582.9046876430511,
+          "repair": 0.0
+        },
+        "reconciliation": {
+          "llm": {
+            "ledger_calls": 2,
+            "ledger_total_tokens": 58239,
+            "referenced_unique_calls": 2,
+            "referenced_unique_total_tokens": 58239,
+            "exclusive_plus_shared_total_tokens": 58239,
+            "unreferenced_call_ids": [],
+            "unknown_call_ids": [],
+            "reconciles": true
+          },
+          "episodes": {
+            "from_records": {
+              "probe": {
+                "episodes": 192,
+                "environment_steps": 112374
+              },
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 21602
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 28814
+              },
+              "repair": {
+                "episodes": 0,
+                "environment_steps": 0
+              },
+              "expert_assisted": {
+                "episodes": 0,
+                "environment_steps": 0
+              }
+            },
+            "from_reports": {
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 21602
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 28814
+              }
+            },
+            "unreadable_reports": [],
+            "reconciles": true,
+            "probe_note": "probe episodes have no saved report; counted from records only"
+          },
+          "simulator_steps_total": 162790,
+          "bc_gradient_steps_total": 0
+        },
+        "lanes": {
+          "fittable": {
+            "records": 0,
+            "slots": 0,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 0,
+            "probe_environment_steps": 0,
+            "screen_episodes": 0,
+            "screen_environment_steps": 0,
+            "expanded_episodes": 0,
+            "expanded_environment_steps": 0,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 0,
+            "llm_prompt_tokens": 0,
+            "llm_completion_tokens": 0,
+            "llm_total_tokens": 0,
+            "llm_call_ids": [],
+            "simulator_steps": 0,
+            "wall_time_seconds": {
+              "generation": 0,
+              "fitting": 0,
+              "evaluation": 0,
+              "repair": 0
+            }
+          },
+          "exploration": {
+            "records": 1,
+            "slots": 1,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 96,
+            "probe_environment_steps": 57408,
+            "screen_episodes": 20,
+            "screen_environment_steps": 10800,
+            "expanded_episodes": 30,
+            "expanded_environment_steps": 15044,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 1,
+            "llm_prompt_tokens": 3840,
+            "llm_completion_tokens": 18530,
+            "llm_total_tokens": 22370,
+            "llm_call_ids": [
+              "call_00001"
+            ],
+            "simulator_steps": 83252,
+            "wall_time_seconds": {
+              "generation": 434.30477833747864,
+              "fitting": 0.0,
+              "evaluation": 765.0694856643677,
+              "repair": 0.0
+            }
+          },
+          "trace_repair": {
+            "records": 1,
+            "slots": 1,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 96,
+            "probe_environment_steps": 54966,
+            "screen_episodes": 20,
+            "screen_environment_steps": 10802,
+            "expanded_episodes": 30,
+            "expanded_environment_steps": 13770,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 1,
+            "llm_prompt_tokens": 19088,
+            "llm_completion_tokens": 16781,
+            "llm_total_tokens": 35869,
+            "llm_call_ids": [
+              "call_00002"
+            ],
+            "simulator_steps": 79538,
+            "wall_time_seconds": {
+              "generation": 350.2469081878662,
+              "fitting": 0.0,
+              "evaluation": 801.3556084632874,
+              "repair": 0.0
+            }
+          },
+          "calls_crossing_lanes": [],
+          "unlaned_records": []
+        }
+      },
+      "plateau": {
+        "trigger": {
+          "fired": true,
+          "probe_successes": 0,
+          "candidates": 24,
+          "prefix_promoted": false,
+          "prefix_candidate_id": "gen0_cand0",
+          "reason": "plateau: no probe success and no promotion",
+          "rule": "after the prefix's 24-candidate probe search: fire only if every candidate scored zero probe successes and no prefix candidate was promoted; at most once per run"
+        },
+        "continuation": "trace_repair",
+        "outcome": "triggered",
+        "final_incumbent": null,
+        "accounting": {
+          "learner_episodes": {
+            "screen": 40,
+            "probe": 192,
+            "expanded": 60
+          },
+          "demonstration_episodes": 10,
+          "episodes_total": 302,
+          "llm_calls": 2,
+          "llm_tokens": 58239
+        },
+        "edited_candidate": {
+          "candidate_id": "gen0_cand0",
+          "attempt_id": "gen0_cand0_a0",
+          "source_hash": "cfd2a9c713180923",
+          "selection": "best failed prefix candidate by screen success, then progress, then lower slot"
+        },
+        "demonstrations": {
+          "episodes": 10,
+          "successes": 9,
+          "qualified": true
+        }
+      },
+      "llm_calls": 2,
+      "llm_purposes": [
+        "single_phase_exploration",
+        "trace_repair"
+      ],
+      "attempts": [
+        {
+          "attempt_id": "gen0_cand0_a0",
+          "slot": 0,
+          "lane": "exploration",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand0",
+            "success_rate": 0.0,
+            "progress": 0.0,
+            "mean_return": 223.1054669380188,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        },
+        {
+          "attempt_id": "gen0_cand1_a0",
+          "slot": 1,
+          "lane": "trace_repair",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand1",
+            "success_rate": 0.0,
+            "progress": 0.00016722408026755852,
+            "mean_return": 335.5709470748901,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        }
+      ]
+    },
+    "pair2_off": {
+      "run_dir": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair2/repair_off",
+      "final_incumbent": {
+        "candidate_id": null,
+        "seed": 6214,
+        "fixed_action_scale": 0.1,
+        "simulator_processes": 55,
+        "simulator_episodes": 292
+      },
+      "resource_totals": {
+        "run_wall_time_seconds": {
+          "generation": 1289.1243591308594,
+          "fitting": 0.0,
+          "evaluation": 1510.677031993866,
+          "repair": 0.0
+        },
+        "reconciliation": {
+          "llm": {
+            "ledger_calls": 2,
+            "ledger_total_tokens": 36709,
+            "referenced_unique_calls": 2,
+            "referenced_unique_total_tokens": 36709,
+            "exclusive_plus_shared_total_tokens": 36709,
+            "unreferenced_call_ids": [],
+            "unknown_call_ids": [],
+            "reconciles": true
+          },
+          "episodes": {
+            "from_records": {
+              "probe": {
+                "episodes": 192,
+                "environment_steps": 113631
+              },
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 21602
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 27903
+              },
+              "repair": {
+                "episodes": 0,
+                "environment_steps": 0
+              },
+              "expert_assisted": {
+                "episodes": 0,
+                "environment_steps": 0
+              }
+            },
+            "from_reports": {
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 21602
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 27903
+              }
+            },
+            "unreadable_reports": [],
+            "reconciles": true,
+            "probe_note": "probe episodes have no saved report; counted from records only"
+          },
+          "simulator_steps_total": 163136,
+          "bc_gradient_steps_total": 0
+        },
+        "lanes": {
+          "fittable": {
+            "records": 0,
+            "slots": 0,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 0,
+            "probe_environment_steps": 0,
+            "screen_episodes": 0,
+            "screen_environment_steps": 0,
+            "expanded_episodes": 0,
+            "expanded_environment_steps": 0,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 0,
+            "llm_prompt_tokens": 0,
+            "llm_completion_tokens": 0,
+            "llm_total_tokens": 0,
+            "llm_call_ids": [],
+            "simulator_steps": 0,
+            "wall_time_seconds": {
+              "generation": 0,
+              "fitting": 0,
+              "evaluation": 0,
+              "repair": 0
+            }
+          },
+          "exploration": {
+            "records": 2,
+            "slots": 2,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 192,
+            "probe_environment_steps": 113631,
+            "screen_episodes": 40,
+            "screen_environment_steps": 21602,
+            "expanded_episodes": 60,
+            "expanded_environment_steps": 27903,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 2,
+            "llm_prompt_tokens": 7680,
+            "llm_completion_tokens": 29029,
+            "llm_total_tokens": 36709,
+            "llm_call_ids": [
+              "call_00001",
+              "call_00002"
+            ],
+            "simulator_steps": 163136,
+            "wall_time_seconds": {
+              "generation": 641.8523871898651,
+              "fitting": 0.0,
+              "evaluation": 1510.677031993866,
+              "repair": 0.0
+            }
+          },
+          "trace_repair": {
+            "records": 0,
+            "slots": 0,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 0,
+            "probe_environment_steps": 0,
+            "screen_episodes": 0,
+            "screen_environment_steps": 0,
+            "expanded_episodes": 0,
+            "expanded_environment_steps": 0,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 0,
+            "llm_prompt_tokens": 0,
+            "llm_completion_tokens": 0,
+            "llm_total_tokens": 0,
+            "llm_call_ids": [],
+            "simulator_steps": 0,
+            "wall_time_seconds": {
+              "generation": 0,
+              "fitting": 0,
+              "evaluation": 0,
+              "repair": 0
+            }
+          },
+          "calls_crossing_lanes": [],
+          "unlaned_records": []
+        }
+      },
+      "plateau": {
+        "trigger": {
+          "fired": true,
+          "probe_successes": 0,
+          "candidates": 24,
+          "prefix_promoted": false,
+          "prefix_candidate_id": "gen0_cand0",
+          "reason": "plateau: no probe success and no promotion",
+          "rule": "after the prefix's 24-candidate probe search: fire only if every candidate scored zero probe successes and no prefix candidate was promoted; at most once per run"
+        },
+        "continuation": "fresh_exploration",
+        "outcome": "triggered",
+        "final_incumbent": null,
+        "accounting": {
+          "learner_episodes": {
+            "screen": 40,
+            "probe": 192,
+            "expanded": 60
+          },
+          "demonstration_episodes": 0,
+          "episodes_total": 292,
+          "llm_calls": 2,
+          "llm_tokens": 36709
+        },
+        "edited_candidate": null,
+        "demonstrations": {
+          "episodes": null,
+          "successes": null,
+          "qualified": null
+        }
+      },
+      "llm_calls": 2,
+      "llm_purposes": [
+        "single_phase_exploration",
+        "single_phase_exploration"
+      ],
+      "attempts": [
+        {
+          "attempt_id": "gen0_cand0_a0",
+          "slot": 0,
+          "lane": "exploration",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand0",
+            "success_rate": 0.0,
+            "progress": 0.00016722408026755852,
+            "mean_return": 305.8579360961914,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        },
+        {
+          "attempt_id": "gen0_cand1_a0",
+          "slot": 1,
+          "lane": "exploration",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand1",
+            "success_rate": 0.0,
+            "progress": 0.0,
+            "mean_return": 415.7573797225952,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        }
+      ]
+    },
+    "pair3_on": {
+      "run_dir": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_on",
+      "final_incumbent": {
+        "candidate_id": null,
+        "seed": 6223,
+        "fixed_action_scale": 0.1,
+        "simulator_processes": 56,
+        "simulator_episodes": 302
+      },
+      "resource_totals": {
+        "run_wall_time_seconds": {
+          "generation": 1446.2253603935242,
+          "fitting": 0.0,
+          "evaluation": 1630.01820063591,
+          "repair": 0.0
+        },
+        "reconciliation": {
+          "llm": {
+            "ledger_calls": 2,
+            "ledger_total_tokens": 54139,
+            "referenced_unique_calls": 2,
+            "referenced_unique_total_tokens": 54139,
+            "exclusive_plus_shared_total_tokens": 54139,
+            "unreferenced_call_ids": [],
+            "unknown_call_ids": [],
+            "reconciles": true
+          },
+          "episodes": {
+            "from_records": {
+              "probe": {
+                "episodes": 192,
+                "environment_steps": 61592
+              },
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 18885
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 24088
+              },
+              "repair": {
+                "episodes": 0,
+                "environment_steps": 0
+              },
+              "expert_assisted": {
+                "episodes": 0,
+                "environment_steps": 0
+              }
+            },
+            "from_reports": {
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 18885
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 24088
+              }
+            },
+            "unreadable_reports": [],
+            "reconciles": true,
+            "probe_note": "probe episodes have no saved report; counted from records only"
+          },
+          "simulator_steps_total": 104565,
+          "bc_gradient_steps_total": 0
+        },
+        "lanes": {
+          "fittable": {
+            "records": 0,
+            "slots": 0,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 0,
+            "probe_environment_steps": 0,
+            "screen_episodes": 0,
+            "screen_environment_steps": 0,
+            "expanded_episodes": 0,
+            "expanded_environment_steps": 0,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 0,
+            "llm_prompt_tokens": 0,
+            "llm_completion_tokens": 0,
+            "llm_total_tokens": 0,
+            "llm_call_ids": [],
+            "simulator_steps": 0,
+            "wall_time_seconds": {
+              "generation": 0,
+              "fitting": 0,
+              "evaluation": 0,
+              "repair": 0
+            }
+          },
+          "exploration": {
+            "records": 1,
+            "slots": 1,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 96,
+            "probe_environment_steps": 30661,
+            "screen_episodes": 20,
+            "screen_environment_steps": 9648,
+            "expanded_episodes": 30,
+            "expanded_environment_steps": 11494,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 1,
+            "llm_prompt_tokens": 3840,
+            "llm_completion_tokens": 11937,
+            "llm_total_tokens": 15777,
+            "llm_call_ids": [
+              "call_00001"
+            ],
+            "simulator_steps": 51803,
+            "wall_time_seconds": {
+              "generation": 284.22496795654297,
+              "fitting": 0.0,
+              "evaluation": 779.14502120018,
+              "repair": 0.0
+            }
+          },
+          "trace_repair": {
+            "records": 1,
+            "slots": 1,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 96,
+            "probe_environment_steps": 30931,
+            "screen_episodes": 20,
+            "screen_environment_steps": 9237,
+            "expanded_episodes": 30,
+            "expanded_environment_steps": 12594,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 1,
+            "llm_prompt_tokens": 17800,
+            "llm_completion_tokens": 20562,
+            "llm_total_tokens": 38362,
+            "llm_call_ids": [
+              "call_00002"
+            ],
+            "simulator_steps": 52762,
+            "wall_time_seconds": {
+              "generation": 435.6872470378876,
+              "fitting": 0.0,
+              "evaluation": 819.104644536972,
+              "repair": 0.0
+            }
+          },
+          "calls_crossing_lanes": [],
+          "unlaned_records": []
+        }
+      },
+      "plateau": {
+        "trigger": {
+          "fired": true,
+          "probe_successes": 0,
+          "candidates": 24,
+          "prefix_promoted": false,
+          "prefix_candidate_id": "gen0_cand0",
+          "reason": "plateau: no probe success and no promotion",
+          "rule": "after the prefix's 24-candidate probe search: fire only if every candidate scored zero probe successes and no prefix candidate was promoted; at most once per run"
+        },
+        "continuation": "trace_repair",
+        "outcome": "triggered",
+        "final_incumbent": null,
+        "accounting": {
+          "learner_episodes": {
+            "screen": 40,
+            "probe": 192,
+            "expanded": 60
+          },
+          "demonstration_episodes": 10,
+          "episodes_total": 302,
+          "llm_calls": 2,
+          "llm_tokens": 54139
+        },
+        "edited_candidate": {
+          "candidate_id": "gen0_cand0",
+          "attempt_id": "gen0_cand0_a0",
+          "source_hash": "ba4a14d1948a515f",
+          "selection": "best failed prefix candidate by screen success, then progress, then lower slot"
+        },
+        "demonstrations": {
+          "episodes": 10,
+          "successes": 10,
+          "qualified": true
+        }
+      },
+      "llm_calls": 2,
+      "llm_purposes": [
+        "single_phase_exploration",
+        "trace_repair"
+      ],
+      "attempts": [
+        {
+          "attempt_id": "gen0_cand0_a0",
+          "slot": 0,
+          "lane": "exploration",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand0",
+            "success_rate": 0.0,
+            "progress": 0.0,
+            "mean_return": 285.8072423458099,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        },
+        {
+          "attempt_id": "gen0_cand1_a0",
+          "slot": 1,
+          "lane": "trace_repair",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand1",
+            "success_rate": 0.0,
+            "progress": 0.0006688963210702341,
+            "mean_return": 339.5488696575165,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        }
+      ]
+    },
+    "pair3_off": {
+      "run_dir": "logs/eureka_pen_spin/v5_pipeline_benchmark/pair3/repair_off",
+      "final_incumbent": {
+        "candidate_id": null,
+        "seed": 6224,
+        "fixed_action_scale": 0.1,
+        "simulator_processes": 55,
+        "simulator_episodes": 292
+      },
+      "resource_totals": {
+        "run_wall_time_seconds": {
+          "generation": 1087.6405313014984,
+          "fitting": 0.0,
+          "evaluation": 1499.0880205631256,
+          "repair": 0.0
+        },
+        "reconciliation": {
+          "llm": {
+            "ledger_calls": 2,
+            "ledger_total_tokens": 31708,
+            "referenced_unique_calls": 2,
+            "referenced_unique_total_tokens": 31708,
+            "exclusive_plus_shared_total_tokens": 31708,
+            "unreferenced_call_ids": [],
+            "unknown_call_ids": [],
+            "reconciles": true
+          },
+          "episodes": {
+            "from_records": {
+              "probe": {
+                "episodes": 192,
+                "environment_steps": 59456
+              },
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 21570
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 31789
+              },
+              "repair": {
+                "episodes": 0,
+                "environment_steps": 0
+              },
+              "expert_assisted": {
+                "episodes": 0,
+                "environment_steps": 0
+              }
+            },
+            "from_reports": {
+              "screen": {
+                "episodes": 40,
+                "environment_steps": 21570
+              },
+              "expanded": {
+                "episodes": 60,
+                "environment_steps": 31789
+              }
+            },
+            "unreadable_reports": [],
+            "reconciles": true,
+            "probe_note": "probe episodes have no saved report; counted from records only"
+          },
+          "simulator_steps_total": 112815,
+          "bc_gradient_steps_total": 0
+        },
+        "lanes": {
+          "fittable": {
+            "records": 0,
+            "slots": 0,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 0,
+            "probe_environment_steps": 0,
+            "screen_episodes": 0,
+            "screen_environment_steps": 0,
+            "expanded_episodes": 0,
+            "expanded_environment_steps": 0,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 0,
+            "llm_prompt_tokens": 0,
+            "llm_completion_tokens": 0,
+            "llm_total_tokens": 0,
+            "llm_call_ids": [],
+            "simulator_steps": 0,
+            "wall_time_seconds": {
+              "generation": 0,
+              "fitting": 0,
+              "evaluation": 0,
+              "repair": 0
+            }
+          },
+          "exploration": {
+            "records": 2,
+            "slots": 2,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 192,
+            "probe_environment_steps": 59456,
+            "screen_episodes": 40,
+            "screen_environment_steps": 21570,
+            "expanded_episodes": 60,
+            "expanded_environment_steps": 31789,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 2,
+            "llm_prompt_tokens": 7680,
+            "llm_completion_tokens": 24028,
+            "llm_total_tokens": 31708,
+            "llm_call_ids": [
+              "call_00001",
+              "call_00002"
+            ],
+            "simulator_steps": 112815,
+            "wall_time_seconds": {
+              "generation": 541.2103834152222,
+              "fitting": 0.0,
+              "evaluation": 1499.0880205631256,
+              "repair": 0.0
+            }
+          },
+          "trace_repair": {
+            "records": 0,
+            "slots": 0,
+            "bc_gradient_steps": 0,
+            "bc_objective_evaluations": 0,
+            "probe_episodes": 0,
+            "probe_environment_steps": 0,
+            "screen_episodes": 0,
+            "screen_environment_steps": 0,
+            "expanded_episodes": 0,
+            "expanded_environment_steps": 0,
+            "repair_episodes": 0,
+            "repair_environment_steps": 0,
+            "expert_assisted_episodes": 0,
+            "expert_assisted_environment_steps": 0,
+            "llm_calls": 0,
+            "llm_prompt_tokens": 0,
+            "llm_completion_tokens": 0,
+            "llm_total_tokens": 0,
+            "llm_call_ids": [],
+            "simulator_steps": 0,
+            "wall_time_seconds": {
+              "generation": 0,
+              "fitting": 0,
+              "evaluation": 0,
+              "repair": 0
+            }
+          },
+          "calls_crossing_lanes": [],
+          "unlaned_records": []
+        }
+      },
+      "plateau": {
+        "trigger": {
+          "fired": true,
+          "probe_successes": 0,
+          "candidates": 24,
+          "prefix_promoted": false,
+          "prefix_candidate_id": "gen0_cand0",
+          "reason": "plateau: no probe success and no promotion",
+          "rule": "after the prefix's 24-candidate probe search: fire only if every candidate scored zero probe successes and no prefix candidate was promoted; at most once per run"
+        },
+        "continuation": "fresh_exploration",
+        "outcome": "triggered",
+        "final_incumbent": null,
+        "accounting": {
+          "learner_episodes": {
+            "screen": 40,
+            "probe": 192,
+            "expanded": 60
+          },
+          "demonstration_episodes": 0,
+          "episodes_total": 292,
+          "llm_calls": 2,
+          "llm_tokens": 31708
+        },
+        "edited_candidate": null,
+        "demonstrations": {
+          "episodes": null,
+          "successes": null,
+          "qualified": null
+        }
+      },
+      "llm_calls": 2,
+      "llm_purposes": [
+        "single_phase_exploration",
+        "single_phase_exploration"
+      ],
+      "attempts": [
+        {
+          "attempt_id": "gen0_cand0_a0",
+          "slot": 0,
+          "lane": "exploration",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand0",
+            "success_rate": 0.0,
+            "progress": 0.0,
+            "mean_return": 211.88882346153258,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        },
+        {
+          "attempt_id": "gen0_cand1_a0",
+          "slot": 1,
+          "lane": "exploration",
+          "valid": true,
+          "stage": "passed",
+          "screen": {
+            "candidate_id": "gen0_cand1",
+            "success_rate": 0.0,
+            "progress": 0.0,
+            "mean_return": 307.65273513793943,
+            "valid": true,
+            "promoted": true,
+            "reason": "top_k_by_goal_progress",
+            "generation": 0,
+            "screen_cleared": true,
+            "promotion_tested": true
+          }
+        }
+      ]
+    }
+  },
+  "episodes_run": 1792,
+  "qualified": true
+}

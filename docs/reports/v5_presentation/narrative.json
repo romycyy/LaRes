@@ -1,0 +1,64 @@
+{
+ "videos": [
+  {
+   "caption": "R-162, matched cases 0 and 1 of the frozen 16-case video manifest (seed 6232). Pair 3's trace-repair finalist was the only pipeline finalist off the floor; it still reaches at most one goal here.",
+   "items": [
+    [
+     "Expert, case 0",
+     "logs/eureka_pen_spin/v5_videos/r162/expert/v5_pipeline_video-0000.mp4",
+     "v5_r162_expert_0.mp4"
+    ],
+    [
+     "Pair 3 repair on: trace-repair rewrite, case 0",
+     "logs/eureka_pen_spin/v5_videos/r162/pair3_on/v5_pipeline_video-0000.mp4",
+     "v5_r162_pair3_on_0.mp4"
+    ],
+    [
+     "Pair 3 repair off: fresh exploration, case 0",
+     "logs/eureka_pen_spin/v5_videos/r162/pair3_off/v5_pipeline_video-0000.mp4",
+     "v5_r162_pair3_off_0.mp4"
+    ],
+    [
+     "Hold, case 0",
+     "logs/eureka_pen_spin/v5_videos/r162/hold/v5_pipeline_video-0000.mp4",
+     "v5_r162_hold_0.mp4"
+    ],
+    [
+     "Pair 3 repair on, case 1 (one goal)",
+     "logs/eureka_pen_spin/v5_videos/r162/pair3_on/v5_pipeline_video-0001.mp4",
+     "v5_r162_pair3_on_1.mp4"
+    ],
+    [
+     "Pair 3 repair off, case 1",
+     "logs/eureka_pen_spin/v5_videos/r162/pair3_off/v5_pipeline_video-0001.mp4",
+     "v5_r162_pair3_off_1.mp4"
+    ]
+   ]
+  },
+  {
+   "caption": "R-157, matched cases 0 and 1 of the frozen video manifest (seed 6096). Case 0 is a reset the hand cannot hold: every controller, the hold included, drops the pen within about 22 steps. Case 1 shows the parent's forward rotation without goals.",
+   "items": [
+    [
+     "Parent L0_r2, case 1",
+     "logs/eureka_pen_spin/v5_videos/r157/parent_L0_r2/v5_parent_video-0001.mp4",
+     "v5_r157_parent_1.mp4"
+    ],
+    [
+     "Lineage L1 finalist, case 1",
+     "logs/eureka_pen_spin/v5_videos/r157/L1_r2/v5_parent_video-0001.mp4",
+     "v5_r157_L1_1.mp4"
+    ],
+    [
+     "Hold, case 1",
+     "logs/eureka_pen_spin/v5_videos/r157/hold/v5_parent_video-0001.mp4",
+     "v5_r157_hold_1.mp4"
+    ],
+    [
+     "Parent L0_r2, case 0 (drop at step 21)",
+     "logs/eureka_pen_spin/v5_videos/r157/parent_L0_r2/v5_parent_video-0000.mp4",
+     "v5_r157_parent_0.mp4"
+    ]
+   ]
+  }
+ ]
+}
