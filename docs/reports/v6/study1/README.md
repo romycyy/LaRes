@@ -45,3 +45,14 @@ python docs/reports/v6/study1/analyze.py --root logs/eureka_pen_spin/v6_rank --t
 source ~/isaacgym_env/bin/activate
 python docs/reports/v6/study1/render.py
 ```
+
+## Matched videos
+
+The first case of seed 7100 was reserved before scoring. These camera replays use the full 64-case batch. Each replay matched the recorded length, goal count and signed rotation. The translucent pen marks the target.
+
+- Expert · 598 steps, 392 goals, +3.275 turns. [MP4](videos/expert/v6_confirmation-0000.mp4)
+- Hold · 598 steps, 0 goals, -0.010 turns. [MP4](videos/hold/v6_confirmation-0000.mp4)
+- b0_trace_r5 · 28 steps, 0 goals, -0.194 turns. [MP4](videos/b0_trace_r5/v6_confirmation-0000.mp4)
+- b0_trace_r4 · 598 steps, 1 goals, +0.144 turns. [MP4](videos/b0_trace_r4/v6_confirmation-0000.mp4)
+- b0_numeric_r2 · 598 steps, 0 goals, -0.274 turns. [MP4](videos/b0_numeric_r2/v6_confirmation-0000.mp4)
+- b0_numeric_r0 · 598 steps, 0 goals, -0.167 turns. [MP4](videos/b0_numeric_r0/v6_confirmation-0000.mp4)

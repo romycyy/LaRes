@@ -1,0 +1,48 @@
+{
+  "actor": "logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r5.py:logs/eureka_pen_spin/v5_trace_vs_numeric/b0_trace/b0_trace_r5.state.pt",
+  "manifest": "logs/eureka_pen_spin/v6_rank/eureka_pen_spin_v6_confirmation_s7100.yaml",
+  "manifest_sha256": "86bc3fcb6ea46d91d7d22a1dcb8414d706cb056f6afd60843f33f001ee8490c3",
+  "rendered": true,
+  "cases": 64,
+  "sustained": 0,
+  "dropped": 59,
+  "rule": "per step: a goal is reached when the pen is within 0.2 rad of the goal orientation (the goal then turns 10 degrees about the pen's transverse axis); episode: sustained = time-out without the pen moving 0.24 m from the goal position, and at least 60 goals reached in the final 120 steps",
+  "camera": {
+    "eye": [
+      0.32,
+      -0.45,
+      0.8
+    ],
+    "target": [
+      0.0,
+      -0.37,
+      0.6
+    ],
+    "fps": 30
+  },
+  "recorded": [
+    {
+      "env": 0,
+      "gif": "logs/eureka_pen_spin/v6_rank/videos/b0_trace_r5/v6_confirmation-0000.gif",
+      "mp4": "logs/eureka_pen_spin/v6_rank/videos/b0_trace_r5/v6_confirmation-0000.mp4",
+      "case_id": "v6_confirmation-0000",
+      "task_hash": "e005fcbd2ec46213",
+      "length": 28,
+      "completed": false,
+      "sustained": false,
+      "goals": 0,
+      "tail_goals": 0,
+      "tail_goal_fraction": 0.0,
+      "goal_progress": 0.0,
+      "first_goal_step": null,
+      "axial_turns": -2.21178452051596,
+      "transverse_turns": 0.1842393845308977,
+      "about_spin_axis_turns": -0.1943464859699084,
+      "initial_goal_dist": 0.03195826709270477,
+      "final_goal_dist": 0.26857712864875793,
+      "return": 17.527124404907227,
+      "action_saturation_rate": 0.08214285714285714,
+      "failure_label": "dropped"
+    }
+  ]
+}
