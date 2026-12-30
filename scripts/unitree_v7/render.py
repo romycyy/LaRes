@@ -16,6 +16,9 @@ folder, dest = map(Path,sys.argv[1:])
 dest.mkdir(exist_ok=False)
 rows = [json.loads(line) for line in (folder/'fresh.jsonl').read_text().splitlines()]
 _, m, d, _ = load()
+# Playback-only illumination and synchronized framing. No scoring model is touched.
+m.vis.headlight.ambient[:] = .42
+m.vis.headlight.diffuse[:] = 1.1
 camera = mujoco.MjvCamera()
 camera.lookat[:] = [-.07, 0, .19]
 camera.distance, camera.azimuth, camera.elevation = .66, 27., -54.
@@ -39,6 +42,9 @@ with mujoco.Renderer(m,height=height,width=width) as renderer:
                                 codec='libx264', quality=8, pix_fmt_in='rgb24')
         video.send(None)
         for i in sorted(frames):
+            zoom = min(1., i / 9)
+            camera.distance = .83 - .41*zoom
+            camera.lookat[:] = [-.09, 0, .27 - .15*zoom]
             frame = Image.new('RGB',(3*width,height+80),'#0c1a2b')
             draw = ImageDraw.Draw(frame)
             for j, r in enumerate(inputs):
