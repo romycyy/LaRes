@@ -1,0 +1,746 @@
+{
+ "recovery_s6040_affine": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6040:n64",
+  "trace_sha256": "c5267e2e9e1d41eedab892dfea131644ba4f267597b794068e04e509350da0c1",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6040_affine.json",
+  "sha256": "1921f931f7552cb9c6b966fe49f5d399f2426235163b27b4afe110532fa4bc9f"
+ },
+ "recovery_s6040_expert": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6040:n64",
+  "trace_sha256": "4f2b5f03f0fb5d28b156e4c3cab3dc64ba072b25ec32bc54bc1b7bf7410d4a31",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6040_expert.json",
+  "sha256": "49f65f9c64673d5a632d3edbce55b2569042408614316c95447bfcddcdc711fb"
+ },
+ "recovery_s6040_takeover": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6040:n64",
+  "trace_sha256": "611158aa62f783b8da1ad46a48d1978fa673d8ec1d9975b74bc566db1cb79dfc",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6040_takeover.json",
+  "sha256": "dc00d5be8dd0688f4a9a1a69c50b117e7c645029761d5e4b52bbc0306525ac44"
+ },
+ "recovery_s6041_affine": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6041:n64",
+  "trace_sha256": "48ca816826ec0b03db5b5b0ce384fc5af41594313c12a6e8a6629f7ad4fd5ddc",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6041_affine.json",
+  "sha256": "6ef2a3c8ce8d9ada09e4a53effd37881609d514c9c41c50b619e5843f8f7bd7d"
+ },
+ "recovery_s6041_expert": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6041:n64",
+  "trace_sha256": "01758e4bca976c152059311704e6097928c0764774409d805aaa8e282ae3e27d",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6041_expert.json",
+  "sha256": "bf83dbd8331b1979a125be0fb376e94d27fa91e78d2eb57cabc28c9135c08422"
+ },
+ "recovery_s6041_takeover": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6041:n64",
+  "trace_sha256": "fb16a61cab92a02e3fd1d92dec9008e7c79452e0658a521431a3ce86671383c2",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6041_takeover.json",
+  "sha256": "d0a8df0789fceaa88525c59f6b7774fb65e187ad3e46d63001e80f5f3e1ea040"
+ },
+ "recovery_s6042_affine": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6042:n64",
+  "trace_sha256": "6912ef85c0483bd7b627fcbededf91d319b57895cea98abc3d5703dea4d44b62",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6042_affine.json",
+  "sha256": "1952b6c78ab3cd8a7c3f3c33cd9370523b3934be0b93a9d617942b54d0b47807"
+ },
+ "recovery_s6042_expert": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6042:n64",
+  "trace_sha256": "85e7ed0e0def5eb8c2c2882b0106f32b0afcedce16331e87ee34924ff2da9eb3",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6042_expert.json",
+  "sha256": "085ae84f71d30e37d23fed7d3164a23ea32f3c498f1304609d39f8f11b8e7ecc"
+ },
+ "recovery_s6042_takeover": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6042:n64",
+  "trace_sha256": "3ff22121a4d5e0b148cb2d8cd209cdd3885aa7d80c61434e24e8c1db5ee31a12",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6042_takeover.json",
+  "sha256": "8c63296457892afac50ebe24c5360c1645fcfa5d620724c6112774bdce16c171"
+ },
+ "recovery_s6043_affine": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6043:n64",
+  "trace_sha256": "a7e248b2b5b2d6b5fdabd8f7841750ed787c4c204fc19ad4f7cf37264f6ed5ba",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6043_affine.json",
+  "sha256": "0e70759ebeede7026efcbe0f3d8344d8658a96fefe69593a4d3f64e2f6db7aa8"
+ },
+ "recovery_s6043_expert": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6043:n64",
+  "trace_sha256": "a28b899725c38c57719023b436cf1b2fbb25d704820970367866b604043ccbf8",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6043_expert.json",
+  "sha256": "0a7605415c67094792e8ebcfba023803e514ac0bb2308bc8e34f43f1f9104f7c"
+ },
+ "recovery_s6043_takeover": {
+  "manifest_id": "eureka-pen-spin:v4_t3_recovery:s6043:n64",
+  "trace_sha256": "34230a00bcc00d836187737d8729556f0f2393830948d588795d2ea47da9a0da",
+  "file": "v4_t3_teacher_recovery_gate/recovery_s6043_takeover.json",
+  "sha256": "855c4bf816e3860b88ebe2d99f2f3a8f89d94555ad6a8040bfe0c45d554ca625"
+ },
+ "development_s6081_additive": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6081:n32",
+  "trace_sha256": "d5f0794be4d3087a1b541ab2fe218f4466467dfbb3e91f8902ec44205cf37152",
+  "file": "v4_interaction_capacity_parent/development_s6081_additive.json",
+  "sha256": "2958e6c8c4a629994746682ac280738860e4c91ac06d5cc92e3c96af6d7cf5c3"
+ },
+ "development_s6081_affine": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6081:n32",
+  "trace_sha256": "363789daaab7a3d33c4bb38b070c98f7d087ad0a10f02982e3ae353d96b3b7a0",
+  "file": "v4_interaction_capacity_parent/development_s6081_affine.json",
+  "sha256": "960192d17915cfd98915ea95775cf2e59206056ff9b7196ad3dc0447d5313266"
+ },
+ "development_s6081_interaction": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6081:n32",
+  "trace_sha256": "4abc72a2799b866acba92dbb7646cb1da001c59c87be42ae8ab3fc046707025e",
+  "file": "v4_interaction_capacity_parent/development_s6081_interaction.json",
+  "sha256": "3960f5dfad4b18dcb43c2d3f00e29931ab8828f9a0c07a955b14b266eecbbe59"
+ },
+ "development_s6082_additive": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6082:n32",
+  "trace_sha256": "0226ecb3d46701e9a81854b8a12719b123a2c8cfdbdfd720dc120fcb4f2fdab0",
+  "file": "v4_interaction_capacity_parent/development_s6082_additive.json",
+  "sha256": "272cea9a2b4ca5746b1b823af1f0b8530f00ee10284be6520c1cb2005fd59b2f"
+ },
+ "development_s6082_affine": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6082:n32",
+  "trace_sha256": "125dd2e27b5bf53ac0001727976eb0d702d525cefeb8faeeff8b4f870f986eac",
+  "file": "v4_interaction_capacity_parent/development_s6082_affine.json",
+  "sha256": "d93619fc07c15a3d54ba2863bf8d3a6a67a09558a8b409915c825a0a4e94e932"
+ },
+ "development_s6082_interaction": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6082:n32",
+  "trace_sha256": "3c47960aa813d63d5698af8a38347e80cfca9c1b7cb0beb78339906382e9e392",
+  "file": "v4_interaction_capacity_parent/development_s6082_interaction.json",
+  "sha256": "2c102276fd01379eceb29a9b0cd205654cfd2b37d073ca77cd6694bb5055b130"
+ },
+ "development_s6083_additive": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6083:n32",
+  "trace_sha256": "23e46251802844df5ac186c3aa6992fd5310a48e743571430b304ce6ec53f2c7",
+  "file": "v4_interaction_capacity_parent/development_s6083_additive.json",
+  "sha256": "74acdcd5bdeb6dc85d035a3554f37ab1635679b08a533eb8ced20ad2655aeaa5"
+ },
+ "development_s6083_affine": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6083:n32",
+  "trace_sha256": "3bf54a6fb0c9f636de504acb834ec6d87b78593c70a1b002081112413580fbeb",
+  "file": "v4_interaction_capacity_parent/development_s6083_affine.json",
+  "sha256": "fef623308483751be3761f238ad6ce45e372c74240a578e066626f6b37ffd543"
+ },
+ "development_s6083_interaction": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6083:n32",
+  "trace_sha256": "1af0c808260c89958cc29ade8f993296ecc028eb763523474851ff23bfbc6c06",
+  "file": "v4_interaction_capacity_parent/development_s6083_interaction.json",
+  "sha256": "6a30c756fdb06f46874b8dff9895fea91aef458be3d796136346799ee3d8232b"
+ },
+ "development_s6084_additive": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6084:n32",
+  "trace_sha256": "c050762c79aeebe9e28ee0c85db8383beeefa4ad41e9ba506a8c6e095a39400f",
+  "file": "v4_interaction_capacity_parent/development_s6084_additive.json",
+  "sha256": "28a7d9749ee34fa11dad65a32a6acb2aea48656dd936487ed84694f6744e25de"
+ },
+ "development_s6084_affine": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6084:n32",
+  "trace_sha256": "ecb0c5074e8540a1498a23be22ea0cfb020291b5421dfc7b8c1a1a93a1d7bdf5",
+  "file": "v4_interaction_capacity_parent/development_s6084_affine.json",
+  "sha256": "f6c0ab937a60655672aed845d0dc14e8a2b4ed3b359f5a14fddcec21ecae09dc"
+ },
+ "development_s6084_interaction": {
+  "manifest_id": "eureka-pen-spin:v4_interaction_development:s6084:n32",
+  "trace_sha256": "58d17706a2bcbc504bdd5f66b759ebe062723279c92918bdfc1be0144c01cfe5",
+  "file": "v4_interaction_capacity_parent/development_s6084_interaction.json",
+  "sha256": "3df9f8042e8c36627f32b6ae734f59c880437583573900d85d210d4a93991cb2"
+ },
+ "confirmation_s6054_b0_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "5ce07a0bfab435012e34a9a082002cc731e6b506afabd6ccf47efab66ecae6f3",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_b0_numeric.json",
+  "sha256": "511050d3787bf84a3987da47c4193ea2e3ab50b03b577267bb7e2f9957499c63"
+ },
+ "confirmation_s6054_b0_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "71754371285ce25102853e5771750c3385b822b3164d6c373af5e8a24e227e65",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_b0_trace.json",
+  "sha256": "1e135e8b26fdfd6947af11a123c26ec8316a3b772da7aa473f3468cd612285f2"
+ },
+ "confirmation_s6054_b1_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "d5133cf485c62a3f0469b33c0bc80652e868613db4f35f47e43525b623a506d3",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_b1_numeric.json",
+  "sha256": "23116bb1fa7557d5f354c2175952d43ed3cf64148c260a5df0e6f9d2ff0ef322"
+ },
+ "confirmation_s6054_b1_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "17bc27943e93c5c500e91b56c18fe393de050064be6a49324e362343590fd2bf",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_b1_trace.json",
+  "sha256": "685c0f1f08b64cd23419cdccff3041c0ce80e71a1fecb77e29abc6d1b939fdc6"
+ },
+ "confirmation_s6054_b2_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "bda7388af40b032c2e917abb45d4e1f7b5626e693c353efe512751b09d972a01",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_b2_numeric.json",
+  "sha256": "ecece811ed8486fe55592186e65e12f9fcb3fcac84b98718e40aaf4f32ce7098"
+ },
+ "confirmation_s6054_b2_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "027479aa28545481741ff64958dd5768bff1e46fba62173946dc91783d93ccf9",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_b2_trace.json",
+  "sha256": "b2dccd3661c0a268d30011edc9e1d4179c1826c4b603f8f593865177cd77f35f"
+ },
+ "confirmation_s6054_b3_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "b2f3878900635201cb4368615aa383cd52bf7d0a911952590ffddd7068dcc4b5",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_b3_numeric.json",
+  "sha256": "5156f953ec4a86fa5caf0b7b17e8f54bbf17925f37ed0820545d202e6406575d"
+ },
+ "confirmation_s6054_b3_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "dfef5716f873b7aeaba69ba1ec036341d53bffcb8a58125125619beb9eeecb2b",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_b3_trace.json",
+  "sha256": "bc741b6d73be1da050d22b7aecf28b73298eb27d23548df566eec7fdfb8b064a"
+ },
+ "confirmation_s6054_expert": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "8541d57a025d13e0dc95766b09912504549f2465944f9d1c7e42cd222d6e018f",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_expert.json",
+  "sha256": "cf6e0d5f72f6ed0d4933087879c8d2fa04406a6b41736f8afe184f26a0baf2bf"
+ },
+ "confirmation_s6054_hold": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "fa3912f365b893c930ba409b9f1ad5bbbe2850747bda0d18a182aa2020864a3d",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_hold.json",
+  "sha256": "2b4bedb02b439031fcd080e659956c818d7207d185193b60148d425b3655b5ce"
+ },
+ "confirmation_s6054_parent": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6054:n64",
+  "trace_sha256": "096ea69b9937711465752be9ddfd4c4f719538d4eb36445622ee2cdd4b71f140",
+  "file": "v5_trace_vs_numeric/confirmation_s6054_parent.json",
+  "sha256": "abba53f2e9a6c7f702d10cd56e49ebdf7271e60fbbf56d1ecae49e4a81b8c1db"
+ },
+ "confirmation_s6055_b0_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "fa6deacdb50d425abdf7911f8c5e685da8aca80310e9f76410fce08784bf2af7",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_b0_numeric.json",
+  "sha256": "f50fefdfab76d32a9b751ca1c85d92476998cf4898c8b86ffbb465138589ce60"
+ },
+ "confirmation_s6055_b0_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "83eb6446a18b4b67ab9b376bd60ad30621d5108d8c0a38fcc512f4963ce569ec",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_b0_trace.json",
+  "sha256": "3bb5e41fcf51c2f82b71c4bb712a767d7b0f55736596c6f787ebc69b2883c428"
+ },
+ "confirmation_s6055_b1_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "51799c98032bb9d1e2fb33c1c34edcd9f7e42675e788274548b1839c1d237a4b",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_b1_numeric.json",
+  "sha256": "14fb8a220a80b3ecd0a2af955b5d80b0268583bbc26900fc3115babfeb749c53"
+ },
+ "confirmation_s6055_b1_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "df41b936c719b78dcd442bfe529da9cff7d63d3f8a337fd60c5500c05dcd6892",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_b1_trace.json",
+  "sha256": "88a021a9cab7785731c6ee09196fc27eaf0b93dda6b96c4bcd91e06df08b5f81"
+ },
+ "confirmation_s6055_b2_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "68d80e6aa843c03bd79b0f92423e31354fdf773eb6cb2a1318851190f3161022",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_b2_numeric.json",
+  "sha256": "75880babd45b3480787baf7132b695728e07147059376c25d9da23089579fa51"
+ },
+ "confirmation_s6055_b2_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "980ae96de62dd6db2a53b66083281de8b28121c44019ec3e895c8ad030cbe2cf",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_b2_trace.json",
+  "sha256": "9cb5d69c9d322c596f1b72bd26c19487f383ababec21cd28487316fcd33d0ecb"
+ },
+ "confirmation_s6055_b3_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "50f4723c448d3aaabc44cb35d2285e2019706765e99a1d850befc5e8085f1104",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_b3_numeric.json",
+  "sha256": "5862d61de340562baf64dd98cbfae5ce7a7cb7122e4a85f11e85dafb7932f31b"
+ },
+ "confirmation_s6055_b3_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "82471eca43c87544940330de38ee2af8c48335c0d25f172d7087864bf82d6111",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_b3_trace.json",
+  "sha256": "822e6b704d515127fe546a0e384cfb0301a14599d0a876f27d8e78189f576eb6"
+ },
+ "confirmation_s6055_expert": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "ecbf0c6cbb119c17e1a05fdc5854fae2b1a2683b20b60ce7e466150de4095aa7",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_expert.json",
+  "sha256": "53b0251f41f8baf41dab504a7b574b697f10e050962724cc3523d5072bc070a9"
+ },
+ "confirmation_s6055_hold": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "50a0fccde0404d7963dba6b8c4623666fdcf7d273ba3c2329c683c04b1cdc568",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_hold.json",
+  "sha256": "e12441b0e27c9feea40bd648ccd286add7f3bc0f3b7eb0e702e825c5300b03be"
+ },
+ "confirmation_s6055_parent": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6055:n64",
+  "trace_sha256": "2514c7b79069497929a89ad5de5f01fb426250c890f5207d41416a9cd85517d1",
+  "file": "v5_trace_vs_numeric/confirmation_s6055_parent.json",
+  "sha256": "8721ee06f1aba3b66df4f1c3974b68f8859bf4ae724b3321cea3741a82c37cab"
+ },
+ "confirmation_s6056_b0_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "c4aa364cbb19aa6fb14e31b8b80529988c5f373ebfa6f1a1be912909c8be228f",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_b0_numeric.json",
+  "sha256": "ae2e576f96982f5f5709dd27af5ec472568308e76217c8c327b4dec19bc4b78c"
+ },
+ "confirmation_s6056_b0_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "acc41c0d3dc39db597d469b45ec0ad2c5f2364fc0f9cd26bf39840ae4a3b1006",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_b0_trace.json",
+  "sha256": "449392cb9443409ad3d1b5a5082ad68316159e315cb127be3583eab4c7636ae7"
+ },
+ "confirmation_s6056_b1_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "beb83b7f7a81d6147fc551f4d03f04816c56fd97f53098496013fcfc70328b22",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_b1_numeric.json",
+  "sha256": "ec84b411f83f495638d6909d4fb9adc312cf1dece9cdb6f326a3239e56bf601b"
+ },
+ "confirmation_s6056_b1_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "4a4b539b0f2a0dab6b47857cb74e2760df77fab4b0b43469ec021da48af11255",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_b1_trace.json",
+  "sha256": "6c341d5926244ee285880b11be93c504e1f748824df7c090c4ddf2040fa41a7e"
+ },
+ "confirmation_s6056_b2_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "cc472e9a52ef994f4e7888b9e2ba3f8780e56143b9590d747a6d50c8507a88c4",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_b2_numeric.json",
+  "sha256": "91ac40fb4e891f36d5192ffb0f6e189037b6ff312fdc9dc942a09458c0677839"
+ },
+ "confirmation_s6056_b2_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "954eda178afcf92154877fa06179f63f2899cb79ec188ed9e5f1bf251c1bb058",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_b2_trace.json",
+  "sha256": "6431643712a47e3cf282b33895d7b1773750bb8ba9f2cb83e1e1f245bf8385e2"
+ },
+ "confirmation_s6056_b3_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "8e3959372de9393b1c9bf4c3667e21c67082bc4166e596ebb0b9cf810edfc08e",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_b3_numeric.json",
+  "sha256": "4b71909708574afda1b4464304a8351ec4d06ad11021b06138a53d22ec791e3b"
+ },
+ "confirmation_s6056_b3_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "a595a60a418b8b1ec80685caff5806c757e23a2e39ea47820edcc27143dac196",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_b3_trace.json",
+  "sha256": "e913cfe6fd11c0f04e4f3d6c245f009daacfc85b8454b74557ebe4f8626d1eab"
+ },
+ "confirmation_s6056_expert": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "5aa071a63bab6738eae2c4b92cc7298c6645a61fe6300420db8ee8ef9b6ada8f",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_expert.json",
+  "sha256": "c6d6052df98799229b3d038d910f48e97dd14734be6cc08f34eb108ba8335ff9"
+ },
+ "confirmation_s6056_hold": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "d77a4e5c07f6e926b9033be3895630cabc8ce774bde977abc0c4ea1c780f168d",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_hold.json",
+  "sha256": "257f59ec6d029130d85699c22641e964f055d0e67fe58799c59950bf5ea8e355"
+ },
+ "confirmation_s6056_parent": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6056:n64",
+  "trace_sha256": "2dc5b506d42082aac2f268e55458a10904b76de9ec475e5d63a3cdf3011f079f",
+  "file": "v5_trace_vs_numeric/confirmation_s6056_parent.json",
+  "sha256": "2f22004b62230c1a5de902b240f12812fe9cb9a7a5aef9a5d695a228e069dbfb"
+ },
+ "confirmation_s6057_b0_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "9bdf04c335c9e54324cef50b5a25937708e7273435c275b7258b55c95c3a1d71",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_b0_numeric.json",
+  "sha256": "d0ce663dc359b153b2cfab505e8ee3f87129d15290631eebb0f3a128c344cafe"
+ },
+ "confirmation_s6057_b0_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "83bd779ea94e8624268cc40d265ecd2f14bb9b6aafabc73b21f5a5dd15ee0933",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_b0_trace.json",
+  "sha256": "c1a9d72cc2548908394e60016b5a9abc91d11464d5fc6c20b20a12a9f36b9602"
+ },
+ "confirmation_s6057_b1_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "8eebb2a09e688d8cd151d509266197e0517a83bfb72977bd4b10aca22e9446b9",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_b1_numeric.json",
+  "sha256": "b4db77140ab0005051d7d3cdc2a2585911fe0b7de47d21995461074ca6e10d62"
+ },
+ "confirmation_s6057_b1_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "b8aa8b8cda9b56c692e9081655968f7f2990bbb19e9424f329b44c6c2b36ee8c",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_b1_trace.json",
+  "sha256": "93678bacebb0fe908f1777b7c8cf304be756d3c376ec26521e0dab872e07085a"
+ },
+ "confirmation_s6057_b2_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "fe2b626e4c9b0eea507827754b674ed61f1bc39ab6fe37f4c1da7359c5b8b02f",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_b2_numeric.json",
+  "sha256": "650a1ed42ac80c8423ebb96a8047d5599651ead1135969998369d57b7388f11a"
+ },
+ "confirmation_s6057_b2_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "ac390b91186a5bac1729224b6803801ee681a638f864209e8c487c1fbb8c97ab",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_b2_trace.json",
+  "sha256": "9eebdb8409d8a1924762d16a6aed1c56526952fe47dd31538908091769cad20f"
+ },
+ "confirmation_s6057_b3_numeric": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "a2e44995d33d11df819afe44a787ff83383ca5da33600a6d65cf618028e31deb",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_b3_numeric.json",
+  "sha256": "64f14f5039ff7be3523048c1e2b684b71c660cf48fa99102dfe52c1b50a69e0c"
+ },
+ "confirmation_s6057_b3_trace": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "590c4993f170c74622a0863f0b9fc884b69bc618b74182843afcfe8bd9e007a0",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_b3_trace.json",
+  "sha256": "3ed5b653fea3529d6b2cd0b2bd81d50820144a2ad128c87ecc9902cba5c6caf9"
+ },
+ "confirmation_s6057_expert": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "2ae8eab40d167adc4fcf21ed2a34b08ad5b024665ecf9f6f367d3a8380d63cd8",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_expert.json",
+  "sha256": "e9dadd90701e6a3e1c39659b1481cf5bf1d0a4b2be6fc107e755dec784bc278b"
+ },
+ "confirmation_s6057_hold": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "1411ec9c3b606586d374a5ef268ef9116d1b050119c649b9e961d98e406e9254",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_hold.json",
+  "sha256": "5439df836923054311134674a91fd3e1a2ed45ed61e54a00fb456e6b2fc6ec20"
+ },
+ "confirmation_s6057_parent": {
+  "manifest_id": "eureka-pen-spin:v5_repair_confirmation:s6057:n64",
+  "trace_sha256": "f8a270c42a3199a602013f732af9aaedd34fa540216b19bf7614e77bf924f188",
+  "file": "v5_trace_vs_numeric/confirmation_s6057_parent.json",
+  "sha256": "b50d2baa93f0e48a2e6e9ca8d6b1e3b23368175c4b3a2df51d5a6d835cb9e021"
+ },
+ "demonstration_expert": {
+  "manifest_id": "eureka-pen-spin:v5_repair_demonstration:s6058:n10",
+  "trace_sha256": "28a7c22b0cd4c0e7eaf9908214f7513ed5214d1ff0f2bbf05e678f66d41f8ea2",
+  "file": "v5_trace_vs_numeric/demonstration_expert.json",
+  "sha256": "3083b1f8367b7b11c95517e660f5843ada3fe7499c60e0ba5cdc9666d1c0bba6"
+ },
+ "screen_b0_b0_numeric_r0": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "ba7cc1816b935aaf212963898d4612c57fb657037d49a4a0ca91563192d009a4",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_numeric_r0.json",
+  "sha256": "caf58b20dc197adf767c60d1efbc633fc35d87314071acf07b0e7d7a5432a61e"
+ },
+ "screen_b0_b0_numeric_r1": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "472590258fe82da7470d55a3775004e64a0cb31a1d600ee0b9e5efffb5a0f7e1",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_numeric_r1.json",
+  "sha256": "9eb16dad03b243a511405a780f7714a7277f212980c3b66f1f690d8bc03ec7c8"
+ },
+ "screen_b0_b0_numeric_r2": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "8b17a0f66187cec379f2c0788211ac9d0b7ed527d1a5079451a29fef5630f98e",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_numeric_r2.json",
+  "sha256": "7f690d8c279fe1a4be3bc6b6dcf6a7aa6af07423bb12f74e47adca09dd21ebee"
+ },
+ "screen_b0_b0_numeric_r3": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "f94310badce6a4f9b44c3c085f9e1b87d450cceffe27b69101861e20d73b4218",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_numeric_r3.json",
+  "sha256": "3a9c5030b8fd22f74e0745195d9a2a6e25930f72fe6fb51a5fa061732f05bb95"
+ },
+ "screen_b0_b0_numeric_r4": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "65f4e6172ce69629e7ab5cc991f0c57fca0b47d7652e280bb78dbf06b297a248",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_numeric_r4.json",
+  "sha256": "48da6f82769c5e4cacb19d740a074fba96e2230af18166b9c3dad84b455f5a9f"
+ },
+ "screen_b0_b0_numeric_r5": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "78f89a37813b10b3869a337983153ea91600ca05efc82b9c792926e50fe2e425",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_numeric_r5.json",
+  "sha256": "a3de3412cf29d3d808ee3302264437e61f99def57ab33258377a10211aba4274"
+ },
+ "screen_b0_b0_trace_r0": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "d6dea6b5fe2e8af60edc6aa31a296c6388013bf30b38b3225ae6877fbfe70505",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_trace_r0.json",
+  "sha256": "700ceb5e07a0ceae9e906d168b8d4c9aa21cf7d6b66e0c80fceafd42428fcf49"
+ },
+ "screen_b0_b0_trace_r1": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "16e274b7af542a8a48debde2901b8ac7aa745222c08505fd47fcdb543a4ebe82",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_trace_r1.json",
+  "sha256": "77eb3a65e60d075dcb04ff489553745e7d907ac1471bcfe2da0c01ace213a99a"
+ },
+ "screen_b0_b0_trace_r2": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "2961884bd13a24c6ebd03c6e3fc30f65073b60d8b234dc6d4f0680f946cab80a",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_trace_r2.json",
+  "sha256": "17cf3b62f7d1f358a8011094286fac33cc8a80f7ef6d66a2e12c862b905b4429"
+ },
+ "screen_b0_b0_trace_r3": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "490edc55285e7be7bee0d6f7be51942311dcf122a2e3a27fb5bd066eaa85e9a2",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_trace_r3.json",
+  "sha256": "19674464cdaa15f173ed06ac2d8963ca351c2ad11a5f9009afd75b77b5ef526e"
+ },
+ "screen_b0_b0_trace_r4": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "5eec370ac0de2a54c044e806451cf22a30ba2f19f423e9be8536693f0d92111a",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_trace_r4.json",
+  "sha256": "9db7a4be14adf5e4727cc4865647bef2e2c80aff8486b33f45c6b444c8451b59"
+ },
+ "screen_b0_b0_trace_r5": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "10b2e81314767f731a741e57d43a302c9b9571cd3377fdcc87089012d6f4b1c2",
+  "file": "v5_trace_vs_numeric/screen_b0_b0_trace_r5.json",
+  "sha256": "4c79c7b57f0bfbdbbfa625619b4fd917cde1205014f3ceaae8ec8abcd88854e1"
+ },
+ "screen_b0_hold": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "bab3101ceab0e1820bec221e7af027314ffcda323a1d4c10ff223bfa2a1091a5",
+  "file": "v5_trace_vs_numeric/screen_b0_hold.json",
+  "sha256": "7a139d51c189d99ed36cc82163a497e66a3be6a3480f9de3cd557d09ccd6419a"
+ },
+ "screen_b0_parent": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6050:n32",
+  "trace_sha256": "c4eeecd2522d9bc8491891d09103a4e7cf75475b97f71efbdc9cbb93b1d82ccf",
+  "file": "v5_trace_vs_numeric/screen_b0_parent.json",
+  "sha256": "bfa6528d1467f1ad4b980db1509e058569b52f6d8920b640a35202e454385b7f"
+ },
+ "screen_b1_b1_numeric_r0": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "26804ec3dcb0f85a190acef2c154c92c58e2db829b15b58167f8b9950e0b38db",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_numeric_r0.json",
+  "sha256": "ec1ae4d515674cafa5c4f8afe44af3e71c989bffe4328be616ebac69ed031cb3"
+ },
+ "screen_b1_b1_numeric_r1": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "d77c1656d455f2cca0bee82ca2232ae89d96a77ae989481691be9983abaf1e0a",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_numeric_r1.json",
+  "sha256": "673f7bfdbbe1d17bafc3a080f11091644622192212d7a31e68a854c8c21a5507"
+ },
+ "screen_b1_b1_numeric_r3": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "41da36edaab6f78b7a2f5929dee320d5b5a739fd5cb6ae257f3c69ac43ca7770",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_numeric_r3.json",
+  "sha256": "fa73c5a5f33693d56e24aa960bdd1cc86ea622979ce1bbf87c9870a9980563a9"
+ },
+ "screen_b1_b1_numeric_r4": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "f1e1445c357e358cf773d88ec7191c035c9e5cf6132707ceba6c6d1c476788c0",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_numeric_r4.json",
+  "sha256": "76565885fc1c055ed3141112db4c04a9944c0a79dfb5e3fcec43b0e0486ce688"
+ },
+ "screen_b1_b1_numeric_r5": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "247bac3d807800b59b8f7a53c95ee7e5e563ac8685ed13e49845b4a942f64e2f",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_numeric_r5.json",
+  "sha256": "a0c0e047c0c7959241284fe337e2d86239bcda832eabdc37de298811bdbcc30c"
+ },
+ "screen_b1_b1_trace_r0": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "c76653c684c30d64221436f6e3102dc643ea2cce08cd7e71c6307c8a478e84df",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_trace_r0.json",
+  "sha256": "b211c74315fb8576341f771cddd37e0b2007459fb4d4926791b29d258d62f015"
+ },
+ "screen_b1_b1_trace_r1": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "26043eb23acce3386cd068431d0e7b6e781112aa4f9939180650b9a734d020a0",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_trace_r1.json",
+  "sha256": "765f14e9077e4b578ce57a796d0f616c458626a0750d6d0e8a8c99a929299b55"
+ },
+ "screen_b1_b1_trace_r2": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "842a41458ec0a49027b6bc3be3474b9d84709ab26673aef35367aa0690ec3660",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_trace_r2.json",
+  "sha256": "d4f22c92d405e23dc458dea9f60c10d97527beb3726ff6a7ab6e0d31ec020953"
+ },
+ "screen_b1_b1_trace_r3": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "5fd76f7b9da1ea86ca2fbf2a1cada1389e308bee596d52350a5e330638274344",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_trace_r3.json",
+  "sha256": "ce083cc2da70b2d2cc8efe01bede929d43f56d941081246608db7fddcd183f41"
+ },
+ "screen_b1_b1_trace_r4": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "4c4a9d860c4d7984abe6e0ca4ec12614f83ec54f0213992967ffa1b4a56cd580",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_trace_r4.json",
+  "sha256": "f772571cbe8347b15d2cb5112d640239a44283c345bcae496845a0410656dd13"
+ },
+ "screen_b1_b1_trace_r5": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "bf7ddc5f06140a96bca85654d6ab8072376a958541edc5dbfcf1b08e014ba284",
+  "file": "v5_trace_vs_numeric/screen_b1_b1_trace_r5.json",
+  "sha256": "53eaa737f81b8b5950b571df00b0ecefb2942942131a0a5e6f0e9d9c5f135d85"
+ },
+ "screen_b1_hold": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "3a830bd26e4dd6a6ec67467e19d28cd76d1fc518fdeebc1a45e17ee70d9b761b",
+  "file": "v5_trace_vs_numeric/screen_b1_hold.json",
+  "sha256": "58045a1a430df799b792e88f97db52acca4078a8c37a691e235572e6821b24c4"
+ },
+ "screen_b1_parent": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6051:n32",
+  "trace_sha256": "ede81ca90516a76ad53ab69dc3cb475789254255f89c320c144b5abff218eab8",
+  "file": "v5_trace_vs_numeric/screen_b1_parent.json",
+  "sha256": "93843a452fa176257c7b2a1238c3335d8bbe904a35ee6cb433e14d06f6976304"
+ },
+ "screen_b2_b2_numeric_r0": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "1eebafc4602f956cf2e13caa307b5edcdf7e0323ddc84930545bace9eaa5f075",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_numeric_r0.json",
+  "sha256": "14f89a93a86af343be4015b9375a147fd3a1948f126b65a884cc016e10e61ae7"
+ },
+ "screen_b2_b2_numeric_r1": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "f4c670236c87dbc88ce46158bb2640350c87bc975b8cdbbad4b4da38e4dd99e5",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_numeric_r1.json",
+  "sha256": "723ea464eeeb68b94cd18be7193aa9295ba5aa1937109d537de74fd0b84c9d1a"
+ },
+ "screen_b2_b2_numeric_r2": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "2c25c1531852d3a4c36118da714542d3994a05061576cae18c959cdb907ea8c1",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_numeric_r2.json",
+  "sha256": "d045eb387ee800865432b651f922a48f8cf31bc9aa501b1f84e2d1830abd298e"
+ },
+ "screen_b2_b2_numeric_r3": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "a06189c6ffe05f8908eef844d3be3e443440a0f058fe7b6e3641c5062070c7af",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_numeric_r3.json",
+  "sha256": "6a41deda772bb6dbe050b8dbbb872805d2a16f6c7f3c87746ada06341db7c0b4"
+ },
+ "screen_b2_b2_numeric_r4": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "6e2bc90b61acc3d586a6b3abfaa9008b097a8bd85ec10fd8e9a7149f1d0d3835",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_numeric_r4.json",
+  "sha256": "bff514c01e1edc7abb9b8211387df3b55dafa1bf5b89f8519a727c336f965ece"
+ },
+ "screen_b2_b2_numeric_r5": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "7d353b3fe2129e202fa58e7406685d5a0097ff0c04d5d17c0fe62c583c39d0ba",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_numeric_r5.json",
+  "sha256": "a2c088f74be218ed220bdb511b0ce97bb0b559966c83b09872c00dc23ac89f91"
+ },
+ "screen_b2_b2_trace_r0": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "5d73199cbe2b61a32a01e3e36ae6afbdf988d49ddec87c568104cbb2572aff22",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_trace_r0.json",
+  "sha256": "3371e641be1f25803cf3359384016a6439e925d73116d3e6787c043d9b1d40d1"
+ },
+ "screen_b2_b2_trace_r1": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "399dbfd6157e60be88a71df4bac1d7ebf797e6b23fd5dac48583fa3c0316d152",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_trace_r1.json",
+  "sha256": "585b1293b4a15aec636039d2e0a5434857a61f6303ee07dbc045e4d64746bff0"
+ },
+ "screen_b2_b2_trace_r2": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "78d145ba7886ce9b785a2999b21f68c98a2d7ccde248a836089875c966f7d16c",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_trace_r2.json",
+  "sha256": "dbbf63c36691eb1d14a57374dcb35ba9a14b7efa78b75344732ff757a5c61054"
+ },
+ "screen_b2_b2_trace_r3": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "e6f51db783770b95c6a3eafa064093d7724d519717b5ae7d0afd7d3c38080d53",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_trace_r3.json",
+  "sha256": "2c7a8a217c9d4d763c6d1431cec85d90bfe8c277c6f7ecd6c85df39a8f7b9614"
+ },
+ "screen_b2_b2_trace_r4": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "848e7b7854ffc62a000e04ccfeaa6ace2412f5155dc569128b4883d0897c8fdd",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_trace_r4.json",
+  "sha256": "5e120a0dd4e0440ccde1f9f5d55d82377100289c55cdd9eadf6d4684df155ed2"
+ },
+ "screen_b2_b2_trace_r5": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "364cfe2dd30e4a562ecf9e69bc63e5f301e56a681493da6a6683c60c977fc9f8",
+  "file": "v5_trace_vs_numeric/screen_b2_b2_trace_r5.json",
+  "sha256": "ba72afeb72c7113be48293137d29fd70a5ea13e866f55093bda7dfbafccc13a0"
+ },
+ "screen_b2_hold": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "c71679a61eae2b9a3d1c606831e9957edddc4a6e0a9be47e5e396275eb05e293",
+  "file": "v5_trace_vs_numeric/screen_b2_hold.json",
+  "sha256": "50317cfbc9c87b4dec73ca67775578ebf40653614675d08d42dd579c331676f1"
+ },
+ "screen_b2_parent": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6052:n32",
+  "trace_sha256": "cd2d1ac9665faa0872b54b51f0f23553bb333474169687bfb6b9bac87d799314",
+  "file": "v5_trace_vs_numeric/screen_b2_parent.json",
+  "sha256": "b399dad97846fd9bda19105d631c8a6da3e424b771a79edafdd3642bc9de6d95"
+ },
+ "screen_b3_b3_numeric_r0": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "5a78c4ac26a5598baec8c4bd2f5149c6c4623d4914e84b5d7e6d1e54b2fb2157",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_numeric_r0.json",
+  "sha256": "494cf0308a8369d6d97c89697dc474c12e5c1ef7f31debaeadd2117f3c8e70c4"
+ },
+ "screen_b3_b3_numeric_r1": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "d5be2159a2cca4428841ae31bcb97301017b4e73421c1206463c8fa5012377fc",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_numeric_r1.json",
+  "sha256": "339796b921b80423f47e67e4b1248101ceedeeec3ae9a93c37cbcca0a87aa945"
+ },
+ "screen_b3_b3_numeric_r2": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "2edea1d43494fe72dd1dd7234d1bc5790c15a7812f1ff4b8c5ec883593d90a31",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_numeric_r2.json",
+  "sha256": "e1c06648e7f426c9bbc2756664cfabf253716b28b4214cf33e937129dd76bc2a"
+ },
+ "screen_b3_b3_numeric_r3": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "5b309fd8afd82f5aed7140163a1f98a994df92cbb1ca65695528aa4104149d84",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_numeric_r3.json",
+  "sha256": "078e7c589d5bc673bbc1a0d3c45d75b3f033ba512f0e636d8575122282659021"
+ },
+ "screen_b3_b3_numeric_r4": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "b9750cb8890622d61850dabfb14af2185e509efbf6404108a54202e2e1d37bc7",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_numeric_r4.json",
+  "sha256": "c0c9c65ead8472e9c86c008d772df74c63cb3103e416c3e070801c0583462c32"
+ },
+ "screen_b3_b3_numeric_r5": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "32a5057e0a320a07e50f91d66796521956ba3514d722c03f2b973a3d0d1429e8",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_numeric_r5.json",
+  "sha256": "731fc8321bb114f12b9e413c1046c02edf9b45725835926a46769ed58059849e"
+ },
+ "screen_b3_b3_trace_r0": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "08d529e24f207efed15d23529549da4f1e207b0188a669f112d0678bb5823f6a",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_trace_r0.json",
+  "sha256": "29a733deeddedb3537f433528020677901e42c88d1511989c5382a0d8451f378"
+ },
+ "screen_b3_b3_trace_r1": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "10f75bbf47684e9b5e271fc15587aa8dc2f83f5a6892e731589651e330928b3b",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_trace_r1.json",
+  "sha256": "50174e7edfb82a78950a9277d972a798fe2310c113eb3b6de2c9468b9da7a7ae"
+ },
+ "screen_b3_b3_trace_r2": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "a8edba80c905cbfce9a9fdb9b1f26e36e6673fbcd5ac70b9ef2c7a598fdf5718",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_trace_r2.json",
+  "sha256": "c71467b6c2b25a18248ed134a635b975a9f6b247bb3b2b07936cc2a39d0b11fe"
+ },
+ "screen_b3_b3_trace_r3": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "39c4688e6204dcdaab42c3a0bc7df553db93ddb1f668780c120f50dbd359b1fa",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_trace_r3.json",
+  "sha256": "67d78ea481988a112ad0446c7e209956d995be2fc7dfcacf6451816a267ac5b0"
+ },
+ "screen_b3_b3_trace_r4": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "997a46436a6c8852f098d19dc39692fa56798bb8cef8c49b8605b6d26f873776",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_trace_r4.json",
+  "sha256": "97b76da8440bac75e8efc80960e6868c9eeb3281ad2808642e63e865668c92da"
+ },
+ "screen_b3_b3_trace_r5": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "5ab1d68ac952ff66f11eaa8aa9651bf44c363c8b056952bd24abcefa8b7bf071",
+  "file": "v5_trace_vs_numeric/screen_b3_b3_trace_r5.json",
+  "sha256": "d756992ecbb421f72c53268eb6c78550ec8e7c9afe8d7a2bd39e6794aa229169"
+ },
+ "screen_b3_hold": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "58052b98bcf98b41e859e6e73784c85ccb57b496c0cdb67c739bc4bebdcfdf63",
+  "file": "v5_trace_vs_numeric/screen_b3_hold.json",
+  "sha256": "c2a34ee1968891c09d1fd3dd4001123de587d764aa8b13efb7148ad1c99a99d2"
+ },
+ "screen_b3_parent": {
+  "manifest_id": "eureka-pen-spin:v5_repair_screen:s6053:n32",
+  "trace_sha256": "7b28ef3ccb3cc94a543efa069f6e0aee0919379d1f89814a5d71170bb1011011",
+  "file": "v5_trace_vs_numeric/screen_b3_parent.json",
+  "sha256": "a8d3408921fbfbaaf10f6161191532b6fd6d5c7c6ee0c5ca268166f864aa26a3"
+ }
+}
