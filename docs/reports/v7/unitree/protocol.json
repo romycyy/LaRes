@@ -1,0 +1,20 @@
+{
+  "source": "Trinkle23897/beating-neural-nets",
+  "revision": "bbf62bc062c414a93d293769867ca0a9adfae2ae",
+  "sha256": {
+    "365b.py": "03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b",
+    "eval.py": "9130a1f182bdc7e12cc4635c536236ebbe925ad14209e1d6a874ff2af6d86205",
+    "scene.npz": "04d32013c179d2f3272e0d4bb07e473465a25f9193ab30be94ae449903fd22cc"
+  },
+  "baseline": {"command": "python unitree/eval.py", "first": 845230, "count": 128, "stride": 1},
+  "requirements": "Python 3.12, numpy 2.2.6, mujoco 3.15.0, default scene",
+  "continuation": "After complete baseline with expected hashes, valid output and functioning positive control, freeze a disjoint fresh panel before evaluating anything on it.",
+  "arms": ["original", "random_phase", "first_pose"],
+  "random_phase": "Choose a uniform tick in 0..47 relative to the same canonical loop for all cases. Use default_rng([71207, seed]).integers(48). No release inputs.",
+  "first_pose": "Repeat this case's original first commanded target.",
+  "outcomes": "Unchanged evaluate result. Retention = no floor contact in 60 s. Signed incremental horizontal cross products divided by 2 pi. Report net and absolute over 58-60 s for retained cases. Rotating = retained with >=0.25 absolute net effective turns during those 2 s. This is a diagnostic only.",
+  "contrasts": "Original minus each ablation, percentage points, paired case percentile bootstrap (50000 draws, default_rng(71208), shared draws). Report discordant counts.",
+  "videos": "First two fresh seeds in all arms. Save qpos from scored trajectories. Show opening 4 s and final 2 s, plus first floor contact if outside. Render offline, no more drops.",
+  "cycle": "First fresh original success meeting rotating diagnostic, cycle 61 (zero based), seconds 58.56 to 59.52. Save all 22 targets, pen axis and contacts every physics step.",
+  "budget": {"scored_drops": 512, "model_calls": 0, "training": false, "parameter_search": false}
+}

@@ -1,0 +1,48 @@
+manifest_id: eureka-pen-spin:v6_rax:s7373:n1
+environment:
+  package: isaacgym
+  version_or_commit: IsaacGym Preview 4 + eureka-research/Eureka 9eee428
+  env_id: Eureka-ShadowHandSpin-v0
+  env_id_v3: Eureka-ShadowHandSpin-v0
+  reward_version: isaacgymenvs.tasks.shadow_hand_spin.compute_hand_reward
+  wrappers:
+  - lares.envs.eureka_pen_spin.runner.EurekaBatchRunner
+  horizon: 598
+  action_scale:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  success_rule: 'per step: a goal is reached when the pen is within 0.2 rad of the
+    goal orientation (the goal then turns 10 degrees about the pen''s transverse axis);
+    episode: sustained = time-out without the pen moving 0.24 m from the goal position,
+    and at least 60 goals reached in the final 120 steps'
+pool:
+  benchmark: EurekaPenSpin
+  env_id_v3: Eureka-ShadowHandSpin-v0
+  seeds:
+  - 7373
+  tasks_per_seed: 1
+split: development
+episodes:
+- case_id: v6_rax-0000
+  task_id: EurekaPenSpin:s7373:000
+  task_hash: a322c0b6c5f0c72b
+  reset_seed: 1000000
+  policy_seed: 9000000
