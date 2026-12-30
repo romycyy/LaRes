@@ -54,7 +54,14 @@ def motion(trace, i):
 
 
 def development(root):
-    info, path, qualifying = frozen(root)
+    life = read(root, 'agent-lifecycle')
+    if life['status'] == 'stopped':
+        state = read(root,'state')
+        assert not state.get('submission') and not state['formal_reserved'] and not state['active']
+        assert not (root/'formal.json').exists() and life['agent_errors']
+        info = qualifying = None
+    else:
+        info, path, qualifying = frozen(root)
     config, state = read(root, 'operator-input'), read(root, 'state')
     seeds = config['exploration_seeds']
     session = [7300, 7332, 7364].index(seeds[0]) + 1
@@ -83,17 +90,18 @@ def development(root):
         attempts.append(row)
     rates = dict(input_tokens=4, output_tokens=20, cache_creation_1h=8, cache_creation_5m=5,
                  cache_read_input_tokens=.2)
-    usage = [json.loads(line) for line in (root/'model-usage.jsonl').read_text().splitlines()]
-    assert {u['model'] for u in usage} == {'claude-opus-5-5'}
+    usage = [json.loads(line) for line in (root/'model-usage.jsonl').read_text().splitlines()] if (root/'model-usage.jsonl').exists() else []
+    assert not usage or {u['model'] for u in usage} == {'claude-opus-5-5'}
     tokens = {k: sum(u[k] for u in usage) for k in rates}
     life = read(root, 'agent-lifecycle')
-    return dict(session=session, attempts=attempts, qualifying_attempt=results.index(qualifying)+1,
-                bundle=info, model=usage[0]['model'], effort=config['agent_effort'],
+    return dict(session=session, attempts=attempts, qualifying_attempt=results.index(qualifying)+1 if qualifying else None,
+                status=life['status'], errors=life.get('agent_errors', []),
+                bundle=info, model=usage[0]['model'] if usage else None, effort=config['agent_effort'],
                 calls=read(root, 'model-calls')['calls'], usage_records=len(usage), tokens=tokens,
-                usd_per_million_tokens=rates, estimated_usd=sum(tokens[k]*rates[k] for k in rates)/1e6,
+                usd_per_million_tokens=rates, estimated_usd=sum(tokens[k]*rates[k] for k in rates)/1e6 if usage else None,
                 start_unix=life.get('attempts', [])[0]['started_at'] if life.get('attempts') else life['started_at'],
                 finish_unix=life['finished_at'], audit={p: digest(root/p) for p in (
-                    'state.json','operator-input.json','formal.json','model-usage.jsonl','mcp.jsonl','agent-lifecycle.json')})
+                    'state.json','operator-input.json','formal.json','model-usage.jsonl','mcp.jsonl','agent-lifecycle.json') if (root/p).exists()})
 
 
 if __name__ == '__main__':

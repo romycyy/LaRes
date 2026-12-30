@@ -197,6 +197,8 @@
     }
   ],
   "qualifying_attempt": 11,
+  "status": "exited",
+  "errors": [],
   "bundle": {
     "bytes": 4158,
     "directory": "b1f5d7eef4d14aad842f2b84639776e7",

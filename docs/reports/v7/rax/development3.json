@@ -1,0 +1,40 @@
+{
+  "session": 3,
+  "attempts": [],
+  "qualifying_attempt": null,
+  "status": "stopped",
+  "errors": [
+    {
+      "error": "Not logged in \u00b7 Please run /login",
+      "returncode": 1,
+      "time": 1798639247.4804296
+    }
+  ],
+  "bundle": null,
+  "model": null,
+  "effort": "xhigh",
+  "calls": 1,
+  "usage_records": 0,
+  "tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_creation_1h": 0,
+    "cache_creation_5m": 0,
+    "cache_read_input_tokens": 0
+  },
+  "usd_per_million_tokens": {
+    "input_tokens": 4,
+    "output_tokens": 20,
+    "cache_creation_1h": 8,
+    "cache_creation_5m": 5,
+    "cache_read_input_tokens": 0.2
+  },
+  "estimated_usd": null,
+  "start_unix": 1798639244.8185802,
+  "finish_unix": 1798639263.9617105,
+  "audit": {
+    "state.json": "3917667d11919b7826395321b596896fcb0d7422822b3181065ceaa2493fa412",
+    "operator-input.json": "a203579bc5e9d45d9b7eb1993893d6ebf98118af04d0af5a43d49beb9ec616a0",
+    "agent-lifecycle.json": "86fe3d08e3cbc7d2f6add90658ab0ec83a78143ecd1a7735f9478ad4d72f492b"
+  }
+}

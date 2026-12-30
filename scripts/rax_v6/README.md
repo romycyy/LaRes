@@ -48,3 +48,7 @@ for seed in 7300 7332 7364; do
 done
 runtime/envs/host/bin/python "$LARES_ROOT/scripts/rax_v6/verify.py"
 ```
+
+## V7 closure
+
+The subsequent trials stopped on provider errors. The [V7 record](../../docs/reports/v7/rax/README.md) supersedes the progress section. Only one program was frozen. The isolated evaluator was exercised against recorded session 1 states only. Its 64-case live path remains untested. No formal scores or camera replays were produced.
