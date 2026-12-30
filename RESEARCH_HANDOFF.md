@@ -1,5 +1,7 @@
 # Research handoff
 
+**Closed under V7 on 2026-12-30.** The [final paper](docs/PEN_SPIN_REPORT.md), [PDF](docs/PEN_SPIN_REPORT.pdf) and [reproducibility guide](docs/reports/v7/README.md) supersede the historical next steps below. Study 1 found a retention and motion trade-off on fixed proposals. Study 2 stopped with one frozen submission and two provider interruptions. There are no RAX confirmation scores. The Unitree control used all 512 drops and established a task-specific advantage for the phase-conditioned loop. No further LaRes work is queued. Keep the Meta-World final split locked and R-148 excluded. The ledger and older decisions are unchanged.
+
 What this project has tried, what it learned, and how it does research. This file holds **ideas and process**.
 Numbers appear only as rounded headlines; every exact figure, interval, table and command lives in the data
 record:

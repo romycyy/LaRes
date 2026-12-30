@@ -77,6 +77,38 @@ def cycle():
     save(fig,'cycle')
 
 
+def screens():
+    record = json.loads((here.parent/'v5_presentation/data/r154_repair.json').read_text())
+    ranks = json.loads((here.parent/'v6/study1/protocol.json').read_text())['rankings']
+    fig, axes = plt.subplots(1,4,figsize=(10,2.6),sharey=True)
+    for i, ax in enumerate(axes):
+        for arm, color in [('numeric', blue), ('trace', rust)]:
+            key = f'b{i}_{arm}'
+            for a in record['arms'][key]['attempts']:
+                if not a['valid']:
+                    continue
+                d = a['screen']
+                x, y = d['net_rotation_rad_mean'], d['drops']
+                ax.scatter(x,y,color=color,s=26,zorder=3,alpha=.9)
+                if a['attempt_id']==ranks[key]['original']:
+                    ax.scatter(x,y,facecolor='none',edgecolor=color,s=118,zorder=4,linewidth=1.3)
+        ax.set_title('Block '+str(i+1), weight='bold', loc='left',color=ink)
+        ax.grid(color=pale)
+        ax.set_axisbelow(True)
+        ax.tick_params(length=0)
+        ax.set_ylim(-1,34)
+        ax.set_yticks([0,8,16,24,32])
+    all_x = [a['screen']['net_rotation_rad_mean'] for g in record['arms'].values() for a in g['attempts'] if a['valid']]
+    for ax in axes:
+        ax.set_xlim(min(all_x)-.45,max(all_x)+.45)
+    axes[0].set_ylabel('Drops per 32 cases')
+    fig.text(.125,-.055,'NUMERIC',color=blue,weight='bold')
+    fig.text(.237,-.055,'TRACE',color=rust,weight='bold')
+    fig.text(.345,-.055,'Horizontal axis shows mean signed radians. Rings mark original winners.')
+    save(fig,'screens')
+
+
 if __name__=='__main__':
     selection()
     cycle()
+    screens()

@@ -9,6 +9,8 @@
 
 </div>
 
+**Research closed on December 30, 2026.** See the [final pen-spinning report](docs/PEN_SPIN_REPORT.md), [PDF](docs/PEN_SPIN_REPORT.pdf) and [reproducibility guide](docs/reports/v7/README.md) for the findings, failed trials and evidence archive.
+
 This repository runs a **symbolic policy evolution** pipeline for MetaWorld manipulation tasks. An LLM proposes candidate policy structures; each candidate is trained with behavioral cloning (BC) and GRPO-style RL fine-tuning, then ranked across evolutionary generations.
 
 The main entry point is **`scripts/run_full_evolution.py`**. **This README predates most of the current pipeline (it still describes BC + GRPO training). For what the pipeline is and what has been established, read [`docs/PIPELINE_STATE.md`](docs/PIPELINE_STATE.md); older design documents are in [`docs/deprecated/`](docs/deprecated/).**
