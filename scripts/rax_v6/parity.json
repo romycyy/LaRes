@@ -1,0 +1,18 @@
+{
+  "hold": {
+    "cases": 64,
+    "steps": 598,
+    "exact": true,
+    "clipped_targets": 0,
+    "goals": 0,
+    "trace_sha256": "67a0888f044d4d81246607b7c9db6a07ea5835c42270a539acc68ee6bab1c717"
+  },
+  "expert": {
+    "cases": 64,
+    "steps": 598,
+    "exact": true,
+    "clipped_targets": 419073,
+    "goals": 22170,
+    "trace_sha256": "d53a565552af857e42d71a03b52e75827e86c36feba2e94d5a53722418fd92f5"
+  }
+}
